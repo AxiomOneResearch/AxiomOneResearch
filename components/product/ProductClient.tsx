@@ -233,8 +233,8 @@ export default function ProductClient({
   };
 
   const dosageChoices =
-    mvConfig && mvConfig.variants.length > 0
-      ? mvConfig.variants.map((v) => v.dosage)
+    mvConfig && mvConfig.dosageOptions.length > 0
+      ? mvConfig.dosageOptions
       : cardProduct.dosageOptions && cardProduct.dosageOptions.length > 0
       ? cardProduct.dosageOptions
       : [selectedDosage];

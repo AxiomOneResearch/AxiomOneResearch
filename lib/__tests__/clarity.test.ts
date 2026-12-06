@@ -27,6 +27,11 @@ import { GA_CANONICAL_HOST } from "../analytics/sanitizeUrl";
 
 const ID = "dummyclarityid";
 const HOST = GA_CANONICAL_HOST;
+if (!HOST) {
+  throw new Error(
+    "GA_CANONICAL_HOST must be configured (set NEXT_PUBLIC_SITE_URL) to run this test suite"
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Hostname allowlist — shared with GA4, not duplicated
