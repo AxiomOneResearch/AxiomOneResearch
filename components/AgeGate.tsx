@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight, Lock, ShieldCheck } from "lucide-react";
 
 export default function AgeGate() {
   const [hasHydrated, setHasHydrated] = useState(false);
@@ -60,118 +60,137 @@ export default function AgeGate() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-[999999] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-[999999] flex items-center justify-center p-3 sm:p-6 bg-[#1E2D31]/80 backdrop-blur-md overflow-y-auto"
         >
           <motion.div
             initial={{ y: 24, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 16, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="relative w-full max-w-[1024px] bg-[#F4F6F5] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(7,20,43,0.45)] border border-stone-300 my-auto font-caviar"
+            className="relative w-full max-w-[1000px] bg-white rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(30,45,49,0.45)] border border-stone-300/80 my-auto font-caviar"
           >
             <AnimatePresence mode="wait">
               {!isDenied ? (
-                <div className="grid grid-cols-1 md:grid-cols-[60.5%_39.5%] min-h-[460px] sm:min-h-[480px]">
-                  
-                  {/* Left Column: Verification Content */}
-                  <div className="p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-between text-left">
+                <div className="grid grid-cols-1 md:grid-cols-[58%_42%] min-h-[480px]">
+                  {/* Left Column: Axiom One Verification Content */}
+                  <div className="p-6 sm:p-9 lg:p-12 flex flex-col justify-between text-left bg-white">
                     <div>
+                      {/* Axiom One Brand Header */}
+                      <div className="flex items-center gap-2.5 mb-7">
+                        <div className="w-9 h-9 rounded-lg bg-black overflow-hidden border border-stone-300/90 shadow-sm flex items-center justify-center shrink-0">
+                          <Image
+                            src="/assets/axiom-logo.jpeg"
+                            alt="Axiom One Logo"
+                            width={40}
+                            height={40}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <div className="flex flex-col leading-none">
+                          <span className="text-[16px] font-extrabold tracking-[0.12em] text-[#283B40]">
+                            AXIOM ONE
+                          </span>
+                          <span className="text-[8.5px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
+                            Research Peptides
+                          </span>
+                        </div>
+                      </div>
+
                       {/* Eyebrow */}
-                      <p className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#7C9A82] mb-3">
-                        Restricted Access
+                      <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#7C9A82] mb-2.5">
+                        Restricted Access · 21+
                       </p>
 
-                      {/* Main Title: AGE VERIFICATION */}
-                      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#283B40] leading-[1.02] mb-3 font-butler">
-                        Age<br />Verification
+                      {/* Main Title */}
+                      <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.06] mb-4 font-butler">
+                        Age Verification
                       </h2>
 
-                      {/* Deep Navy Accent Underline */}
-                      <div className="w-10 h-[2px] bg-[#283B40] mb-6" />
+                      <div className="w-10 h-[2px] bg-[#7C9A82] mb-5" />
 
-                      {/* Research Purposes Section */}
-                      <h3 className="text-xs sm:text-[13px] font-bold tracking-wider uppercase text-[#283B40] mb-2.5">
-                        Research Purposes Only
-                      </h3>
+                      {/* Research Purposes Statement */}
+                      <div className="rounded-xl bg-[#F4F6F5] border border-stone-300/70 p-4 mb-5">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#283B40] mb-1.5">
+                          <ShieldCheck className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                          <span>Laboratory Research Use Only</span>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          All compounds offered by Axiom One Research are strictly for in-vitro
+                          laboratory research and scientific investigation. Not for human
+                          consumption, supplements, or diagnostic use.
+                        </p>
+                      </div>
 
-                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-4">
-                        The products on this website are strictly for in-vitro laboratory research. They are not for human consumption, supplements, or drugs.
+                      <p className="text-xs sm:text-[13px] font-bold text-[#283B40] leading-relaxed mb-7">
+                        By entering, you confirm that you are 21 years of age or older and a
+                        qualified researcher.
                       </p>
 
-                      <p className="text-xs sm:text-[13px] font-bold text-[#283B40] leading-relaxed mb-7 sm:mb-8">
-                        By clicking confirm, you confirm you are 21 or older and that you will use these products for laboratory research only.
-                      </p>
-
-                      {/* Buttons Row */}
-                      <div className="flex items-center gap-3.5">
-                        {/* Primary Confirm Button */}
+                      {/* Action Buttons */}
+                      <div className="flex flex-wrap items-center gap-3">
                         <button
                           type="button"
                           onClick={handleConfirm}
-                          className="group inline-flex items-center justify-between gap-4 pl-5 sm:pl-6 pr-2.5 py-2.5 rounded-[4px] bg-[#283B40] hover:bg-[#1E2D31] active:scale-[0.99] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em] transition-all shadow-sm cursor-pointer"
+                          className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full bg-[#283B40] hover:bg-[#1E2D31] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm cursor-pointer"
                         >
                           <span>I Am 21 or Older</span>
-                          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[4px] bg-white/15 flex items-center justify-center group-hover:bg-white/25 group-hover:translate-x-0.5 transition-all">
-                            <ArrowRight className="w-3.5 h-3.5 text-white" />
-                          </span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                         </button>
 
-                        {/* Secondary Under 21 Button */}
                         <button
                           type="button"
                           onClick={handleDeny}
-                          className="px-4 sm:px-5 py-2.5 rounded-[4px] border border-stone-300 bg-white hover:bg-stone-100 active:scale-98 text-[#283B40] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-all leading-tight text-center cursor-pointer"
+                          className="px-6 py-3.5 rounded-full border border-stone-300 bg-[#F4F6F5] hover:bg-stone-200/70 text-[#283B40] text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
                         >
-                          <div>Under</div>
-                          <div>21</div>
+                          Under 21
                         </button>
                       </div>
                     </div>
 
-                    {/* Footer Legal Terms Link */}
-                    <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-400 mt-6 sm:mt-8 pt-4 border-t border-neutral-200/60">
+                    {/* Footer Legal Links */}
+                    <p className="text-[10px] uppercase tracking-wider text-slate-400 mt-7 pt-4 border-t border-stone-200">
                       By entering, you agree to our{" "}
                       <Link
                         href="/terms-and-conditions"
-                        className="text-neutral-600 hover:text-black underline underline-offset-2 transition-colors"
+                        className="text-[#283B40] hover:text-[#7C9A82] underline underline-offset-2 transition-colors"
                       >
-                        Terms of Service
+                        Terms &amp; Conditions
                       </Link>{" "}
                       and{" "}
                       <Link
-                        href="/terms-and-conditions"
-                        className="text-neutral-600 hover:text-black underline underline-offset-2 transition-colors"
+                        href="/privacy-policy"
+                        className="text-[#283B40] hover:text-[#7C9A82] underline underline-offset-2 transition-colors"
                       >
-                        Research Use Policy
+                        Privacy Policy
                       </Link>
+                      .
                     </p>
                   </div>
 
-                  {/* Right Column: Visual Artwork (Full Size as in reference design) */}
-                  <div className="relative aspect-[405/480] md:aspect-auto min-h-[340px] sm:min-h-[400px] md:min-h-[480px] md:h-full bg-[#141C16] overflow-hidden flex flex-col justify-end">
+                  {/* Right Column: Axiom One Laboratory Visual */}
+                  <div className="relative min-h-[300px] md:min-h-[480px] bg-[#283B40] overflow-hidden flex flex-col justify-end">
                     <Image
-                      src="/assets/agegate/agegate-master-4k.webp"
-                      alt="Amino Based Precision Research Peptide — Purity Guaranteed"
+                      src="/assets/axiom-commitment-gloved-hands.png"
+                      alt="Axiom One Research Retatrutide 10 MG laboratory vial"
                       fill
                       priority
                       sizes="(max-width: 768px) 100vw, 420px"
-                      className="object-cover object-center"
+                      className="object-cover object-center opacity-85"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#283B40]/95 via-[#283B40]/30 to-[#283B40]/50" />
 
-                    {/* Exact Vector Typography matching reference — 100% 4K crisp, unclipped */}
                     <div className="relative z-10 p-6 sm:p-8 lg:p-9 select-none pointer-events-none flex flex-col items-start">
-                      <p className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-white/95 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
-                        PURITY GUARANTEED
+                      <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#7C9A82]/30 border border-[#A3BFA8]/40 text-[#A3BFA8] text-[10px] font-bold tracking-[0.18em] uppercase mb-3">
+                        Purity Guaranteed
+                      </span>
+                      <p className="font-butler text-3xl sm:text-[36px] font-normal tracking-tight text-white leading-none">
+                        ≥99% HPLC
                       </p>
-                      <p className="text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-tight text-white leading-none mt-2 sm:mt-2.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] font-sans">
-                        ≥ 99% HPLC
-                      </p>
-                      <p className="text-xl sm:text-2xl lg:text-[27px] font-normal tracking-tight text-white leading-tight mt-1 sm:mt-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] font-sans">
-                        Verified
+                      <p className="font-butler text-xl sm:text-2xl font-normal tracking-tight text-white/90 leading-tight mt-1">
+                        Verified Every Lot
                       </p>
                     </div>
                   </div>
-
                 </div>
               ) : (
                 /* Denied State */
@@ -180,24 +199,25 @@ export default function AgeGate() {
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="p-8 sm:p-14 text-center max-w-lg mx-auto"
+                  className="p-8 sm:p-14 text-center max-w-lg mx-auto bg-white"
                 >
-                  <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500">
-                    <Lock className="w-7 h-7" />
+                  <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#283B40]/5 border border-[#283B40]/15 flex items-center justify-center text-[#283B40]">
+                    <Lock className="w-6 h-6" />
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#283B40] mb-3 font-butler">
-                    Access Denied
+                    Access Restricted
                   </h3>
 
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    You must be at least 21 years of age to access this website and purchase laboratory research peptides.
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                    You must be at least 21 years of age to access Axiom One Research and order
+                    laboratory research compounds.
                   </p>
 
                   <button
                     type="button"
                     onClick={handleGoBack}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[4px] border border-stone-300 bg-white hover:bg-stone-100 text-xs font-bold uppercase tracking-wider text-[#283B40] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
                   >
                     Go Back
                   </button>
