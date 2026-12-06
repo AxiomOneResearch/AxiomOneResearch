@@ -1,0 +1,159 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { AlertTriangle, Mail } from "lucide-react";
+
+interface FooterProps {
+  giantText?: string;
+  brandTitle?: string;
+  scrollReveal?: boolean;
+  bridgeTitle?: React.ReactNode;
+  bridgeSubtitle?: string;
+}
+
+export default function Footer(_props: FooterProps = {}) {
+  return (
+    <footer
+      id="footer"
+      className="bg-[#283B40] text-white pt-14 pb-10 border-t border-white/10 font-caviar"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <Image
+              src="/assets/axiom-logo.jpeg"
+              alt="Axiom One Research"
+              width={120}
+              height={120}
+              className="w-24 h-auto object-contain mix-blend-screen mb-4"
+            />
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+              GET IN TOUCH
+            </h3>
+            <p className="mt-4 text-xs text-slate-300 leading-relaxed">
+              At Axiom One Research, we are committed to supporting scientific advancement by
+              providing high-purity research compounds and laboratory materials. Our mission is to
+              deliver reliable products, consistent quality, and transparent documentation.
+            </p>
+            <a
+              href="mailto:support@axiomone.com"
+              className="mt-4 inline-flex items-center gap-2 text-xs text-slate-200 hover:text-white transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <span>support@axiomone.com</span>
+            </a>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+              QUICK LINKS
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop" className="hover:text-white transition-colors">
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link href="/certificates" className="hover:text-white transition-colors">
+                  COA Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/about-us" className="hover:text-white transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact-us" className="hover:text-white transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+              USEFUL LINKS
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+              <li>
+                <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                  Terms and Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-white transition-colors">
+                  Refund and Return Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-white transition-colors">
+                  FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+              RESEARCH RESOURCES
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+              <li>
+                <Link href="/peptide-calculator" className="hover:text-white transition-colors">
+                  Peptide Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/certificates" className="hover:text-white transition-colors">
+                  Batch Verification
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-policy" className="hover:text-white transition-colors">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="hover:text-white transition-colors">
+                  Research Journal
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-white/10 text-center text-[11px] text-slate-400">
+          © 2026 Axiom One Research. All rights reserved.
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-white/10">
+          <div className="flex items-center gap-2 text-xs font-bold text-white">
+            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Disclaimer</span>
+          </div>
+          <p className="mt-2 text-[11px] text-slate-400 leading-relaxed">
+            All products sold on this website are intended strictly for laboratory research and
+            educational purposes only. They are not intended for human or animal consumption, and
+            are not approved for medical, diagnostic, or therapeutic applications. By purchasing
+            from this website, you confirm that you are a qualified researcher or laboratory
+            professional and will use all products in a controlled research environment only.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

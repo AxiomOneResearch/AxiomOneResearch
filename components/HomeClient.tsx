@@ -1,0 +1,1910 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  AlertTriangle,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  FlaskConical,
+  Lock,
+  Mail,
+  Menu,
+  Microscope,
+  PackageCheck,
+  Phone,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+  Upload,
+  User,
+  X,
+} from "lucide-react";
+import type { ShopMockProduct } from "@/lib/shopCardProduct";
+import type { CategoryCardData } from "@/components/CategoriesSection";
+import type { BlogPostCardData } from "@/components/BlogSection";
+import SearchOverlay from "@/components/nav/SearchOverlay";
+import { useCartItemCount, useCartStore } from "@/lib/cart/store";
+
+interface HomeClientProps {
+  products: ShopMockProduct[];
+  categories: CategoryCardData[];
+  posts: BlogPostCardData[];
+}
+
+interface CompoundCardItem {
+  id: string;
+  name: string;
+  priceLabel: string;
+  image: string;
+  slug: string;
+}
+
+const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
+  {
+    id: "retatrutide",
+    name: "Retatrutide (10 MG)",
+    priceLabel: "$ 89.00 – $ 149.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "retatrutide",
+  },
+  {
+    id: "bpc-157",
+    name: "BPC-157",
+    priceLabel: "$ 39.00 – $ 49.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "bpc-157",
+  },
+  {
+    id: "bpc-157-tb-500",
+    name: "BPC-157 + TB-500 Blend",
+    priceLabel: "$ 69.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "bpc-157-tb-500",
+  },
+  {
+    id: "tirzepatide",
+    name: "Tirzepatide",
+    priceLabel: "$ 69.00 – $ 119.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "tirzepatide",
+  },
+  {
+    id: "semaglutide",
+    name: "Semaglutide",
+    priceLabel: "$ 59.00 – $ 99.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "semaglutide",
+  },
+  {
+    id: "cjc-1295-ipamorelin",
+    name: "CJC-1295 + Ipamorelin 10mg",
+    priceLabel: "$ 69.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "cjc-1295-ipamorelin",
+  },
+  {
+    id: "epithalon",
+    name: "Epithalon",
+    priceLabel: "$ 40.00 – $ 80.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "epithalon",
+  },
+  {
+    id: "ghk-cu",
+    name: "GHK-Cu",
+    priceLabel: "$ 39.00 – $ 49.00",
+    image: "/assets/axiom-retatrutide-vial.png",
+    slug: "ghk-cu",
+  },
+];
+
+const SPEC_PILLARS = [
+  {
+    eyebrow: "VERIFICATION",
+    value: "Third-Party",
+    subtitle: "HPLC & LC-MS Tested",
+  },
+  {
+    eyebrow: "PURITY",
+    value: "≥99.0%",
+    subtitle: "Purity Guaranteed",
+  },
+  {
+    eyebrow: "TRACEABILITY",
+    value: "Batch COA",
+    subtitle: "Verifiable Online",
+  },
+  {
+    eyebrow: "COLD CHAIN",
+    value: "Protected",
+    subtitle: "Strict Temp Control",
+  },
+  {
+    eyebrow: "COMPLIANCE",
+    value: "Research Only",
+    subtitle: "Not For Human Use",
+  },
+];
+
+const CATEGORY_CARDS = [
+  {
+    title: "Metabolic Peptides",
+    slug: "glp-1-metabolic-research-compounds",
+    image: "/assets/axiom-category-metabolic.jpg",
+    staggered: false,
+  },
+  {
+    title: "Bioregulators",
+    slug: "healing-recovery-research-compounds",
+    image: "/assets/axiom-category-cellular.jpg",
+    staggered: true,
+  },
+  {
+    title: "Modulators",
+    slug: "growth-hormone-secretagogue-research-compounds",
+    image: "/assets/axiom-category-growth.jpg",
+    staggered: false,
+  },
+];
+
+const COMMITMENT_ITEMS = [
+  {
+    number: "01",
+    title: "RESEARCH FIRST",
+    description:
+      "Everything we release is designed specifically for controlled laboratory and in-vitro research. Each compound is accompanied by technical documentation so investigators can focus on protocol design instead of sourcing.",
+  },
+  {
+    number: "02",
+    title: "ANALYTICAL QUALITY",
+    description:
+      "Every batch is supported by a Certificate of Analysis (COA) detailing purity, identity, and analytical method (HPLC and LC-MS). Internal specifications are set for research-grade performance and reviewed before release.",
+  },
+  {
+    number: "03",
+    title: "SYNTHESIS & PURIFICATION",
+    description:
+      "We engineer peptides that are rigorously tested and grounded — compounds shaped by advanced synthesis methods, precise molecular design, and the natural complexity of amino acid sequences.",
+  },
+  {
+    number: "04",
+    title: "TRANSPARENCY & DOCUMENTATION",
+    description:
+      "COA PDFs and product-level details are available for every research peptide, with lot records verifiable online. All materials are labeled for laboratory research use only with no therapeutic claims.",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: "What are your products intended for?",
+    answer:
+      "All products available through Axiom One Research are intended strictly for laboratory research and scientific investigation. They are not intended for human consumption, medical use, veterinary use, or therapeutic applications.",
+  },
+  {
+    question: "Do you provide Certificates of Analysis (COAs)?",
+    answer:
+      "Yes. Every batch undergoes independent third-party HPLC and mass spectrometry testing. You can review and download lot-specific Certificates of Analysis directly from our COA verification portal.",
+  },
+  {
+    question: "Can your products be used for human consumption?",
+    answer:
+      "No. All peptides and research supplies sold by Axiom One Research are strictly for in-vitro laboratory research only and are not approved by the FDA for diagnostic, therapeutic, or clinical use.",
+  },
+  {
+    question: "Who can purchase from Axiom One Research?",
+    answer:
+      "Qualified researchers, laboratories, academic institutions, and research professionals aged 21 and older may purchase our compounds in accordance with our Terms and Conditions.",
+  },
+];
+
+const NAV_LINKS = [
+  { label: "HOME", href: "/" },
+  { label: "SHOP", href: "/shop" },
+  { label: "COA", href: "/certificates" },
+  { label: "ABOUT US", href: "/about-us" },
+  { label: "CONTACT US", href: "/contact-us" },
+];
+
+const DECORATIVE_SHOWCASE_SLIDES = [
+  {
+    image: "/assets/axiom-category-cellular.jpg",
+    title: "Lyophilized Vials",
+    subtitle: "Sterile Laboratory Grade",
+  },
+  {
+    image: "/assets/guide_hplc_purity.jpg",
+    title: "HPLC & LC-MS",
+    subtitle: "≥99.0% Purity Verified",
+  },
+  {
+    image: "/assets/guide_coa_verification.jpg",
+    title: "Batch Traceability",
+    subtitle: "Certificate of Analysis",
+  },
+  {
+    image: "/assets/axiom-about-lab.jpg",
+    title: "Axiom One Lab",
+    subtitle: "Precision Formulation",
+  },
+];
+
+function formatCompoundPrice(product: ShopMockProduct): string {
+  if (product.variants && product.variants.length > 1) {
+    const prices = product.variants.map((v) => v.salePrice ?? v.price).filter((n) => n > 0);
+    if (prices.length > 0) {
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+      if (min !== max) {
+        return `$ ${min.toFixed(2)} – $ ${max.toFixed(2)}`;
+      }
+      return `$ ${min.toFixed(2)}`;
+    }
+  }
+  return `$ ${product.price.toFixed(2)}`;
+}
+
+const FALLBACK_ARTICLES: BlogPostCardData[] = [
+  {
+    id: "hplc-purity-testing",
+    tag: "Analytical Methods",
+    date: "NOVEMBER 2026",
+    readTime: "4 min read",
+    title: "Understanding Reverse-Phase HPLC & LC-MS Peptide Verification",
+    excerpt:
+      "How chromatographic peak integration and mass spectrometry confirm amino acid sequence identity and ≥99% purity.",
+    image: "/assets/axiom-blog-hplc.jpg",
+    slug: "understanding-hplc-lc-ms-peptide-verification",
+  },
+  {
+    id: "lyophilized-storage",
+    tag: "Lab Protocols",
+    date: "NOVEMBER 2026",
+    readTime: "5 min read",
+    title: "Best Practices for Lyophilized Peptide Storage & Cold-Chain Handling",
+    excerpt:
+      "Maintaining molecular stability from synthesis to bench-top reconstitution with controlled temperature protocols.",
+    image: "/assets/axiom-blog-storage.jpg",
+    slug: "lyophilized-peptide-storage-cold-chain",
+  },
+  {
+    id: "triple-agonist-kinetics",
+    tag: "Metabolic Research",
+    date: "OCTOBER 2026",
+    readTime: "6 min read",
+    title: "Triple-Receptor Agonist Kinetics in In-Vitro Metabolic Assays",
+    excerpt:
+      "Reviewing GLP-1, GIP, and glucagon receptor binding affinities in contemporary metabolic research models.",
+    image: "/assets/axiom-blog-kinetics.jpg",
+    slug: "triple-receptor-agonist-kinetics",
+  },
+];
+
+export default function HomeClient({ products, posts }: HomeClientProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScrollRaw } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end end"],
+  });
+  const heroScroll = useSpring(heroScrollRaw, {
+    stiffness: 90,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  // Scroll-driven camera pull-back & reveal (0 = macro close-up, 1 = full settled hero)
+  const vialScale = useTransform(heroScroll, [0, 0.85], [1.32, 1]);
+  const vialY = useTransform(heroScroll, [0, 0.85], [44, 0]);
+  const vialRotate = useTransform(heroScroll, [0, 0.85], [-2, 0]);
+  const rippleScale = useTransform(heroScroll, [0, 0.9], [0.72, 1.15]);
+  const rippleOpacity = useTransform(heroScroll, [0, 0.9], [0.35, 0.85]);
+  const watermarkScale = useTransform(heroScroll, [0, 1], [1.1, 1]);
+  const watermarkY = useTransform(heroScroll, [0, 1], [-18, 12]);
+  const copyY = useTransform(heroScroll, [0, 0.7], [20, 0]);
+  const copyOpacity = useTransform(heroScroll, [0, 0.5], [0.88, 1]);
+  const scrollHintOpacity = useTransform(heroScroll, [0, 0.22], [1, 0]);
+
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeCommitmentIndex, setActiveCommitmentIndex] = useState<number>(2);
+  const [activeShowcaseIndex, setActiveShowcaseIndex] = useState<number>(0);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    phone: "",
+    location: "",
+    topic: "",
+  });
+  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [militaryForm, setMilitaryForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    affiliation: "",
+    fileName: "",
+  });
+  const [militarySubmitted, setMilitarySubmitted] = useState(false);
+
+  const handleMilitarySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!militaryForm.fullName.trim() || !militaryForm.email.trim() || !militaryForm.affiliation) {
+      return;
+    }
+    setMilitarySubmitted(true);
+    setMilitaryForm({ fullName: "", email: "", phone: "", affiliation: "", fileName: "" });
+  };
+
+  const blogArticles = React.useMemo(() => {
+    const newBanners = [
+      "/assets/axiom-blog-hplc.jpg",
+      "/assets/axiom-blog-storage.jpg",
+      "/assets/axiom-blog-kinetics.jpg",
+    ];
+    if (posts && posts.length > 0) {
+      return posts.slice(0, 3).map((post, idx) => ({
+        ...post,
+        image: newBanners[idx % newBanners.length],
+      }));
+    }
+    return FALLBACK_ARTICLES;
+  }, [posts]);
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.phone.trim()) {
+      return;
+    }
+    setContactSubmitted(true);
+    setContactForm({ name: "", phone: "", location: "", topic: "" });
+  };
+
+  const openCart = useCartStore((state) => state.openCart);
+  const cartCount = useCartItemCount();
+
+  // Merge live/DB products with fallback compounds so the 4x2 grid always shows 8 crisp items,
+  // with our Axiom One Retatrutide 10 MG vial prominently featured.
+  const compoundCards: CompoundCardItem[] = React.useMemo(() => {
+    if (!products || products.length === 0) {
+      return FALLBACK_COMPOUNDS;
+    }
+
+    const mapped: CompoundCardItem[] = products.slice(0, 8).map((p) => ({
+      id: p.id,
+      name: p.name,
+      priceLabel: formatCompoundPrice(p),
+      image: "/assets/axiom-retatrutide-vial.png",
+      slug: p.slug,
+    }));
+
+    // Ensure Retatrutide is first if not already in the returned slice
+    const hasRetatrutide = mapped.some((item) => item.slug.toLowerCase().includes("retatrutide"));
+    if (!hasRetatrutide) {
+      mapped.unshift(FALLBACK_COMPOUNDS[0]);
+    }
+
+    for (const fallback of FALLBACK_COMPOUNDS) {
+      if (mapped.length >= 8) break;
+      if (!mapped.some((m) => m.slug === fallback.slug)) {
+        mapped.push(fallback);
+      }
+    }
+
+    return mapped.slice(0, 8);
+  }, [products]);
+
+  return (
+    <div className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#283B40]">
+      {/* 1. Top Warning Announcement Bar */}
+      <div className="w-full bg-[#283B40] text-white py-2 px-4 text-center border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide">
+          <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span>For Research Use Only | Not for Human Consumption</span>
+        </div>
+      </div>
+
+      {/* 2. Sticky Warm Stone Header */}
+      <header className="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-stone-300/80 shadow-[0_1px_12px_rgba(7,20,43,0.04)]">
+        <div className="max-w-7xl mx-auto h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-black overflow-hidden border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <Image
+                src="/assets/axiom-logo.jpeg"
+                alt="Axiom One Logo"
+                width={44}
+                height={44}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#283B40]">
+                AXIOM ONE
+              </span>
+              <span className="text-[9px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
+                Research Peptides
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Center Navigation */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[12.5px] font-semibold tracking-[0.08em] text-slate-700 hover:text-[#7C9A82] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right Utility Icons */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              href="/account"
+              aria-label="Account"
+              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+            >
+              <User className="w-5 h-5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Search compounds"
+              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label="Open shopping cart"
+              className="relative p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#283B40] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="lg:hidden p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Nav Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-stone-300 bg-[#FFFFFF] px-4 py-4 space-y-2">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-2 px-2 text-xs font-semibold tracking-[0.1em] text-slate-700 hover:text-[#7C9A82] hover:bg-slate-50 rounded"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* 3. Hero Section (Scroll-Driven Reveal Matching Reference Video) */}
+        <section
+          ref={heroRef}
+          className="relative bg-[#FFFFFF] border-b border-stone-300/70 lg:h-[175vh]"
+        >
+          <div className="relative lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] overflow-hidden flex items-center">
+            {/* Giant Background Brand Watermark */}
+            <motion.div
+              aria-hidden="true"
+              style={{ scale: watermarkScale, y: watermarkY }}
+              className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 lg:top-8 flex justify-center overflow-hidden z-0"
+            >
+              <span className="font-michroma uppercase whitespace-nowrap text-[12.5vw] sm:text-[12vw] lg:text-[135px] xl:text-[165px] leading-none tracking-[0.04em] text-[#283B40]/[0.055]">
+                AXIOMONE
+              </span>
+            </motion.div>
+
+            {/* Subtle DNA / Molecular Background Graphic */}
+            <svg
+              viewBox="0 0 800 500"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="pointer-events-none absolute right-0 top-0 h-full w-full lg:w-3/4 opacity-35"
+              aria-hidden="true"
+            >
+              <path
+                d="M520 -40C580 70 430 160 560 270C690 380 510 470 590 560"
+                stroke="#94A3B8"
+                strokeWidth="1.5"
+                strokeDasharray="4 6"
+              />
+              <path
+                d="M650 -40C590 70 740 160 610 270C480 380 660 470 580 560"
+                stroke="#7C9A82"
+                strokeWidth="1.5"
+              />
+              <circle cx="545" cy="95" r="5" fill="#A3BFA8" />
+              <circle cx="628" cy="140" r="4" fill="#CBD5E1" />
+              <circle cx="515" cy="220" r="6" fill="#BFDBFE" />
+              <circle cx="645" cy="310" r="5" fill="#A3BFA8" />
+              <circle cx="555" cy="405" r="4" fill="#CBD5E1" />
+            </svg>
+
+            <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              {/* Left Copy */}
+              <motion.div
+                style={{ y: copyY, opacity: copyOpacity }}
+                className="lg:col-span-6 space-y-5 z-10"
+              >
+                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-slate-500">
+                  SCIENCE. PRECISION. POTENTIAL.
+                </p>
+                <h1 className="font-butler text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.08]">
+                  Premium Peptides.
+                  <br />
+                  Verified Purity.
+                </h1>
+                <div className="w-12 h-[2px] bg-[#283B40]" />
+                <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+                  Research-grade peptides engineered for consistency, purity, and traceability.
+                </p>
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center justify-center bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.14em] uppercase px-7 py-3.5 rounded-[4px] shadow-sm transition-colors"
+                  >
+                    EXPLORE PEPTIDES
+                  </Link>
+                  <Link
+                    href="/certificates"
+                    className="inline-flex items-center justify-center border border-[#283B40]/25 bg-[#F4F6F5]/85 hover:bg-white text-[#283B40] text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 rounded-[4px] transition-colors"
+                  >
+                    VIEW COA PORTAL
+                  </Link>
+                </div>
+              </motion.div>
+
+              {/* Right Vial Showcase (Scroll-Driven Macro-to-Full Reveal) */}
+              <div className="lg:col-span-6 relative flex items-center justify-center">
+                <div className="relative w-full max-w-[380px] sm:max-w-[440px] aspect-square flex items-center justify-center">
+                  {/* Soft Radial Studio Glow */}
+                  <div className="absolute inset-6 rounded-full bg-[#F4F6F5]/90 blur-2xl" />
+
+                  {/* Concentric Water-Ripple / Pedestal Rings */}
+                  <motion.div
+                    aria-hidden="true"
+                    style={{ scale: rippleScale, opacity: rippleOpacity }}
+                    className="pointer-events-none absolute inset-0 flex items-end justify-center pb-4"
+                  >
+                    <div className="relative w-[82%] h-[28%] flex items-center justify-center">
+                      <div className="absolute inset-0 rounded-[100%] border border-[#283B40]/15" />
+                      <div className="absolute inset-3 rounded-[100%] border border-[#7C9A82]/20" />
+                      <div className="w-[62%] h-[58%] rounded-[100%] bg-[#283B40]/[0.06] blur-md" />
+                    </div>
+                  </motion.div>
+
+                  {/* Animated Vial */}
+                  <motion.div
+                    style={{ scale: vialScale, y: vialY, rotate: vialRotate }}
+                    className="relative z-10 w-full h-full flex items-center justify-center will-change-transform"
+                  >
+                    <Image
+                      src="/assets/axiom-retatrutide-vial.png"
+                      alt="Axiom One Retatrutide 10 MG Research Grade Vial"
+                      width={480}
+                      height={480}
+                      priority
+                      className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_20px_30px_rgba(7,20,43,0.12)]"
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+
+            {/* Subtle Scroll-to-Reveal Indicator (Desktop) */}
+            <motion.div
+              style={{ opacity: scrollHintOpacity }}
+              aria-hidden="true"
+              className="hidden lg:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none"
+            >
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#283B40]/55">
+                Scroll to Reveal
+              </span>
+              <span className="w-[1px] h-6 bg-gradient-to-b from-[#283B40]/50 to-transparent" />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* 4. Technical Specifications Strip (Full-Width) */}
+        <section className="w-full bg-[#F4F6F5] border-y border-stone-300/80">
+          <div className="w-full flex flex-col lg:flex-row items-stretch">
+            {/* Left Dark Angled Header Block */}
+            <div className="relative bg-[#283B40] text-white px-6 sm:px-10 py-5 lg:py-6 lg:w-[260px] lg:pr-12 shrink-0 flex flex-col justify-center lg:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]">
+              <span className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] leading-snug">
+                TECHNICAL
+                <br />
+                SPECIFICATIONS
+              </span>
+              <div className="mt-2.5 flex items-center gap-1.5">
+                <span className="w-6 h-[2px] bg-white/80" />
+                <span className="w-1 h-[2px] bg-white/40" />
+                <span className="w-1 h-[2px] bg-white/40" />
+                <span className="w-1 h-[2px] bg-white/40" />
+              </div>
+            </div>
+
+            {/* Right 5-Column Spec Grid */}
+            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-stone-300/70 py-2 lg:py-4">
+              {SPEC_PILLARS.map((spec) => (
+                <div
+                  key={spec.eyebrow}
+                  className="px-6 py-3 lg:py-1 flex flex-col justify-center items-start lg:items-center lg:text-center"
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                    {spec.eyebrow}
+                  </span>
+                  <span className="mt-1 text-sm sm:text-[15px] font-bold text-[#283B40] tracking-tight">
+                    {spec.value}
+                  </span>
+                  <span className="mt-0.5 text-[11px] text-slate-500">
+                    {spec.subtitle}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Popular Research Compounds (4x2 Grid) */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[40px] font-normal text-[#283B40] tracking-[-0.015em]">
+                Popular Research Compounds
+              </h2>
+              <p className="mt-2 text-sm text-slate-500">
+                Scientifically advanced. Purpose driven. Results focused.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {compoundCards.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/product/${item.slug}`}
+                  className="group block"
+                >
+                  <div className="aspect-square w-full rounded-lg bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-5 transition-all duration-300 group-hover:border-[#7C9A82]/40 group-hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={320}
+                      height={320}
+                      className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="mt-3">
+                    <h3 className="text-sm font-semibold text-[#283B40] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
+                      {item.name}
+                    </h3>
+                    <p className="mt-0.5 text-sm font-bold text-slate-700">
+                      {item.priceLabel}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Dark Navy Stats Banner */}
+        <section className="relative overflow-hidden bg-[#283B40] text-white py-12 sm:py-14">
+          {/* Subtle decorative hexagon & DNA accents */}
+          <div className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 opacity-15 hidden lg:block">
+            <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
+              <path
+                d="M50 5L89 27.5V72.5L50 95L11 72.5V27.5L50 5Z"
+                stroke="#7C9A82"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+          <div className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 opacity-15 hidden lg:block">
+            <svg width="110" height="90" viewBox="0 0 120 90" fill="none">
+              <path
+                d="M10 20C35 5 55 75 80 60C105 45 110 20 115 15"
+                stroke="#A3BFA8"
+                strokeWidth="2"
+              />
+              <path
+                d="M10 65C35 80 55 10 80 25C105 40 110 65 115 70"
+                stroke="#7C9A82"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-3">
+              <h2 className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] leading-tight">
+                Backed by Science.
+                <br />
+                Built on Trust.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-4">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                At Axiom One, we combine advanced peptide science with uncompromising quality control
+                to deliver confidence in every vial.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
+              <div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">100+</div>
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                  PEPTIDES RESEARCHED
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">5000+</div>
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                  BATCHES TESTED
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">99%</div>
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                  AVERAGE PURITY
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Research Categories (Staggered 3-Card Layout) */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[40px] font-normal tracking-[-0.015em] text-[#283B40]">
+                <span className="text-[#7C9A82]">Research</span> Categories
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
+                Explore our curated selections of high-stability compounds categorized by their
+                primary research focus.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10 items-start">
+              {CATEGORY_CARDS.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/shop?category=${cat.slug}`}
+                  className={`group relative aspect-square w-full rounded-[6px] overflow-hidden bg-[#0A0E17] block shadow-md ${
+                    cat.staggered ? "md:mt-16" : ""
+                  }`}
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 flex items-center gap-2.5 text-white">
+                    <span className="text-lg sm:text-xl font-medium tracking-tight">
+                      {cat.title}
+                    </span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Dark Navy Ticker Strip */}
+        <div className="w-full bg-[#283B40] text-white py-3.5 overflow-hidden border-y border-white/10">
+          <div className="animate-marquee whitespace-nowrap flex items-center gap-10 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase">
+            {[0, 1].map((loop) => (
+              <div key={loop} className="flex items-center gap-10 pr-10">
+                <span>• RESEARCH-GRADE COMPOUNDS</span>
+                <span>• HIGH-PURITY PEPTIDES</span>
+                <span>• FAST AND RELIABLE SHIPPING</span>
+                <span>• THIRD-PARTY TESTED</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 8b. Product Feature Section */}
+        <section className="bg-[#FFFFFF] pt-16 sm:pt-20 pb-8 border-b border-stone-300/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              PRODUCT FEATURE
+            </p>
+
+            {/* Top Feature Row */}
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Vial Card */}
+              <div className="lg:col-span-3">
+                <div className="relative aspect-[4/3] w-full rounded-xl bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-4">
+                  <Image
+                    src="/assets/axiom-retatrutide-vial.png"
+                    alt="Axiom One Retatrutide 10 MG Vial"
+                    width={240}
+                    height={240}
+                    className="w-full h-full object-contain mix-blend-multiply"
+                  />
+                </div>
+              </div>
+
+              {/* Middle Editorial Copy */}
+              <div className="lg:col-span-7 space-y-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  VERIFIED PURITY &amp; BATCH CONSISTENCY
+                </p>
+                <h2 className="font-butler text-xl sm:text-2xl lg:text-[28px] font-normal text-[#283B40] leading-[1.32] tracking-[-0.01em]">
+                  Experience analytical precision with our lyophilized, research-grade peptide
+                  formulations. Every batch is independently verified for ≥99% purity.
+                </h2>
+              </div>
+
+              {/* Right Read More Circular CTA */}
+              <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-end justify-start lg:justify-center gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  READ MORE
+                </span>
+                <Link
+                  href="/certificates"
+                  aria-label="Read more about product testing"
+                  className="w-11 h-11 rounded-full border border-slate-300 hover:border-[#283B40] hover:bg-[#283B40] hover:text-white text-[#283B40] flex items-center justify-center transition-colors"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Bottom 4 Feature Cards */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Card 1: Light Gray Lab Tested Card */}
+              <Link
+                href="/certificates"
+                className="group relative h-[126px] rounded-xl bg-[#F4F6F5] hover:bg-white border border-stone-300/70 p-5 flex items-end justify-between overflow-hidden transition-colors"
+              >
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-slate-400/60 text-slate-700 flex items-center justify-center group-hover:bg-[#283B40] group-hover:border-[#283B40] group-hover:text-white transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-sm font-semibold text-[#283B40] leading-snug max-w-[110px] z-10">
+                  100% Lab Tested
+                </span>
+                <div className="relative w-20 h-24 shrink-0 -mb-2 -mr-1">
+                  <Image
+                    src="/assets/axiom-retatrutide-vial.png"
+                    alt="Lab Tested Vial"
+                    width={96}
+                    height={110}
+                    className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              </Link>
+
+              {/* Card 2: Blue Gradient Card */}
+              <Link
+                href="/shop"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+              >
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                  Research Peptides
+                </span>
+              </Link>
+
+              {/* Card 3: Blue Gradient Card */}
+              <Link
+                href="/certificates"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+              >
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                  HPLC &amp; MS Verified
+                </span>
+              </Link>
+
+              {/* Card 4: Blue Gradient Card */}
+              <Link
+                href="/shop"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+              >
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                  Lyophilized Vials
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. About Us Section */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-block bg-[#283B40] text-white text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-[3px]">
+                ABOUT US
+              </span>
+              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#283B40] tracking-[-0.015em] leading-[1.12]">
+                The Future of Research Starts Here.
+              </h2>
+              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                Axiom One Research is a laboratory supply brand focused on providing high-purity
+                peptides and advanced compounds for scientific research applications. Our mission is
+                to support discovery by delivering consistent, analytically verified materials that
+                investigators can rely on.
+              </p>
+              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                We operate with a strong emphasis on quality control, transparency, and product
+                integrity across every stage of synthesis, testing, and fulfillment.
+              </p>
+
+              <ul className="space-y-3 pt-1">
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                  <FlaskConical className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                  <span>Third-Party Tested for Quality Assurance</span>
+                </li>
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                  <ShieldCheck className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                  <span>HPLC Verified Purity &amp; Consistency</span>
+                </li>
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                  <Microscope className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                  <span>Trusted Research-Grade Peptide Solutions</span>
+                </li>
+              </ul>
+
+              <div className="pt-2">
+                <Link
+                  href="/about-us"
+                  className="inline-flex items-center justify-center bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.1em] px-6 py-3 rounded-[4px] transition-colors"
+                >
+                  Learn More
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#F4F6F5] border border-stone-300/80 shadow-sm">
+                <Image
+                  src="/assets/axiom-about-lab.jpg"
+                  alt="Axiom One Research laboratory peptide vials"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 9a. Verification Ticker Strip */}
+        <div className="w-full bg-[#283B40] text-white py-4 overflow-hidden border-y border-white/10">
+          <div className="animate-marquee whitespace-nowrap flex items-center gap-12 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase">
+            {[0, 1].map((loop) => (
+              <div key={loop} className="flex items-center gap-12 pr-12">
+                {[
+                  "99%+ PURITY TARGET",
+                  "COA CERTIFICATE ONLINE",
+                  "BATCH VERIFIED",
+                  "3RD PARTY INDEPENDENT VERIFICATION",
+                  "TRACKED DISCREET SHIPPING",
+                ].map((label) => (
+                  <span key={label} className="inline-flex items-center gap-2.5">
+                    <span className="w-3.5 h-3.5 rounded-full border border-[#7C9A82] flex items-center justify-center shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7C9A82]" />
+                    </span>
+                    <span>{label}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 9b. Decorative Lab Showcase */}
+        <section className="relative bg-[#FFFFFF] py-20 sm:py-28 lg:py-32 overflow-hidden">
+          {/* SVG clip-path for the tilted stepped/notched card silhouette */}
+          <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
+            <defs>
+              <clipPath id="axiomNotchedCard" clipPathUnits="objectBoundingBox">
+                <path d="M 0.09,0 L 0.49,0 Q 0.57,0 0.57,0.06 L 0.57,0.10 Q 0.57,0.16 0.65,0.16 L 0.91,0.16 Q 1,0.16 1,0.23 L 1,0.93 Q 1,1 0.91,1 L 0.09,1 Q 0,1 0,0.93 L 0,0.07 Q 0,0 0.09,0 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
+            <div className="relative flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0 min-h-[500px] sm:min-h-[600px]">
+              {/* Left Flanking Typography */}
+              <div className="lg:w-[33%] text-center lg:text-right lg:pr-8 z-10 select-none">
+                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+                  Verified
+                </p>
+                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#283B40]">
+                  Peptide
+                </p>
+                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#283B40]">
+                  Science
+                </p>
+              </div>
+
+              {/* Center Tilted Notched Card */}
+              <div className="relative z-20 flex flex-col items-center">
+                <div className="relative w-[320px] sm:w-[390px] lg:w-[440px] h-[420px] sm:h-[500px] lg:h-[560px] -rotate-[8deg] drop-shadow-[0_28px_55px_rgba(7,20,43,0.2)] transition-transform duration-500 hover:-rotate-[5deg]">
+                  <div
+                    className="relative w-full h-full bg-[#1C211E] overflow-hidden"
+                    style={{ clipPath: "url(#axiomNotchedCard)" }}
+                  >
+                    <Image
+                      src={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].image}
+                      alt={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
+                      fill
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 440px"
+                      className="object-cover transition-opacity duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+
+                    {/* Frosted Glass Label Pill */}
+                    <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[78%] rounded-xl bg-white/15 backdrop-blur-md border border-white/20 px-5 py-3.5 text-white shadow-lg">
+                      <p className="text-sm sm:text-base font-semibold tracking-wide leading-tight">
+                        {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
+                      </p>
+                      <p className="text-[11px] sm:text-xs text-white/80 mt-0.5">
+                        {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].subtitle}
+                      </p>
+                    </div>
+
+                    {/* Pagination Dots */}
+                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                      {DECORATIVE_SHOWCASE_SLIDES.map((slide, idx) => (
+                        <button
+                          key={slide.title}
+                          type="button"
+                          aria-label={`View ${slide.title}`}
+                          onClick={() => setActiveShowcaseIndex(idx)}
+                          className={`h-2 rounded-full transition-all ${
+                            activeShowcaseIndex === idx
+                              ? "w-5 bg-white"
+                              : "w-2 bg-white/45 hover:bg-white/75"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Flanking Circular Prev / Next Controls */}
+                <div className="mt-6 lg:mt-0 lg:absolute lg:bottom-2 lg:inset-x-[-145px] flex items-center justify-center lg:justify-between gap-6 pointer-events-none">
+                  <button
+                    type="button"
+                    aria-label="Previous research highlight"
+                    onClick={() =>
+                      setActiveShowcaseIndex((prev) =>
+                        prev === 0 ? DECORATIVE_SHOWCASE_SLIDES.length - 1 : prev - 1
+                      )
+                    }
+                    className="pointer-events-auto w-12 h-12 rounded-full border border-stone-400/80 bg-[#FFFFFF]/80 hover:bg-[#283B40] hover:border-[#283B40] hover:text-white text-[#283B40] flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next research highlight"
+                    onClick={() =>
+                      setActiveShowcaseIndex((prev) =>
+                        prev === DECORATIVE_SHOWCASE_SLIDES.length - 1 ? 0 : prev + 1
+                      )
+                    }
+                    className="pointer-events-auto w-12 h-12 rounded-full bg-[#1C1C1A] hover:bg-[#283B40] text-white flex items-center justify-center shadow-md transition-colors"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Flanking Typography */}
+              <div className="lg:w-[33%] text-center lg:text-left lg:pl-8 z-10 select-none">
+                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+                  Purity-
+                </p>
+                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+                  Driven
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* 10. Our Commitment Section */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-24 border-y border-stone-300/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
+            {/* Left Studio Vial Image */}
+            <div className="lg:col-span-5">
+              <div className="relative h-full min-h-[380px] sm:min-h-[480px] w-full rounded-[4px] bg-[#F4F6F5] overflow-hidden border border-stone-300/70">
+                <Image
+                  src="/assets/axiom-commitment-gloved-hands.png"
+                  alt="Axiom One Retatrutide 10 MG in gloved laboratory hands"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Right Interactive Editorial Column */}
+            <div className="lg:col-span-7 flex flex-col justify-between py-1">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C9A82] mb-2">
+                  OUR COMMITMENT
+                </p>
+                <h2 className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] text-[#283B40] leading-snug max-w-md">
+                  Every Batch Tested. Every Compound Verified.
+                </h2>
+
+                <div className="mt-8 border-t border-b border-slate-200 divide-y divide-slate-200">
+                  {COMMITMENT_ITEMS.map((item, idx) => {
+                    const isActive = activeCommitmentIndex === idx;
+                    return (
+                      <button
+                        key={item.number}
+                        type="button"
+                        onClick={() => setActiveCommitmentIndex(idx)}
+                        className={`w-full px-4 py-3.5 flex items-center justify-between text-left transition-colors ${
+                          isActive
+                            ? "bg-[#283B40] text-white"
+                            : "bg-[#F4F6F5] text-[#283B40] hover:bg-white"
+                        }`}
+                      >
+                        <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em]">
+                          {item.title}
+                        </span>
+                        <span
+                          className={`text-xs font-medium tabular-nums ${
+                            isActive ? "text-white/90" : "text-slate-400"
+                          }`}
+                        >
+                          {item.number}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <p className="mt-10 lg:mt-14 text-lg sm:text-xl lg:text-[24px] font-light text-slate-500 leading-[1.45]">
+                {COMMITMENT_ITEMS[activeCommitmentIndex].description}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 10b. Research Blog Section */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-20 border-b border-stone-300/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                  RESEARCH JOURNAL
+                </p>
+                <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#283B40]">
+                  Analytical Notes &amp; Protocols
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#283B40] hover:text-[#7C9A82] transition-colors"
+              >
+                <span>View All Articles</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {blogArticles.map((article) => (
+                <Link
+                  key={article.id}
+                  href={`/blog/${article.slug}`}
+                  className="group bg-[#F4F6F5] border border-stone-300/80 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#7C9A82]/40 hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#283B40]">
+                      <Image
+                        src={article.image || "/assets/axiom-blog-hplc.jpg"}
+                        alt={article.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 bg-[#283B40]/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-[4px]">
+                        {article.tag}
+                      </span>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 text-[11px] text-slate-500 font-medium">
+                        {article.date && <span>{article.date}</span>}
+                        {article.readTime && (
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {article.readTime}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-2.5 font-butler text-xl font-normal text-[#283B40] group-hover:text-[#7C9A82] transition-colors leading-snug">
+                        {article.title}
+                      </h3>
+                      {article.excerpt && (
+                        <p className="mt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2">
+                          {article.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="px-6 pb-5 pt-2 flex items-center gap-1.5 text-xs font-bold text-[#283B40] group-hover:text-[#7C9A82] transition-colors">
+                    <span>Read Paper</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 11. Frequently Asked Questions */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Dark Navy Card */}
+            <div className="lg:col-span-4 bg-[#283B40] text-white rounded-xl p-8 shadow-md">
+              <h2 className="font-butler text-2xl sm:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Quick answers to common questions about our research compounds, analytical testing,
+                quality standards, and ordering policies.
+              </p>
+              <Link
+                href="/faq"
+                className="mt-6 inline-flex items-center justify-center bg-white text-[#283B40] hover:bg-slate-100 text-xs font-bold px-5 py-2.5 rounded-[4px] transition-colors"
+              >
+                Learn More
+              </Link>
+            </div>
+
+            {/* Right Accordion */}
+            <div className="lg:col-span-8 space-y-3">
+              {HOME_FAQS.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                return (
+                  <div
+                    key={faq.question}
+                    className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
+                    >
+                      <span className="text-sm font-bold text-[#283B40]">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        {/* 11a. Military & First Responder Program (Full-Width Interactive Form) */}
+        <section className="relative w-full overflow-hidden bg-[#F4F6F5] text-[#283B40] border-y border-stone-300/80">
+          {/* Darker Rich USA Flag Background */}
+          <Image
+            src="/assets/axiom-usa-flag-bg.jpg"
+            alt="United States flag honoring military, veterans, and first responders"
+            fill
+            sizes="100vw"
+            className="object-cover object-left opacity-85 contrast-150 brightness-50 saturate-125"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/25 via-[#F4F6F5]/45 to-[#F4F6F5]/88" />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Verify Status Form */}
+            <div className="lg:col-span-5">
+              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-bold uppercase tracking-[0.14em] text-[#283B40] mb-4">
+                VERIFY STATUS
+              </p>
+
+              {militarySubmitted ? (
+                <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 p-8 text-center space-y-3 shadow-sm">
+                  <CheckCircle2 className="w-10 h-10 text-[#7C9A82] mx-auto" />
+                  <h3 className="font-butler text-2xl text-[#283B40]">
+                    Verification Submitted
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Thank you for your service. Your verification is under review and your 30%
+                    discount code will be emailed shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMilitarySubmitted(false)}
+                    className="mt-2 inline-flex items-center justify-center bg-[#283B40] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px]"
+                  >
+                    Submit Another
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleMilitarySubmit} className="space-y-3">
+                  {/* ID Photo Upload */}
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <CreditCard className="w-5 h-5 text-[#7C9A82] shrink-0" />
+                      <div className="min-w-0">
+                        <span className="block text-xs font-bold text-[#283B40]">ID Photo</span>
+                        {militaryForm.fileName && (
+                          <span className="block text-[11px] text-slate-500 truncate">
+                            {militaryForm.fileName}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 border border-dashed border-stone-400 hover:border-[#283B40] rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#283B40] transition-colors shrink-0">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>UPLOAD</span>
+                      <input
+                        type="file"
+                        accept="image/*,.pdf"
+                        className="sr-only"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          setMilitaryForm((prev) => ({
+                            ...prev,
+                            fileName: file ? file.name : "",
+                          }));
+                        }}
+                      />
+                    </label>
+                  </div>
+
+                  {/* Full Name */}
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                    <User className="w-5 h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1">
+                      <label
+                        htmlFor="mil-full-name"
+                        className="block text-[11px] font-bold text-[#283B40]"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="mil-full-name"
+                        type="text"
+                        required
+                        value={militaryForm.fullName}
+                        onChange={(e) =>
+                          setMilitaryForm((prev) => ({ ...prev, fullName: e.target.value }))
+                        }
+                        placeholder="Enter your full name"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Email Address */}
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1">
+                      <label
+                        htmlFor="mil-email"
+                        className="block text-[11px] font-bold text-[#283B40]"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="mil-email"
+                        type="email"
+                        required
+                        value={militaryForm.email}
+                        onChange={(e) =>
+                          setMilitaryForm((prev) => ({ ...prev, email: e.target.value }))
+                        }
+                        placeholder="Enter your email"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Phone Number */}
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1">
+                      <label
+                        htmlFor="mil-phone"
+                        className="block text-[11px] font-bold text-[#283B40]"
+                      >
+                        Phone Number
+                      </label>
+                      <input
+                        id="mil-phone"
+                        type="tel"
+                        value={militaryForm.phone}
+                        onChange={(e) =>
+                          setMilitaryForm((prev) => ({ ...prev, phone: e.target.value }))
+                        }
+                        placeholder="Enter your phone number"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Service / Affiliation */}
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                    <ShieldCheck className="w-5 h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1">
+                      <label
+                        htmlFor="mil-affiliation"
+                        className="block text-[11px] font-bold text-[#283B40]"
+                      >
+                        Service / Affiliation
+                      </label>
+                      <select
+                        id="mil-affiliation"
+                        required
+                        value={militaryForm.affiliation}
+                        onChange={(e) =>
+                          setMilitaryForm((prev) => ({ ...prev, affiliation: e.target.value }))
+                        }
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] focus:outline-none mt-0.5"
+                      >
+                        <option value="">Select your affiliation</option>
+                        <option value="Active Duty Military">Active Duty Military</option>
+                        <option value="Military Veteran">Military Veteran</option>
+                        <option value="Law Enforcement">Law Enforcement</option>
+                        <option value="Firefighter">Firefighter</option>
+                        <option value="EMS / Paramedic">EMS / Paramedic</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-sm transition-colors"
+                  >
+                    Submit Verification
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Right Column: Copy & Privacy Notice */}
+            <div className="lg:col-span-7 space-y-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                HONORING THOSE WHO SERVE
+              </p>
+              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.12]">
+                Exclusive 30% Military &amp; First Responder Discount
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
+                As a thank you for your service, we are proud to offer an exclusive 30% discount on
+                single peptides to active-duty military, veterans, and first responders, including
+                police, firefighters, and EMS. Select your affiliation and upload your military ID,
+                DD-214, or first-responder agency ID.
+              </p>
+
+              <div className="rounded-xl bg-white/90 backdrop-blur-sm border border-stone-300/80 p-5 flex items-start gap-4 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#283B40]/5 text-[#283B40] flex items-center justify-center shrink-0">
+                  <Lock className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.08em] text-[#283B40]">
+                    PRIVACY &amp; SECURITY NOTICE
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                    For your protection, please{" "}
+                    <strong className="font-bold text-[#283B40]">redact (black out)</strong>{" "}
+                    sensitive information like your SSN. Documents are securely encrypted for review
+                    and{" "}
+                    <span className="font-semibold text-[#7C9A82]">permanently destroyed</span>{" "}
+                    from our servers immediately upon approval.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 11b. Why Researchers Choose Axiom One Section */}
+        <section className="bg-[#FFFFFF] py-10 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-2xl bg-[#283B40] text-white px-6 py-12 sm:px-10 sm:py-16 lg:px-12 shadow-lg">
+              <div className="text-center max-w-2xl mx-auto">
+                <h2 className="font-butler text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.01em] text-white">
+                  Why Researchers Choose{" "}
+                  <span className="text-[#7C9A82]">Axiom One</span>
+                </h2>
+                <p className="mt-2.5 text-xs sm:text-sm text-neutral-300">
+                  From selecting your research materials to secure delivery, every step is
+                  designed to be simple and straightforward.
+                </p>
+              </div>
+
+              <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4 items-start">
+                {[
+                  {
+                    icon: ShoppingCart,
+                    title: "Choose Your Size",
+                    description:
+                      "Explore available 5 mg, 10 mg, and 30 mg options and select your preferred strength.",
+                  },
+                  {
+                    icon: Store,
+                    title: "Place Your Order",
+                    description:
+                      "Browse the research catalog, select your preferred products, and complete checkout.",
+                  },
+                  {
+                    icon: PackageCheck,
+                    title: "Quality Control",
+                    description:
+                      "Your order is prepared, inspected, labeled, and securely packaged.",
+                  },
+                  {
+                    icon: Microscope,
+                    title: "Secure Delivery",
+                    description:
+                      "Your packaged order is dispatched for delivery with careful handling.",
+                  },
+                ].map((step, index, arr) => {
+                  const Icon = step.icon;
+                  return (
+                    <div key={step.title} className="relative flex items-start gap-4 lg:pr-6">
+                      <div className="w-11 h-11 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-sm sm:text-[15px] font-bold text-white">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs text-neutral-300 leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                      {index < arr.length - 1 && (
+                        <ChevronRight
+                          className="hidden lg:block w-5 h-5 text-neutral-400 shrink-0 self-center -mr-2"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* 11c. Contact Us Section (Minimalist Editorial Split) */}
+        <section className="bg-[#F4F6F5] py-16 sm:py-24 border-t border-stone-300/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Top Header Row */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12">
+              <div className="lg:col-span-6">
+                <h2 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal uppercase tracking-[-0.01em] text-[#283B40] leading-none">
+                  CONTACT US
+                </h2>
+              </div>
+              <div className="lg:col-span-6">
+                <p className="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
+                  in a convenient way — we will answer all your questions and advise you on the best
+                  research compounds for your protocol
+                </p>
+              </div>
+            </div>
+
+            {/* Bottom 2-Column Content */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left Info Column */}
+              <div className="lg:col-span-6 space-y-7">
+                <div>
+                  <h3 className="text-sm font-bold text-[#283B40]">Laboratory Support:</h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    support@axiomone.com
+                    <br />
+                    Batch COA &amp; Institutional Desk
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-bold text-[#283B40]">Working hours:</h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                    Mon–Fri: 09:00–18:00 EST
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-bold text-[#283B40]">Research Support Line:</h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                    +1 (800) 555-0194
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Stacked Form Column */}
+              <div className="lg:col-span-6">
+                {contactSubmitted ? (
+                  <div className="bg-white border border-stone-300 p-8 text-center space-y-3">
+                    <CheckCircle2 className="w-9 h-9 text-[#7C9A82] mx-auto" />
+                    <h3 className="font-butler text-2xl text-[#283B40]">Request Submitted</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+                      Thank you for reaching out to Axiom One Research. Our team will respond to
+                      your inquiry shortly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setContactSubmitted(false)}
+                      className="mt-2 inline-flex items-center justify-center bg-[#283B40] text-white text-xs font-bold uppercase tracking-[0.1em] px-6 py-3"
+                    >
+                      Send Another Request
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleContactSubmit} className="space-y-3">
+                    <input
+                      id="home-contact-name"
+                      type="text"
+                      required
+                      value={contactForm.name}
+                      onChange={(e) =>
+                        setContactForm((prev) => ({ ...prev, name: e.target.value }))
+                      }
+                      placeholder="Name"
+                      aria-label="Name"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                    />
+
+                    <input
+                      id="home-contact-phone"
+                      type="tel"
+                      required
+                      value={contactForm.phone}
+                      onChange={(e) =>
+                        setContactForm((prev) => ({ ...prev, phone: e.target.value }))
+                      }
+                      placeholder="Phone number"
+                      aria-label="Phone number"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                    />
+
+                    <input
+                      id="home-contact-location"
+                      type="text"
+                      value={contactForm.location}
+                      onChange={(e) =>
+                        setContactForm((prev) => ({ ...prev, location: e.target.value }))
+                      }
+                      placeholder="Country and city"
+                      aria-label="Country and city"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                    />
+
+                    <select
+                      id="home-contact-topic"
+                      value={contactForm.topic}
+                      onChange={(e) =>
+                        setContactForm((prev) => ({ ...prev, topic: e.target.value }))
+                      }
+                      aria-label="Inquiry topic"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] focus:outline-none focus:border-[#283B40]"
+                    >
+                      <option value="">Type of inquiry</option>
+                      <option value="Batch COA Request">Batch COA Request</option>
+                      <option value="Institutional / Bulk Order">Institutional / Bulk Order</option>
+                      <option value="Order & Cold-Chain Support">Order &amp; Cold-Chain Support</option>
+                      <option value="General Research Inquiry">General Research Inquiry</option>
+                    </select>
+
+                    <button
+                      type="submit"
+                      className="w-full bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.08em] py-4 transition-colors"
+                    >
+                      Submit a request
+                    </button>
+
+                    <p className="text-[11px] text-slate-400 pt-0.5">
+                      * By clicking on the button, you consent to the processing of your personal
+                      data.
+                    </p>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* 12. Deep Navy Footer */}
+      <footer className="bg-[#283B40] text-white pt-14 pb-10 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+              <Image
+                src="/assets/axiom-logo.jpeg"
+                alt="Axiom One Research"
+                width={120}
+                height={120}
+                className="w-24 h-auto object-contain mix-blend-screen mb-4"
+              />
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                GET IN TOUCH
+              </h3>
+              <p className="mt-4 text-xs text-slate-300 leading-relaxed">
+                At Axiom One Research, we are committed to supporting scientific advancement by
+                providing high-purity research compounds and laboratory materials. Our mission is to
+                deliver reliable products, consistent quality, and transparent documentation.
+              </p>
+              <a
+                href="mailto:support@axiomone.com"
+                className="mt-4 inline-flex items-center gap-2 text-xs text-slate-200 hover:text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#7C9A82]" />
+                <span>support@axiomone.com</span>
+              </a>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                QUICK LINKS
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+                <li>
+                  <Link href="/" className="hover:text-white transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shop" className="hover:text-white transition-colors">
+                    Shop
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/certificates" className="hover:text-white transition-colors">
+                    COA Portal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about-us" className="hover:text-white transition-colors">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact-us" className="hover:text-white transition-colors">
+                    Contact Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                USEFUL LINKS
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+                <li>
+                  <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                    Terms and Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/refund-policy" className="hover:text-white transition-colors">
+                    Refund and Return Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="hover:text-white transition-colors">
+                    FAQ
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+                RESEARCH RESOURCES
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+                <li>
+                  <Link href="/peptide-calculator" className="hover:text-white transition-colors">
+                    Peptide Calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/certificates" className="hover:text-white transition-colors">
+                    Batch Verification
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/shipping-policy" className="hover:text-white transition-colors">
+                    Shipping Policy
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-white/10 text-center text-[11px] text-slate-400">
+            © 2026 Axiom One Research. All rights reserved.
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-white/10">
+            <div className="flex items-center gap-2 text-xs font-bold text-white">
+              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Disclaimer</span>
+            </div>
+            <p className="mt-2 text-[11px] text-slate-400 leading-relaxed">
+              All products sold on this website are intended strictly for laboratory research and
+              educational purposes only. They are not intended for human or animal consumption, and
+              are not approved for medical, diagnostic, or therapeutic applications. By purchasing
+              from this website, you confirm that you are a qualified researcher or laboratory
+              professional and will use all products in a controlled research environment only.
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+    </div>
+  );
+}

@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 34s linear infinite;
+}
+
+/* Homepage-only ONDO editorial theme + Courier New font */
+.homepage-ondo,
+.homepage-ondo * {
+  --font-opensans: "Courier New", Courier, monospace;
+  --font-cormorant: "Courier New", Courier, monospace;
+  --font-futuristic: "Courier New", Courier, monospace;
+  --font-michroma: "Courier New", Courier, monospace;
+  font-family: "Courier New", Courier, monospace !important;
+}
+
+.homepage-ondo .font-editorial-serif {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}
+
+.homepage-ondo .font-editorial-sans,
+.homepage-ondo .font-editorial-sans * {
+  font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}
+
+/* Shared global chrome (FAQ & Footer) matches homepage Courier New typography on every route */
+.heramino-shared-chrome,
+.heramino-shared-chrome * {
+  font-family: "Courier New", Courier, monospace !important;
+}
+
+.homepage-ondo {
+  background-color: #FFFFFF;
+  color: #283B40;
+}
+
+.stroke-text {
+  -webkit-text-stroke: 1px #71717a;
+  color: transparent;
+}
+
+/* Organic subtle floating frequency animations for product cards */
+@keyframes floatSubtle0 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes floatSubtle1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes floatSubtle2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes floatSubtle3 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+.float-card-0 {
+  animation: floatSubtle0 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+.float-card-1 {
+  animation: floatSubtle1 4.8s ease-in-out infinite 0.6s;
+  will-change: transform;
+}
+.float-card-2 {
+  animation: floatSubtle2 4.4s ease-in-out infinite 1.2s;
+  will-change: transform;
+}
+.float-card-3 {
+  animation: floatSubtle3 5.0s ease-in-out infinite 1.8s;
+  will-change: transform;
+}
+
+/* Dark glass input autofill styling */
+.dark-glass-input:-webkit-autofill,
+.dark-glass-input:-webkit-autofill:hover,
+.dark-glass-input:-webkit-autofill:focus,
+.dark-glass-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(22, 26, 28, 0.95) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(22, 26, 28, 0.95) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* Payload admin (/pb-console): its `.collection-list .table` rule sets
+   `max-width: unset` plus a negative-margin full-bleed width, meant for desktop
+   edge-to-edge rows. On narrow viewports there's no room for that bleed, so it
+   drags the whole table past `.table-wrap`'s bounds instead of staying inside its
+   scroll boundary, and the overflow escapes all the way out to the page. Dropping
+   the bleed keeps the table inside `.table-wrap`, which is then free to actually
+   scroll horizontally on its own with the sidebar/header staying put. */
+.collection-list .table {
+  width: 100%;
+  max-width: 100%;
+  left: 0;
+  padding-left: 0;
+}
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shop page laptop/desktop 110% zoom scale enhancement:
+   Ensures laptop and desktop viewports at default 100% browser zoom display
+   with the expansive, highly legible 110% visual presence requested by the user. */
+@media (min-width: 1024px) {
+  .shop-laptop-zoom {
+    zoom: 1.1;
+  }
+}
+
+/* Blog article TOC: Fixed on the left middle of the screen while main contents scroll */
+@media (min-width: 768px) {
+  .blog-toc-sticky-center {
+    position: -webkit-sticky;
+    position: sticky;
+    top: max(84px, calc(50vh - 220px));
+    z-index: 20;
+    align-self: flex-start;
+  }
+}
+
+/* Honour the OS "reduce motion" preference across the whole site. This covers every CSS
+   transition, animation and smooth scroll. GSAP tweens are set inline and are NOT reachable
+   from here, so each GSAP block checks matchMedia separately (see HomeClient). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
