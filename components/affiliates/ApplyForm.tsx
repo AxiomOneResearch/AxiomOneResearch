@@ -15,7 +15,7 @@ export default function ApplyForm() {
         <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-xl font-serif text-[#283B40] font-normal">
+        <h3 className="text-xl font-serif text-[#466053] font-normal">
           Application Submitted Successfully
         </h3>
         <p className="text-sm text-slate-600 max-w-md leading-relaxed">
@@ -35,7 +35,7 @@ export default function ApplyForm() {
       )}
 
       <div>
-        <label htmlFor="displayName" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="displayName" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Display Name / Brand *
         </label>
         <input
@@ -43,32 +43,32 @@ export default function ApplyForm() {
           name="displayName"
           type="text"
           required
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
           placeholder="e.g. Dr. Jane Smith or PeptideReviewHub"
         />
       </div>
 
       <div>
-        <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Primary Website / Channel URL
         </label>
         <input
           id="websiteUrl"
           name="websiteUrl"
           type="url"
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
           placeholder="https://"
         />
       </div>
 
       <div>
-        <label htmlFor="estimatedMonthlyReach" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="estimatedMonthlyReach" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Estimated Monthly Audience
         </label>
         <select
           id="estimatedMonthlyReach"
           name="estimatedMonthlyReach"
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
           defaultValue=""
         >
           <option value="" disabled>Select approximate range</option>
@@ -80,7 +80,7 @@ export default function ApplyForm() {
       </div>
 
       <div>
-        <label htmlFor="promotionMethods" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="promotionMethods" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Primary Promotion Channels *
         </label>
         <textarea
@@ -88,33 +88,33 @@ export default function ApplyForm() {
           name="promotionMethods"
           required
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all resize-none"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all resize-none"
           placeholder="e.g. Science newsletter, laboratory blog, biochemical podcast..."
         />
       </div>
 
       <div>
-        <label htmlFor="niche" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="niche" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Audience Focus &amp; Scientific Niche
         </label>
         <textarea
           id="niche"
           name="niche"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all resize-none"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all resize-none"
           placeholder="e.g. Cellular longevity, biochemical assays, academic research..."
         />
       </div>
 
       <div>
-        <label htmlFor="whyJoin" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="whyJoin" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Why Partner With Amino Based?
         </label>
         <textarea
           id="whyJoin"
           name="whyJoin"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all resize-none"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all resize-none"
           placeholder="Share your goals and why you recommend verified peptide synthesis."
         />
       </div>
@@ -124,7 +124,7 @@ export default function ApplyForm() {
           type="checkbox"
           name="agreedToTerms"
           required
-          className="mt-0.5 w-4 h-4 rounded border-[#CBD5E1] text-[#283B40] focus:ring-[#283B40]"
+          className="mt-0.5 w-4 h-4 rounded border-[#CBD5E1] text-[#466053] focus:ring-[#466053]"
         />
         <span>
           I confirm that all promotional content will adhere to Research Use Only (RUO) compliance standards and FTC disclosure guidelines. *
@@ -134,7 +134,7 @@ export default function ApplyForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
+        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
       >
         {isPending ? (
           <>

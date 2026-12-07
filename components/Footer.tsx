@@ -17,9 +17,17 @@ export default function Footer(_props: FooterProps = {}) {
   return (
     <footer
       id="footer"
-      className="bg-[#283B40] text-white pt-14 pb-10 border-t border-white/10 font-caviar"
+      className="relative overflow-hidden bg-black text-white pt-14 pb-10 border-t border-white/10 font-caviar"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Image
+        src="/assets/axiom-about-lab.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-center opacity-50 pointer-events-none select-none"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-black/65" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <Image
@@ -41,7 +49,7 @@ export default function Footer(_props: FooterProps = {}) {
               href="mailto:support@axiomone.com"
               className="mt-4 inline-flex items-center gap-2 text-xs text-slate-200 hover:text-white transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <Mail className="w-3.5 h-3.5 text-[#7C9A82]" />
               <span>support@axiomone.com</span>
             </a>
           </div>

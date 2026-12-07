@@ -11,7 +11,7 @@ export function generatePasswordChangedEmail(): { subject: string; html: string 
     title: subject,
     bodyHtml: `
       ${emailHeading("Password changed")}
-      ${emailParagraph("The password on your Amino Based account was just changed. If this was you, no further action is needed.", { mb: 24 })}
+      ${emailParagraph("The password on your Axiom One Research account was just changed. If this was you, no further action is needed.", { mb: 24 })}
       ${SECURITY_NOTE}
     `,
   });
@@ -48,7 +48,7 @@ export function generateGoogleLinkedEmail(): { subject: string; html: string } {
     title: subject,
     bodyHtml: `
       ${emailHeading("Google sign-in linked")}
-      ${emailParagraph("Your Google account was just linked to your Amino Based account, so you can now sign in with either your password or Google.", { mb: 24 })}
+      ${emailParagraph("Your Google account was just linked to your Axiom One Research account, so you can now sign in with either your password or Google.", { mb: 24 })}
       ${SECURITY_NOTE}
     `,
   });

@@ -39,7 +39,7 @@ export default function MilitaryDiscountPage() {
     // and renders the chosen file's NAME as page text, which Clarity's input
     // masking would not cover. Masked at the root because an excluded route has
     // no recording value left to preserve, so over-masking is the safe side.
-    <main className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar" data-clarity-mask="true">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar" data-clarity-mask="true">
       {/* Hero */}
       <section className="relative bg-[#F4F6F5] overflow-hidden pt-10 sm:pt-14 pb-14 px-6 md:px-12 lg:px-24 border-b border-stone-300/80">
         <div className="relative z-10 max-w-3xl mx-auto text-center">
@@ -53,12 +53,12 @@ export default function MilitaryDiscountPage() {
             />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mb-6 rounded-[4px] bg-[#283B40] text-white text-[11px] font-bold uppercase tracking-[0.16em]">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mb-6 rounded-[4px] bg-[#466053] text-white text-[11px] font-bold uppercase tracking-[0.16em]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
             Honoring Our Heroes
           </div>
 
-          <h1 className="font-butler font-normal text-4xl md:text-6xl text-[#283B40] leading-[1.12] mb-6">
+          <h1 className="font-butler font-normal text-4xl md:text-6xl text-[#466053] leading-[1.12] mb-6">
             Military &amp; Veteran Discount
           </h1>
 

@@ -161,7 +161,7 @@ function ShopClientInner({
   }, [activeProducts, activeCategory, queryParam, sort]);
 
   return (
-    <main ref={sectionRef} className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar">
+    <main ref={sectionRef} className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
       <div className="shop-laptop-zoom">
       
       {/* ========================================================================= */}
@@ -182,7 +182,7 @@ function ShopClientInner({
           </div>
 
           {/* Axiom One Deep Navy Hero Card */}
-          <div className="relative w-full rounded-xl bg-[#283B40] border border-[#283B40]/20 overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)] min-h-[280px] sm:min-h-[340px] flex items-center">
+          <div className="relative w-full rounded-xl bg-[#466053] border border-[#466053]/20 overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)] min-h-[280px] sm:min-h-[340px] flex items-center">
             {/* Subtle Watermark */}
             <div
               aria-hidden="true"
@@ -203,7 +203,7 @@ function ShopClientInner({
                 sizes="(max-width: 1280px) 48vw, 600px"
                 className="object-cover object-center opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#283B40] via-[#283B40]/55 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#466053] via-[#466053]/55 to-transparent" />
             </div>
 
             {/* Foreground Left Branding */}
@@ -256,8 +256,8 @@ function ShopClientInner({
               onClick={() => setActiveCategory(null)}
               className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
                 activeCategory === null
-                  ? "text-[#283B40] font-bold border-[#7C9A82]"
-                  : "text-slate-500 hover:text-[#283B40] font-semibold border-transparent"
+                  ? "text-[#466053] font-bold border-[#7C9A82]"
+                  : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
               }`}
             >
               <span>SHOW ALL</span>
@@ -277,8 +277,8 @@ function ShopClientInner({
                   onClick={() => setActiveCategory(category)}
                   className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
                     isActive
-                      ? "text-[#283B40] font-bold border-[#7C9A82]"
-                      : "text-slate-500 hover:text-[#283B40] font-semibold border-transparent"
+                      ? "text-[#466053] font-bold border-[#7C9A82]"
+                      : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
                   }`}
                 >
                   <span>{formatCategoryTab(category)}</span>
@@ -300,11 +300,11 @@ function ShopClientInner({
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search compounds..."
                 aria-label="Search peptides"
-                className="w-full bg-white border border-stone-300 rounded-[4px] pl-8 pr-3 py-1.5 text-base sm:text-xs text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#7C9A82] transition-all"
+                className="w-full bg-white border border-stone-300 rounded-[4px] pl-8 pr-3 py-1.5 text-base sm:text-xs text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#7C9A82] transition-all"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 border border-stone-300 hover:border-[#283B40] rounded-[4px] px-3 py-1.5 bg-white transition-colors cursor-pointer shrink-0">
+            <div className="flex items-center gap-1.5 border border-stone-300 hover:border-[#466053] rounded-[4px] px-3 py-1.5 bg-white transition-colors cursor-pointer shrink-0">
               <ArrowUpDown className="w-3.5 h-3.5 text-[#7C9A82]" />
               <select
                 value={sort}
@@ -312,7 +312,7 @@ function ShopClientInner({
                   updateParams({ sort: e.target.value === "featured" ? null : e.target.value })
                 }
                 aria-label="Sort products"
-                className="bg-transparent text-base sm:text-xs font-bold uppercase tracking-wider text-[#283B40] focus:outline-none cursor-pointer"
+                className="bg-transparent text-base sm:text-xs font-bold uppercase tracking-wider text-[#466053] focus:outline-none cursor-pointer"
               >
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -335,18 +335,18 @@ function ShopClientInner({
           <div className="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-2">
             <Layers className="w-4 h-4 text-[#7C9A82] shrink-0" />
             <span>
-              Found <span className="font-bold text-[#283B40]">{filteredProducts.length}</span>{" "}
+              Found <span className="font-bold text-[#466053]">{filteredProducts.length}</span>{" "}
               {filteredProducts.length === 1 ? "Compound" : "Compounds"}
               {activeCategory && (
                 <span>
                   {" "}
-                  in <span className="text-[#283B40] font-semibold">&ldquo;{activeCategory}&rdquo;</span>
+                  in <span className="text-[#466053] font-semibold">&ldquo;{activeCategory}&rdquo;</span>
                 </span>
               )}
               {queryParam && (
                 <span>
                   {" "}
-                  matching <span className="text-[#283B40] font-semibold">&ldquo;{queryParam}&rdquo;</span>
+                  matching <span className="text-[#466053] font-semibold">&ldquo;{queryParam}&rdquo;</span>
                 </span>
               )}
             </span>
@@ -359,7 +359,7 @@ function ShopClientInner({
                 setSearchText("");
                 router.replace(pathname, { scroll: false });
               }}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#7C9A82] hover:text-[#283B40] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#7C9A82] hover:text-[#466053] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -387,7 +387,7 @@ function ShopClientInner({
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-[#283B40]/15 rounded-2xl bg-[#F3EDE3]/60">
+          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-[#466053]/15 rounded-2xl bg-[#F3EDE3]/60">
             <div className="w-14 h-14 rounded-full bg-[#1C1410]/5 border border-[#1C1410]/15 flex items-center justify-center text-[#1C1410] mb-4">
               <FlaskConical className="w-7 h-7" />
             </div>
@@ -430,13 +430,13 @@ function ShopClientInner({
             return (
               <div
                 key={pillar.title}
-                className="bg-[#F4F6F5] rounded-lg p-5 border border-stone-300/80 shadow-2xs flex items-center gap-3.5 hover:border-[#283B40]/35 transition-all"
+                className="bg-[#F4F6F5] rounded-lg p-5 border border-stone-300/80 shadow-2xs flex items-center gap-3.5 hover:border-[#466053]/35 transition-all"
               >
-                <div className="w-10 h-10 rounded-[4px] bg-[#283B40] text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-[4px] bg-[#466053] text-white flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-[#283B40]">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#466053]">
                     {pillar.title}
                   </h3>
                   <p className="text-[11px] text-slate-600 leading-tight mt-0.5">
@@ -449,7 +449,7 @@ function ShopClientInner({
         </div>
 
         {/* Deep Navy COA Verification Banner */}
-        <div className="bg-[#283B40] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_18px_45px_rgba(7,20,43,0.14)]">
+        <div className="bg-[#466053] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_18px_45px_rgba(7,20,43,0.14)]">
           <div className="max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#60A5FA] block mb-1.5">
               Quality Assurance &amp; Compliance
@@ -464,7 +464,7 @@ function ShopClientInner({
 
           <Link
             href="/certificates"
-            className="px-7 py-3.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#283B40] text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm shrink-0 flex items-center gap-2 group w-full md:w-auto justify-center"
+            className="px-7 py-3.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#466053] text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm shrink-0 flex items-center gap-2 group w-full md:w-auto justify-center"
           >
             <span>Verify Lot COA</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

@@ -27,7 +27,7 @@ export default function CopyLinkButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] rounded-xl transition-all shadow-xs shrink-0 cursor-pointer"
+      className="flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] rounded-xl transition-all shadow-xs shrink-0 cursor-pointer"
     >
       {copied ? (
         <>

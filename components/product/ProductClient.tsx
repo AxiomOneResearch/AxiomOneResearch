@@ -243,7 +243,7 @@ export default function ProductClient({
     product.faqs && product.faqs.length >= 10 ? product.faqs : PRODUCT_TEN_FAQS;
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
       {/* ========================================================================= */}
       {/* 1. TOP BREADCRUMBS & 2-COLUMN PRODUCT HERO                                */}
       {/* ========================================================================= */}
@@ -253,15 +253,15 @@ export default function ProductClient({
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-7 sm:mb-9"
         >
-          <Link href="/" className="hover:text-[#283B40] transition-colors">
+          <Link href="/" className="hover:text-[#466053] transition-colors">
             Home
           </Link>
           <span aria-hidden="true">›</span>
-          <Link href="/shop" className="hover:text-[#283B40] transition-colors">
+          <Link href="/shop" className="hover:text-[#466053] transition-colors">
             Catalog
           </Link>
           <span aria-hidden="true">›</span>
-          <span className="text-[#283B40] font-semibold">{cardProduct.name}</span>
+          <span className="text-[#466053] font-semibold">{cardProduct.name}</span>
         </nav>
 
         {/* 2-Column Hero Grid */}
@@ -282,7 +282,7 @@ export default function ProductClient({
                 type="button"
                 onClick={() => setZoomOpen(true)}
                 aria-label="Zoom product image"
-                className="absolute top-4 right-4 w-9 h-9 rounded-[4px] bg-white/95 border border-stone-300 text-[#283B40] flex items-center justify-center shadow-xs hover:bg-white transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-[4px] bg-white/95 border border-stone-300 text-[#466053] flex items-center justify-center shadow-xs hover:bg-white transition-colors cursor-pointer"
               >
                 <ZoomIn className="w-4 h-4" />
               </button>
@@ -299,7 +299,7 @@ export default function ProductClient({
                     )
                   }
                   aria-label="Previous image"
-                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#283B40] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
+                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#466053] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -314,7 +314,7 @@ export default function ProductClient({
                         onClick={() => setSelectedImageIndex(idx)}
                         className={`relative aspect-square rounded-[4px] bg-[#F4F6F5] overflow-hidden border transition-all cursor-pointer ${
                           isSelected
-                            ? "border-[#283B40] ring-1 ring-[#283B40]"
+                            ? "border-[#466053] ring-1 ring-[#466053]"
                             : "border-stone-300 opacity-75 hover:opacity-100"
                         }`}
                       >
@@ -336,7 +336,7 @@ export default function ProductClient({
                     setSelectedImageIndex((prev) => (prev + 1) % galleryImages.length)
                   }
                   aria-label="Next image"
-                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#283B40] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
+                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#466053] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -350,7 +350,7 @@ export default function ProductClient({
               AXIOM ONE COLLECTION · {cardProduct.category || "RESEARCH PEPTIDE"}
             </span>
 
-            <h1 className="font-butler text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.08]">
+            <h1 className="font-butler text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.08]">
               {cardProduct.name}
             </h1>
 
@@ -365,14 +365,14 @@ export default function ProductClient({
               </div>
               <span>Lab Verified Standard</span>
               {coaPurity !== null && (
-                <span className="px-2.5 py-0.5 rounded-[4px] bg-[#283B40] text-white font-bold text-[10.5px]">
+                <span className="px-2.5 py-0.5 rounded-[4px] bg-[#466053] text-white font-bold text-[10.5px]">
                   {coaPurity}% Purity
                 </span>
               )}
             </div>
 
             {/* Price */}
-            <div className="mt-4 text-xl sm:text-2xl font-bold text-[#283B40]">
+            <div className="mt-4 text-xl sm:text-2xl font-bold text-[#466053]">
               ${activePrice.toFixed(2)}
             </div>
 
@@ -384,7 +384,7 @@ export default function ProductClient({
             </p>
 
             {/* Short Hairline Divider */}
-            <div className="w-10 h-[2px] bg-[#283B40] my-5" />
+            <div className="w-10 h-[2px] bg-[#466053] my-5" />
 
             {/* 4 Icon Highlights */}
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-700">
@@ -422,8 +422,8 @@ export default function ProductClient({
                         onClick={() => setSelectedDosage(dosage)}
                         className={`px-4 py-2.5 rounded-[4px] border text-xs font-bold transition-all cursor-pointer ${
                           active
-                            ? "border-[#283B40] bg-[#283B40] text-white shadow-xs"
-                            : "border-stone-300 bg-[#F4F6F5] text-[#283B40] hover:border-[#283B40]"
+                            ? "border-[#466053] bg-[#466053] text-white shadow-xs"
+                            : "border-stone-300 bg-[#F4F6F5] text-[#466053] hover:border-[#466053]"
                         }`}
                       >
                         {dosage}
@@ -442,18 +442,18 @@ export default function ProductClient({
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="px-3.5 h-full text-slate-600 hover:text-[#283B40] cursor-pointer"
+                    className="px-3.5 h-full text-slate-600 hover:text-[#466053] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-4 text-xs font-bold text-[#283B40] min-w-[32px] text-center">
+                  <span className="px-4 text-xs font-bold text-[#466053] min-w-[32px] text-center">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
                     aria-label="Increase quantity"
-                    className="px-3.5 h-full text-slate-600 hover:text-[#283B40] cursor-pointer"
+                    className="px-3.5 h-full text-slate-600 hover:text-[#466053] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -469,7 +469,7 @@ export default function ProductClient({
                 className={`flex-1 py-3.5 px-6 rounded-[4px] text-white active:scale-[0.99] transition-all text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 shadow-sm cursor-pointer ${
                   addedMessage
                     ? "bg-emerald-700 hover:bg-emerald-800"
-                    : "bg-[#283B40] hover:bg-[#1E2D31]"
+                    : "bg-[#466053] hover:bg-[#374D42]"
                 }`}
               >
                 {addedMessage ? (
@@ -490,7 +490,7 @@ export default function ProductClient({
                 className={`w-[44px] h-[44px] rounded-[4px] border flex items-center justify-center transition-colors cursor-pointer ${
                   isWishlisted
                     ? "border-red-500 bg-red-50 text-red-600"
-                    : "border-stone-300 bg-[#F4F6F5] text-[#283B40] hover:border-[#283B40]"
+                    : "border-stone-300 bg-[#F4F6F5] text-[#466053] hover:border-[#466053]"
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
@@ -510,7 +510,7 @@ export default function ProductClient({
         <section className="mt-12 sm:mt-16 bg-[#F4F6F5] rounded-lg border border-stone-300/80 py-7 sm:py-8 px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="flex flex-col items-center">
             <ShieldCheck className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#283B40]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
               Purity
             </span>
             <span className="text-xs text-slate-600 mt-1">
@@ -520,7 +520,7 @@ export default function ProductClient({
 
           <div className="flex flex-col items-center">
             <FlaskConical className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#283B40]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
               Format
             </span>
             <span className="text-xs text-slate-600 mt-1">
@@ -530,7 +530,7 @@ export default function ProductClient({
 
           <div className="flex flex-col items-center">
             <Snowflake className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#283B40]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
               Storage
             </span>
             <span className="text-xs text-slate-600 mt-1">
@@ -540,7 +540,7 @@ export default function ProductClient({
 
           <div className="flex flex-col items-center">
             <FileCheck2 className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#283B40]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
               Documentation
             </span>
             <span className="text-xs text-slate-600 mt-1">
@@ -572,8 +572,8 @@ export default function ProductClient({
                   onClick={() => setActiveTab(tab.id)}
                   className={`text-left text-[11px] uppercase tracking-[0.16em] whitespace-nowrap pb-1.5 transition-all cursor-pointer w-fit border-b-2 ${
                     isActive
-                      ? "text-[#283B40] font-bold border-[#7C9A82]"
-                      : "text-slate-500 hover:text-[#283B40] font-semibold border-transparent"
+                      ? "text-[#466053] font-bold border-[#7C9A82]"
+                      : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
                   }`}
                 >
                   {tab.label}
@@ -597,7 +597,7 @@ export default function ProductClient({
                 <DossierProse text={dossierDetails.qualityContent} />
                 <div className="p-5 rounded-[4px] bg-[#FFFFFF]/70 border border-stone-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1 text-xs">
-                    <div className="font-bold text-[#283B40] uppercase tracking-wider">
+                    <div className="font-bold text-[#466053] uppercase tracking-wider">
                       Batch Documentation
                     </div>
                     <div className="text-slate-600">
@@ -610,7 +610,7 @@ export default function ProductClient({
                       href={coaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#283B40] hover:bg-[#1E2D31] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>Download COA PDF</span>
@@ -618,7 +618,7 @@ export default function ProductClient({
                   ) : (
                     <Link
                       href="/certificates"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#283B40] hover:bg-[#1E2D31] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>Verify Lot Online</span>
@@ -663,10 +663,10 @@ export default function ProductClient({
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-2">
               Related Compounds
             </p>
-            <h2 className="font-butler text-2xl sm:text-3xl font-normal text-[#283B40]">
+            <h2 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053]">
               You May Also Like
             </h2>
-            <div className="w-10 h-[2px] bg-[#283B40] mx-auto mt-3" />
+            <div className="w-10 h-[2px] bg-[#466053] mx-auto mt-3" />
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
@@ -675,7 +675,7 @@ export default function ProductClient({
               return (
                 <div
                   key={item.id}
-                  className="group bg-[#F4F6F5] border border-stone-300/80 rounded-lg p-4 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(7,20,43,0.04)] hover:border-[#283B40]/35 transition-all"
+                  className="group bg-[#F4F6F5] border border-stone-300/80 rounded-lg p-4 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(7,20,43,0.04)] hover:border-[#466053]/35 transition-all"
                 >
                   <Link href={`/product/${item.slug}`} className="w-full block">
                     <div className="relative w-full aspect-square bg-[#FFFFFF]/60 rounded-[4px] border border-stone-300/50 overflow-hidden">
@@ -687,7 +687,7 @@ export default function ProductClient({
                         className="object-contain p-4 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <h3 className="mt-4 font-butler text-sm sm:text-base font-normal text-[#283B40] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
+                    <h3 className="mt-4 font-butler text-sm sm:text-base font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
                       {item.name}
                     </h3>
                     <p className="text-xs font-bold text-slate-600 mt-1 mb-3">
@@ -699,7 +699,7 @@ export default function ProductClient({
                     type="button"
                     onClick={(e) => handleAddRelated(e, item)}
                     className={`w-full py-2.5 px-4 rounded-[4px] text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors cursor-pointer ${
-                      isAdded ? "bg-emerald-700" : "bg-[#283B40] hover:bg-[#1E2D31]"
+                      isAdded ? "bg-emerald-700" : "bg-[#466053] hover:bg-[#374D42]"
                     }`}
                   >
                     {isAdded ? "ADDED" : "ADD TO CART"}
@@ -716,7 +716,7 @@ export default function ProductClient({
       {/* ========================================================================= */}
       <section
         aria-label="Axiom One Research Guarantees"
-        className="w-full py-5 sm:py-6 px-4 sm:px-8 bg-[#283B40] text-white border-y border-white/10"
+        className="w-full py-5 sm:py-6 px-4 sm:px-8 bg-[#466053] text-white border-y border-white/10"
       >
         <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-0 lg:px-2 grid grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
           <div className="flex items-center gap-3 justify-center lg:justify-start">

@@ -44,13 +44,13 @@ function PillarIcon({ type }: { type: (typeof VALUE_PILLARS)[number]["icon"] }) 
     case "plus":
       return (
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <path d="M6 1.5V10.5M1.5 6H10.5" stroke="#283B40" strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M6 1.5V10.5M1.5 6H10.5" stroke="#466053" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
       );
     case "circle":
       return (
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <circle cx="6" cy="6" r="4.25" stroke="#283B40" strokeWidth="1.35" />
+          <circle cx="6" cy="6" r="4.25" stroke="#466053" strokeWidth="1.35" />
         </svg>
       );
     case "spark":
@@ -58,14 +58,14 @@ function PillarIcon({ type }: { type: (typeof VALUE_PILLARS)[number]["icon"] }) 
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path
             d="M6 1L7.3 4.7L11 6L7.3 7.3L6 11L4.7 7.3L1 6L4.7 4.7L6 1Z"
-            fill="#283B40"
+            fill="#466053"
           />
         </svg>
       );
     case "square":
       return (
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="8" height="8" rx="1" stroke="#283B40" strokeWidth="1.35" />
+          <rect x="2" y="2" width="8" height="8" rx="1" stroke="#466053" strokeWidth="1.35" />
         </svg>
       );
   }
@@ -87,7 +87,7 @@ export default function WhyChooseUsSection() {
         <div className="lg:col-span-3 flex flex-col justify-between gap-7 lg:gap-10">
           <div>
             <h2
-              style={{ color: "#283B40" }}
+              style={{ color: "#466053" }}
               className="font-sans font-medium text-3xl sm:text-5xl lg:text-[50px] leading-[1.02] tracking-[-0.02em]"
             >
               Why{" "}
@@ -99,7 +99,7 @@ export default function WhyChooseUsSection() {
               {VALUE_PILLARS.map((pillar) => (
                 <li
                   key={pillar.label}
-                  style={{ color: "#283B40" }}
+                  style={{ color: "#466053" }}
                   className="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium"
                 >
                   <PillarIcon type={pillar.icon} />
@@ -119,7 +119,7 @@ export default function WhyChooseUsSection() {
                 <span>★</span>
                 <span>★</span>
               </div>
-              <span style={{ color: "#283B40" }} className="text-[11px] font-semibold">
+              <span style={{ color: "#466053" }} className="text-[11px] font-semibold">
                 5.0 / 5
               </span>
             </div>
@@ -129,7 +129,7 @@ export default function WhyChooseUsSection() {
             </p>
 
             <div className="mt-3">
-              <span style={{ color: "#283B40" }} className="block text-[11px] font-semibold">
+              <span style={{ color: "#466053" }} className="block text-[11px] font-semibold">
                 Dr. Sarah Mitchell
               </span>
               <span style={{ color: "#6E655D" }} className="block text-[10px]">
@@ -142,7 +142,7 @@ export default function WhyChooseUsSection() {
         {/* Right Column: Editorial Statement + 3 Stat Cards with Watermarks */}
         <div className="lg:col-span-9 flex flex-col justify-between gap-8 sm:gap-16">
           <p
-            style={{ color: "#283B40" }}
+            style={{ color: "#466053" }}
             className="text-lg sm:text-2xl lg:text-[28px] font-normal leading-[1.35] sm:leading-[1.32] tracking-[-0.015em] max-w-3xl lg:pl-12"
           >
             <span className="hidden lg:inline-block lg:w-14" aria-hidden="true" />

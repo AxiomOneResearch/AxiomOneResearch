@@ -17,7 +17,7 @@ import { escapeHtml } from "../escapeHtml";
  * Every other email generator is untouched and still uses `emailLayout`.
  */
 
-const BRAND_NAME = "Amino Based";
+const BRAND_NAME = "Axiom One Research";
 
 /**
  * A mail header is a single line. A newline in attacker-controlled text has no business there,

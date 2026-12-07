@@ -13,12 +13,12 @@ const benefit = (title: string, text: string, last = false) => `
   </tr>`;
 
 export function generateWelcomeEmail(firstName: string): { subject: string; html: string } {
-  const subject = "Welcome to Amino Based!";
+  const subject = "Welcome to Axiom One Research!";
   const html = emailLayout({
     title: subject,
     heroImage: `${SITE_URL}/email/welcome-hero-amino.jpg`,
     bodyHtml: `
-      ${emailHeading(`Welcome to the family${firstName ? `, ${escapeHtml(firstName)}` : ""}!`)}
+      ${emailHeading(`Welcome to Axiom One Research${firstName ? `, ${escapeHtml(firstName)}` : ""}!`)}
       ${emailParagraph(
         "Thank you for creating an account with us. We're thrilled to have you join a community committed to high-quality, research-grade peptides backed by third-party testing.",
         { mb: 28 }

@@ -67,7 +67,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#283B40",
+  themeColor: "#466053",
   viewportFit: "cover",
 };
 
@@ -93,7 +93,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${futuristicFont.variable} ${michromaFont.variable} ${openSansFont.variable} ${cormorantFont.variable} ${butlerFont.variable} ${caviarFont.variable} font-caviar antialiased bg-[#FFFFFF] text-[#283B40] selection:bg-[#7C9A82]/15 selection:text-[#283B40]`}
+        className={`${futuristicFont.variable} ${michromaFont.variable} ${openSansFont.variable} ${cormorantFont.variable} ${butlerFont.variable} ${caviarFont.variable} font-caviar antialiased bg-[#FFFFFF] text-[#466053] selection:bg-[#7C9A82]/15 selection:text-[#466053]`}
       >
         <SitePreloader />
         <Analytics />

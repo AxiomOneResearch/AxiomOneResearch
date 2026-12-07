@@ -77,9 +77,9 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
   const activeTab = ABOUT_TABS.find((t) => t.id === activeTabId) ?? ABOUT_TABS[0];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
       {/* 1. Dark Navy Hero Banner */}
-      <section className="relative w-full overflow-hidden bg-[#283B40] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-white/10">
+      <section className="relative w-full overflow-hidden bg-[#466053] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-white/10">
         <Image
           src="/assets/axiom-about-lab.jpg"
           alt="Axiom One Research analytical laboratory"
@@ -88,7 +88,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           sizes="100vw"
           className="object-cover object-center opacity-30"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283B40]/85 via-[#283B40]/75 to-[#283B40]/95" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#466053]/85 via-[#466053]/75 to-[#466053]/95" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] text-white">
@@ -120,7 +120,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             </div>
 
             {/* Floating Purity Stat Badge */}
-            <div className="absolute top-6 right-4 sm:right-8 z-20 bg-[#283B40] text-white rounded-xl px-5 py-4 shadow-xl border border-white/10">
+            <div className="absolute top-6 right-4 sm:right-8 z-20 bg-[#466053] text-white rounded-xl px-5 py-4 shadow-xl border border-white/10">
               <div className="font-butler text-2xl sm:text-3xl leading-none">≥99%</div>
               <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A3BFA8]">
                 Verified Purity
@@ -144,7 +144,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
               ABOUT AXIOM ONE
             </p>
-            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.14]">
+            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.14]">
               Advancing Peptide Research With Analytical Precision
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -154,7 +154,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             </p>
 
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#283B40] mb-3">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#466053] mb-3">
                 Core Laboratory Standards:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -164,7 +164,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                   "Cold-Chain Protected",
                   "Batch-Specific COAs",
                 ].map((item) => (
-                  <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#283B40]">
+                  <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#466053]">
                     <CheckCircle2 className="w-4 h-4 text-[#7C9A82] shrink-0" />
                     <span>{item}</span>
                   </div>
@@ -175,7 +175,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-[4px] shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-[4px] shadow-sm transition-colors"
               >
                 <span>Explore Compounds</span>
                 <ArrowRight className="w-4 h-4" />
@@ -185,8 +185,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         </div>
       </section>
 
-      {/* 3. Full-Width Dark Navy Stats Strip */}
-      <section className="w-full bg-[#283B40] text-white py-12 sm:py-14 border-b border-white/10">
+      {/* 3. Full-Width Muted Forest-Sage Stats Strip */}
+      <section className="w-full bg-[#466053] text-white py-12 sm:py-14 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {STATS.map((stat) => {
             const Icon = stat.icon;
@@ -199,7 +199,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                   <div className="font-butler text-2xl sm:text-3xl text-white leading-none">
                     {stat.value}
                   </div>
-                  <div className="mt-1.5 text-xs text-slate-300">{stat.label}</div>
+                  <div className="mt-1.5 text-xs text-white/85">{stat.label}</div>
                 </div>
               </div>
             );
@@ -214,7 +214,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
               ABOUT MISSION
             </p>
-            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.15]">
+            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.15]">
               Our Main Goal is Supporting Verified Research
             </h2>
 
@@ -229,8 +229,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`px-4 py-2 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${
                       isActive
-                        ? "bg-[#283B40] text-white"
-                        : "bg-[#F4F6F5] text-[#283B40] border border-stone-300 hover:bg-white"
+                        ? "bg-[#466053] text-white"
+                        : "bg-[#F4F6F5] text-[#466053] border border-stone-300 hover:bg-white"
                     }`}
                   >
                     {tab.label}
@@ -240,7 +240,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             </div>
 
             <div className="pt-2 space-y-3">
-              <h3 className="font-butler text-2xl text-[#283B40]">{activeTab.heading}</h3>
+              <h3 className="font-butler text-2xl text-[#466053]">{activeTab.heading}</h3>
               {activeTab.paragraphs.map((p, idx) => (
                 <p key={idx} className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {p}
@@ -250,7 +250,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-stone-300/80 shadow-md bg-[#283B40]">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-stone-300/80 shadow-md bg-[#466053]">
               <Image
                 src="/assets/axiom-blog-hplc.jpg"
                 alt="Axiom One HPLC analytical instrumentation"
@@ -270,7 +270,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
               RESEARCHER EXPERIENCES
             </p>
-            <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#283B40]">
+            <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#466053]">
               Trusted By Research Laboratories
             </h2>
           </div>
@@ -286,7 +286,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                 </p>
                 <div className="flex items-center justify-between gap-4 pt-4 border-t border-stone-200">
                   <div>
-                    <div className="text-sm font-bold text-[#283B40]">{t.author}</div>
+                    <div className="text-sm font-bold text-[#466053]">{t.author}</div>
                     <div className="text-[11px] text-slate-500">{t.role}</div>
                   </div>
                   <div className="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">

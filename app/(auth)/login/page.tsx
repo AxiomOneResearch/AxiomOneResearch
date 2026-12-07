@@ -70,7 +70,7 @@ export default function LoginPage() {
       <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#F4F6F5] hover:bg-white border border-stone-300 text-xs font-bold uppercase tracking-wider text-[#283B40] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#F4F6F5] hover:bg-white border border-stone-300 text-xs font-bold uppercase tracking-wider text-[#466053] transition-all shadow-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to site</span>
@@ -80,7 +80,7 @@ export default function LoginPage() {
       {/* Centered Split-Card Container */}
       <div className="w-full max-w-[900px] min-h-[560px] rounded-xl overflow-hidden bg-[#F4F6F5] border border-stone-300 shadow-[0_24px_65px_-18px_rgba(7,20,43,0.22)] grid grid-cols-1 md:grid-cols-2">
         {/* Left Half: Axiom One Deep Navy Showcase */}
-        <div className="relative min-h-[240px] md:min-h-[560px] w-full overflow-hidden bg-[#283B40]">
+        <div className="relative min-h-[240px] md:min-h-[560px] w-full overflow-hidden bg-[#466053]">
           <Image
             src="/login-showcase.jpg"
             alt="Axiom One Research laboratory"
@@ -91,7 +91,7 @@ export default function LoginPage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#283B40]/80 via-[#283B40]/40 to-[#283B40]/75 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-b from-[#466053]/80 via-[#466053]/40 to-[#466053]/75 pointer-events-none"
           />
           <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 py-12 text-center">
             <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#60A5FA] mb-2">
@@ -106,7 +106,7 @@ export default function LoginPage() {
         {/* Right Half: Minimalist Underline Login Form */}
         <div className="bg-[#F4F6F5] px-8 sm:px-12 md:px-14 py-10 sm:py-12 flex flex-col justify-between">
           <div className="my-auto w-full max-w-[300px] mx-auto">
-            <h1 className="font-butler text-center text-3xl sm:text-[32px] font-normal tracking-tight text-[#283B40] mb-10">
+            <h1 className="font-butler text-center text-3xl sm:text-[32px] font-normal tracking-tight text-[#466053] mb-10">
               Login
             </h1>
 
@@ -131,7 +131,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email"
-                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 text-base sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 text-base sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none transition-colors"
                 />
               </div>
 
@@ -148,13 +148,13 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 pr-36 text-base sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 pr-36 text-base sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none transition-colors"
                 />
                 <div className="absolute right-0 bottom-2 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-slate-400 hover:text-[#283B40] transition-colors p-0.5 cursor-pointer"
+                    className="text-slate-400 hover:text-[#466053] transition-colors p-0.5 cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
@@ -176,7 +176,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full mt-8 py-3.5 px-6 rounded-[4px] bg-[#283B40] hover:bg-[#1E2D31] active:scale-[0.99] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full mt-8 py-3.5 px-6 rounded-[4px] bg-[#466053] hover:bg-[#374D42] active:scale-[0.99] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -192,17 +192,17 @@ export default function LoginPage() {
             {/* Compact Google OAuth Option */}
             <div className="mt-6">
               <div className="relative flex items-center justify-center mb-4">
-                <div className="w-full border-t border-[#283B40]/10" />
+                <div className="w-full border-t border-[#466053]/10" />
                 <span className="bg-white px-2.5 text-[11px] text-[#8A827A] whitespace-nowrap">
                   or
                 </span>
-                <div className="w-full border-t border-[#283B40]/10" />
+                <div className="w-full border-t border-[#466053]/10" />
               </div>
 
               <button
                 type="button"
                 onClick={() => signIn("google", { callbackUrl: "/account" })}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] border border-stone-300 hover:border-[#283B40] bg-white hover:bg-stone-50 text-xs font-semibold text-[#283B40] transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] border border-stone-300 hover:border-[#466053] bg-white hover:bg-stone-50 text-xs font-semibold text-[#466053] transition-all cursor-pointer"
               >
                 <GoogleIcon className="w-3.5 h-3.5" />
                 <span>Continue with Google</span>

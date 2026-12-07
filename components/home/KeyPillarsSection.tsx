@@ -91,13 +91,13 @@ export default function KeyPillarsSection() {
     <section
       ref={sectionRef}
       id="sec5"
-      className="w-full py-20 sm:py-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#FFFFFF] border-y border-[#283B40]/10 overflow-hidden"
+      className="w-full py-20 sm:py-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#FFFFFF] border-y border-[#466053]/10 overflow-hidden"
       aria-label="Key Pillars — Why researchers trust Heramino"
     >
       <div className="max-w-6xl mx-auto">
         {/* Top Centered Section Header */}
         <div className="text-center max-w-xl mx-auto mb-14 sm:mb-20">
-          <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[46px] font-normal text-[#283B40] leading-[1.1] tracking-[-0.02em]">
+          <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[46px] font-normal text-[#466053] leading-[1.1] tracking-[-0.02em]">
             Formulated in the lab,
             <br />
             verified every batch
@@ -127,7 +127,7 @@ export default function KeyPillarsSection() {
                 transition={{ duration: 0.25, ease: "easeOut" }}
                 className="w-full"
               >
-                <h3 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#283B40] leading-[1.08] tracking-[-0.02em] whitespace-pre-line">
+                <h3 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#466053] leading-[1.08] tracking-[-0.02em] whitespace-pre-line">
                   {current.headline}
                 </h3>
 
@@ -146,7 +146,7 @@ export default function KeyPillarsSection() {
             </AnimatePresence>
 
             {/* 4-Row Interactive Pillar Selector */}
-            <div className="w-full mt-10 border-t border-[#283B40]/12">
+            <div className="w-full mt-10 border-t border-[#466053]/12">
               {PILLARS.map((pillar, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -154,10 +154,10 @@ export default function KeyPillarsSection() {
                     key={pillar.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`w-full py-3.5 border-b border-[#283B40]/12 flex items-center gap-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`w-full py-3.5 border-b border-[#466053]/12 flex items-center gap-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       isActive
-                        ? "text-[#283B40]"
-                        : "text-[#9E958D] hover:text-[#283B40]"
+                        ? "text-[#466053]"
+                        : "text-[#9E958D] hover:text-[#466053]"
                     }`}
                   >
                     {isActive && (
@@ -174,7 +174,7 @@ export default function KeyPillarsSection() {
           <div className="lg:col-span-7 flex justify-center items-center">
             <div
               style={{
-                background: "radial-gradient(circle at 50% 42%, #2F221A 0%, #19120E 65%, #283B40 100%)",
+                background: "radial-gradient(circle at 50% 42%, #2F221A 0%, #19120E 65%, #466053 100%)",
                 borderColor: "rgba(210, 180, 140, 0.25)",
                 boxShadow: "0 30px 70px rgba(14, 10, 8, 0.22), inset 0 0 60px rgba(210, 180, 140, 0.08)",
               }}

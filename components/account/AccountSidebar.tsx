@@ -42,7 +42,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
   const initial = (userName || "A").charAt(0).toUpperCase();
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 shrink-0 h-[calc(100vh-2rem)] sticky top-4 bg-[#283B40] text-white rounded-xl border border-white/10 p-5 m-4 shadow-xl justify-between font-caviar">
+    <aside className="hidden lg:flex flex-col w-64 shrink-0 h-[calc(100vh-2rem)] sticky top-4 bg-[#466053] text-white rounded-xl border border-white/10 p-5 m-4 shadow-xl justify-between font-caviar">
       <div>
         {/* Brand Header */}
         <Link
@@ -92,7 +92,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-[4px] text-xs font-bold tracking-wide transition-all ${
                   active
-                    ? "bg-white text-[#283B40] shadow-sm"
+                    ? "bg-white text-[#466053] shadow-sm"
                     : "text-slate-300 hover:text-white hover:bg-white/[0.08]"
                 }`}
               >

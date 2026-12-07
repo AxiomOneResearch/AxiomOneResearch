@@ -14,7 +14,7 @@ export function CalculatorHero() {
             <div className="inline-block px-3.5 py-1 mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#9A7B56] bg-[#EFEAE0] border border-[#9A7B56]/30 rounded-full uppercase">
               Research Tool
             </div>
-            <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal text-[#283B40] tracking-tight leading-[1.04] mb-3 sm:mb-4">
+            <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal text-[#466053] tracking-tight leading-[1.04] mb-3 sm:mb-4">
               Peptide Reconstitution Calculator
             </h1>
             <div className="text-xs md:text-sm text-[#6E655D] mb-3 sm:mb-4">
@@ -35,7 +35,7 @@ export function CalculatorHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] rounded-[24px] md:rounded-[32px] overflow-hidden mb-4 sm:mb-6 shadow-[0_24px_60px_rgba(28,20,16,0.16)] border border-[#283B40]/10 group cursor-pointer bg-[#1C1410]"
+          className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] rounded-[24px] md:rounded-[32px] overflow-hidden mb-4 sm:mb-6 shadow-[0_24px_60px_rgba(28,20,16,0.16)] border border-[#466053]/10 group cursor-pointer bg-[#1C1410]"
         >
           <Image
             src="/assets/calculator/heramino-warm-calculator-hero.png"
@@ -69,10 +69,10 @@ export function CalculatorHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="bg-white rounded-[20px] p-6 sm:p-8 flex items-end justify-between hover:shadow-md transition-all duration-300 cursor-default border border-[#283B40]/10 shadow-2xs"
+            className="bg-white rounded-[20px] p-6 sm:p-8 flex items-end justify-between hover:shadow-md transition-all duration-300 cursor-default border border-[#466053]/10 shadow-2xs"
           >
             <div className="flex flex-col">
-              <span className="font-editorial-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight leading-tight">
+              <span className="font-editorial-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight leading-tight">
                 Any Vial Size
               </span>
               <span className="text-[10px] sm:text-xs font-semibold text-[#8C7B68] uppercase tracking-[0.16em] mt-1.5">
@@ -88,7 +88,7 @@ export function CalculatorHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-[#DDD3C4] rounded-[20px] p-6 sm:p-8 flex justify-between relative hover:shadow-md transition-all duration-300 cursor-default border border-[#283B40]/10 shadow-2xs"
+            className="bg-[#DDD3C4] rounded-[20px] p-6 sm:p-8 flex justify-between relative hover:shadow-md transition-all duration-300 cursor-default border border-[#466053]/10 shadow-2xs"
           >
             <div className="flex flex-col justify-end h-full">
               <span className="font-editorial-serif text-2xl sm:text-3xl font-normal text-[#1C1410] tracking-tight leading-tight">

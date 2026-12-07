@@ -126,7 +126,7 @@ export default function SiteNav({
       />
 
       {/* 1. Top Warning Announcement Bar */}
-      <div className="w-full bg-[#283B40] text-white py-2 px-4 text-center border-b border-white/10 font-caviar">
+      <div className="w-full bg-[#466053] text-white py-2 px-4 text-center border-b border-white/10 font-caviar">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide">
           <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
           <span>For Research Use Only | Not for Human Consumption</span>
@@ -152,7 +152,7 @@ export default function SiteNav({
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#283B40]">
+              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#466053]">
                 AXIOM ONE
               </span>
               <span className="text-[9px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
@@ -187,7 +187,7 @@ export default function SiteNav({
               href={status === "authenticated" ? "/account" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
               aria-label={status === "authenticated" ? "Account" : "Sign in"}
-              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               <User className="w-5 h-5" />
             </Link>
@@ -199,19 +199,19 @@ export default function SiteNav({
               }}
               aria-label="Search compounds"
               title="Search catalog (Ctrl+K)"
-              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
 
-            <CartTriggerButton className="relative p-1.5 !text-slate-700 hover:!text-[#283B40] transition-colors cursor-pointer" />
+            <CartTriggerButton className="relative p-1.5 !text-slate-700 hover:!text-[#466053] transition-colors cursor-pointer" />
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="lg:hidden p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

@@ -19,20 +19,20 @@ export default function TrustMarqueeStrip() {
     <section
       aria-label="Axiom One Research Laboratory Standards"
       data-motion-owner="true"
-      className="relative w-full py-4 sm:py-5 bg-[#283B40] border-y border-white/10 overflow-hidden select-none font-caviar"
+      className="relative w-full py-4 sm:py-5 bg-[#466053] border-y border-white/10 overflow-hidden select-none font-caviar"
     >
       {/* Left & Right Soft Edge Fades */}
       <div
         aria-hidden="true"
         style={{
-          background: "linear-gradient(90deg, #283B40 0%, rgba(7, 20, 43, 0) 100%)",
+          background: "linear-gradient(90deg, #466053 0%, rgba(7, 20, 43, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
       />
       <div
         aria-hidden="true"
         style={{
-          background: "linear-gradient(270deg, #283B40 0%, rgba(7, 20, 43, 0) 100%)",
+          background: "linear-gradient(270deg, #466053 0%, rgba(7, 20, 43, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10"
       />

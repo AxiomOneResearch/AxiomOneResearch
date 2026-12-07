@@ -31,7 +31,7 @@ export default function MilitaryDiscountBanner() {
 
         {/* Top-right tagline */}
         <div className="absolute top-6 right-6 md:top-10 md:right-10 z-10 text-right hidden sm:block">
-          <p className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#283B40]/60 leading-relaxed">
+          <p className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#466053]/60 leading-relaxed">
             Verified Service.
             <br />
             Trusted Research.
@@ -45,12 +45,12 @@ export default function MilitaryDiscountBanner() {
             Military &amp; Veteran
           </span>
 
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#283B40] leading-[1.12] mb-3">
+          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#466053] leading-[1.12] mb-3">
             Research{" "}
-            <span className="italic text-[#283B40]">Discount</span>
+            <span className="italic text-[#466053]">Discount</span>
           </h2>
 
-          <p className="text-[#283B40]/70 text-xs sm:text-sm font-medium uppercase tracking-widest mb-3">
+          <p className="text-[#466053]/70 text-xs sm:text-sm font-medium uppercase tracking-widest mb-3">
             Serve With Honor. Research With Us.
           </p>
 
@@ -66,7 +66,7 @@ export default function MilitaryDiscountBanner() {
                 key={label}
                 className="flex items-center gap-1.5 bg-white border border-[#E2E8F0] rounded-full pl-1.5 pr-3 py-1.5 shadow-2xs"
               >
-                <div className="w-6 h-6 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#283B40] shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center text-[#466053] shrink-0">
                   <Icon className="w-3 h-3" />
                 </div>
                 <span className="text-[9px] font-bold uppercase tracking-widest text-[#64748B]">
@@ -80,18 +80,18 @@ export default function MilitaryDiscountBanner() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <Link
               href="/military-discount"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#283B40] hover:bg-[#283B40] rounded-full transition-colors shadow-[0_8px_20px_rgba(3,27,78,0.18)] shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#466053] hover:bg-[#466053] rounded-full transition-colors shadow-[0_8px_20px_rgba(3,27,78,0.18)] shrink-0"
             >
               Verify Your Service
               <ArrowRight className="w-4 h-4" />
             </Link>
 
             <div className="flex items-center gap-3 sm:border-l sm:border-[#E2E8F0] sm:pl-4">
-              <div className="bg-cyan-500/10 border border-cyan-400/30 p-1.5 rounded-full text-[#283B40] shrink-0">
+              <div className="bg-cyan-500/10 border border-cyan-400/30 p-1.5 rounded-full text-[#466053] shrink-0">
                 <Lock className="w-3 h-3" />
               </div>
               <p className="text-[#64748B] text-xs leading-relaxed max-w-xs">
-                <span className="font-semibold text-[#283B40]">ID photos protected.</span> Reviewed
+                <span className="font-semibold text-[#466053]">ID photos protected.</span> Reviewed
                 once, then permanently deleted.
               </p>
             </div>

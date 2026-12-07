@@ -107,7 +107,7 @@ const JSON_LD = {
 
 export default function FaqPage() {
   return (
-    <main className="min-h-screen bg-[#F4F6F5] text-[#283B40] font-caviar">
+    <main className="min-h-screen bg-[#F4F6F5] text-[#466053] font-caviar">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

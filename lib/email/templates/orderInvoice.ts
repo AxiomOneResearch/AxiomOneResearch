@@ -96,7 +96,7 @@ function paymentInstructionsHtml(order: OrderLike, orderNumber: string): string 
           manual.qrPath
             ? `<div style="display:block;margin-bottom:16px;">
           <div style="background-color:#ffffff;border-radius:8px;padding:16px;display:inline-block;">
-            <img src="${escapeHtml(`${SITE_URL}${manual.qrPath}`)}" alt="${escapeHtml(manual.label)} payment QR code for Amino Based" width="220" height="220" style="display:block;width:220px;height:220px;border:0;outline:none;text-decoration:none;" />
+            <img src="${escapeHtml(`${SITE_URL}${manual.qrPath}`)}" alt="${escapeHtml(manual.label)} payment QR code for Axiom One Research" width="220" height="220" style="display:block;width:220px;height:220px;border:0;outline:none;text-decoration:none;" />
             <p style="margin:12px 0 0 0;color:${t.text};font-size:11px;line-height:1.4;">Scan with your banking app to open ${escapeHtml(manual.label)}</p>
           </div>
         </div>`
@@ -341,7 +341,7 @@ export function generateOrderEmail(
   const bill = order.billingAddress?.line1 ? order.billingAddress : ship;
   const addressesHtml = ship?.line1
     ? `
-    <div style="background-color:#fdfbf7;border-radius:12px;border:1px solid #e2ddd3;padding:24px;margin-bottom:32px;">
+    <div style="background-color:#F7F6F4;border-radius:8px;border:1px solid #D6D3CD;padding:24px;margin-bottom:32px;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td width="50%" valign="top" style="padding-bottom:24px;">${addressBlock("Shipping Address", customerName, ship)}</td>
@@ -369,7 +369,7 @@ export function generateOrderEmail(
     ${
       showSummary
         ? `${infoHtml}
-    <p style="margin:0 0 16px 0;font-size:18px;font-weight:700;color:#0A0A0A;text-transform:uppercase;letter-spacing:0.05em;border-bottom:2px solid #e2ddd3;padding-bottom:8px;">Order Summary</p>
+    <p style="margin:0 0 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:400;color:#07142B;text-transform:uppercase;letter-spacing:0.06em;border-bottom:2px solid #D6D3CD;padding-bottom:8px;">Order Summary</p>
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">${itemsHtml}</table>
     ${totalsHtml}
     ${addressesHtml}

@@ -148,7 +148,7 @@ export default function ShopFaqSection({
     <section
       ref={sectionRef}
       id="shop-faq"
-      className={`relative z-20 py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFFFF] via-[#F3EDE3]/60 to-[#EFEFEF] border-t border-[#283B40]/10 ${className}`}
+      className={`relative z-20 py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFFFF] via-[#F3EDE3]/60 to-[#EFEFEF] border-t border-[#466053]/10 ${className}`}
     >
       <div className="max-w-7xl lg:max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -165,7 +165,7 @@ export default function ShopFaqSection({
               </div>
 
               {/* Main Display Heading */}
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-serif font-normal tracking-tight text-[#283B40] leading-[1.12] mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-serif font-normal tracking-tight text-[#466053] leading-[1.12] mb-4">
                 Frequently Asked <br className="hidden sm:inline" />
                 Questions
               </h2>
@@ -176,12 +176,12 @@ export default function ShopFaqSection({
             </div>
 
             {/* Scientific Support & Bulk Orders Card */}
-            <div className="bg-white/90 border border-[#283B40]/10 rounded-2xl p-6 sm:p-7 relative overflow-hidden shadow-2xs">
+            <div className="bg-white/90 border border-[#466053]/10 rounded-2xl p-6 sm:p-7 relative overflow-hidden shadow-2xs">
               <div className="flex items-center gap-2.5 mb-2.5">
                 <div className="w-7 h-7 rounded-full bg-[#9A7B56]/15 flex items-center justify-center text-[#9A7B56]">
                   <HelpCircle className="w-4 h-4" />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[#283B40] tracking-tight">
+                <h3 className="text-base sm:text-lg font-semibold text-[#466053] tracking-tight">
                   Need Custom Synthesis or Bulk Quote?
                 </h3>
               </div>
@@ -212,7 +212,7 @@ export default function ShopFaqSection({
             </div>
 
             {/* Subtle Progress Bar */}
-            <div className="h-0.5 w-full bg-[#283B40]/10 rounded-full mb-4 overflow-hidden hidden lg:block">
+            <div className="h-0.5 w-full bg-[#466053]/10 rounded-full mb-4 overflow-hidden hidden lg:block">
               <div
                 className="h-full bg-[#9A7B56] transition-[width] duration-150 ease-out rounded-full"
                 style={{ width: `${Math.max(6, Math.min(100, Math.round(scrollProgress * 100)))}%` }}
@@ -236,7 +236,7 @@ export default function ShopFaqSection({
                       className={`rounded-xl sm:rounded-2xl transition-colors duration-200 border ${
                         isOpen
                           ? "bg-white border-[#9A7B56]/45 shadow-sm"
-                          : "bg-white/90 hover:bg-white border-[#283B40]/10 shadow-2xs"
+                          : "bg-white/90 hover:bg-white border-[#466053]/10 shadow-2xs"
                       }`}
                     >
                       <button
@@ -247,7 +247,7 @@ export default function ShopFaqSection({
                       >
                         <span
                           className={`text-sm sm:text-base font-semibold tracking-tight transition-colors pr-2 leading-snug ${
-                            isOpen ? "text-[#1C1410]" : "text-[#283B40]"
+                            isOpen ? "text-[#1C1410]" : "text-[#466053]"
                           }`}
                         >
                           {item.question}
@@ -270,7 +270,7 @@ export default function ShopFaqSection({
                         }`}
                       >
                         <div className={isOpen ? "overflow-visible min-h-0" : "overflow-hidden min-h-0"}>
-                          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 text-xs sm:text-[13px] text-[#5C544D] leading-relaxed border-t border-[#283B40]/8">
+                          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 text-xs sm:text-[13px] text-[#5C544D] leading-relaxed border-t border-[#466053]/8">
                             {item.answer}
                           </div>
                         </div>

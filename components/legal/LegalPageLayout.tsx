@@ -30,11 +30,11 @@ export default function LegalPageLayout({
   const pathname = usePathname();
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#283B40]">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#466053]">
       {/* ========================================================= */}
       {/* 1. DARK NAVY EDITORIAL HEADER BAND                        */}
       {/* ========================================================= */}
-      <section className="relative bg-[#283B40] pt-14 sm:pt-18 pb-16 sm:pb-20 px-4 sm:px-6 text-center overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#466053] pt-14 sm:pt-18 pb-16 sm:pb-20 px-4 sm:px-6 text-center overflow-hidden border-b border-white/10">
         {/* Soft Bottom Ambient Cobalt Horizon Glow */}
         <div
           aria-hidden="true"
@@ -78,8 +78,8 @@ export default function LegalPageLayout({
                 href={tab.href}
                 className={`px-3.5 py-1.5 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[#283B40] text-white shadow-sm"
-                    : "bg-transparent text-slate-600 hover:text-[#283B40] hover:bg-[#F4F6F5]"
+                    ? "bg-[#466053] text-white shadow-sm"
+                    : "bg-transparent text-slate-600 hover:text-[#466053] hover:bg-[#F4F6F5]"
                 }`}
               >
                 {tab.label}
@@ -100,7 +100,7 @@ export default function LegalPageLayout({
             </p>
           )}
 
-          <div className="prose max-w-none space-y-7 prose-headings:font-butler prose-headings:font-normal prose-headings:text-[#283B40] prose-headings:tracking-[-0.01em] prose-h2:text-2xl sm:prose-h2:text-[32px] prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-caviar prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:text-[#283B40] prose-p:text-slate-600 prose-p:leading-[1.75] prose-p:text-xs sm:prose-p:text-sm prose-li:text-slate-600 prose-li:text-xs sm:prose-li:text-sm prose-li:leading-[1.7] prose-strong:text-[#283B40] prose-strong:font-semibold prose-a:text-[#7C9A82] prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-[#283B40]">
+          <div className="prose max-w-none space-y-7 prose-headings:font-butler prose-headings:font-normal prose-headings:text-[#466053] prose-headings:tracking-[-0.01em] prose-h2:text-2xl sm:prose-h2:text-[32px] prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-caviar prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:text-[#466053] prose-p:text-slate-600 prose-p:leading-[1.75] prose-p:text-xs sm:prose-p:text-sm prose-li:text-slate-600 prose-li:text-xs sm:prose-li:text-sm prose-li:leading-[1.7] prose-strong:text-[#466053] prose-strong:font-semibold prose-a:text-[#7C9A82] prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-[#466053]">
             {children}
           </div>
 
@@ -108,7 +108,7 @@ export default function LegalPageLayout({
           <div className="mt-14 pt-8 border-t border-stone-300/70">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#FFFFFF] rounded-xl p-6 border border-stone-300/80">
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#283B40] flex items-center gap-2">
+                <h4 className="text-xs sm:text-sm font-bold text-[#466053] flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 text-[#7C9A82]" />
                   <span>Compliance &amp; Laboratory Support Inquiries</span>
                 </h4>
@@ -118,7 +118,7 @@ export default function LegalPageLayout({
               </div>
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-[#283B40] hover:bg-[#1E2D31] text-white px-5 py-2.5 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.12em] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 bg-[#466053] hover:bg-[#374D42] text-white px-5 py-2.5 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.12em] transition-colors shrink-0"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Contact Team</span>

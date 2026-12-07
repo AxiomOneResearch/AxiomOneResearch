@@ -33,7 +33,7 @@ export default function AuthShell({
   const isSignIn = mode === "signin";
 
   return (
-    <main className="relative min-h-screen w-full flex items-center justify-center md:justify-end p-4 sm:p-6 md:p-10 lg:p-14 xl:pr-24 2xl:pr-32 overflow-hidden select-none bg-[#283B40] font-caviar">
+    <main className="relative min-h-screen w-full flex items-center justify-center md:justify-end p-4 sm:p-6 md:p-10 lg:p-14 xl:pr-24 2xl:pr-32 overflow-hidden select-none bg-[#466053] font-caviar">
       {/* FULLSCREEN BACKGROUND */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -45,15 +45,15 @@ export default function AuthShell({
           sizes="100vw"
           className="object-cover object-center pointer-events-none blur-[1.5px] scale-[1.015] opacity-50"
         />
-        <div className="absolute inset-0 bg-[#283B40]/55 pointer-events-none" />
-        <div className="hidden md:block absolute inset-y-0 right-0 w-[45%] bg-gradient-to-l from-[#283B40]/80 via-[#283B40]/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[#466053]/55 pointer-events-none" />
+        <div className="hidden md:block absolute inset-y-0 right-0 w-[45%] bg-gradient-to-l from-[#466053]/80 via-[#466053]/35 to-transparent pointer-events-none" />
       </div>
 
       {/* Back to Home Button */}
       <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#F4F6F5] hover:bg-white border border-stone-300 text-xs font-bold uppercase tracking-wider text-[#283B40] transition-all shadow-md group"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#F4F6F5] hover:bg-white border border-stone-300 text-xs font-bold uppercase tracking-wider text-[#466053] transition-all shadow-md group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           <span>Back to site</span>
@@ -61,7 +61,7 @@ export default function AuthShell({
       </div>
 
       {/* FLOATING FROSTED CARD */}
-      <div className="relative z-20 w-full max-w-[420px] rounded-xl bg-[#283B40]/90 backdrop-blur-xl border border-white/15 shadow-[0_30px_80px_rgba(7,20,43,0.7)] p-6 sm:p-9 text-white">
+      <div className="relative z-20 w-full max-w-[420px] rounded-xl bg-[#466053]/90 backdrop-blur-xl border border-white/15 shadow-[0_30px_80px_rgba(7,20,43,0.7)] p-6 sm:p-9 text-white">
         
         {/* Top Center: Axiom One Logo */}
         <div className="flex justify-center mb-6">

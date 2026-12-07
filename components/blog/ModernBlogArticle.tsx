@@ -135,7 +135,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
         
         {/* Faint oversized hexagon mark behind headline */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] sm:w-[540px] h-[460px] sm:h-[540px] pointer-events-none opacity-[0.035] hidden sm:block">
-          <svg viewBox="0 0 100 100" className="w-full h-full stroke-[#283B40] fill-none" strokeWidth="0.8">
+          <svg viewBox="0 0 100 100" className="w-full h-full stroke-[#466053] fill-none" strokeWidth="0.8">
             <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" />
             <line x1="50" y1="5" x2="50" y2="95" strokeDasharray="2,2" />
           </svg>
@@ -166,7 +166,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
           </Link>
 
           {/* H1 Article Title (with serif-italic accent) */}
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-normal text-[#283B40] tracking-tight leading-[1.14] mb-6 max-w-5xl">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-normal text-[#466053] tracking-tight leading-[1.14] mb-6 max-w-5xl">
             {post.title}
           </h1>
 
@@ -206,7 +206,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             )}
 
             {/* Team Byline (Exact rule: Never invent a named author) */}
-            <span className="text-xs text-[#283B40] font-sans font-semibold">
+            <span className="text-xs text-[#466053] font-sans font-semibold">
               By Amino Based Research Team &bull;{" "}
               <span className="text-[#52525B] font-normal">reviewed by in-house research chemists</span>
             </span>
@@ -229,7 +229,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               />
             </div>
             <div className="p-3 sm:p-4 text-xs font-mono text-[#52525B] bg-white border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-semibold text-[#283B40]">
+              <span className="font-semibold text-[#466053]">
                 Laboratory Analytical Figure: HPLC Verification and Receptor Interaction Assay
               </span>
               <span className="text-[#0096c8] font-bold">
@@ -253,7 +253,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 <span>Key Laboratory Findings</span>
               </div>
 
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight mb-6 pb-4 border-b border-[#E4E4E7]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight mb-6 pb-4 border-b border-[#E4E4E7]">
                 Key Takeaways
               </h2>
 
@@ -290,7 +290,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
           <aside className="w-full md:w-[280px] lg:w-[310px] xl:w-[340px] shrink-0 blog-toc-sticky-center">
             <div className="rounded-2xl bg-white border border-[#E4E4E7] p-5 sm:p-6 shadow-sm max-h-[calc(100vh-100px)] overflow-y-auto no-scrollbar">
               
-              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-[#283B40] mb-4 pb-3 border-b border-[#E4E4E7]">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-[#466053] mb-4 pb-3 border-b border-[#E4E4E7]">
                 <Layers className="w-4 h-4 text-[#0096c8]" />
                 <span>In This Article</span>
               </div>
@@ -307,7 +307,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-start gap-2.5 cursor-pointer leading-snug ${
                         isActive
                           ? "bg-[#F0F9FF] text-[#0096c8] font-bold border border-[#BAE6FD]"
-                          : "text-[#52525B] hover:text-[#283B40] hover:bg-[#F4F4F5] border border-transparent font-medium"
+                          : "text-[#52525B] hover:text-[#466053] hover:bg-[#F4F4F5] border border-transparent font-medium"
                       }`}
                     >
                       <span className="font-mono text-xs opacity-70 shrink-0 mt-0.5">
@@ -334,13 +334,13 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 <span>Short Answer // Direct Synthesis</span>
               </div>
 
-              <p className="text-base sm:text-lg text-[#283B40] font-medium leading-relaxed">
+              <p className="text-base sm:text-lg text-[#466053] font-medium leading-relaxed">
                 {post.shortAnswer || post.excerpt}
               </p>
 
               {post.introScope && (
                 <div className="pt-4 border-t border-[#F1F5F9] text-sm sm:text-base text-[#52525B] leading-relaxed font-normal">
-                  <strong className="text-[#283B40] font-semibold block mb-1">
+                  <strong className="text-[#466053] font-semibold block mb-1">
                     Introduction &amp; Research Scope:
                   </strong>
                   <p>{post.introScope}</p>
@@ -355,7 +355,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               <article key={sec.id} id={sec.id} className="scroll-mt-28 space-y-6">
                 
                 {/* Question-form H2 */}
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight leading-snug pb-3 border-b border-[#E4E4E7]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight leading-snug pb-3 border-b border-[#E4E4E7]">
                   {sec.heading}
                 </h2>
 
@@ -368,7 +368,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 {/* H3 Subsections */}
                 {(sec.subsections ?? []).map((sub, sIdx) => (
                   <div key={sIdx} className="space-y-2 pt-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#283B40] tracking-tight">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#466053] tracking-tight">
                       {sub.heading}
                     </h3>
                     <p className="text-base sm:text-lg text-[#334155] leading-relaxed font-normal">
@@ -381,13 +381,13 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 {sec.table && (
                   <div className="my-6 rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-2xs">
                     {sec.table.caption && (
-                      <div className="p-3.5 bg-[#F8FAFC] border-b border-[#E4E4E7] text-xs font-mono font-bold uppercase tracking-wider text-[#283B40]">
+                      <div className="p-3.5 bg-[#F8FAFC] border-b border-[#E4E4E7] text-xs font-mono font-bold uppercase tracking-wider text-[#466053]">
                         Table: {sec.table.caption}
                       </div>
                     )}
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="bg-[#F1F5F9] text-[#283B40] font-semibold border-b border-[#E4E4E7]">
+                        <thead className="bg-[#F1F5F9] text-[#466053] font-semibold border-b border-[#E4E4E7]">
                           <tr>
                             {sec.table.headers.map((h, hIdx) => (
                               <th key={hIdx} className="p-3 sm:p-4 whitespace-nowrap">
@@ -436,7 +436,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 ========================================================================= */}
             {post.limitations && post.limitations.length > 0 && (
               <section id="section-limitations" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs">
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight pb-3 border-b border-[#E4E4E7]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight pb-3 border-b border-[#E4E4E7]">
                   Research Scope &amp; Limitations
                 </h2>
                 <p className="text-xs sm:text-sm text-[#52525B] font-normal leading-relaxed">
@@ -455,7 +455,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 ========================================================================= */}
             {post.conclusion && (
               <section id="section-conclusion" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs">
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight pb-3 border-b border-[#E4E4E7]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight pb-3 border-b border-[#E4E4E7]">
                   Conclusion &amp; Research Bottom Line
                 </h2>
                 <p className="text-base sm:text-lg text-[#334155] leading-relaxed font-normal">
@@ -469,7 +469,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                     </span>
                     <Link
                       href={`/blog/${post.nextRead.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#283B40] hover:text-[#0096c8] transition-colors group"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#466053] hover:text-[#0096c8] transition-colors group"
                     >
                       <span>{post.nextRead.title}</span>
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -499,7 +499,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {post.faqs && post.faqs.length > 0 && (
               <section id="section-faqs" className="scroll-mt-28 space-y-6">
                 <div className="border-b border-[#E4E4E7] pb-3">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight">
                     Frequently Asked Questions
                   </h2>
                   <p className="text-xs sm:text-sm text-[#52525B] mt-1 font-normal">
@@ -525,7 +525,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                           className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none"
                           aria-expanded={isOpen}
                         >
-                          <span className="text-sm sm:text-base font-semibold text-[#283B40] leading-snug">
+                          <span className="text-sm sm:text-base font-semibold text-[#466053] leading-snug">
                             {faq.question}
                           </span>
                           <span
@@ -562,7 +562,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 ========================================================================= */}
             {post.references && post.references.length > 0 && (
               <section id="section-references" className="scroll-mt-28 space-y-4 pt-4 border-t border-[#E4E4E7]">
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight">
                   Primary Scientific References
                 </h2>
 
@@ -598,11 +598,11 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 ========================================================================= */}
             <section className="rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs space-y-4">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#283B40] flex items-center justify-center text-white shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#466053] flex items-center justify-center text-white shrink-0">
                   <ShieldCheck className="w-6 h-6 text-[#0096c8]" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-[#283B40]">
+                  <h3 className="text-base font-bold text-[#466053]">
                     Amino Based Research Team
                   </h3>
                   <p className="text-xs sm:text-sm text-[#52525B]">
@@ -611,7 +611,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                   <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#71717A] pt-2">
                     <span className="flex items-center gap-1.5">
                       <Mail className="w-3.5 h-3.5 text-[#0096c8]" />
-                      <a href="mailto:research@aminobased.com" className="hover:underline text-[#283B40]">
+                      <a href="mailto:research@aminobased.com" className="hover:underline text-[#466053]">
                         research@aminobased.com
                       </a>
                     </span>
@@ -629,7 +629,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {relatedPosts.length > 0 && (
               <section className="space-y-6 pt-4 border-t border-[#E4E4E7]">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight">
                     Related Research Monographs
                   </h2>
                   {post.category && (
@@ -659,10 +659,10 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                       <span className="text-[10px] font-mono text-[#0096c8] font-bold uppercase mb-1">
                         {rel.category}
                       </span>
-                      <h3 className="font-serif text-base font-normal text-[#283B40] group-hover:text-[#0096c8] transition-colors line-clamp-2 mb-2 leading-snug">
+                      <h3 className="font-serif text-base font-normal text-[#466053] group-hover:text-[#0096c8] transition-colors line-clamp-2 mb-2 leading-snug">
                         {rel.title}
                       </h3>
-                      <span className="text-xs font-semibold text-[#283B40] group-hover:text-[#0096c8] transition-colors mt-auto flex items-center gap-1">
+                      <span className="text-xs font-semibold text-[#466053] group-hover:text-[#0096c8] transition-colors mt-auto flex items-center gap-1">
                         <span>Read</span>
                         <ArrowRight className="w-3 h-3" />
                       </span>
@@ -676,7 +676,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 14. ONE CLOSING CTA (Do not add a second newsletter block inside the article)
                 ========================================================================= */}
             <section className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-8 sm:p-10 text-center space-y-4">
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#283B40] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#466053] tracking-tight">
                 Inquire About Analytical Compound Standards
               </h2>
               <p className="text-xs sm:text-sm text-[#52525B] max-w-xl mx-auto leading-relaxed font-normal">
@@ -685,13 +685,13 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/shop"
-                  className="px-6 py-2.5 rounded-full bg-[#283B40] hover:bg-[#283B40] text-white text-xs font-semibold transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#466053] hover:bg-[#466053] text-white text-xs font-semibold transition-colors"
                 >
                   Explore Research Catalog
                 </Link>
                 <Link
                   href="/certificates"
-                  className="px-6 py-2.5 rounded-full bg-white hover:bg-[#F4F4F5] border border-[#E4E4E7] text-[#283B40] text-xs font-semibold transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-white hover:bg-[#F4F4F5] border border-[#E4E4E7] text-[#466053] text-xs font-semibold transition-colors"
                 >
                   Verify Lot COA Reports
                 </Link>

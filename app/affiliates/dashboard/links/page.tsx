@@ -17,16 +17,16 @@ export default async function AffiliateLinksPage() {
   return (
     <div className="space-y-6">
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
-        <h2 className="text-xs font-bold tracking-wider text-[#283B40] uppercase mb-2">
+        <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-2">
           Persistent Referral Link
         </h2>
         <p className="text-slate-600 text-xs sm:text-sm mb-4">
           Direct researchers with this tracking link &mdash; visits that convert within{" "}
-          <strong className="text-[#283B40]">{affiliate.cookieDurationDays ?? 30} days</strong> are fully credited to your account.
+          <strong className="text-[#466053]">{affiliate.cookieDurationDays ?? 30} days</strong> are fully credited to your account.
         </p>
         {referralLink ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <p className="flex-1 font-mono text-xs sm:text-sm text-[#283B40] break-all bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 select-all">
+            <p className="flex-1 font-mono text-xs sm:text-sm text-[#466053] break-all bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 select-all">
               {referralLink}
             </p>
             <CopyLinkButton value={referralLink} />
@@ -39,7 +39,7 @@ export default async function AffiliateLinksPage() {
       </div>
 
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
-        <h2 className="text-xs font-bold tracking-wider text-[#283B40] uppercase mb-2">
+        <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-2">
           Custom Audience Coupon Code
         </h2>
         <p className="text-slate-600 text-xs sm:text-sm mb-4">
@@ -48,7 +48,7 @@ export default async function AffiliateLinksPage() {
         </p>
         {affiliate.couponCode ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <p className="flex-1 font-mono text-base sm:text-lg font-bold tracking-wider text-[#283B40] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3">
+            <p className="flex-1 font-mono text-base sm:text-lg font-bold tracking-wider text-[#466053] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3">
               {affiliate.couponCode}
             </p>
             <CopyLinkButton value={affiliate.couponCode} />

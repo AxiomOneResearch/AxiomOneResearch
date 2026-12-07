@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -34,6 +34,7 @@ import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/components/BlogSection";
 import SearchOverlay from "@/components/nav/SearchOverlay";
+import ScrollRevealText from "@/components/ScrollRevealText";
 import { useCartItemCount, useCartStore } from "@/lib/cart/store";
 
 interface HomeClientProps {
@@ -46,6 +47,9 @@ interface CompoundCardItem {
   id: string;
   name: string;
   priceLabel: string;
+  price: number;
+  category: "Metabolic" | "Recovery" | "Longevity";
+  dosage: string;
   image: string;
   slug: string;
 }
@@ -55,6 +59,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "retatrutide",
     name: "Retatrutide (10 MG)",
     priceLabel: "$ 89.00 – $ 149.00",
+    price: 89,
+    category: "Metabolic",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "retatrutide",
   },
@@ -62,6 +69,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "bpc-157",
     name: "BPC-157",
     priceLabel: "$ 39.00 – $ 49.00",
+    price: 39,
+    category: "Recovery",
+    dosage: "5 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "bpc-157",
   },
@@ -69,6 +79,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "bpc-157-tb-500",
     name: "BPC-157 + TB-500 Blend",
     priceLabel: "$ 69.00",
+    price: 69,
+    category: "Recovery",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "bpc-157-tb-500",
   },
@@ -76,6 +89,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "tirzepatide",
     name: "Tirzepatide",
     priceLabel: "$ 69.00 – $ 119.00",
+    price: 69,
+    category: "Metabolic",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "tirzepatide",
   },
@@ -83,6 +99,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "semaglutide",
     name: "Semaglutide",
     priceLabel: "$ 59.00 – $ 99.00",
+    price: 59,
+    category: "Metabolic",
+    dosage: "5 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "semaglutide",
   },
@@ -90,6 +109,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "cjc-1295-ipamorelin",
     name: "CJC-1295 + Ipamorelin 10mg",
     priceLabel: "$ 69.00",
+    price: 69,
+    category: "Recovery",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "cjc-1295-ipamorelin",
   },
@@ -97,6 +119,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "epithalon",
     name: "Epithalon",
     priceLabel: "$ 40.00 – $ 80.00",
+    price: 40,
+    category: "Longevity",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "epithalon",
   },
@@ -104,6 +129,9 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     id: "ghk-cu",
     name: "GHK-Cu",
     priceLabel: "$ 39.00 – $ 49.00",
+    price: 39,
+    category: "Longevity",
+    dosage: "50 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "ghk-cu",
   },
@@ -114,47 +142,116 @@ const SPEC_PILLARS = [
     eyebrow: "VERIFICATION",
     value: "Third-Party",
     subtitle: "HPLC & LC-MS Tested",
+    detail: "Every synthesis lot is screened by accredited US contract labs using reverse-phase HPLC and ESI-MS.",
+    ctaLabel: "View Lab Reports",
+    ctaHref: "/certificates",
   },
   {
     eyebrow: "PURITY",
     value: "≥99.0%",
     subtitle: "Purity Guaranteed",
+    detail: "Minimum ≥99.0% chromatographic purity benchmark enforced prior to vial sealing and release.",
+    ctaLabel: "Browse Catalog",
+    ctaHref: "/shop",
   },
   {
     eyebrow: "TRACEABILITY",
     value: "Batch COA",
     subtitle: "Verifiable Online",
+    detail: "Match the lot number printed on your borosilicate vial label directly in our online COA portal.",
+    ctaLabel: "Verify a Lot",
+    ctaHref: "/certificates",
   },
   {
     eyebrow: "COLD CHAIN",
     value: "Protected",
     subtitle: "Strict Temp Control",
+    detail: "Vacuum-lyophilized cakes stored at -20°C and dispatched in insulated thermal packaging.",
+    ctaLabel: "Shipping Policy",
+    ctaHref: "/shipping-policy",
   },
   {
     eyebrow: "COMPLIANCE",
     value: "Research Only",
     subtitle: "Not For Human Use",
+    detail: "Supplied strictly for in-vitro laboratory research and analytical calibration by qualified professionals.",
+    ctaLabel: "Read Terms",
+    ctaHref: "/terms-and-conditions",
   },
 ];
 
 const CATEGORY_CARDS = [
   {
-    title: "Metabolic Peptides",
+    title: "GLP-1 & Metabolic",
+    eyebrow: "INCRETIN & METABOLIC RESEARCH",
     slug: "glp-1-metabolic-research-compounds",
-    image: "/assets/axiom-category-metabolic.jpg",
-    staggered: false,
+    image: "/assets/categories/glp1-metabolic.png",
+    description:
+      "GLP-1, GIP, and multi-receptor incretin analogs engineered for metabolic pathway modeling, energy expenditure, and receptor kinetics studies.",
+    dots: 5,
   },
   {
-    title: "Bioregulators",
+    title: "Healing & Recovery",
+    eyebrow: "TISSUE & REPAIR SIGNALING",
     slug: "healing-recovery-research-compounds",
-    image: "/assets/axiom-category-cellular.jpg",
-    staggered: true,
+    image: "/assets/categories/healing-recovery.png",
+    description:
+      "Peptide sequences formulated for angiogenesis modeling, tendon and cellular repair signaling, and controlled tissue recovery investigations.",
+    dots: 5,
   },
   {
-    title: "Modulators",
+    title: "GH Secretagogues",
+    eyebrow: "PULSATILE AXIS & MODULATORS",
     slug: "growth-hormone-secretagogue-research-compounds",
-    image: "/assets/axiom-category-growth.jpg",
-    staggered: false,
+    image: "/assets/axiom-category-growth-v2.jpg",
+    description:
+      "Selective receptor modulators and secretagogue analogs designed for precision GPCR binding affinity and downstream signal transduction assays.",
+    dots: 5,
+  },
+  {
+    title: "Longevity & Anti-Aging",
+    eyebrow: "CELLULAR & MITOCHONDRIAL",
+    slug: "longevity-anti-aging-research-compounds",
+    image: "/assets/certificates/step-03-mass-spec.jpg",
+    description:
+      "Epigenetic bioregulators, telomerase-pathway peptides, and mitochondrial cofactors synthesized for cellular senescence and longevity research.",
+    dots: 5,
+  },
+  {
+    title: "Cognitive & Nootropic",
+    eyebrow: "NEUROPEPTIDE RESEARCH",
+    slug: "cognitive-nootropic-research-compounds",
+    image: "/assets/categories/cognitive-nootropic.png",
+    description:
+      "Neuropeptide analogs engineered for BDNF pathway investigations, synaptic plasticity modeling, and blood-brain barrier transport assays.",
+    dots: 5,
+  },
+  {
+    title: "Cosmetic & Skin",
+    eyebrow: "DERMAL & COLLAGEN",
+    slug: "cosmetic-skin-research-compounds",
+    image: "/assets/categories/cosmetic-skin.png",
+    description:
+      "Copper tripeptides and structural matrix peptides formulated for dermal fibroblast proliferation and extracellular collagen synthesis studies.",
+    dots: 5,
+  },
+  {
+    title: "Sexual & Hormonal",
+    eyebrow: "ENDOCRINE SIGNALING",
+    slug: "sexual-hormonal-research-compounds",
+    image: "/assets/categories/sexual-hormonal.png",
+    description:
+      "Melanocortin and kisspeptin-pathway peptides prepared for endocrine receptor binding, gonadotropin signaling, and hypothalamic assays.",
+    dots: 5,
+  },
+  {
+    title: "Lab Supplies",
+    eyebrow: "RECONSTITUTION & PREP",
+    slug: "reconstitution-lab-supplies",
+    image: "/assets/certificates/step-04-certificate-published.jpg",
+    description:
+      "Sterile bacteriostatic diluents, Type-1 borosilicate vials, and analytical preparation supplies for accurate benchtop reconstitution.",
+    dots: 5,
   },
 ];
 
@@ -218,7 +315,7 @@ const NAV_LINKS = [
 
 const DECORATIVE_SHOWCASE_SLIDES = [
   {
-    image: "/assets/axiom-category-cellular.jpg",
+    image: "/assets/bento_molecule.jpg",
     title: "Lyophilized Vials",
     subtitle: "Sterile Laboratory Grade",
   },
@@ -302,12 +399,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
     restDelta: 0.001,
   });
 
-  // Scroll-driven camera pull-back & reveal (0 = macro close-up, 1 = full settled hero)
-  const vialScale = useTransform(heroScroll, [0, 0.85], [1.32, 1]);
-  const vialY = useTransform(heroScroll, [0, 0.85], [44, 0]);
-  const vialRotate = useTransform(heroScroll, [0, 0.85], [-2, 0]);
-  const rippleScale = useTransform(heroScroll, [0, 0.9], [0.72, 1.15]);
-  const rippleOpacity = useTransform(heroScroll, [0, 0.9], [0.35, 0.85]);
+  // Scroll-driven watermark & copy reveal
   const watermarkScale = useTransform(heroScroll, [0, 1], [1.1, 1]);
   const watermarkY = useTransform(heroScroll, [0, 1], [-18, 12]);
   const copyY = useTransform(heroScroll, [0, 0.7], [20, 0]);
@@ -317,6 +409,50 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activeCommitmentIndex, setActiveCommitmentIndex] = useState<number>(2);
   const [activeShowcaseIndex, setActiveShowcaseIndex] = useState<number>(0);
+  const [activeSpecIndex, setActiveSpecIndex] = useState<number>(0);
+  const [addedCompoundId, setAddedCompoundId] = useState<string | null>(null);
+  const [selectedFeatureDosage, setSelectedFeatureDosage] = useState<"5 mg" | "10 mg" | "30 mg">("10 mg");
+  const [featureAdded, setFeatureAdded] = useState(false);
+  const [activeWhyStep, setActiveWhyStep] = useState<number>(0);
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState<number>(0);
+  const categorySectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: categoryScrollProgress } = useScroll({
+    target: categorySectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothCategoryProgress = useSpring(categoryScrollProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const categoryTrackX = useTransform(
+    smoothCategoryProgress,
+    [0, 1],
+    [0, -(CATEGORY_CARDS.length - 1) * 274]
+  );
+
+  useMotionValueEvent(categoryScrollProgress, "change", (latest) => {
+    const total = CATEGORY_CARDS.length;
+    const idx = Math.min(total - 1, Math.max(0, Math.round(latest * (total - 1))));
+    setActiveCategoryIndex(idx);
+  });
+
+  const scrollToCategory = (idx: number) => {
+    setActiveCategoryIndex(idx);
+    const el = categorySectionRef.current;
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollableDistance = Math.max(1, el.offsetHeight - window.innerHeight);
+    const targetFraction = CATEGORY_CARDS.length > 1 ? idx / (CATEGORY_CARDS.length - 1) : 0;
+    window.scrollTo({
+      top: sectionTop + targetFraction * scrollableDistance,
+      behavior: "smooth",
+    });
+  };
+
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactForm, setContactForm] = useState({
@@ -369,6 +505,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
   };
 
   const openCart = useCartStore((state) => state.openCart);
+  const addItem = useCartStore((state) => state.addItem);
   const cartCount = useCartItemCount();
 
   // Merge live/DB products with fallback compounds so the 4x2 grid always shows 8 crisp items,
@@ -378,10 +515,24 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
       return FALLBACK_COMPOUNDS;
     }
 
+    const inferCat = (name: string, cat?: string): "Metabolic" | "Recovery" | "Longevity" => {
+      const text = `${name} ${cat ?? ""}`.toLowerCase();
+      if (text.includes("retatrutide") || text.includes("tirzepatide") || text.includes("semaglutide") || text.includes("glp")) {
+        return "Metabolic";
+      }
+      if (text.includes("epithalon") || text.includes("ghk") || text.includes("nad") || text.includes("longevity")) {
+        return "Longevity";
+      }
+      return "Recovery";
+    };
+
     const mapped: CompoundCardItem[] = products.slice(0, 8).map((p) => ({
       id: p.id,
       name: p.name,
       priceLabel: formatCompoundPrice(p),
+      price: p.price || 59,
+      category: inferCat(p.name, p.category),
+      dosage: p.dosageOptions?.[0] || "10 mg",
       image: "/assets/axiom-retatrutide-vial.png",
       slug: p.slug,
     }));
@@ -402,10 +553,53 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
     return mapped.slice(0, 8);
   }, [products]);
 
+  const handleQuickAddCompound = (e: React.MouseEvent, item: CompoundCardItem) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem(
+      {
+        id: item.id,
+        name: item.name,
+        imageUrl: item.image,
+        slug: item.slug,
+      },
+      `${item.slug}-${item.dosage.replace(/\s+/g, "").toLowerCase()}`,
+      1,
+      item.price,
+      item.dosage
+    );
+    setAddedCompoundId(item.id);
+    setTimeout(() => setAddedCompoundId(null), 1500);
+  };
+
+  const FEATURE_DOSAGE_PRICES: Record<"5 mg" | "10 mg" | "30 mg", number> = {
+    "5 mg": 59,
+    "10 mg": 89,
+    "30 mg": 149,
+  };
+
+  const handleFeatureAddToCart = () => {
+    const price = FEATURE_DOSAGE_PRICES[selectedFeatureDosage];
+    addItem(
+      {
+        id: "retatrutide",
+        name: `Retatrutide (${selectedFeatureDosage.toUpperCase()})`,
+        imageUrl: "/assets/axiom-retatrutide-vial.png",
+        slug: "retatrutide",
+      },
+      `retatrutide-${selectedFeatureDosage.replace(/\s+/g, "").toLowerCase()}`,
+      1,
+      price,
+      selectedFeatureDosage
+    );
+    setFeatureAdded(true);
+    setTimeout(() => setFeatureAdded(false), 1600);
+  };
+
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#283B40]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#466053]">
       {/* 1. Top Warning Announcement Bar */}
-      <div className="w-full bg-[#283B40] text-white py-2 px-4 text-center border-b border-white/10">
+      <div className="w-full bg-[#466053] text-white py-2 px-4 text-center border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide">
           <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
           <span>For Research Use Only | Not for Human Consumption</span>
@@ -427,7 +621,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#283B40]">
+              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#466053]">
                 AXIOM ONE
               </span>
               <span className="text-[9px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
@@ -454,7 +648,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             <Link
               href="/account"
               aria-label="Account"
-              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               <User className="w-5 h-5" />
             </Link>
@@ -462,7 +656,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search compounds"
-              className="p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
@@ -470,10 +664,10 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               type="button"
               onClick={openCart}
               aria-label="Open shopping cart"
-              className="relative p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="relative p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#283B40] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#466053] text-white text-[10px] font-bold flex items-center justify-center leading-none">
                 {cartCount > 99 ? "99+" : cartCount}
               </span>
             </button>
@@ -482,7 +676,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-1.5 text-slate-700 hover:text-[#283B40] transition-colors"
+              className="lg:hidden p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -507,139 +701,101 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
       </header>
 
       <main>
-        {/* 3. Hero Section (Scroll-Driven Reveal Matching Reference Video) */}
+        {/* 3. Hero Section (Full-Bleed Axiom One Retatrutide Video) */}
         <section
           ref={heroRef}
-          className="relative bg-[#FFFFFF] border-b border-stone-300/70 lg:h-[175vh]"
+          className="relative bg-[#141A18] border-b border-stone-300/70 lg:h-[155vh]"
         >
-          <div className="relative lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] overflow-hidden flex items-center">
-            {/* Giant Background Brand Watermark */}
+          <div className="relative lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] min-h-[540px] overflow-hidden flex items-center">
+            {/* Full-Bleed Looping Video Background */}
+            <motion.div
+              style={{ scale: watermarkScale }}
+              className="absolute inset-0 z-0 will-change-transform"
+            >
+              <video
+                src="/assets/axiom-hero-video-v7.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center"
+              />
+              {/* Left Scrim for Crisp Text Contrast Without Obscuring the Vial */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
+            </motion.div>
+
+            {/* Giant Subtle Background Brand Watermark */}
             <motion.div
               aria-hidden="true"
-              style={{ scale: watermarkScale, y: watermarkY }}
-              className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 lg:top-8 flex justify-center overflow-hidden z-0"
+              style={{ y: watermarkY }}
+              className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 lg:top-8 flex justify-center overflow-hidden z-[1]"
             >
-              <span className="font-michroma uppercase whitespace-nowrap text-[12.5vw] sm:text-[12vw] lg:text-[135px] xl:text-[165px] leading-none tracking-[0.04em] text-[#283B40]/[0.055]">
+              <span className="font-michroma uppercase whitespace-nowrap text-[12.5vw] sm:text-[12vw] lg:text-[135px] xl:text-[165px] leading-none tracking-[0.04em] text-white/[0.06]">
                 AXIOMONE
               </span>
             </motion.div>
 
-            {/* Subtle DNA / Molecular Background Graphic */}
-            <svg
-              viewBox="0 0 800 500"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="pointer-events-none absolute right-0 top-0 h-full w-full lg:w-3/4 opacity-35"
-              aria-hidden="true"
-            >
-              <path
-                d="M520 -40C580 70 430 160 560 270C690 380 510 470 590 560"
-                stroke="#94A3B8"
-                strokeWidth="1.5"
-                strokeDasharray="4 6"
-              />
-              <path
-                d="M650 -40C590 70 740 160 610 270C480 380 660 470 580 560"
-                stroke="#7C9A82"
-                strokeWidth="1.5"
-              />
-              <circle cx="545" cy="95" r="5" fill="#A3BFA8" />
-              <circle cx="628" cy="140" r="4" fill="#CBD5E1" />
-              <circle cx="515" cy="220" r="6" fill="#BFDBFE" />
-              <circle cx="645" cy="310" r="5" fill="#A3BFA8" />
-              <circle cx="555" cy="405" r="4" fill="#CBD5E1" />
-            </svg>
-
-            <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-              {/* Left Copy */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-12 grid grid-cols-1 lg:grid-cols-12 items-center">
+              {/* Left Editorial Copy */}
               <motion.div
                 style={{ y: copyY, opacity: copyOpacity }}
-                className="lg:col-span-6 space-y-5 z-10"
+                className="lg:col-span-6 space-y-5"
               >
-                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-slate-500">
+                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#A3BFA8]">
                   SCIENCE. PRECISION. POTENTIAL.
                 </p>
-                <h1 className="font-butler text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.08]">
-                  Premium Peptides.
-                  <br />
-                  Verified Purity.
-                </h1>
-                <div className="w-12 h-[2px] bg-[#283B40]" />
-                <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
-                  Research-grade peptides engineered for consistency, purity, and traceability.
+                <ScrollRevealText
+                  as="h1"
+                  lines={["Premium Peptides.", "Verified Purity."]}
+                  fromColor="rgba(255,255,255,0.12)"
+                  toColor="#FFFFFF"
+                  amount={0}
+                  stagger={0.09}
+                  blurAmount={10}
+                  riseDistance={20}
+                  className="font-butler text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.06] drop-shadow-sm"
+                />
+                <p className="text-sm sm:text-base text-white/85 max-w-md leading-relaxed">
+                  Research-grade peptides engineered for consistency, analytical purity, and
+                  complete lot-level traceability.
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
+                <div className="pt-2 flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center justify-center bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.14em] uppercase px-7 py-3.5 rounded-[4px] shadow-sm transition-colors"
+                    className="inline-flex items-center justify-center rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold tracking-[0.12em] uppercase px-7 py-3.5 shadow-md transition-colors"
                   >
-                    EXPLORE PEPTIDES
+                    Explore Peptides
                   </Link>
                   <Link
                     href="/certificates"
-                    className="inline-flex items-center justify-center border border-[#283B40]/25 bg-[#F4F6F5]/85 hover:bg-white text-[#283B40] text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 rounded-[4px] transition-colors"
+                    className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 hover:bg-white/20 text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 backdrop-blur-sm transition-colors"
                   >
-                    VIEW COA PORTAL
+                    View COA Portal
                   </Link>
                 </div>
               </motion.div>
-
-              {/* Right Vial Showcase (Scroll-Driven Macro-to-Full Reveal) */}
-              <div className="lg:col-span-6 relative flex items-center justify-center">
-                <div className="relative w-full max-w-[380px] sm:max-w-[440px] aspect-square flex items-center justify-center">
-                  {/* Soft Radial Studio Glow */}
-                  <div className="absolute inset-6 rounded-full bg-[#F4F6F5]/90 blur-2xl" />
-
-                  {/* Concentric Water-Ripple / Pedestal Rings */}
-                  <motion.div
-                    aria-hidden="true"
-                    style={{ scale: rippleScale, opacity: rippleOpacity }}
-                    className="pointer-events-none absolute inset-0 flex items-end justify-center pb-4"
-                  >
-                    <div className="relative w-[82%] h-[28%] flex items-center justify-center">
-                      <div className="absolute inset-0 rounded-[100%] border border-[#283B40]/15" />
-                      <div className="absolute inset-3 rounded-[100%] border border-[#7C9A82]/20" />
-                      <div className="w-[62%] h-[58%] rounded-[100%] bg-[#283B40]/[0.06] blur-md" />
-                    </div>
-                  </motion.div>
-
-                  {/* Animated Vial */}
-                  <motion.div
-                    style={{ scale: vialScale, y: vialY, rotate: vialRotate }}
-                    className="relative z-10 w-full h-full flex items-center justify-center will-change-transform"
-                  >
-                    <Image
-                      src="/assets/axiom-retatrutide-vial.png"
-                      alt="Axiom One Retatrutide 10 MG Research Grade Vial"
-                      width={480}
-                      height={480}
-                      priority
-                      className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_20px_30px_rgba(7,20,43,0.12)]"
-                    />
-                  </motion.div>
-                </div>
-              </div>
             </div>
 
             {/* Subtle Scroll-to-Reveal Indicator (Desktop) */}
             <motion.div
               style={{ opacity: scrollHintOpacity }}
               aria-hidden="true"
-              className="hidden lg:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none"
+              className="hidden lg:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none z-10"
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#283B40]/55">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/70">
                 Scroll to Reveal
               </span>
-              <span className="w-[1px] h-6 bg-gradient-to-b from-[#283B40]/50 to-transparent" />
+              <span className="w-[1px] h-6 bg-gradient-to-b from-white/60 to-transparent" />
             </motion.div>
           </div>
         </section>
 
-        {/* 4. Technical Specifications Strip (Full-Width) */}
+        {/* 4. Technical Specifications Strip (Interactive) */}
         <section className="w-full bg-[#F4F6F5] border-y border-stone-300/80">
           <div className="w-full flex flex-col lg:flex-row items-stretch">
             {/* Left Dark Angled Header Block */}
-            <div className="relative bg-[#283B40] text-white px-6 sm:px-10 py-5 lg:py-6 lg:w-[260px] lg:pr-12 shrink-0 flex flex-col justify-center lg:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]">
+            <div className="relative bg-[#466053] text-white px-6 sm:px-10 py-5 lg:py-6 lg:w-[260px] lg:pr-12 shrink-0 flex flex-col justify-center lg:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]">
               <span className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] leading-snug">
                 TECHNICAL
                 <br />
@@ -653,72 +809,118 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </div>
             </div>
 
-            {/* Right 5-Column Spec Grid */}
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-stone-300/70 py-2 lg:py-4">
-              {SPEC_PILLARS.map((spec) => (
-                <div
-                  key={spec.eyebrow}
-                  className="px-6 py-3 lg:py-1 flex flex-col justify-center items-start lg:items-center lg:text-center"
-                >
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                    {spec.eyebrow}
-                  </span>
-                  <span className="mt-1 text-sm sm:text-[15px] font-bold text-[#283B40] tracking-tight">
-                    {spec.value}
-                  </span>
-                  <span className="mt-0.5 text-[11px] text-slate-500">
-                    {spec.subtitle}
-                  </span>
-                </div>
-              ))}
+            {/* Right 5-Column Interactive Spec Grid */}
+            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-stone-300/70">
+              {SPEC_PILLARS.map((spec, idx) => {
+                const isSelected = activeSpecIndex === idx;
+                return (
+                  <button
+                    key={spec.eyebrow}
+                    type="button"
+                    onClick={() => setActiveSpecIndex(idx)}
+                    onMouseEnter={() => setActiveSpecIndex(idx)}
+                    className={`px-6 py-4 flex flex-col justify-center items-start lg:items-center lg:text-center transition-all cursor-pointer border-b-2 ${
+                      isSelected
+                        ? "bg-white border-[#466053]"
+                        : "bg-transparent border-transparent hover:bg-white/60"
+                    }`}
+                  >
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                      {spec.eyebrow}
+                    </span>
+                    <span className="mt-1 text-sm sm:text-[15px] font-bold text-[#466053] tracking-tight">
+                      {spec.value}
+                    </span>
+                    <span className="mt-0.5 text-[11px] text-slate-500">
+                      {spec.subtitle}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
+
+          {/* Interactive Spec Detail Bar */}
+          <div className="w-full bg-white/80 border-t border-stone-300/60 px-6 sm:px-10 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-slate-600">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#466053] shrink-0" />
+              <span>
+                <strong className="text-[#466053]">{SPEC_PILLARS[activeSpecIndex].value}:</strong>{" "}
+                {SPEC_PILLARS[activeSpecIndex].detail}
+              </span>
+            </div>
+            <Link
+              href={SPEC_PILLARS[activeSpecIndex].ctaHref}
+              className="inline-flex items-center gap-1 font-bold text-[11px] uppercase tracking-wider text-[#466053] hover:text-[#7C9A82] shrink-0 transition-colors"
+            >
+              <span>{SPEC_PILLARS[activeSpecIndex].ctaLabel}</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </section>
 
-        {/* 5. Popular Research Compounds (4x2 Grid) */}
+        {/* 5. Popular Research Compounds (Interactive 4x2 Explorer) */}
         <section className="bg-[#FFFFFF] py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[40px] font-normal text-[#283B40] tracking-[-0.015em]">
-                Popular Research Compounds
-              </h2>
+              <ScrollRevealText
+                as="h2"
+                lines={["Popular Research Compounds"]}
+                className="font-butler text-3xl sm:text-4xl lg:text-[40px] font-normal tracking-[-0.015em]"
+              />
               <p className="mt-2 text-sm text-slate-500">
                 Scientifically advanced. Purpose driven. Results focused.
               </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {compoundCards.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/product/${item.slug}`}
-                  className="group block"
-                >
-                  <div className="aspect-square w-full rounded-lg bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-5 transition-all duration-300 group-hover:border-[#7C9A82]/40 group-hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      width={320}
-                      height={320}
-                      className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
-                    />
+              {compoundCards.map((item) => {
+                const isAdded = addedCompoundId === item.id;
+                return (
+                  <div key={item.id} className="group flex flex-col">
+                    <Link href={`/product/${item.slug}`} className="block">
+                      <div className="relative aspect-square w-full rounded-lg bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-5 transition-all duration-300 group-hover:border-[#7C9A82]/60 group-hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          width={320}
+                          height={320}
+                          className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    </Link>
+
+                    <div className="mt-3 flex items-start justify-between gap-2">
+                      <Link href={`/product/${item.slug}`} className="min-w-0 flex-1">
+                        <h3 className="text-sm font-semibold text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
+                          {item.name}
+                        </h3>
+                        <p className="mt-0.5 text-sm font-bold text-slate-700">
+                          {item.priceLabel}
+                        </p>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickAddCompound(e, item)}
+                        aria-label={`Quick add ${item.name} to cart`}
+                        className={`px-2.5 py-1.5 rounded-[4px] text-[10.5px] font-bold uppercase tracking-wider transition-all shrink-0 cursor-pointer ${
+                          isAdded
+                            ? "bg-emerald-700 text-white"
+                            : "bg-[#466053] hover:bg-[#374D42] text-white"
+                        }`}
+                      >
+                        {isAdded ? "Added ✓" : "+ Add"}
+                      </button>
+                    </div>
                   </div>
-                  <div className="mt-3">
-                    <h3 className="text-sm font-semibold text-[#283B40] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-bold text-slate-700">
-                      {item.priceLabel}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* 6. Dark Navy Stats Banner */}
-        <section className="relative overflow-hidden bg-[#283B40] text-white py-12 sm:py-14">
+        {/* 6. Muted Forest-Sage Stats Banner */}
+        <section className="relative overflow-hidden bg-[#466053] text-white py-12 sm:py-14">
           {/* Subtle decorative hexagon & DNA accents */}
           <div className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 opacity-15 hidden lg:block">
             <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
@@ -746,36 +948,38 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-3">
-              <h2 className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] leading-tight">
-                Backed by Science.
-                <br />
-                Built on Trust.
-              </h2>
+              <ScrollRevealText
+                as="h2"
+                lines={["Backed by Science.", "Built on Trust."]}
+                fromColor="rgba(255,255,255,0.22)"
+                toColor="#FFFFFF"
+                className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] leading-tight"
+              />
             </div>
 
             <div className="lg:col-span-4">
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
                 At Axiom One, we combine advanced peptide science with uncompromising quality control
                 to deliver confidence in every vial.
               </p>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
+            <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 border-t lg:border-t-0 lg:border-l border-white/20 pt-6 lg:pt-0 lg:pl-8">
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-white">100+</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
                   PEPTIDES RESEARCHED
                 </div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-white">5000+</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
                   BATCHES TESTED
                 </div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-white">99%</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
                   AVERAGE PURITY
                 </div>
               </div>
@@ -783,50 +987,220 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           </div>
         </section>
 
-        {/* 7. Research Categories (Staggered 3-Card Layout) */}
-        <section className="bg-[#FFFFFF] py-16 sm:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[40px] font-normal tracking-[-0.015em] text-[#283B40]">
-                <span className="text-[#7C9A82]">Research</span> Categories
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
-                Explore our curated selections of high-stability compounds categorized by their
-                primary research focus.
-              </p>
+        {/* 7. Research Categories (Scroll-Driven Horizontal Showcase) */}
+        <section
+          ref={categorySectionRef}
+          className="relative bg-[#141A18] text-white lg:h-[400vh]"
+        >
+          <div className="relative lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] min-h-[620px] overflow-hidden flex items-center">
+            {/* Smooth Crossfading Dynamic Background Image (no blur, no extra darkening) */}
+            <AnimatePresence initial={false} mode="sync">
+              <motion.div
+                key={CATEGORY_CARDS[activeCategoryIndex].image}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none will-change-[opacity]"
+              >
+                <Image
+                  src={CATEGORY_CARDS[activeCategoryIndex].image}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Atmospheric Scrim Overlays */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#141A18]/92 via-[#141A18]/70 to-[#141A18]/40 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#141A18]/85 via-transparent to-[#141A18]/50 pointer-events-none"
+            />
+
+            {/* Main Content Container */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              {/* Left Column: Vertical Progress Rail + Active Category Info */}
+              <div className="lg:col-span-5 flex items-start gap-5 sm:gap-7">
+                {/* Vertical Progress Rail */}
+                <div className="hidden sm:flex flex-col items-center gap-2 pt-1 shrink-0">
+                  {CATEGORY_CARDS.map((cat, idx) => {
+                    const isActive = activeCategoryIndex === idx;
+                    return (
+                      <React.Fragment key={cat.slug}>
+                        <button
+                          type="button"
+                          onClick={() => scrollToCategory(idx)}
+                          aria-label={`View ${cat.title}`}
+                          className={`flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer ${
+                            isActive
+                              ? "w-7 h-7 bg-white/95 text-[#141A18] text-[11px] font-bold shadow-md scale-110"
+                              : "w-2 h-2 bg-white/40 hover:bg-white/80"
+                          }`}
+                        >
+                          {isActive ? idx + 1 : null}
+                        </button>
+                        {idx < CATEGORY_CARDS.length - 1 && (
+                          <div className="w-[1px] h-3.5 bg-white/25" />
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+
+                {/* Active Category Copy */}
+                <div className="space-y-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A3BFA8]">
+                    {CATEGORY_CARDS[activeCategoryIndex].eyebrow}
+                  </p>
+                  <h2 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal text-white leading-[1.06] tracking-tight">
+                    {CATEGORY_CARDS[activeCategoryIndex].title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
+                    {CATEGORY_CARDS[activeCategoryIndex].description}
+                  </p>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={
+                        CATEGORY_CARDS[activeCategoryIndex].slug === "all"
+                          ? "/shop"
+                          : `/shop?category=${CATEGORY_CARDS[activeCategoryIndex].slug}`
+                      }
+                      className="inline-flex items-center gap-4 px-6 py-3 rounded-[4px] border border-white/40 bg-white/10 backdrop-blur-md hover:bg-white hover:text-[#141A18] text-white text-xs font-bold uppercase tracking-[0.14em] transition-all"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
+                    {/* Manual Prev / Next for quick clicking */}
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          scrollToCategory(
+                            activeCategoryIndex === 0
+                              ? CATEGORY_CARDS.length - 1
+                              : activeCategoryIndex - 1
+                          )
+                        }
+                        aria-label="Previous category"
+                        className="w-10 h-10 rounded-[4px] border border-white/25 bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          scrollToCategory((activeCategoryIndex + 1) % CATEGORY_CARDS.length)
+                        }
+                        aria-label="Next category"
+                        className="w-10 h-10 rounded-[4px] border border-white/25 bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Continuous GPU-Accelerated Horizontal Card Track */}
+              <div className="lg:col-span-7 overflow-hidden py-4">
+                <motion.div
+                  style={{ x: categoryTrackX }}
+                  className="flex items-end gap-6 will-change-transform"
+                >
+                  {CATEGORY_CARDS.map((cat, idx) => {
+                    const isActive = activeCategoryIndex === idx;
+                    return (
+                      <div
+                        key={cat.slug}
+                        onClick={() => scrollToCategory(idx)}
+                        className={`w-[250px] shrink-0 origin-bottom transition-all duration-300 ease-out cursor-pointer ${
+                          isActive
+                            ? "opacity-100 scale-100"
+                            : "opacity-60 hover:opacity-90 scale-[0.88]"
+                        }`}
+                      >
+                        {/* Title + 5-dot indicator above card */}
+                        <div className="mb-2.5">
+                          <span className="block text-xs sm:text-sm font-semibold text-white truncate">
+                            {cat.title}
+                          </span>
+                          <div className="mt-1 flex items-center gap-1">
+                            {Array.from({ length: cat.dots }).map((_, d) => (
+                              <span
+                                key={d}
+                                className={`w-1.5 h-1.5 rounded-full ${
+                                  isActive ? "bg-white" : "bg-white/45"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Portrait Card */}
+                        <div
+                          className={`relative aspect-[3/4] w-full rounded-xl overflow-hidden border shadow-2xl bg-[#0A0E17] transition-all ${
+                            isActive
+                              ? "border-white/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                              : "border-white/15"
+                          }`}
+                        >
+                          <Image
+                            src={cat.image}
+                            alt={cat.title}
+                            fill
+                            sizes="(max-width: 768px) 240px, 270px"
+                            className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+
+                          {/* Top-Right Badge */}
+                          <Link
+                            href={
+                              cat.slug === "all" ? "/shop" : `/shop?category=${cat.slug}`
+                            }
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Open ${cat.title}`}
+                            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white hover:text-[#141A18] flex items-center justify-center transition-colors"
+                          >
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+
+                          <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between text-white">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[#A3BFA8]">
+                              0{idx + 1}
+                            </span>
+                            <span className="text-[11px] font-semibold text-white/80">
+                              View Compounds →
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </motion.div>
+              </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10 items-start">
-              {CATEGORY_CARDS.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/shop?category=${cat.slug}`}
-                  className={`group relative aspect-square w-full rounded-[6px] overflow-hidden bg-[#0A0E17] block shadow-md ${
-                    cat.staggered ? "md:mt-16" : ""
-                  }`}
-                >
-                  <Image
-                    src={cat.image}
-                    alt={cat.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 flex items-center gap-2.5 text-white">
-                    <span className="text-lg sm:text-xl font-medium tracking-tight">
-                      {cat.title}
-                    </span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                  </div>
-                </Link>
-              ))}
+            {/* Bottom-Right Numeric Progress Counter (01 —— 04) */}
+            <div className="hidden sm:flex items-center gap-3 absolute bottom-6 right-8 z-20 text-xs font-bold tracking-[0.2em] text-white/85">
+              <span>0{activeCategoryIndex + 1}</span>
+              <span className="w-10 h-[1px] bg-white/45" />
+              <span className="text-white/50">0{CATEGORY_CARDS.length}</span>
             </div>
           </div>
         </section>
 
         {/* 8. Dark Navy Ticker Strip */}
-        <div className="w-full bg-[#283B40] text-white py-3.5 overflow-hidden border-y border-white/10">
+        <div className="w-full bg-[#466053] text-white py-3.5 overflow-hidden border-y border-white/10">
           <div className="animate-marquee whitespace-nowrap flex items-center gap-10 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase">
             {[0, 1].map((loop) => (
               <div key={loop} className="flex items-center gap-10 pr-10">
@@ -861,15 +1235,57 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </div>
               </div>
 
-              {/* Middle Editorial Copy */}
-              <div className="lg:col-span-7 space-y-2.5">
+              {/* Middle Interactive Editorial & Dosage Selector */}
+              <div className="lg:col-span-7 space-y-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   VERIFIED PURITY &amp; BATCH CONSISTENCY
                 </p>
-                <h2 className="font-butler text-xl sm:text-2xl lg:text-[28px] font-normal text-[#283B40] leading-[1.32] tracking-[-0.01em]">
-                  Experience analytical precision with our lyophilized, research-grade peptide
-                  formulations. Every batch is independently verified for ≥99% purity.
-                </h2>
+                <ScrollRevealText
+                  as="h2"
+                  lines={[
+                    "Experience analytical precision with our lyophilized, research-grade peptide",
+                    "formulations. Every batch is independently verified for ≥99% purity.",
+                  ]}
+                  stagger={0.02}
+                  amount={0.35}
+                  className="font-butler text-xl sm:text-2xl lg:text-[28px] font-normal leading-[1.32] tracking-[-0.01em]"
+                />
+
+                {/* Interactive Dosage Pills + Quick Add to Cart */}
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center gap-1.5 bg-[#F4F6F5] border border-stone-300/80 rounded-[4px] p-1">
+                    {(["5 mg", "10 mg", "30 mg"] as const).map((dose) => (
+                      <button
+                        key={dose}
+                        type="button"
+                        onClick={() => setSelectedFeatureDosage(dose)}
+                        className={`px-3 py-1 rounded-[3px] text-xs font-bold transition-all cursor-pointer ${
+                          selectedFeatureDosage === dose
+                            ? "bg-[#466053] text-white"
+                            : "text-[#466053] hover:bg-white"
+                        }`}
+                      >
+                        {dose}
+                      </button>
+                    ))}
+                  </div>
+
+                  <span className="text-base font-bold text-[#466053]">
+                    ${FEATURE_DOSAGE_PRICES[selectedFeatureDosage].toFixed(2)}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleFeatureAddToCart}
+                    className={`px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer ${
+                      featureAdded
+                        ? "bg-emerald-700"
+                        : "bg-[#466053] hover:bg-[#374D42]"
+                    }`}
+                  >
+                    {featureAdded ? "Added to Cart ✓" : "Add Featured Vial"}
+                  </button>
+                </div>
               </div>
 
               {/* Right Read More Circular CTA */}
@@ -880,7 +1296,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 <Link
                   href="/certificates"
                   aria-label="Read more about product testing"
-                  className="w-11 h-11 rounded-full border border-slate-300 hover:border-[#283B40] hover:bg-[#283B40] hover:text-white text-[#283B40] flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-full border border-slate-300 hover:border-[#466053] hover:bg-[#466053] hover:text-white text-[#466053] flex items-center justify-center transition-colors"
                 >
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -894,10 +1310,10 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 href="/certificates"
                 className="group relative h-[126px] rounded-xl bg-[#F4F6F5] hover:bg-white border border-stone-300/70 p-5 flex items-end justify-between overflow-hidden transition-colors"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-slate-400/60 text-slate-700 flex items-center justify-center group-hover:bg-[#283B40] group-hover:border-[#283B40] group-hover:text-white transition-colors">
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-slate-400/60 text-slate-700 flex items-center justify-center group-hover:bg-[#466053] group-hover:border-[#466053] group-hover:text-white transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
-                <span className="text-sm font-semibold text-[#283B40] leading-snug max-w-[110px] z-10">
+                <span className="text-sm font-semibold text-[#466053] leading-snug max-w-[110px] z-10">
                   100% Lab Tested
                 </span>
                 <div className="relative w-20 h-24 shrink-0 -mb-2 -mr-1">
@@ -911,12 +1327,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </div>
               </Link>
 
-              {/* Card 2: Blue Gradient Card */}
+              {/* Card 2: Sage Gradient Card */}
               <Link
                 href="/shop"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-sm font-medium leading-snug max-w-[140px]">
@@ -924,12 +1340,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </span>
               </Link>
 
-              {/* Card 3: Blue Gradient Card */}
+              {/* Card 3: Sage Gradient Card */}
               <Link
                 href="/certificates"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-sm font-medium leading-snug max-w-[140px]">
@@ -937,12 +1353,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </span>
               </Link>
 
-              {/* Card 4: Blue Gradient Card */}
+              {/* Card 4: Sage Gradient Card */}
               <Link
                 href="/shop"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#0055D4] hover:from-[#1A8EFF] hover:to-[#0062F5] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0055D4] transition-colors">
+                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-sm font-medium leading-snug max-w-[140px]">
@@ -957,12 +1373,14 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         <section className="bg-[#FFFFFF] py-16 sm:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-block bg-[#283B40] text-white text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-[3px]">
+              <span className="inline-block bg-[#466053] text-white text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-[3px]">
                 ABOUT US
               </span>
-              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#283B40] tracking-[-0.015em] leading-[1.12]">
-                The Future of Research Starts Here.
-              </h2>
+              <ScrollRevealText
+                as="h2"
+                lines={["The Future of Research Starts Here."]}
+                className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.12]"
+              />
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                 Axiom One Research is a laboratory supply brand focused on providing high-purity
                 peptides and advanced compounds for scientific research applications. Our mission is
@@ -975,15 +1393,15 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </p>
 
               <ul className="space-y-3 pt-1">
-                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#466053]">
                   <FlaskConical className="w-4 h-4 text-[#7C9A82] shrink-0" />
                   <span>Third-Party Tested for Quality Assurance</span>
                 </li>
-                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#466053]">
                   <ShieldCheck className="w-4 h-4 text-[#7C9A82] shrink-0" />
                   <span>HPLC Verified Purity &amp; Consistency</span>
                 </li>
-                <li className="flex items-center gap-3 text-sm font-semibold text-[#283B40]">
+                <li className="flex items-center gap-3 text-sm font-semibold text-[#466053]">
                   <Microscope className="w-4 h-4 text-[#7C9A82] shrink-0" />
                   <span>Trusted Research-Grade Peptide Solutions</span>
                 </li>
@@ -992,7 +1410,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               <div className="pt-2">
                 <Link
                   href="/about-us"
-                  className="inline-flex items-center justify-center bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.1em] px-6 py-3 rounded-[4px] transition-colors"
+                  className="inline-flex items-center justify-center bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold tracking-[0.1em] px-6 py-3 rounded-[4px] transition-colors"
                 >
                   Learn More
                 </Link>
@@ -1014,7 +1432,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </section>
 
         {/* 9a. Verification Ticker Strip */}
-        <div className="w-full bg-[#283B40] text-white py-4 overflow-hidden border-y border-white/10">
+        <div className="w-full bg-[#466053] text-white py-4 overflow-hidden border-y border-white/10">
           <div className="animate-marquee whitespace-nowrap flex items-center gap-12 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase">
             {[0, 1].map((loop) => (
               <div key={loop} className="flex items-center gap-12 pr-12">
@@ -1038,7 +1456,15 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </div>
 
         {/* 9b. Decorative Lab Showcase */}
-        <section className="relative bg-[#FFFFFF] py-20 sm:py-28 lg:py-32 overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[#F4F6F5] via-white to-[#EDF2EE] py-20 sm:py-28 lg:py-32 overflow-hidden">
+          {/* Soft ambient glow behind center card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="w-[520px] h-[520px] rounded-full bg-[#7C9A82]/10 blur-3xl" />
+          </div>
+
           {/* SVG clip-path for the tilted stepped/notched card silhouette */}
           <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
             <defs>
@@ -1053,69 +1479,79 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.75, ease: "easeOut" }}
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+            className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           >
             <div className="relative flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0 min-h-[500px] sm:min-h-[600px]">
               {/* Left Flanking Typography */}
-              <div className="lg:w-[33%] text-center lg:text-right lg:pr-8 z-10 select-none">
-                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+              <div className="lg:w-[33%] text-center lg:text-left lg:pl-4 lg:pr-8 z-10 select-none">
+                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-normal tracking-[-0.03em] leading-[0.98] text-[#466053]">
                   Verified
                 </p>
-                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#283B40]">
+                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-semibold tracking-[-0.03em] leading-[0.98] text-[#2F443A]">
                   Peptide
                 </p>
-                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#283B40]">
+                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-normal tracking-[-0.03em] leading-[0.98] text-[#466053]">
                   Science
                 </p>
+                <div className="w-12 h-[3px] rounded-full bg-[#7C9A82] mt-6 mx-auto lg:mx-0" />
               </div>
 
               {/* Center Tilted Notched Card */}
               <div className="relative z-20 flex flex-col items-center">
-                <div className="relative w-[320px] sm:w-[390px] lg:w-[440px] h-[420px] sm:h-[500px] lg:h-[560px] -rotate-[8deg] drop-shadow-[0_28px_55px_rgba(7,20,43,0.2)] transition-transform duration-500 hover:-rotate-[5deg]">
+                <div className="relative w-[320px] sm:w-[390px] lg:w-[440px] h-[420px] sm:h-[500px] lg:h-[560px] -rotate-[8deg] drop-shadow-[0_28px_55px_rgba(70,96,83,0.22)] transition-transform duration-500 hover:-rotate-[5deg]">
+                  {/* Crisp White Outer Rim */}
                   <div
-                    className="relative w-full h-full bg-[#1C211E] overflow-hidden"
+                    className="relative w-full h-full bg-white p-[5px]"
                     style={{ clipPath: "url(#axiomNotchedCard)" }}
                   >
-                    <Image
-                      src={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].image}
-                      alt={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
-                      fill
-                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 440px"
-                      className="object-cover transition-opacity duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                    <div
+                      className="relative w-full h-full bg-[#283B40] overflow-hidden"
+                      style={{ clipPath: "url(#axiomNotchedCard)" }}
+                    >
+                      <Image
+                        src={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].image}
+                        alt={DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
+                        fill
+                        sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 440px"
+                        className="object-cover transition-opacity duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-transparent" />
 
-                    {/* Frosted Glass Label Pill */}
-                    <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[78%] rounded-xl bg-white/15 backdrop-blur-md border border-white/20 px-5 py-3.5 text-white shadow-lg">
-                      <p className="text-sm sm:text-base font-semibold tracking-wide leading-tight">
-                        {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
-                      </p>
-                      <p className="text-[11px] sm:text-xs text-white/80 mt-0.5">
-                        {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].subtitle}
-                      </p>
-                    </div>
-
-                    {/* Pagination Dots */}
-                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                      {DECORATIVE_SHOWCASE_SLIDES.map((slide, idx) => (
-                        <button
-                          key={slide.title}
-                          type="button"
-                          aria-label={`View ${slide.title}`}
-                          onClick={() => setActiveShowcaseIndex(idx)}
-                          className={`h-2 rounded-full transition-all ${
-                            activeShowcaseIndex === idx
-                              ? "w-5 bg-white"
-                              : "w-2 bg-white/45 hover:bg-white/75"
-                          }`}
-                        />
-                      ))}
+                      {/* Bright Frosted Glass Label Pill with Vertical Accent Bar */}
+                      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-[82%] rounded-xl bg-white/85 backdrop-blur-md border border-white/90 px-4 py-3 text-[#466053] shadow-lg flex items-center gap-3">
+                        <span className="w-[3px] h-8 rounded-full bg-[#7C9A82] shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-sm sm:text-[15px] font-bold tracking-tight leading-tight text-[#2F443A]">
+                            {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
+                          </p>
+                          <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 truncate">
+                            {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].subtitle}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
+                {/* Pagination Dots Below Card */}
+                <div className="mt-7 flex items-center justify-center gap-2">
+                  {DECORATIVE_SHOWCASE_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.title}
+                      type="button"
+                      aria-label={`View ${slide.title}`}
+                      onClick={() => setActiveShowcaseIndex(idx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        activeShowcaseIndex === idx
+                          ? "w-5 bg-[#466053]"
+                          : "w-2 bg-stone-400/60 hover:bg-[#7C9A82]"
+                      }`}
+                    />
+                  ))}
+                </div>
+
                 {/* Flanking Circular Prev / Next Controls */}
-                <div className="mt-6 lg:mt-0 lg:absolute lg:bottom-2 lg:inset-x-[-145px] flex items-center justify-center lg:justify-between gap-6 pointer-events-none">
+                <div className="mt-5 lg:mt-0 lg:absolute lg:bottom-12 lg:inset-x-[-145px] flex items-center justify-center lg:justify-between gap-6 pointer-events-none">
                   <button
                     type="button"
                     aria-label="Previous research highlight"
@@ -1124,9 +1560,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         prev === 0 ? DECORATIVE_SHOWCASE_SLIDES.length - 1 : prev - 1
                       )
                     }
-                    className="pointer-events-auto w-12 h-12 rounded-full border border-stone-400/80 bg-[#FFFFFF]/80 hover:bg-[#283B40] hover:border-[#283B40] hover:text-white text-[#283B40] flex items-center justify-center transition-colors"
+                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-white/90 hover:bg-[#466053] hover:border-[#466053] hover:text-white text-[#466053] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
@@ -1136,20 +1572,23 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         prev === DECORATIVE_SHOWCASE_SLIDES.length - 1 ? 0 : prev + 1
                       )
                     }
-                    className="pointer-events-auto w-12 h-12 rounded-full bg-[#1C1C1A] hover:bg-[#283B40] text-white flex items-center justify-center shadow-md transition-colors"
+                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-white/90 hover:bg-[#466053] hover:border-[#466053] hover:text-white text-[#466053] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
               {/* Right Flanking Typography */}
-              <div className="lg:w-[33%] text-center lg:text-left lg:pl-8 z-10 select-none">
-                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+              <div className="lg:w-[33%] text-center lg:text-left lg:pl-12 z-10 select-none">
+                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
                   Purity-
                 </p>
-                <p className="text-5xl sm:text-6xl lg:text-[82px] xl:text-[94px] font-normal tracking-[-0.03em] leading-[0.96] text-[#94A3B8]">
+                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
                   Driven
+                </p>
+                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
+                  Research
                 </p>
               </div>
             </div>
@@ -1178,9 +1617,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C9A82] mb-2">
                   OUR COMMITMENT
                 </p>
-                <h2 className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] text-[#283B40] leading-snug max-w-md">
-                  Every Batch Tested. Every Compound Verified.
-                </h2>
+                <ScrollRevealText
+                  as="h2"
+                  lines={["Every Batch Tested.", "Every Compound Verified."]}
+                  amount={0.5}
+                  className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] leading-snug max-w-md"
+                />
 
                 <div className="mt-8 border-t border-b border-slate-200 divide-y divide-slate-200">
                   {COMMITMENT_ITEMS.map((item, idx) => {
@@ -1192,8 +1634,8 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         onClick={() => setActiveCommitmentIndex(idx)}
                         className={`w-full px-4 py-3.5 flex items-center justify-between text-left transition-colors ${
                           isActive
-                            ? "bg-[#283B40] text-white"
-                            : "bg-[#F4F6F5] text-[#283B40] hover:bg-white"
+                            ? "bg-[#466053] text-white"
+                            : "bg-[#F4F6F5] text-[#466053] hover:bg-white"
                         }`}
                       >
                         <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em]">
@@ -1227,13 +1669,15 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
                   RESEARCH JOURNAL
                 </p>
-                <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#283B40]">
-                  Analytical Notes &amp; Protocols
-                </h2>
+                <ScrollRevealText
+                  as="h2"
+                  lines={["Analytical Notes & Protocols"]}
+                  className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em]"
+                />
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#283B40] hover:text-[#7C9A82] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#466053] hover:text-[#7C9A82] transition-colors"
               >
                 <span>View All Articles</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1248,7 +1692,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   className="group bg-[#F4F6F5] border border-stone-300/80 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-[#7C9A82]/40 hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#283B40]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#466053]">
                       <Image
                         src={article.image || "/assets/axiom-blog-hplc.jpg"}
                         alt={article.title}
@@ -1256,7 +1700,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute top-3 left-3 bg-[#283B40]/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-[4px]">
+                      <span className="absolute top-3 left-3 bg-[#466053]/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-[4px]">
                         {article.tag}
                       </span>
                     </div>
@@ -1270,7 +1714,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-2.5 font-butler text-xl font-normal text-[#283B40] group-hover:text-[#7C9A82] transition-colors leading-snug">
+                      <h3 className="mt-2.5 font-butler text-xl font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors leading-snug">
                         {article.title}
                       </h3>
                       {article.excerpt && (
@@ -1280,7 +1724,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       )}
                     </div>
                   </div>
-                  <div className="px-6 pb-5 pt-2 flex items-center gap-1.5 text-xs font-bold text-[#283B40] group-hover:text-[#7C9A82] transition-colors">
+                  <div className="px-6 pb-5 pt-2 flex items-center gap-1.5 text-xs font-bold text-[#466053] group-hover:text-[#7C9A82] transition-colors">
                     <span>Read Paper</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -1290,63 +1734,8 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           </div>
         </section>
 
-        {/* 11. Frequently Asked Questions */}
-        <section className="bg-[#FFFFFF] py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Dark Navy Card */}
-            <div className="lg:col-span-4 bg-[#283B40] text-white rounded-xl p-8 shadow-md">
-              <h2 className="font-butler text-2xl sm:text-[30px] font-normal tracking-[-0.01em] leading-snug">
-                Frequently Asked Questions
-              </h2>
-              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Quick answers to common questions about our research compounds, analytical testing,
-                quality standards, and ordering policies.
-              </p>
-              <Link
-                href="/faq"
-                className="mt-6 inline-flex items-center justify-center bg-white text-[#283B40] hover:bg-slate-100 text-xs font-bold px-5 py-2.5 rounded-[4px] transition-colors"
-              >
-                Learn More
-              </Link>
-            </div>
-
-            {/* Right Accordion */}
-            <div className="lg:col-span-8 space-y-3">
-              {HOME_FAQS.map((faq, index) => {
-                const isOpen = openFaqIndex === index;
-                return (
-                  <div
-                    key={faq.question}
-                    className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                      aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
-                    >
-                      <span className="text-sm font-bold text-[#283B40]">
-                        {faq.question}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-        {/* 11a. Military & First Responder Program (Full-Width Interactive Form) */}
-        <section className="relative w-full overflow-hidden bg-[#F4F6F5] text-[#283B40] border-y border-stone-300/80">
+        {/* 11. Military & First Responder Program (Full-Width Interactive Form) */}
+        <section className="relative w-full overflow-hidden bg-[#F4F6F5] text-[#466053] border-y border-stone-300/80">
           {/* Darker Rich USA Flag Background */}
           <Image
             src="/assets/axiom-usa-flag-bg.jpg"
@@ -1360,14 +1749,14 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Verify Status Form */}
             <div className="lg:col-span-5">
-              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-bold uppercase tracking-[0.14em] text-[#283B40] mb-4">
+              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-bold uppercase tracking-[0.14em] text-[#466053] mb-4">
                 VERIFY STATUS
               </p>
 
               {militarySubmitted ? (
                 <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 p-8 text-center space-y-3 shadow-sm">
                   <CheckCircle2 className="w-10 h-10 text-[#7C9A82] mx-auto" />
-                  <h3 className="font-butler text-2xl text-[#283B40]">
+                  <h3 className="font-butler text-2xl text-[#466053]">
                     Verification Submitted
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600">
@@ -1377,7 +1766,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   <button
                     type="button"
                     onClick={() => setMilitarySubmitted(false)}
-                    className="mt-2 inline-flex items-center justify-center bg-[#283B40] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px]"
+                    className="mt-2 inline-flex items-center justify-center bg-[#466053] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px]"
                   >
                     Submit Another
                   </button>
@@ -1389,7 +1778,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <div className="flex items-center gap-3 min-w-0">
                       <CreditCard className="w-5 h-5 text-[#7C9A82] shrink-0" />
                       <div className="min-w-0">
-                        <span className="block text-xs font-bold text-[#283B40]">ID Photo</span>
+                        <span className="block text-xs font-bold text-[#466053]">ID Photo</span>
                         {militaryForm.fileName && (
                           <span className="block text-[11px] text-slate-500 truncate">
                             {militaryForm.fileName}
@@ -1397,7 +1786,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         )}
                       </div>
                     </div>
-                    <label className="cursor-pointer inline-flex items-center gap-1.5 border border-dashed border-stone-400 hover:border-[#283B40] rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#283B40] transition-colors shrink-0">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 border border-dashed border-stone-400 hover:border-[#466053] rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#466053] transition-colors shrink-0">
                       <Upload className="w-3.5 h-3.5" />
                       <span>UPLOAD</span>
                       <input
@@ -1421,7 +1810,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <div className="flex-1">
                       <label
                         htmlFor="mil-full-name"
-                        className="block text-[11px] font-bold text-[#283B40]"
+                        className="block text-[11px] font-bold text-[#466053]"
                       >
                         Full Name
                       </label>
@@ -1434,7 +1823,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                           setMilitaryForm((prev) => ({ ...prev, fullName: e.target.value }))
                         }
                         placeholder="Enter your full name"
-                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none mt-0.5"
                       />
                     </div>
                   </div>
@@ -1445,7 +1834,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <div className="flex-1">
                       <label
                         htmlFor="mil-email"
-                        className="block text-[11px] font-bold text-[#283B40]"
+                        className="block text-[11px] font-bold text-[#466053]"
                       >
                         Email Address
                       </label>
@@ -1458,7 +1847,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                           setMilitaryForm((prev) => ({ ...prev, email: e.target.value }))
                         }
                         placeholder="Enter your email"
-                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none mt-0.5"
                       />
                     </div>
                   </div>
@@ -1469,7 +1858,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <div className="flex-1">
                       <label
                         htmlFor="mil-phone"
-                        className="block text-[11px] font-bold text-[#283B40]"
+                        className="block text-[11px] font-bold text-[#466053]"
                       >
                         Phone Number
                       </label>
@@ -1481,7 +1870,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                           setMilitaryForm((prev) => ({ ...prev, phone: e.target.value }))
                         }
                         placeholder="Enter your phone number"
-                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none mt-0.5"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none mt-0.5"
                       />
                     </div>
                   </div>
@@ -1492,7 +1881,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <div className="flex-1">
                       <label
                         htmlFor="mil-affiliation"
-                        className="block text-[11px] font-bold text-[#283B40]"
+                        className="block text-[11px] font-bold text-[#466053]"
                       >
                         Service / Affiliation
                       </label>
@@ -1503,7 +1892,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         onChange={(e) =>
                           setMilitaryForm((prev) => ({ ...prev, affiliation: e.target.value }))
                         }
-                        className="w-full bg-transparent text-xs sm:text-sm text-[#283B40] focus:outline-none mt-0.5"
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#466053] focus:outline-none mt-0.5"
                       >
                         <option value="">Select your affiliation</option>
                         <option value="Active Duty Military">Active Duty Military</option>
@@ -1517,7 +1906,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
 
                   <button
                     type="submit"
-                    className="w-full bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-sm transition-colors"
+                    className="w-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-sm transition-colors"
                   >
                     Submit Verification
                   </button>
@@ -1530,7 +1919,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
                 HONORING THOSE WHO SERVE
               </p>
-              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#283B40] leading-[1.12]">
+              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.12]">
                 Exclusive 30% Military &amp; First Responder Discount
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
@@ -1541,16 +1930,16 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </p>
 
               <div className="rounded-xl bg-white/90 backdrop-blur-sm border border-stone-300/80 p-5 flex items-start gap-4 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-[#283B40]/5 text-[#283B40] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#466053]/5 text-[#466053] flex items-center justify-center shrink-0">
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-[0.08em] text-[#283B40]">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.08em] text-[#466053]">
                     PRIVACY &amp; SECURITY NOTICE
                   </h3>
                   <p className="mt-1 text-xs text-slate-600 leading-relaxed">
                     For your protection, please{" "}
-                    <strong className="font-bold text-[#283B40]">redact (black out)</strong>{" "}
+                    <strong className="font-bold text-[#466053]">redact (black out)</strong>{" "}
                     sensitive information like your SSN. Documents are securely encrypted for review
                     and{" "}
                     <span className="font-semibold text-[#7C9A82]">permanently destroyed</span>{" "}
@@ -1562,59 +1951,139 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           </div>
         </section>
 
+        {/* 11a. Frequently Asked Questions */}
+        <section className="bg-[#FFFFFF] py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Dark Card */}
+            <div className="lg:col-span-4 bg-[#466053] text-white rounded-xl p-8 shadow-md">
+              <h2 className="font-butler text-2xl sm:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Quick answers to common questions about our research compounds, analytical testing,
+                quality standards, and ordering policies.
+              </p>
+              <Link
+                href="/faq"
+                className="mt-6 inline-flex items-center justify-center bg-white text-[#466053] hover:bg-slate-100 text-xs font-bold px-5 py-2.5 rounded-[4px] transition-colors"
+              >
+                Learn More
+              </Link>
+            </div>
+
+            {/* Right Accordion */}
+            <div className="lg:col-span-8 space-y-3">
+              {HOME_FAQS.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                return (
+                  <div
+                    key={faq.question}
+                    className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
+                    >
+                      <span className="text-sm font-bold text-[#466053]">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* 11b. Why Researchers Choose Axiom One Section */}
         <section className="bg-[#FFFFFF] py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl bg-[#283B40] text-white px-6 py-12 sm:px-10 sm:py-16 lg:px-12 shadow-lg">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#141A18] via-[#1F2D26] to-[#2B3E35] text-white px-6 py-12 sm:px-10 sm:py-16 lg:px-12 shadow-lg border border-[#466053]/30">
               <div className="text-center max-w-2xl mx-auto">
                 <h2 className="font-butler text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.01em] text-white">
                   Why Researchers Choose{" "}
-                  <span className="text-[#7C9A82]">Axiom One</span>
+                  <span className="text-[#A3BFA8]">Axiom One</span>
                 </h2>
-                <p className="mt-2.5 text-xs sm:text-sm text-neutral-300">
+                <p className="mt-2.5 text-xs sm:text-sm text-[#D6DFD8] leading-relaxed">
                   From selecting your research materials to secure delivery, every step is
                   designed to be simple and straightforward.
                 </p>
               </div>
 
-              <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4 items-start">
+              <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 items-start">
                 {[
                   {
                     icon: ShoppingCart,
                     title: "Choose Your Size",
                     description:
                       "Explore available 5 mg, 10 mg, and 30 mg options and select your preferred strength.",
+                    actionLabel: "Open Peptide Calculator",
+                    actionHref: "/peptide-calculator",
                   },
                   {
                     icon: Store,
                     title: "Place Your Order",
                     description:
                       "Browse the research catalog, select your preferred products, and complete checkout.",
+                    actionLabel: "Browse Full Catalog",
+                    actionHref: "/shop",
                   },
                   {
                     icon: PackageCheck,
                     title: "Quality Control",
                     description:
                       "Your order is prepared, inspected, labeled, and securely packaged.",
+                    actionLabel: "Verify Batch COAs",
+                    actionHref: "/certificates",
                   },
                   {
                     icon: Microscope,
                     title: "Secure Delivery",
                     description:
                       "Your packaged order is dispatched for delivery with careful handling.",
+                    actionLabel: "Read Shipping Policy",
+                    actionHref: "/shipping-policy",
                   },
                 ].map((step, index, arr) => {
                   const Icon = step.icon;
+                  const isActive = activeWhyStep === index;
                   return (
-                    <div key={step.title} className="relative flex items-start gap-4 lg:pr-6">
-                      <div className="w-11 h-11 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <button
+                      key={step.title}
+                      type="button"
+                      onClick={() => setActiveWhyStep(index)}
+                      className={`relative flex items-start gap-4 text-left p-3.5 rounded-xl transition-all cursor-pointer border ${
+                        isActive
+                          ? "bg-white/10 border-[#A3BFA8]/50"
+                          : "bg-transparent border-transparent hover:bg-white/5"
+                      }`}
+                    >
+                      <div
+                        className={`w-11 h-11 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                          isActive
+                            ? "border-[#A3BFA8] bg-[#466053] text-white"
+                            : "border-[#A3BFA8]/35 bg-[#466053]/45 text-[#A3BFA8]"
+                        }`}
+                      >
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-sm sm:text-[15px] font-bold text-white">
                           {step.title}
                         </h3>
-                        <p className="mt-1.5 text-xs text-neutral-300 leading-relaxed">
+                        <p className="mt-1.5 text-xs text-[#D6DFD8]/85 leading-relaxed">
                           {step.description}
                         </p>
                       </div>
@@ -1624,9 +2093,43 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                           aria-hidden="true"
                         />
                       )}
-                    </div>
+                    </button>
                   );
                 })}
+              </div>
+
+              {/* Interactive Step Action Bar */}
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs text-[#D6DFD8]">
+                  <strong className="text-[#A3BFA8]">
+                    Step 0{activeWhyStep + 1}:
+                  </strong>{" "}
+                  {[
+                    "Calculate reconstitution concentrations before selecting your vial size.",
+                    "Explore all 8+ verified compounds with same-day US dispatch.",
+                    "Inspect lot-specific HPLC chromatograms and mass spectrometry reports.",
+                    "Cold-chain thermal packaging protects peptide stability in transit.",
+                  ][activeWhyStep]}
+                </p>
+                <Link
+                  href={[
+                    "/peptide-calculator",
+                    "/shop",
+                    "/certificates",
+                    "/shipping-policy",
+                  ][activeWhyStep]}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#A3BFA8] hover:bg-white text-[#141A18] text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                >
+                  <span>
+                    {[
+                      "Open Peptide Calculator",
+                      "Browse Full Catalog",
+                      "Verify Batch COAs",
+                      "Read Shipping Policy",
+                    ][activeWhyStep]}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>
@@ -1637,7 +2140,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             {/* Top Header Row */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12">
               <div className="lg:col-span-6">
-                <h2 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal uppercase tracking-[-0.01em] text-[#283B40] leading-none">
+                <h2 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal uppercase tracking-[-0.01em] text-[#466053] leading-none">
                   CONTACT US
                 </h2>
               </div>
@@ -1654,7 +2157,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               {/* Left Info Column */}
               <div className="lg:col-span-6 space-y-7">
                 <div>
-                  <h3 className="text-sm font-bold text-[#283B40]">Laboratory Support:</h3>
+                  <h3 className="text-sm font-bold text-[#466053]">Laboratory Support:</h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     support@axiomone.com
                     <br />
@@ -1663,14 +2166,14 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#283B40]">Working hours:</h3>
+                  <h3 className="text-sm font-bold text-[#466053]">Working hours:</h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
                     Mon–Fri: 09:00–18:00 EST
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#283B40]">Research Support Line:</h3>
+                  <h3 className="text-sm font-bold text-[#466053]">Research Support Line:</h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
                     +1 (800) 555-0194
                   </p>
@@ -1682,7 +2185,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 {contactSubmitted ? (
                   <div className="bg-white border border-stone-300 p-8 text-center space-y-3">
                     <CheckCircle2 className="w-9 h-9 text-[#7C9A82] mx-auto" />
-                    <h3 className="font-butler text-2xl text-[#283B40]">Request Submitted</h3>
+                    <h3 className="font-butler text-2xl text-[#466053]">Request Submitted</h3>
                     <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
                       Thank you for reaching out to Axiom One Research. Our team will respond to
                       your inquiry shortly.
@@ -1690,7 +2193,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <button
                       type="button"
                       onClick={() => setContactSubmitted(false)}
-                      className="mt-2 inline-flex items-center justify-center bg-[#283B40] text-white text-xs font-bold uppercase tracking-[0.1em] px-6 py-3"
+                      className="mt-2 inline-flex items-center justify-center bg-[#466053] text-white text-xs font-bold uppercase tracking-[0.1em] px-6 py-3"
                     >
                       Send Another Request
                     </button>
@@ -1707,7 +2210,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Name"
                       aria-label="Name"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
 
                     <input
@@ -1720,7 +2223,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Phone number"
                       aria-label="Phone number"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
 
                     <input
@@ -1732,7 +2235,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Country and city"
                       aria-label="Country and city"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40]"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
 
                     <select
@@ -1742,7 +2245,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         setContactForm((prev) => ({ ...prev, topic: e.target.value }))
                       }
                       aria-label="Inquiry topic"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#283B40] focus:outline-none focus:border-[#283B40]"
+                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] focus:outline-none focus:border-[#466053]"
                     >
                       <option value="">Type of inquiry</option>
                       <option value="Batch COA Request">Batch COA Request</option>
@@ -1753,7 +2256,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
 
                     <button
                       type="submit"
-                      className="w-full bg-[#283B40] hover:bg-[#1E2D31] text-white text-xs font-bold tracking-[0.08em] py-4 transition-colors"
+                      className="w-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold tracking-[0.08em] py-4 transition-colors"
                     >
                       Submit a request
                     </button>
@@ -1770,9 +2273,17 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </section>
       </main>
 
-      {/* 12. Deep Navy Footer */}
-      <footer className="bg-[#283B40] text-white pt-14 pb-10 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 12. Black Footer with Lab Background */}
+      <footer className="relative overflow-hidden bg-black text-white pt-14 pb-10 border-t border-white/10">
+        <Image
+          src="/assets/axiom-about-lab.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-50 pointer-events-none select-none"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-black/65" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
               <Image

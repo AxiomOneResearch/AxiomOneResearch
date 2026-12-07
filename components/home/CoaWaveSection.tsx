@@ -125,7 +125,7 @@ export default function CoaWaveSection() {
         {/* Top Centered Heading */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 text-center mb-12 lg:mb-8">
           <h2
-            style={{ color: "#283B40" }}
+            style={{ color: "#466053" }}
             className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.15] max-w-xl mx-auto"
           >
             <span style={{ color: "#9A7B56" }}>Three Steps</span> Between Your
@@ -133,12 +133,12 @@ export default function CoaWaveSection() {
             Lab &amp; Your Bench
           </h2>
           {/* Desktop Scroll Step Indicator */}
-          <div className="hidden lg:inline-flex items-center gap-3 mt-5 px-4 py-1.5 rounded-full border border-[#283B40]/10 bg-white/70 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C544D]">
+          <div className="hidden lg:inline-flex items-center gap-3 mt-5 px-4 py-1.5 rounded-full border border-[#466053]/10 bg-white/70 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C544D]">
             <span style={{ color: "#9A7B56" }}>0{activeStep} / 03</span>
-            <span aria-hidden="true" className="text-[#283B40]/20">
+            <span aria-hidden="true" className="text-[#466053]/20">
               ·
             </span>
-            <span style={{ color: "#283B40" }}>{STEPS[activeStep - 1].title}</span>
+            <span style={{ color: "#466053" }}>{STEPS[activeStep - 1].title}</span>
           </div>
         </div>
 
@@ -186,7 +186,7 @@ export default function CoaWaveSection() {
           >
             <div className="relative flex items-baseline gap-3 mb-2">
               <span
-                style={{ color: activeStep === 1 ? "#9A7B56" : "#283B40" }}
+                style={{ color: activeStep === 1 ? "#9A7B56" : "#466053" }}
                 className="text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300"
               >
                 ISOLATE
@@ -248,7 +248,7 @@ export default function CoaWaveSection() {
           >
             <div className="relative flex items-baseline gap-3 mb-2">
               <span
-                style={{ color: activeStep === 2 ? "#9A7B56" : "#283B40" }}
+                style={{ color: activeStep === 2 ? "#9A7B56" : "#466053" }}
                 className="text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300"
               >
                 VERIFY
@@ -278,7 +278,7 @@ export default function CoaWaveSection() {
           >
             <div className="relative flex items-baseline gap-3 mb-2">
               <span
-                style={{ color: activeStep === 3 ? "#9A7B56" : "#283B40" }}
+                style={{ color: activeStep === 3 ? "#9A7B56" : "#466053" }}
                 className="text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300"
               >
                 RELEASE
@@ -337,7 +337,7 @@ export default function CoaWaveSection() {
               </div>
               <div>
                 <div className="flex items-baseline gap-2.5 mb-1">
-                  <span style={{ color: "#283B40" }} className="text-xs font-bold uppercase tracking-[0.14em]">
+                  <span style={{ color: "#466053" }} className="text-xs font-bold uppercase tracking-[0.14em]">
                     {step.title}
                   </span>
                   <span style={{ color: "#9A7B56" }} className="text-xl font-semibold">

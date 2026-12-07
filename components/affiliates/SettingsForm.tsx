@@ -37,7 +37,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       )}
 
       <div>
-        <label htmlFor="displayName" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="displayName" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Display Name / Brand
         </label>
         <input
@@ -45,12 +45,12 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           name="displayName"
           type="text"
           defaultValue={affiliate.displayName ?? ""}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
         />
       </div>
 
       <div>
-        <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Primary Website / Blog URL
         </label>
         <input
@@ -58,12 +58,12 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           name="websiteUrl"
           type="url"
           defaultValue={affiliate.websiteUrl ?? ""}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
         />
       </div>
 
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-2.5">Social Media Profiles</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#466053] mb-2.5">Social Media Profiles</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {socialPlatforms.map((platform) => (
             <div key={platform.key}>
@@ -76,7 +76,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
                 type="url"
                 defaultValue={socialByPlatform.get(platform.key) ?? ""}
                 placeholder="https://"
-                className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+                className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
               />
             </div>
           ))}
@@ -84,14 +84,14 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       </div>
 
       <div>
-        <label htmlFor="payoutCurrency" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="payoutCurrency" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Settlement Currency
         </label>
         <select
           id="payoutCurrency"
           name="payoutCurrency"
           defaultValue={affiliate.payoutCurrency ?? "USD"}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
         >
           {["USD", "BTC", "ETH", "USDT_ERC20", "USDT_TRC20", "STORE_CREDIT"].map((currency) => (
             <option key={currency} value={currency}>
@@ -102,12 +102,12 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       </div>
 
       <div className="space-y-3.5 pt-2 border-t border-[#F1F5F9]">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#283B40]">Primary Disbursement Route</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#466053]">Primary Disbursement Route</h3>
         <select
           id="payoutMethodType"
           name="payoutMethodType"
           defaultValue={primaryMethod?.type ?? ""}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
         >
           <option value="">Not selected</option>
           <option value="paypal">PayPal</option>
@@ -130,7 +130,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
               name="paypalEmail"
               type="email"
               defaultValue={primaryMethod?.paypalEmail ?? ""}
-              className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+              className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
             />
           </div>
           <div>
@@ -142,7 +142,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
               name="walletAddress"
               type="text"
               defaultValue={primaryMethod?.walletAddress ?? ""}
-              className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+              className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
       >
         {isPending ? (
           <>

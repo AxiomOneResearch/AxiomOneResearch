@@ -37,11 +37,11 @@ export default function MedicalDisclaimerPage() {
       {/* Prominent RUO Compliance Alert Box */}
       <div className="bg-[#FFFFFF] border border-[#7C9A82]/25 rounded-xl p-5 sm:p-6 mb-10 not-prose">
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-[#283B40] flex items-center justify-center shrink-0 text-[#60A5FA]">
+          <div className="w-10 h-10 rounded-lg bg-[#466053] flex items-center justify-center shrink-0 text-[#60A5FA]">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-xs sm:text-sm font-bold text-[#283B40] uppercase tracking-wider">
+            <h3 className="text-xs sm:text-sm font-bold text-[#466053] uppercase tracking-wider">
               Mandatory Research Use Only (RUO) Notice
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">

@@ -52,7 +52,7 @@ export default function FAQSection({
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-3">
               Laboratory Standards
             </p>
-            <h2 className="font-butler font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.015em] text-[#283B40]">
+            <h2 className="font-butler font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.015em] text-[#466053]">
               {title ?? (
                 <>
                   Questions,
@@ -81,7 +81,7 @@ export default function FAQSection({
                     aria-expanded={isOpen}
                     className="w-full text-left py-5 sm:py-6 flex items-center justify-between gap-6 cursor-pointer focus:outline-none group"
                   >
-                    <span className="text-sm sm:text-[15px] font-semibold leading-snug text-[#283B40] group-hover:text-[#7C9A82] transition-colors">
+                    <span className="text-sm sm:text-[15px] font-semibold leading-snug text-[#466053] group-hover:text-[#7C9A82] transition-colors">
                       {item.question}
                     </span>
 

@@ -20,13 +20,13 @@ export const metadata = {
     url: `${siteUrl}/certificates`,
     siteName: "Amino Based",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/assets/certificates/coa-hero-lab.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/assets/certificates/coa-hero-lab.jpg`],
   },
 };
 

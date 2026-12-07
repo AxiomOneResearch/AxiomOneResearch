@@ -267,7 +267,7 @@ export default async function AffiliatesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar pt-10 sm:pt-14">
+    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar pt-10 sm:pt-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(settings, commissionLabel, faqs)) }}
@@ -294,15 +294,15 @@ export default async function AffiliatesPage() {
               <span>Amino Based Research Partner Network</span>
             </div>
 
-            <h1 className="about-fade font-serif text-4xl sm:text-5xl lg:text-6xl text-[#283B40] font-normal tracking-tight leading-[1.12] mb-5">
-              Peptide Research <span className="italic text-[#283B40]">Affiliate Program</span>
+            <h1 className="about-fade font-serif text-4xl sm:text-5xl lg:text-6xl text-[#466053] font-normal tracking-tight leading-[1.12] mb-5">
+              Peptide Research <span className="italic text-[#466053]">Affiliate Program</span>
             </h1>
 
             <p className="about-fade font-inter text-[#71717A] text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
               Partner with a verified United States peptide synthesis supplier. Earn{" "}
-              <strong className="text-[#283B40] font-bold">{commissionLabel} commission</strong> on every
+              <strong className="text-[#466053] font-bold">{commissionLabel} commission</strong> on every
               qualifying referral of{" "}
-              <Link href="/shop" className="text-[#283B40] font-semibold underline underline-offset-4 hover:text-[#283B40]">
+              <Link href="/shop" className="text-[#466053] font-semibold underline underline-offset-4 hover:text-[#466053]">
                 ≥99% HPLC verified research peptides
               </Link>
               . Dual attribution tracks both your {settings.defaultCookieDurationDays}-day link and indefinite
@@ -312,7 +312,7 @@ export default async function AffiliatesPage() {
             <div className="about-fade flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
               <Link
                 href="#apply"
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#283B40] hover:bg-[#283B40] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_10px_25px_rgba(3,27,78,0.2)] hover:shadow-[0_14px_30px_rgba(3,27,78,0.3)] hover:-translate-y-0.5 group"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#466053] hover:bg-[#466053] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_10px_25px_rgba(3,27,78,0.2)] hover:shadow-[0_14px_30px_rgba(3,27,78,0.3)] hover:-translate-y-0.5 group"
               >
                 <span>Apply to the Program</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -320,14 +320,14 @@ export default async function AffiliatesPage() {
 
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#283B40] border border-[#E2E8F0] text-xs sm:text-sm font-semibold transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#466053] border border-[#E2E8F0] text-xs sm:text-sm font-semibold transition-all"
               >
-                <FlaskConical className="w-4 h-4 text-[#283B40]" />
+                <FlaskConical className="w-4 h-4 text-[#466053]" />
                 <span>Explore Research Catalog</span>
               </Link>
             </div>
 
-            <div className="about-fade flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold text-[#283B40] uppercase tracking-wider">
+            <div className="about-fade flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold text-[#466053] uppercase tracking-wider">
               <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
                 {commissionLabel} Commission
               </span>
@@ -366,10 +366,10 @@ export default async function AffiliatesPage() {
         <section className="pb-20 sm:pb-24">
           <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="max-w-2xl mb-10">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#283B40] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-2">
                 Operational Overview
               </div>
-              <h2 className="text-3xl md:text-4xl font-serif font-normal text-[#283B40] tracking-tight mb-3">
+              <h2 className="text-3xl md:text-4xl font-serif font-normal text-[#466053] tracking-tight mb-3">
                 Program Terms at a Glance
               </h2>
               <p className="font-inter text-[#71717A] text-sm md:text-base leading-relaxed">
@@ -398,7 +398,7 @@ export default async function AffiliatesPage() {
                     <tr key={term} className={i % 2 === 1 ? "bg-[#F8FAFC]/70" : undefined}>
                       <th
                         scope="row"
-                        className="px-6 py-3.5 font-bold text-[#283B40] align-top whitespace-nowrap border-b border-[#F1F5F9] text-xs sm:text-sm"
+                        className="px-6 py-3.5 font-bold text-[#466053] align-top whitespace-nowrap border-b border-[#F1F5F9] text-xs sm:text-sm"
                       >
                         {term}
                       </th>
@@ -416,7 +416,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 4. WHO THIS PROGRAM IS BUILT FOR (Architectural Navy Box) */}
         {/* ========================================================= */}
-        <section className="relative bg-gradient-to-br from-[#05183E] via-[#283B40] to-[#283B40] text-white py-20 sm:py-24 overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[#05183E] via-[#466053] to-[#466053] text-white py-20 sm:py-24 overflow-hidden">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
             <div className="order-2 lg:order-1">
@@ -439,7 +439,7 @@ export default async function AffiliatesPage() {
               <div className="about-fade">
                 <Link
                   href="#apply"
-                  className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white text-[#283B40] text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-md"
+                  className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white text-[#466053] text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-md"
                 >
                   <span>Submit Partner Inquiry</span>
                   <ArrowRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ export default async function AffiliatesPage() {
                     key={feature.title}
                     className="about-stagger-item border border-white/10 bg-white/[0.05] backdrop-blur-xs rounded-[20px] p-6 hover:bg-white/[0.08] transition-all"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-white text-[#283B40] flex items-center justify-center mb-4 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-white text-[#466053] flex items-center justify-center mb-4 shadow-sm">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-serif font-normal text-lg text-white mb-1.5">{feature.title}</h3>
@@ -482,10 +482,10 @@ export default async function AffiliatesPage() {
         <section className="py-20 sm:py-24 bg-white">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#283B40] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-2">
                 Simple Onboarding
               </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#283B40] tracking-tight mb-3">
+              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#466053] tracking-tight mb-3">
                 How to Join in Four Steps
               </h2>
               <p className="about-fade font-inter text-[#71717A] text-sm md:text-base leading-relaxed">
@@ -498,12 +498,12 @@ export default async function AffiliatesPage() {
               {processSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="about-stagger-item bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#283B40]/30 hover:-translate-y-1 transition-all duration-300"
+                  className="about-stagger-item bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#466053]/30 hover:-translate-y-1 transition-all duration-300"
                 >
-                  <span className="text-3xl font-serif font-light text-[#283B40]/30 block mb-3">
+                  <span className="text-3xl font-serif font-light text-[#466053]/30 block mb-3">
                     {step.number}
                   </span>
-                  <h3 className="font-bold text-[#283B40] text-base mb-2">{step.title}</h3>
+                  <h3 className="font-bold text-[#466053] text-base mb-2">{step.title}</h3>
                   <p className="font-inter text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {step.description}
                   </p>
@@ -518,7 +518,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         <section className="bg-[#F8FAFC]/60 py-20 sm:py-24 border-y border-[#E2E8F0]">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="about-fade bg-gradient-to-br from-[#05183E] via-[#283B40] to-[#283B40] rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_rgba(3,27,78,0.25)] relative overflow-hidden border border-white/10">
+            <div className="about-fade bg-gradient-to-br from-[#05183E] via-[#466053] to-[#466053] rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_rgba(3,27,78,0.25)] relative overflow-hidden border border-white/10">
               <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
@@ -627,10 +627,10 @@ export default async function AffiliatesPage() {
         <section className="py-20 sm:py-24 bg-white">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="max-w-2xl mb-12">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#283B40] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-2">
                 Compliance Protocol
               </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#283B40] tracking-tight mb-3">
+              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#466053] tracking-tight mb-3">
                 Content Standards &amp; RUO Governance
               </h2>
               <p className="about-fade font-inter text-[#71717A] text-sm md:text-base leading-relaxed">
@@ -691,10 +691,10 @@ export default async function AffiliatesPage() {
         <section className="bg-[#F8FAFC]/70 py-20 sm:py-24 border-t border-[#E2E8F0]">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#283B40] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-2">
                 Partner Assets
               </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#283B40] tracking-tight mb-3">
+              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-[#466053] tracking-tight mb-3">
                 Your Complete Partner Toolkit
               </h2>
               <p className="about-fade font-inter text-[#71717A] text-sm md:text-base leading-relaxed">
@@ -729,12 +729,12 @@ export default async function AffiliatesPage() {
                 return (
                   <div
                     key={card.title}
-                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-[#E2E8F0] shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#283B40]/30 hover:-translate-y-0.5 transition-all"
+                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-[#E2E8F0] shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#466053]/30 hover:-translate-y-0.5 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-5 text-[#283B40]">
+                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-5 text-[#466053]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="font-serif text-lg font-normal text-[#283B40] mb-1.5">{card.title}</h3>
+                    <h3 className="font-serif text-lg font-normal text-[#466053] mb-1.5">{card.title}</h3>
                     <p className="font-inter text-slate-600 text-xs sm:text-sm leading-relaxed">{card.desc}</p>
                   </div>
                 );
@@ -749,10 +749,10 @@ export default async function AffiliatesPage() {
         <section id="apply" className="bg-white py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 scroll-mt-28 border-t border-[#E2E8F0]">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#283B40] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-2">
                 Join the Network
               </div>
-              <h2 className="about-fade font-serif text-3xl sm:text-4xl text-[#283B40] font-normal tracking-tight mb-4">
+              <h2 className="about-fade font-serif text-3xl sm:text-4xl text-[#466053] font-normal tracking-tight mb-4">
                 Apply to the Partner Program
               </h2>
               <p className="about-fade font-inter text-[#71717A] text-sm md:text-base leading-relaxed mb-8">
@@ -762,20 +762,20 @@ export default async function AffiliatesPage() {
 
               <div className="about-stagger grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
-                  <BadgePercent className="w-5 h-5 text-[#283B40] mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-[#283B40]">{commissionLabel}</div>
+                  <BadgePercent className="w-5 h-5 text-[#466053] mx-auto mb-1.5" />
+                  <div className="font-serif text-2xl font-normal text-[#466053]">{commissionLabel}</div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#71717A] mt-0.5">Commission</p>
                 </div>
                 <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
-                  <Clock className="w-5 h-5 text-[#283B40] mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-[#283B40]">
+                  <Clock className="w-5 h-5 text-[#466053] mx-auto mb-1.5" />
+                  <div className="font-serif text-2xl font-normal text-[#466053]">
                     {settings.defaultCookieDurationDays}d
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#71717A] mt-0.5">Cookie</p>
                 </div>
                 <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
-                  <DollarSign className="w-5 h-5 text-[#283B40] mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-[#283B40]">
+                  <DollarSign className="w-5 h-5 text-[#466053] mx-auto mb-1.5" />
+                  <div className="font-serif text-2xl font-normal text-[#466053]">
                     ${settings.defaultMinimumPayoutThreshold}
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#71717A] mt-0.5">Min Payout</p>
@@ -787,10 +787,10 @@ export default async function AffiliatesPage() {
             <div className="about-fade bg-white border border-[#E2E8F0] rounded-[24px] p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(3,27,78,0.08)]">
               {!user && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#283B40]/5 border border-[#283B40]/10 flex items-center justify-center text-[#283B40] mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-[#466053]/5 border border-[#466053]/10 flex items-center justify-center text-[#466053] mx-auto mb-4">
                     <LogIn className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-[#283B40] font-normal mb-2">
+                  <h3 className="font-serif text-2xl text-[#466053] font-normal mb-2">
                     Create Account to Apply
                   </h3>
                   <p className="font-inter text-[#71717A] text-sm mb-6 max-w-sm mx-auto">
@@ -800,13 +800,13 @@ export default async function AffiliatesPage() {
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link
                       href="/register?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] transition-all shadow-xs"
+                      className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] transition-all shadow-xs"
                     >
                       Create Partner Account
                     </Link>
                     <Link
                       href="/login?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#283B40] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] transition-colors"
+                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#466053] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] transition-colors"
                     >
                       Sign In
                     </Link>
@@ -816,10 +816,10 @@ export default async function AffiliatesPage() {
 
               {user && affiliate && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#283B40]/5 border border-[#283B40]/10 flex items-center justify-center text-[#283B40] mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-[#466053]/5 border border-[#466053]/10 flex items-center justify-center text-[#466053] mx-auto mb-4">
                     <LineChart className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-[#283B40] font-normal mb-2">
+                  <h3 className="font-serif text-2xl text-[#466053] font-normal mb-2">
                     {affiliate.status === "approved" ? "Active Partner Account" : "Application Under Review"}
                   </h3>
                   <p className="font-inter text-[#71717A] text-sm mb-6 max-w-sm mx-auto">
@@ -835,7 +835,7 @@ export default async function AffiliatesPage() {
                   {affiliate.status === "approved" && (
                     <Link
                       href="/affiliates/dashboard"
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] transition-all shadow-xs"
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] transition-all shadow-xs"
                     >
                       <span>Open Partner Dashboard</span>
                       <ArrowRight className="w-4 h-4" />
@@ -847,11 +847,11 @@ export default async function AffiliatesPage() {
               {user && !affiliate && (
                 <>
                   <div className="mb-6 pb-4 border-b border-[#F1F5F9]">
-                    <h3 className="font-serif text-2xl text-[#283B40] font-normal">
+                    <h3 className="font-serif text-2xl text-[#466053] font-normal">
                       Partner Application
                     </h3>
                     <p className="text-xs text-[#71717A] mt-1">
-                      Applying as <strong className="text-[#283B40]">{user.email}</strong>
+                      Applying as <strong className="text-[#466053]">{user.email}</strong>
                     </p>
                   </div>
                   <ApplyForm />
@@ -868,7 +868,7 @@ export default async function AffiliatesPage() {
           badgeText="Affiliate Program FAQ"
           title={
             <>
-              Frequently Asked <span className="text-[#283B40] italic font-normal">Questions</span>
+              Frequently Asked <span className="text-[#466053] italic font-normal">Questions</span>
             </>
           }
           subtitle="Key details regarding commission attribution, monthly disbursements, and content compliance."
@@ -881,7 +881,7 @@ export default async function AffiliatesPage() {
         <section className="bg-slate-50 text-[#71717A] py-12 px-4 sm:px-6 md:px-12 border-t border-[#E2E8F0]">
           <div className="max-w-4xl mx-auto text-center">
             <p className="about-fade font-inter text-xs leading-relaxed">
-              <strong className="text-[#283B40] font-bold">Research Use Only (RUO):</strong> All peptide formulations
+              <strong className="text-[#466053] font-bold">Research Use Only (RUO):</strong> All peptide formulations
               synthesized and distributed by Amino Based are intended solely for in-vitro laboratory research, cellular
               assays, and analytical calibration. They are not pharmaceuticals, medical treatments, dietary supplements,
               or food additives, and are not intended for human or animal administration under any circumstances.

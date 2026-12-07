@@ -62,7 +62,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
       
       {/* =========================================================================
           HERO SECTION
@@ -91,7 +91,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           </div>
 
           {/* Headline */}
-          <h1 className="font-butler text-3xl sm:text-5xl lg:text-[56px] font-normal text-[#283B40] tracking-tight leading-[1.08] mb-4 max-w-4xl">
+          <h1 className="font-butler text-3xl sm:text-5xl lg:text-[56px] font-normal text-[#466053] tracking-tight leading-[1.08] mb-4 max-w-4xl">
             Peptide Science &amp; <span className="italic text-[#7C9A82]">Research Protocols</span>
           </h1>
 
@@ -100,7 +100,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           </p>
 
           {/* Wide Rounded Lab Photo */}
-          <div className="relative w-full aspect-[16/10] sm:aspect-[24/8] lg:aspect-[32/9] rounded-xl overflow-hidden border border-stone-300 shadow-sm bg-[#283B40] group">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[24/8] lg:aspect-[32/9] rounded-xl overflow-hidden border border-stone-300 shadow-sm bg-[#466053] group">
             <Image
               src="/assets/blog_hero_wide.png"
               alt="Laboratory instrumentation and research peptide verification cleanroom"
@@ -109,20 +109,20 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               sizes="(max-width: 1400px) 100vw, 1400px"
               className="object-cover object-[center_62%] group-hover:scale-101 transition-transform duration-700 ease-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#283B40]/60 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#466053]/60 via-transparent to-transparent pointer-events-none" />
 
             <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#283B40]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white border border-white/15">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#466053]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white border border-white/15">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
                 <span>Knowledge Base &bull; Peer-Reviewed Standards</span>
               </span>
             </div>
 
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-center justify-between text-white text-xs font-bold uppercase tracking-wider">
-              <span className="hidden sm:inline-block px-3 py-1 rounded-[4px] bg-[#283B40]/80 backdrop-blur-md border border-white/15">
+              <span className="hidden sm:inline-block px-3 py-1 rounded-[4px] bg-[#466053]/80 backdrop-blur-md border border-white/15">
                 RUO Analytical Monographs
               </span>
-              <span className="px-3 py-1 rounded-[4px] bg-[#283B40]/80 backdrop-blur-md border border-white/15">
+              <span className="px-3 py-1 rounded-[4px] bg-[#466053]/80 backdrop-blur-md border border-white/15">
                 Strictly Research Use Only
               </span>
             </div>
@@ -145,7 +145,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
 
             <Link
               href={`/blog/${featuredPost.slug ?? featuredPost.id}`}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-xl bg-white border border-stone-300/80 shadow-2xs hover:shadow-md hover:border-[#283B40]/35 transition-all duration-300"
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-xl bg-white border border-stone-300/80 shadow-2xs hover:shadow-md hover:border-[#466053]/35 transition-all duration-300"
             >
               <div className="lg:col-span-6 relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-lg overflow-hidden bg-stone-200">
                 <img
@@ -157,7 +157,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
 
               <div className="lg:col-span-6 space-y-4">
                 {featuredPost.category && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#283B40]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#466053]">
                     <span>{featuredPost.category}</span>
                   </span>
                 )}
@@ -177,7 +177,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   )}
                 </div>
 
-                <h2 className="font-butler text-2xl sm:text-3xl lg:text-4xl font-normal text-[#283B40] leading-tight group-hover:text-[#7C9A82] transition-colors">
+                <h2 className="font-butler text-2xl sm:text-3xl lg:text-4xl font-normal text-[#466053] leading-tight group-hover:text-[#7C9A82] transition-colors">
                   {featuredPost.title}
                 </h2>
 
@@ -188,7 +188,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 )}
 
                 <div className="pt-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#283B40] group-hover:text-[#7C9A82] transition-colors">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#466053] group-hover:text-[#7C9A82] transition-colors">
                     <span>Read Full Research Article</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -219,8 +219,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   }}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] text-xs uppercase tracking-wider font-bold transition-all whitespace-nowrap cursor-pointer ${
                     isSelected
-                      ? "bg-[#283B40] text-white shadow-2xs"
-                      : "bg-white text-slate-600 hover:text-[#283B40] border border-stone-300"
+                      ? "bg-[#466053] text-white shadow-2xs"
+                      : "bg-white text-slate-600 hover:text-[#466053] border border-stone-300"
                   }`}
                 >
                   <span>{cat}</span>
@@ -239,13 +239,13 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 setVisibleCount(6);
               }}
               placeholder="Search research monographs..."
-              className="w-full pl-9 pr-8 py-2 rounded-[4px] bg-white border border-stone-300 focus:border-[#7C9A82] text-xs sm:text-sm text-[#283B40] placeholder-slate-400 outline-none transition-all"
+              className="w-full pl-9 pr-8 py-2 rounded-[4px] bg-white border border-stone-300 focus:border-[#7C9A82] text-xs sm:text-sm text-[#466053] placeholder-slate-400 outline-none transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#283B40]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#466053]"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -263,7 +263,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
         <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
           
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-stone-300/80">
-            <h2 className="font-butler text-xl sm:text-2xl font-normal text-[#283B40]">
+            <h2 className="font-butler text-xl sm:text-2xl font-normal text-[#466053]">
               Research Monographs ({filteredGridPosts.length})
             </h2>
             {selectedCategory !== "All" && (
@@ -276,7 +276,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           {filteredGridPosts.length === 0 ? (
             <div className="flex flex-col items-center justify-center text-center py-20 px-4 rounded-xl bg-[#F4F6F5] border border-dashed border-stone-300">
               <FlaskConical className="w-10 h-10 text-slate-400 mb-3" strokeWidth={1.5} />
-              <h3 className="font-butler text-xl text-[#283B40] mb-1">
+              <h3 className="font-butler text-xl text-[#466053] mb-1">
                 No matching monographs found
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mb-4">
@@ -288,7 +288,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="px-5 py-2.5 rounded-[4px] bg-[#283B40] text-white text-xs font-bold uppercase tracking-wider"
+                className="px-5 py-2.5 rounded-[4px] bg-[#466053] text-white text-xs font-bold uppercase tracking-wider"
               >
                 Reset Filters
               </button>
@@ -302,7 +302,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     <Link
                       key={post.id}
                       href={`/blog/${post.slug ?? post.id}`}
-                      className="group flex flex-col p-5 sm:p-6 rounded-lg bg-[#F4F6F5] border border-stone-300/80 shadow-2xs hover:shadow-md hover:border-[#283B40]/35 hover:-translate-y-0.5 transition-all duration-300"
+                      className="group flex flex-col p-5 sm:p-6 rounded-lg bg-[#F4F6F5] border border-stone-300/80 shadow-2xs hover:shadow-md hover:border-[#466053]/35 hover:-translate-y-0.5 transition-all duration-300"
                     >
                       <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden mb-4 bg-stone-200">
                         <img
@@ -311,7 +311,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                           className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                         />
                         {post.category && (
-                          <div className="absolute top-2.5 left-2.5 bg-[#283B40]/90 backdrop-blur-md px-2.5 py-1 rounded-[4px] text-[10px] font-bold tracking-wider text-white uppercase">
+                          <div className="absolute top-2.5 left-2.5 bg-[#466053]/90 backdrop-blur-md px-2.5 py-1 rounded-[4px] text-[10px] font-bold tracking-wider text-white uppercase">
                             {post.category}
                           </div>
                         )}
@@ -334,7 +334,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                             )}
                           </div>
 
-                          <h3 className="font-butler text-xl sm:text-[22px] font-normal text-[#283B40] leading-snug group-hover:text-[#7C9A82] transition-colors mb-2.5">
+                          <h3 className="font-butler text-xl sm:text-[22px] font-normal text-[#466053] leading-snug group-hover:text-[#7C9A82] transition-colors mb-2.5">
                             {post.title}
                           </h3>
 
@@ -345,7 +345,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                           )}
                         </div>
 
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#283B40] group-hover:text-[#7C9A82] transition-colors mt-auto pt-3 border-t border-stone-300/70">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#466053] group-hover:text-[#7C9A82] transition-colors mt-auto pt-3 border-t border-stone-300/70">
                           <span>Read Full Article</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
@@ -360,7 +360,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + 6)}
-                    className="inline-flex items-center gap-2 px-8 py-3 rounded-[4px] bg-[#283B40] hover:bg-[#1E2D31] text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-8 py-3 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all cursor-pointer"
                   >
                     <span>Load More Monographs</span>
                     <span className="text-xs text-[#60A5FA]">
@@ -379,7 +379,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           NEWSLETTER CTA
           ========================================================================= */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-t border-stone-300/80">
-        <div className="max-w-4xl mx-auto rounded-xl bg-[#283B40] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)]">
+        <div className="max-w-4xl mx-auto rounded-xl bg-[#466053] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)]">
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#60A5FA] text-xs uppercase tracking-wider font-bold mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
@@ -401,7 +401,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="researcher@institution.edu"
               required
-              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-white border border-stone-300 text-xs sm:text-sm text-[#283B40] placeholder-slate-400 outline-none shadow-xs transition-all"
+              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-white border border-stone-300 text-xs sm:text-sm text-[#466053] placeholder-slate-400 outline-none shadow-xs transition-all"
             />
             <button
               type="submit"
@@ -449,7 +449,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
       <section className="py-8 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] border-t border-stone-300/80">
         <div className="max-w-7xl lg:max-w-[1380px] mx-auto rounded-lg bg-[#F4F6F5] border border-stone-300 p-5 sm:p-6 text-xs text-slate-600 leading-relaxed">
           <p>
-            <strong className="text-[#283B40] font-bold uppercase mr-1.5">
+            <strong className="text-[#466053] font-bold uppercase mr-1.5">
               Research Use Only (RUO) Notice:
             </strong>
             The educational materials, biochemical pathways, and analytical monographs published in the Axiom One Research Knowledge Base are prepared solely for qualified scientific researchers and academic institutions. Products referenced are designated strictly for in vitro laboratory research and are not approved for human or veterinary diagnostic or therapeutic applications.

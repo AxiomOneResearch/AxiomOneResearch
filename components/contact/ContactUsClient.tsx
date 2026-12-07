@@ -24,11 +24,11 @@ export default function ContactUsClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6F5] text-[#283B40] font-caviar">
+    <div className="min-h-screen bg-[#F4F6F5] text-[#466053] font-caviar">
       {/* 1. Top Editorial Contact Section */}
       <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Giant Stacked Heading */}
-        <h1 className="font-butler text-5xl sm:text-7xl lg:text-[84px] font-normal uppercase tracking-[-0.02em] text-[#283B40] leading-[0.98]">
+        <h1 className="font-butler text-5xl sm:text-7xl lg:text-[84px] font-normal uppercase tracking-[-0.02em] text-[#466053] leading-[0.98]">
           LET&apos;S
           <br />
           CONTACT US
@@ -41,7 +41,7 @@ export default function ContactUsClient() {
             {submitted ? (
               <div className="rounded-xl bg-white border border-stone-300/80 p-10 text-center space-y-3 shadow-sm">
                 <CheckCircle2 className="w-10 h-10 text-[#7C9A82] mx-auto" />
-                <h2 className="font-butler text-3xl text-[#283B40]">Message Sent</h2>
+                <h2 className="font-butler text-3xl text-[#466053]">Message Sent</h2>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   Thank you for contacting Axiom One Research. Our laboratory support team will
                   reply within one business day.
@@ -49,7 +49,7 @@ export default function ContactUsClient() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-2 inline-flex items-center justify-center rounded-full bg-[#283B40] text-white text-xs font-bold uppercase tracking-[0.12em] px-7 py-3.5"
+                  className="mt-2 inline-flex items-center justify-center rounded-full bg-[#466053] text-white text-xs font-bold uppercase tracking-[0.12em] px-7 py-3.5"
                 >
                   Send Another Message
                 </button>
@@ -60,7 +60,7 @@ export default function ContactUsClient() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#283B40]"
+                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#466053]"
                     >
                       NAME
                     </label>
@@ -71,14 +71,14 @@ export default function ContactUsClient() {
                       value={form.name}
                       onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                       placeholder="Input your name"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053] transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#283B40]"
+                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#466053]"
                     >
                       EMAIL
                     </label>
@@ -89,14 +89,14 @@ export default function ContactUsClient() {
                       value={form.email}
                       onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                       placeholder="Input your email"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053] transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#283B40]"
+                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#466053]"
                     >
                       PHONE
                     </label>
@@ -106,14 +106,14 @@ export default function ContactUsClient() {
                       value={form.phone}
                       onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                       placeholder="Input phone number"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053] transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#283B40]"
+                      className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#466053]"
                     >
                       INSTITUTION / LAB
                     </label>
@@ -123,7 +123,7 @@ export default function ContactUsClient() {
                       value={form.company}
                       onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
                       placeholder="Research facility or company"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053] transition-colors"
                     />
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function ContactUsClient() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#283B40]"
+                    className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#466053]"
                   >
                     MESSAGE
                   </label>
@@ -142,13 +142,13 @@ export default function ContactUsClient() {
                     value={form.message}
                     onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
                     placeholder="Input your message here"
-                    className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#283B40] placeholder:text-slate-400 focus:outline-none focus:border-[#283B40] resize-none transition-colors"
+                    className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053] resize-none transition-colors"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#283B40] hover:bg-[#1E2D31] text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+                  className="w-full rounded-full bg-[#466053] hover:bg-[#374D42] text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
                 >
                   <span>SEND MESSAGE</span>
                   <ArrowRight className="w-4 h-4" />
@@ -171,7 +171,7 @@ export default function ContactUsClient() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 pt-1">
-              <span className="inline-flex items-center gap-2 font-semibold text-[#283B40]">
+              <span className="inline-flex items-center gap-2 font-semibold text-[#466053]">
                 <Mail className="w-4 h-4 text-[#7C9A82]" />
                 support@axiomone.com
               </span>
@@ -184,9 +184,9 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      {/* 2. Soft Light Surface Floating Collage Banner (On-Theme & Distinct from #283B40 Footer) */}
+      {/* 2. Soft Light Surface Floating Collage Banner (On-Theme & Distinct from #466053 Footer) */}
       <div className="bg-white">
-        <section className="relative w-full overflow-hidden bg-[#F4F6F5] text-[#283B40] py-24 sm:py-32 border-t border-stone-300/80">
+        <section className="relative w-full overflow-hidden bg-[#F4F6F5] text-[#466053] py-24 sm:py-32 border-t border-stone-300/80">
           {/* Scattered Subtle Framing Thumbnails (Desktop) */}
           <div
             aria-hidden="true"
@@ -207,7 +207,7 @@ export default function ContactUsClient() {
           </div>
 
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
-            <h2 className="font-butler text-4xl sm:text-6xl lg:text-[64px] font-normal uppercase tracking-[-0.015em] leading-[1.02] text-[#283B40]">
+            <h2 className="font-butler text-4xl sm:text-6xl lg:text-[64px] font-normal uppercase tracking-[-0.015em] leading-[1.02] text-[#466053]">
               VERIFY EVERY
               <br />
               COMPOUND
@@ -219,7 +219,7 @@ export default function ContactUsClient() {
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-full bg-[#283B40] text-white hover:bg-[#1E2D31] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#466053] text-white hover:bg-[#374D42] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-colors"
               >
                 <span>EXPLORE CATALOG</span>
                 <ArrowRight className="w-4 h-4" />

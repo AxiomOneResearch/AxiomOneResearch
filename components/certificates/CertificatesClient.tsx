@@ -3,26 +3,26 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   Search,
-  FileText,
   CheckCircle2,
   ShieldCheck,
-  FlaskConical,
   Download,
   ExternalLink,
   X,
   Eye,
   FileCheck2,
   ArrowRight,
-  Activity,
-  Calendar,
-  Tag,
-  Filter,
+  Microscope,
+  Beaker,
+  ClipboardCheck,
+  SlidersHorizontal,
 } from "lucide-react";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
+import ScrollRevealText from "@/components/ScrollRevealText";
 import type { ShopProduct } from "@/lib/types/shop";
 import { toShopCardProduct } from "@/lib/shopCardProduct";
 import { resolveMediaUrl } from "@/lib/types/shop";
@@ -41,143 +41,66 @@ export interface CoaDisplayItem {
   isRealUploadedFile: boolean;
 }
 
-const SAMPLE_COA_ITEMS: CoaDisplayItem[] = [
+const VERIFICATION_STEPS = [
   {
-    id: "sample-1",
-    name: "Semaglutide 10mg",
-    slug: "semaglutide-10mg",
-    category: "GLP-1 & Metabolic",
-    batchNumber: "AB-2024-9912",
-    purity: 99.4,
-    analyzedDate: "October 18, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "RP-HPLC (214nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
+    number: "01",
+    title: "Lot Sampling",
+    description:
+      "The moment a batch finishes lyophilization, a representative sample is pulled before a single vial is labeled or released for sale.",
+    image: "/assets/certificates/step-01-lot-sampling.jpg",
+    icon: Beaker,
   },
   {
-    id: "sample-2",
-    name: "BPC-157 10mg",
-    slug: "bpc-157-10mg",
-    category: "Healing & Recovery",
-    batchNumber: "AB-2024-8841",
-    purity: 99.6,
-    analyzedDate: "October 22, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "RP-HPLC (220nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
+    number: "02",
+    title: "RP-HPLC Purity Scan",
+    description:
+      "Reverse-phase high-performance liquid chromatography measures the main peak's area against total UV absorbance, flagging anything that isn't the target molecule.",
+    image: "/assets/certificates/step-02-hplc-scan.jpg",
+    icon: SlidersHorizontal,
   },
   {
-    id: "sample-3",
-    name: "Tirzepatide 15mg",
-    slug: "tirzepatide-15mg",
-    category: "GLP-1 & Metabolic",
-    batchNumber: "AB-2024-9945",
-    purity: 99.2,
-    analyzedDate: "October 25, 2024",
-    testingLab: "Precision Biopharma Analytics",
-    method: "RP-HPLC (214nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
+    number: "03",
+    title: "Mass Spectrometry ID",
+    description:
+      "Electrospray ionization mass spectrometry confirms the ionized molecular weight against theoretical sequence calculations, within ±1 Da.",
+    image: "/assets/certificates/step-03-mass-spec.jpg",
+    icon: Microscope,
   },
   {
-    id: "sample-4",
-    name: "TB-500 (Thymosin Beta-4) 10mg",
-    slug: "tb-500-10mg",
-    category: "Healing & Recovery",
-    batchNumber: "AB-2024-7714",
-    purity: 99.5,
-    analyzedDate: "October 12, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "RP-HPLC (214nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
-  },
-  {
-    id: "sample-5",
-    name: "NAD+ 500mg",
-    slug: "nad-plus-500mg",
-    category: "Longevity & Anti-Aging",
-    batchNumber: "AB-2024-6632",
-    purity: 99.8,
-    analyzedDate: "September 30, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "UV-Vis Spectrophotometry & HPLC",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
-  },
-  {
-    id: "sample-6",
-    name: "GHK-Cu (Copper Peptide) 50mg",
-    slug: "ghk-cu-50mg",
-    category: "Cosmetic & Skin",
-    batchNumber: "AB-2024-5521",
-    purity: 99.3,
-    analyzedDate: "October 05, 2024",
-    testingLab: "Precision Biopharma Analytics",
-    method: "RP-HPLC (220nm) & ICP-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
-  },
-  {
-    id: "sample-7",
-    name: "Epithalon 20mg",
-    slug: "epithalon-20mg",
-    category: "Longevity & Anti-Aging",
-    batchNumber: "AB-2024-4419",
-    purity: 99.4,
-    analyzedDate: "October 10, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "RP-HPLC (214nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
-  },
-  {
-    id: "sample-8",
-    name: "Semax 10mg",
-    slug: "semax-10mg",
-    category: "Cognitive & Nootropic",
-    batchNumber: "AB-2024-3312",
-    purity: 99.6,
-    analyzedDate: "October 16, 2024",
-    testingLab: "Alliance Analytical Laboratories, US",
-    method: "RP-HPLC (214nm) & ESI-MS",
-    fileUrl: "/assets/sample_coa_preview.webp",
-    isRealUploadedFile: false,
+    number: "04",
+    title: "Certificate Published",
+    description:
+      "Results are compiled into a lot-specific report and linked to that batch number — searchable here the moment it clears internal review.",
+    image: "/assets/certificates/step-04-certificate-published.jpg",
+    icon: ClipboardCheck,
   },
 ];
 
 const COA_FAQS: FAQItem[] = [
   {
-    question: "What analytical testing protocols are performed for each Certificate of Analysis?",
+    question: "What does every batch actually go through before release?",
     answer:
-      "Every production lot synthesized by Amino Based undergoes dual-tier independent laboratory verification: reverse-phase high-performance liquid chromatography (RP-HPLC) to measure purity percentages and detect trace impurities, and electrospray ionization mass spectrometry (ESI-MS) to verify the observed mono-isotopic molecular mass against theoretical sequence calculations.",
+      "Two independent analytical passes: reverse-phase HPLC to quantify purity and surface any trace impurities, and electrospray ionization mass spectrometry to confirm the molecule's exact mass against its theoretical sequence. Nothing ships until both clear.",
   },
   {
-    question: "How do I match the batch lot number on my vial to the online COA?",
+    question: "How do I find the certificate that matches my vial?",
     answer:
-      "Each Amino Based vial features a distinct batch number printed directly on the bottle label (e.g., AB-2024-9912). You can enter this code in the search tool above to immediately bring up the exact Certificate of Analysis, chromatogram trace, and analysis date for your specific production run.",
+      "Every vial label carries a batch number (for example AB-2024-9912). Drop that exact code into the search bar above and the matching certificate, chromatogram, and test date load immediately — no account or order number needed.",
   },
   {
-    question: "How do I interpret the HPLC chromatogram peak area integration?",
+    question: "How do I actually read the HPLC chromatogram?",
     answer:
-      "In an analytical RP-HPLC report, UV absorbance is measured as the sample passes through the column (typically at 214nm or 220nm). The main target peptide peak accounts for ≥99.0% of the total integrated area under the curve. Secondary minor peaks indicate benign synthesis counterions or deletion sequences, which must not exceed 1.0% in total.",
+      "The X-axis is retention time; the Y-axis is UV absorbance. One dominant peak should account for ≥99.0% of the total area under the curve — that's your purity figure. Small secondary peaks are expected trace byproducts and must stay under 1.0% combined.",
   },
   {
-    question: "Are your Certificates of Analysis performed by independent third-party laboratories?",
+    question: "Is this testing done in-house, or by an independent lab?",
     answer:
-      "Yes. All release analytical testing is conducted by accredited third-party laboratories within the United States. Testing facilities operate under documented standard operating procedures (SOPs) with calibrated analytical standards to ensure zero bias and uncompromised scientific integrity.",
+      "Independent, every time. Testing runs through accredited third-party analytical facilities in the United States, operating under their own documented SOPs — we don't grade our own homework.",
   },
   {
-    question: "Can academic institutions or CROs request full raw spectral data files?",
+    question: "Can my institution request the raw instrument files?",
     answer:
-      "Yes. If your research institution requires raw instrument data (e.g., Agilent ChemStation or Waters Empower raw HPLC traces or mzML mass spectrometry curves) for formal method documentation or publication peer review, contact our scientific team at support@aminobased.com with your lot number.",
-  },
-  {
-    question: "How should research vials be stored once the batch COA has been verified?",
-    answer:
-      "Lyophilized vials remain stable at ambient temperature (15°C to 25°C) during transit, but upon receipt, store vials at -20°C (or -80°C for multi-year preservation), protected from light and moisture. Once reconstituted with sterile bacteriostatic water, solutions must be refrigerated at 2°C to 8°C and used within 21 to 28 days.",
+      "Yes. Research teams and CROs that need raw ChemStation, Empower, or mzML data for method documentation or peer review can request it directly from our analytical team — just include the lot number.",
   },
 ];
 
@@ -190,11 +113,9 @@ export default function CertificatesClient({
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedCoa, setSelectedCoa] = useState<CoaDisplayItem | null>(null);
 
-  // Combine database products with uploaded COAs, and augment with sample data if db is empty
   const allCoaItems = useMemo<CoaDisplayItem[]>(() => {
     const list: CoaDisplayItem[] = [];
 
-    // Process real database products that have coaFile
     for (const p of dbProducts) {
       const card = toShopCardProduct(p as any);
       const coaUrl = resolveMediaUrl(p.coaFile as any);
@@ -221,11 +142,9 @@ export default function CertificatesClient({
       }
     }
 
-    // Only display real uploaded database certificates; do not show sample items for now
     return list;
   }, [dbProducts]);
 
-  // Extract categories
   const categories = useMemo(() => {
     const set = new Set<string>();
     allCoaItems.forEach((c) => {
@@ -234,7 +153,6 @@ export default function CertificatesClient({
     return ["All", ...Array.from(set)];
   }, [allCoaItems]);
 
-  // Filtered COAs
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return allCoaItems.filter((item) => {
@@ -251,7 +169,6 @@ export default function CertificatesClient({
     });
   }, [allCoaItems, searchQuery, selectedCategory]);
 
-  // Direct exact batch match banner
   const exactBatchMatch = useMemo(() => {
     const query = searchQuery.trim().toUpperCase();
     if (query.length < 3) return null;
@@ -259,174 +176,252 @@ export default function CertificatesClient({
   }, [allCoaItems, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#283B40] font-caviar">
-
+    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
       {/* =========================================================================
-          1. HERO SECTION: Editorial Typography + Search Portal
+          1. SPLIT HERO — Dark editorial panel + real lab photography
           ========================================================================= */}
-      <section className="relative pt-8 sm:pt-12 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] border-b border-stone-300/80 overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Wayfinding Breadcrumbs */}
-          <div className="flex justify-center mb-5">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Certificates of Analysis" },
-              ]}
+      <section className="relative bg-[#141A18] overflow-hidden">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          {/* Left: Copy + Search Portal */}
+          <div className="lg:col-span-7 px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12 pb-14 lg:py-20">
+            <div className="mb-6">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Certificates of Analysis" },
+                ]}
+                theme="dark"
+              />
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#7C9A82]/15 border border-[#7C9A82]/30 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
+              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#A3BFA8]">
+                Analytical Transparency
+              </span>
+            </div>
+
+            <ScrollRevealText
+              as="h1"
+              lines={["Every Vial,", "Fully Documented."]}
+              fromColor="rgba(255,255,255,0.12)"
+              toColor="#FFFFFF"
+              amount={0}
+              stagger={0.07}
+              blurAmount={8}
+              riseDistance={16}
+              className="font-butler text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.015em] leading-[1.08] mb-5"
             />
-          </div>
 
-          {/* Category Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#283B40] text-white mb-5 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
-            <span className="text-[11px] font-bold tracking-[0.16em] uppercase">
-              Analytical Verification &amp; Compliance
-            </span>
-          </div>
+            <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed mb-8">
+              Every Axiom One batch is independently tested by RP-HPLC and mass
+              spectrometry before it ever reaches a vial label. Search any lot
+              number below to pull its certificate, chromatogram, and purity
+              readout.
+            </p>
 
-          {/* Main Display Heading */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-butler font-normal tracking-[-0.015em] text-[#283B40] leading-[1.08] mb-5">
-            Certificates of Analysis
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            Every production lot synthesized by Axiom One Research undergoes independent dual-tier testing. Inspect reverse-phase HPLC chromatograms, mass spectrometry readouts, and analytical purity reports per batch.
-          </p>
-
-          {/* =========================================================================
-              LOT SEARCH & VERIFICATION INPUT
-              ========================================================================= */}
-          {allCoaItems.length > 0 ? (
-            <>
-              <div className="max-w-2xl mx-auto relative mb-4">
-                <div className="relative flex items-center">
-                  <div className="absolute left-4 sm:left-5 text-slate-500 pointer-events-none">
-                    <Search className="w-5 h-5 text-[#7C9A82]" />
-                  </div>
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Enter vial lot batch number (e.g. AB-2024-9912) or compound name..."
-                    className="w-full pl-12 sm:pl-14 pr-11 sm:pr-14 py-4 rounded-[4px] bg-[#F4F6F5] border border-stone-300 focus:border-[#283B40] text-base sm:text-sm text-[#283B40] placeholder-slate-400 shadow-sm transition-all outline-none font-medium"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery("")}
-                      className="absolute right-3.5 p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
-                      title="Clear search"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <p className="text-xs text-[#94A3B8]">
-                Tip: The lot batch number is printed on the physical vial label and delivery slip.
-              </p>
-
-              {exactBatchMatch && (
-                <div className="mt-6 max-w-2xl mx-auto p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-left flex items-start gap-3 shadow-xs animate-in fade-in duration-300">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-[13px] text-emerald-900 leading-relaxed">
-                    <span className="font-bold">Lot Verified: </span>
-                    Batch <span className="font-mono font-bold">{exactBatchMatch.batchNumber}</span> ({exactBatchMatch.name}) is certified with{" "}
-                    <span className="font-bold text-emerald-800">{exactBatchMatch.purity}% analytical purity</span> tested on {exactBatchMatch.analyzedDate}.
+            {allCoaItems.length > 0 ? (
+              <>
+                <div className="max-w-xl relative mb-4">
+                  <div className="relative flex items-center">
+                    <div className="absolute left-4 sm:left-5 text-white/40 pointer-events-none">
+                      <Search className="w-5 h-5" />
+                    </div>
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search by lot number or compound name..."
+                      className="w-full pl-12 sm:pl-14 pr-11 sm:pr-14 py-4 rounded-[4px] bg-white/10 border border-white/15 focus:border-[#7C9A82] text-base sm:text-sm text-white placeholder-white/40 shadow-sm transition-all outline-none font-medium backdrop-blur-sm"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery("")}
+                        className="absolute right-3.5 p-1.5 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors"
+                        title="Clear search"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
-              )}
-            </>
-          ) : (
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono text-[#475569] shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-              <span>Digital Archive Ingestion in Progress</span>
-            </div>
-          )}
-        </div>
-      </section>
 
-      {/* =========================================================================
-          2. THREE SCIENTIFIC INTEGRITY PILLARS
-          ========================================================================= */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-b border-stone-300/80">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            
-            <div className="bg-white border border-stone-300/80 rounded-lg p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#283B40]/35 transition-all">
-              <div>
-                <div className="w-10 h-10 rounded-[4px] bg-[#283B40] text-white flex items-center justify-center mb-4">
-                  <FlaskConical className="w-5 h-5" />
-                </div>
-                <h3 className="font-butler text-lg font-normal text-[#283B40] tracking-tight mb-2">
-                  Dual-Tier Verification
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Every lot undergoes both RP-HPLC to quantify chemical purity and ESI-MS mass spectrometry to verify exact molecular formula weight.
+                <p className="text-xs text-white/40">
+                  Tip: the lot number is printed on your vial label and packing slip.
                 </p>
-              </div>
-              <div className="mt-5 pt-4 border-t border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#7C9A82]">
-                ≥99.0% Purity Benchmark
-              </div>
-            </div>
 
-            <div className="bg-white border border-stone-300/80 rounded-lg p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#283B40]/35 transition-all">
+                {exactBatchMatch && (
+                  <div className="mt-6 max-w-xl p-4 rounded-[6px] bg-[#7C9A82]/15 border border-[#7C9A82]/30 text-left flex items-start gap-3 animate-in fade-in duration-300">
+                    <CheckCircle2 className="w-5 h-5 text-[#A3BFA8] shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-[13px] text-white/90 leading-relaxed">
+                      <span className="font-bold">Lot Verified: </span>
+                      Batch{" "}
+                      <span className="font-mono font-bold">{exactBatchMatch.batchNumber}</span>{" "}
+                      ({exactBatchMatch.name}) is certified with{" "}
+                      <span className="font-bold text-[#A3BFA8]">
+                        {exactBatchMatch.purity}% analytical purity
+                      </span>{" "}
+                      tested on {exactBatchMatch.analyzedDate}.
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-white/70">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>Digital archive ingestion in progress</span>
+              </div>
+            )}
+
+            {/* Quick Stat Row */}
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-6">
               <div>
-                <div className="w-10 h-10 rounded-[4px] bg-[#283B40] text-white flex items-center justify-center mb-4">
-                  <FileCheck2 className="w-5 h-5" />
+                <div className="text-xl sm:text-2xl font-extrabold text-white">100+</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-white/50 mt-0.5">
+                  Peptides Verified
                 </div>
-                <h3 className="font-butler text-lg font-normal text-[#283B40] tracking-tight mb-2">
-                  Unedited Chromatograms
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  We publish complete, unaltered analytical traces showing baseline resolution, retention times, and spectral peak integrations.
-                </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#7C9A82]">
-                Complete Trace Transparency
-              </div>
-            </div>
-
-            <div className="bg-white border border-stone-300/80 rounded-lg p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:border-[#283B40]/35 transition-all">
               <div>
-                <div className="w-10 h-10 rounded-[4px] bg-[#283B40] text-white flex items-center justify-center mb-4">
-                  <ShieldCheck className="w-5 h-5" />
+                <div className="text-xl sm:text-2xl font-extrabold text-white">5,000+</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-white/50 mt-0.5">
+                  Batches Tested
                 </div>
-                <h3 className="font-butler text-lg font-normal text-[#283B40] tracking-tight mb-2">
-                  Third-Party Certified
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Testing is executed by accredited analytical contract laboratories in the United States operating under rigorous calibration protocols.
-                </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#7C9A82]">
-                Accredited US Testing
+              <div>
+                <div className="text-xl sm:text-2xl font-extrabold text-white">99%</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-white/50 mt-0.5">
+                  Average Purity
+                </div>
               </div>
             </div>
+          </div>
 
+          {/* Right: Real Lab Photography + Floating Verified Card */}
+          <div className="lg:col-span-5 relative min-h-[320px] sm:min-h-[420px] lg:min-h-full">
+            <Image
+              src="/assets/certificates/coa-hero-lab.jpg"
+              alt="Molecular glassware representing Axiom One Research's analytical verification process"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141A18] via-[#141A18]/10 to-transparent lg:bg-gradient-to-r lg:from-[#141A18] lg:via-transparent lg:to-transparent" />
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+              className="absolute bottom-6 left-6 right-6 lg:left-auto lg:right-6 lg:w-64 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 px-5 py-4 text-white shadow-lg"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  Sample Readout
+                </span>
+                <ShieldCheck className="w-4 h-4 text-[#A3BFA8]" />
+              </div>
+              <div className="flex items-end justify-between">
+                <span className="text-2xl font-extrabold">99.4%</span>
+                <span className="text-[11px] text-white/60 mb-1">RP-HPLC Purity</span>
+              </div>
+              <div className="mt-2 h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: "99.4%" }}
+                  transition={{ duration: 1.1, delay: 0.5, ease: "easeOut" }}
+                  className="h-full rounded-full bg-[#A3BFA8]"
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          3. CERTIFICATES CATALOG REPOSITORY
+          2. THE VERIFICATION PIPELINE — alternating editorial image/text rows
           ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF]">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF]">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-14 sm:mb-16">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-3">
+              The Verification Pipeline
+            </p>
+            <ScrollRevealText
+              as="h2"
+              lines={["From Synthesis to Certificate"]}
+              className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.1]"
+            />
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Four checkpoints stand between a raw synthesis run and a published
+              lot report. Nothing skips a step.
+            </p>
+          </div>
+
+          <div className="space-y-14 sm:space-y-20">
+            {VERIFICATION_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              const reversed = idx % 2 === 1;
+              return (
+                <motion.div
+                  key={step.number}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center ${
+                    reversed ? "lg:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
+                  <div className="lg:col-span-6">
+                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#F4F6F5] border border-stone-300/70 shadow-sm">
+                      <Image
+                        src={step.image}
+                        alt={step.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#141A18]/55 via-transparent to-transparent" />
+                      <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#466053] shadow-sm">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <span className="text-5xl sm:text-6xl font-butler font-normal text-[#466053]/15 leading-none">
+                      {step.number}
+                    </span>
+                    <h3 className="mt-2 font-butler text-2xl sm:text-[28px] font-normal text-[#466053] tracking-[-0.01em]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md">
+                      {step.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          3. BATCH ARCHIVE — search + catalog
+          ========================================================================= */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-y border-stone-300/80">
         <div className="max-w-7xl mx-auto">
-          
-          {/* Section Header & Category Filter Chips */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-stone-300/80">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C9A82] mb-1">
                 Published Reports ({filteredItems.length})
               </div>
-              <h2 className="text-2xl sm:text-3xl font-butler font-normal text-[#283B40] tracking-tight">
-                Batch Analytical Archives
+              <h2 className="text-2xl sm:text-3xl font-butler font-normal text-[#466053] tracking-tight">
+                Search the Batch Archive
               </h2>
             </div>
 
-            {/* Category Filter Pills */}
             {allCoaItems.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 {categories.map((cat) => {
@@ -438,8 +433,8 @@ export default function CertificatesClient({
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#283B40] text-white shadow-xs"
-                          : "bg-[#F4F6F5] border border-stone-300 text-slate-600 hover:text-[#283B40] hover:border-[#283B40]"
+                          ? "bg-[#466053] text-white shadow-xs"
+                          : "bg-white border border-stone-300 text-slate-600 hover:text-[#466053] hover:border-[#466053]"
                       }`}
                     >
                       {cat}
@@ -450,129 +445,125 @@ export default function CertificatesClient({
             )}
           </div>
 
-          {/* Certificates Grid */}
           {filteredItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-              {filteredItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white border border-[#E2E8F0] hover:border-[#283B40]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
-                >
-                  {/* Certificate Preview Visual Header */}
-                  <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden flex flex-col justify-between p-4 text-white">
-                    {/* Background Simulated HPLC Grid Pattern */}
-                    <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px]" />
-                    
-                    {/* Simulated SVG Chromatogram Curve */}
-                    <svg
-                      viewBox="0 0 300 120"
-                      className="absolute inset-0 w-full h-full opacity-60 text-sky-400 group-hover:scale-105 transition-transform duration-500"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M0,105 L60,105 L90,104 L110,100 L125,20 L135,100 L150,105 L210,104 L220,95 L225,105 L300,105"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                      />
-                      <polygon
-                        points="0,105 60,105 90,104 110,100 125,20 135,100 150,105 210,104 220,95 225,105 300,105 300,120 0,120"
-                        fill="currentColor"
-                        fillOpacity="0.12"
-                      />
-                    </svg>
+              {filteredItems.map((item, idx) => {
+                const purityNum =
+                  typeof item.purity === "number" ? item.purity : parseFloat(String(item.purity));
+                const pct = Number.isFinite(purityNum) ? Math.min(purityNum, 100) : 99;
+                const radius = 26;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference * (1 - pct / 100);
 
-                    {/* Top Row: Lab Badge & Purity Badge */}
-                    <div className="relative z-10 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono text-white/90 border border-white/10 font-bold uppercase tracking-wider">
-                        <Activity className="w-3 h-3 text-sky-400" />
-                        RP-HPLC (214nm)
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-500/90 text-white text-[11px] font-bold font-mono tracking-tight shadow-xs">
-                        {item.purity}% Purity
-                      </span>
-                    </div>
-
-                    {/* Bottom Row: Batch Number Overlay */}
-                    <div className="relative z-10 flex items-end justify-between">
-                      <div>
-                        <span className="text-[10px] text-slate-400 uppercase tracking-widest block font-mono">
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: (idx % 6) * 0.05, ease: "easeOut" }}
+                    className="bg-white border border-stone-300/80 hover:border-[#466053]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
+                  >
+                    {/* Card Header: Purity Ring + Batch */}
+                    <div className="relative bg-[#141A18] p-5 flex items-center gap-4 text-white">
+                      <div className="relative w-16 h-16 shrink-0">
+                        <svg viewBox="0 0 64 64" className="w-16 h-16 -rotate-90">
+                          <circle
+                            cx="32"
+                            cy="32"
+                            r={radius}
+                            fill="none"
+                            stroke="rgba(255,255,255,0.15)"
+                            strokeWidth="5"
+                          />
+                          <circle
+                            cx="32"
+                            cy="32"
+                            r={radius}
+                            fill="none"
+                            stroke="#A3BFA8"
+                            strokeWidth="5"
+                            strokeLinecap="round"
+                            strokeDasharray={circumference}
+                            strokeDashoffset={offset}
+                          />
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-xs font-extrabold">{item.purity}%</span>
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[10px] text-white/50 uppercase tracking-widest block font-mono">
                           Lot Batch Number
                         </span>
-                        <span className="text-sm font-mono font-bold text-white tracking-wide">
+                        <span className="text-sm font-mono font-bold text-white tracking-wide block truncate">
                           {item.batchNumber}
                         </span>
+                        <span className="text-[11px] text-white/50">{item.method}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setSelectedCoa(item)}
-                        className="px-3 py-1.5 rounded-full bg-white/20 hover:bg-white text-white hover:text-black text-xs font-semibold backdrop-blur-md transition-all flex items-center gap-1 cursor-pointer"
+                        aria-label={`Inspect certificate for ${item.name}`}
+                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#141A18] flex items-center justify-center transition-colors cursor-pointer"
                       >
-                        <Eye className="w-3 h-3" />
-                        <span>Inspect</span>
+                        <Eye className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                  </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
-                    <div>
-                      <div className="flex items-center justify-between text-xs text-[#64748B] mb-2 font-mono">
-                        <span>{item.category}</span>
-                        <span>{item.analyzedDate}</span>
-                      </div>
+                    {/* Card Body */}
+                    <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                      <div>
+                        <div className="flex items-center justify-between text-xs text-slate-500 mb-2 font-mono">
+                          <span>{item.category}</span>
+                          <span>{item.analyzedDate}</span>
+                        </div>
 
-                      <Link href={`/product/${item.slug}`}>
-                        <h3 className="text-base font-bold text-[#283B40] group-hover:text-[#283B40] transition-colors leading-snug">
-                          {item.name}
-                        </h3>
-                      </Link>
+                        <Link href={`/product/${item.slug}`}>
+                          <h3 className="text-base font-bold text-[#466053] group-hover:text-[#7C9A82] transition-colors leading-snug">
+                            {item.name}
+                          </h3>
+                        </Link>
 
-                      <div className="mt-3 text-xs text-[#64748B] space-y-1">
-                        <p className="flex items-center justify-between">
-                          <span>Testing Facility:</span>
-                          <span className="font-medium text-[#0F172A]">{item.testingLab}</span>
-                        </p>
-                        <p className="flex items-center justify-between">
-                          <span>Methodology:</span>
-                          <span className="font-mono text-[11px] font-semibold text-[#283B40]">{item.method}</span>
+                        <p className="mt-2 text-xs text-slate-500">
+                          Tested by {item.testingLab}
                         </p>
                       </div>
-                    </div>
 
-                    {/* Card Actions */}
-                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCoa(item)}
-                        className="text-xs font-bold text-[#283B40] hover:underline flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Full Analytical Readout</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
+                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCoa(item)}
+                          className="text-xs font-bold text-[#466053] hover:underline flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Full Readout</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
 
-                      <a
-                        href={item.fileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#283B40] text-slate-700 hover:text-white text-xs font-semibold transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>PDF</span>
-                      </a>
+                        <a
+                          href={item.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F6F5] hover:bg-[#466053] text-slate-700 hover:text-white text-xs font-semibold transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>PDF</span>
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </div>
           ) : allCoaItems.length > 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-[#E2E8F0] p-8 max-w-xl mx-auto shadow-2xs">
-              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-[#64748B]">
+            <div className="text-center py-16 bg-white rounded-3xl border border-stone-300/80 p-8 max-w-xl mx-auto shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#F4F6F5] flex items-center justify-center mx-auto mb-4 text-slate-500">
                 <Search className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#283B40] mb-2">No Matching Certificates Found</h3>
-              <p className="text-xs sm:text-sm text-[#64748B] mb-6 leading-relaxed">
-                We couldn&apos;t find an analytical report matching &ldquo;{searchQuery}&rdquo;. Check the lot number on your vial label or reach out to our team for custom synthesis reports.
+              <h3 className="text-lg font-bold text-[#466053] mb-2">No Matching Certificates Found</h3>
+              <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+                We couldn&apos;t find a report matching &ldquo;{searchQuery}&rdquo;. Double-check
+                the lot number on your vial label, or reach out for a custom lookup.
               </p>
               <button
                 type="button"
@@ -580,175 +571,121 @@ export default function CertificatesClient({
                   setSearchQuery("");
                   setSelectedCategory("All");
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#283B40] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#07266E] transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[#466053] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#374D42] transition-colors"
               >
                 Reset Search Filters
               </button>
             </div>
           ) : (
-            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-[#E2E8F0] p-8 sm:p-12 max-w-2xl mx-auto shadow-2xs">
-              <div className="w-14 h-14 rounded-2xl bg-[#283B40]/10 text-[#283B40] flex items-center justify-center mx-auto mb-5">
+            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-stone-300/80 p-8 sm:p-12 max-w-2xl mx-auto shadow-2xs">
+              <div className="w-14 h-14 rounded-2xl bg-[#466053]/10 text-[#466053] flex items-center justify-center mx-auto mb-5">
                 <FileCheck2 className="w-7 h-7" />
               </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#283B40]/5 border border-[#283B40]/15 text-xs font-mono font-bold text-[#283B40] uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#466053]/5 border border-[#466053]/15 text-xs font-mono font-bold text-[#466053] uppercase tracking-wider mb-3">
                 Laboratory Archiving in Progress
               </div>
-              <h3 className="text-2xl sm:text-3xl font-serif text-[#283B40] mb-3">
+              <h3 className="text-2xl sm:text-3xl font-butler text-[#466053] mb-3">
                 Certificates Being Cataloged
               </h3>
-              <p className="text-xs sm:text-sm text-[#64748B] mb-8 leading-relaxed max-w-lg mx-auto">
-                Official lot-specific Certificates of Analysis (RP-HPLC chromatograms and ESI-MS spectral readouts) are currently being archived directly from our independent testing facilities. If you hold a batch in your laboratory and need immediate analytical verification, our scientific team will dispatch your lot documentation within 24 hours.
+              <p className="text-xs sm:text-sm text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto">
+                Lot-specific reports are currently being archived directly from our
+                independent testing facilities. If you're holding a batch and need
+                immediate verification, our team will dispatch your documentation
+                within 24 hours.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#283B40] hover:bg-[#07266E] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs"
                 >
                   <span>Request Batch COA</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs font-semibold transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white border border-stone-300 hover:bg-slate-50 text-[#466053] text-xs font-semibold transition-colors"
                 >
                   Browse Research Catalog
                 </Link>
               </div>
             </div>
           )}
-
         </div>
       </section>
 
       {/* =========================================================================
-          4. HOW TO READ AN HPLC / MASS SPEC REPORT (EDUCATIONAL MODULE)
-          ========================================================================= */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-t border-stone-300/80">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#283B40] text-white mb-3 text-[11px] font-bold uppercase tracking-[0.16em]">
-              Educational Technical Guide
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-butler font-normal text-[#283B40] tracking-tight mb-3">
-              How to Interpret an Axiom One COA
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every analytical report contains 3 essential quality benchmarks required to confirm reagent chemical identity and analytical grade purity.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="border border-stone-300/80 rounded-lg p-6 bg-white">
-              <div className="text-xs font-bold text-[#7C9A82] uppercase tracking-wider mb-2">
-                Metric 01
-              </div>
-              <h3 className="font-butler text-lg font-normal text-[#283B40] mb-2">
-                Area Under the Curve (AUC %)
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Calculated by integrating the main peak vs. baseline noise. An AUC ≥99.0% verifies that at least 99% of UV-absorbing material corresponds to the target peptide.
-              </p>
-            </div>
-
-            <div className="border border-stone-300/80 rounded-lg p-6 bg-white">
-              <div className="text-xs font-bold text-[#7C9A82] uppercase tracking-wider mb-2">
-                Metric 02
-              </div>
-              <h3 className="font-butler text-lg font-normal text-[#283B40] mb-2">
-                Retention Time (Rt)
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Measures the duration the molecule resides on the C18 hydrophobic stationary phase before eluting under the acetonitrile/water gradient, verifying column binding fidelity.
-              </p>
-            </div>
-
-            <div className="border border-stone-300/80 rounded-lg p-6 bg-white">
-              <div className="text-xs font-bold text-[#7C9A82] uppercase tracking-wider mb-2">
-                Metric 03
-              </div>
-              <h3 className="font-butler text-lg font-normal text-[#283B40] mb-2">
-                Mass Spectrometry [M+H]+
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                The electrospray ionization (ESI) mass trace displays the ionized molecular weight. The observed mass must match theoretical mono-isotopic calculations within ±1 Da.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          5. ANALYTICAL FAQ SECTION (WITH GSAP PINNED SCROLL TRIGGER)
+          4. FAQ
           ========================================================================= */}
       <FAQSection
         id="coa-faq"
-        badgeText="Analytical & COA FAQ"
+        badgeText="Common Questions"
         title={
           <>
-            Frequently Asked <br />
-            Analytical Questions
+            Reading Your
+            <br />
+            Certificate
           </>
         }
-        subtitle="Key laboratory inquiries regarding independent HPLC testing, mass spectrometry mass confirmation, and lot batch retrieval."
+        subtitle="Straight answers on matching your vial to its lot report and understanding what's actually in it."
         faqs={COA_FAQS}
         showCallout={true}
         calloutTitle="Need Raw Instrument Files?"
-        calloutText="Contract research teams and academic labs can request raw ChemStation / Empower HPLC traces or mzML mass data directly from our analytical chemists."
+        calloutText="Research teams and CROs can request raw HPLC traces or mass spec data directly from our analytical chemists."
         calloutButtonText="Request Raw Files"
         calloutButtonLink="/contact-us"
       />
 
       {/* =========================================================================
-          6. MODAL INSPECT VIEWER
+          5. MODAL INSPECT VIEWER
           ========================================================================= */}
       {selectedCoa && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-[#CBD5E1] shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-6 sm:p-8">
+          <div className="bg-white rounded-3xl border border-stone-300 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-6 sm:p-8">
             <button
               type="button"
               onClick={() => setSelectedCoa(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F4F6F5] hover:bg-stone-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#283B40]/5 border border-[#283B40]/15 text-xs font-mono font-bold text-[#283B40] uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#466053]/5 border border-[#466053]/15 text-xs font-mono font-bold text-[#466053] uppercase tracking-wider mb-3">
               Lot Batch Documentation
             </div>
 
-            <h3 className="text-2xl font-serif font-bold text-[#283B40] mb-1">
+            <h3 className="text-2xl font-butler font-normal text-[#466053] mb-1">
               {selectedCoa.name}
             </h3>
-            <p className="text-xs text-[#64748B] font-mono mb-6">
+            <p className="text-xs text-slate-500 font-mono mb-6">
               Category: {selectedCoa.category} &bull; Batch Number: {selectedCoa.batchNumber}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 mb-6 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F6F5] border border-stone-300/70 rounded-2xl p-4 mb-6 text-xs">
               <div>
-                <span className="text-[#94A3B8] block text-[11px]">Chemical Purity</span>
-                <span className="font-bold text-emerald-700 text-sm">{selectedCoa.purity}%</span>
+                <span className="text-slate-400 block text-[11px]">Chemical Purity</span>
+                <span className="font-bold text-[#466053] text-sm">{selectedCoa.purity}%</span>
               </div>
               <div>
-                <span className="text-[#94A3B8] block text-[11px]">Analysis Date</span>
+                <span className="text-slate-400 block text-[11px]">Analysis Date</span>
                 <span className="font-semibold text-[#0F172A]">{selectedCoa.analyzedDate}</span>
               </div>
               <div>
-                <span className="text-[#94A3B8] block text-[11px]">Method</span>
+                <span className="text-slate-400 block text-[11px]">Method</span>
                 <span className="font-semibold text-[#0F172A]">{selectedCoa.method}</span>
               </div>
               <div>
-                <span className="text-[#94A3B8] block text-[11px]">Facility</span>
+                <span className="text-slate-400 block text-[11px]">Facility</span>
                 <span className="font-semibold text-[#0F172A]">US Accredited</span>
               </div>
             </div>
 
-            {/* Simulated Full Chromatogram Display */}
-            <div className="rounded-2xl border border-slate-200 bg-slate-950 p-5 text-white mb-6 relative overflow-hidden">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3 border-b border-slate-800 pb-2">
-                <span>Agilent 1260 Infinity II &bull; C18 (4.6 &times; 250mm, 5&mu;m)</span>
-                <span className="text-emerald-400 font-bold">PASS: &ge;99.0%</span>
+            {/* Chromatogram Readout */}
+            <div className="rounded-2xl border border-stone-300 bg-[#141A18] p-5 text-white mb-6 relative overflow-hidden">
+              <div className="flex items-center justify-between text-xs font-mono text-white/50 mb-3 border-b border-white/10 pb-2">
+                <span>RP-HPLC &bull; C18 Column (4.6 &times; 250mm, 5&micro;m)</span>
+                <span className="text-[#A3BFA8] font-bold">PASS: &ge;99.0%</span>
               </div>
-              <svg viewBox="0 0 500 160" className="w-full h-36 text-sky-400" preserveAspectRatio="none">
+              <svg viewBox="0 0 500 160" className="w-full h-36 text-[#A3BFA8]" preserveAspectRatio="none">
                 <path
                   d="M0,140 L100,140 L160,139 L190,135 L215,20 L230,135 L260,140 L340,139 L355,130 L360,140 L500,140"
                   fill="none"
@@ -761,7 +698,7 @@ export default function CertificatesClient({
                   fillOpacity="0.12"
                 />
               </svg>
-              <div className="flex justify-between text-[10px] font-mono text-slate-500 pt-2 border-t border-slate-800">
+              <div className="flex justify-between text-[10px] font-mono text-white/40 pt-2 border-t border-white/10">
                 <span>0.0 min</span>
                 <span>Peak Rt: 12.45 min (AUC: {selectedCoa.purity}%)</span>
                 <span>25.0 min</span>
@@ -771,7 +708,7 @@ export default function CertificatesClient({
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
               <Link
                 href={`/product/${selectedCoa.slug}`}
-                className="text-xs font-bold text-[#283B40] hover:underline flex items-center gap-1.5"
+                className="text-xs font-bold text-[#466053] hover:underline flex items-center gap-1.5"
               >
                 <span>View Product Page</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -781,7 +718,7 @@ export default function CertificatesClient({
                 <button
                   type="button"
                   onClick={() => setSelectedCoa(null)}
-                  className="px-5 py-2.5 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 w-full sm:w-auto cursor-pointer"
+                  className="px-5 py-2.5 rounded-full border border-stone-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 w-full sm:w-auto cursor-pointer"
                 >
                   Close
                 </button>
@@ -789,7 +726,7 @@ export default function CertificatesClient({
                   href={selectedCoa.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-[#283B40] hover:bg-[#07266E] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Official COA</span>
@@ -800,12 +737,7 @@ export default function CertificatesClient({
         </div>
       )}
 
-      {/* =========================================================================
-          7. MASTER SITE FOOTER
-          ========================================================================= */}
       <Footer />
-
     </div>
   );
 }
-

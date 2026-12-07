@@ -11,38 +11,38 @@ export default function AffiliateBenefitsSection({
 }: AffiliateBenefitsSectionProps) {
   const features = [
     {
-      icon: <Link2 className="w-6 h-6 text-[#283B40]" />,
+      icon: <Link2 className="w-6 h-6 text-[#466053]" />,
       topRightText: "LINK + COUPON\nCODE TRACKING",
       titleMain: "DUAL",
-      titleMainColor: "text-[#283B40] font-serif text-3xl mb-1",
+      titleMainColor: "text-[#466053] font-serif text-3xl mb-1",
       titleSub: "ATTRIBUTION: LINK AND CODE BOTH TRACKED",
       description: `Most programs track a referral link and nothing else. We track both independently — your link carries a ${cookieDurationDays}-day cookie, and your personal discount code earns credit whenever someone uses it, with no expiry. You get paid whichever route the customer takes.`,
       badges: ["LINK TRACKING", "CODE TRACKING", "NEVER MISS A SALE"],
     },
     {
-      icon: <DollarSign className="w-6 h-6 text-[#283B40]" />,
+      icon: <DollarSign className="w-6 h-6 text-[#466053]" />,
       topRightText: "PAID ON EVERY\nQUALIFYING SALE",
       titleMain: `$${minimumPayoutThreshold}`,
-      titleMainColor: "text-[#283B40] font-serif text-4xl mb-1",
+      titleMainColor: "text-[#466053] font-serif text-4xl mb-1",
       titleSub: "LOW PAYOUT THRESHOLD",
       description: `A payout threshold decides whether you actually get paid or merely accrue an unreleased balance. Programs that set it at $100+ mean smaller scientific creators wait months. Ours is $${minimumPayoutThreshold}, disbursed monthly.`,
       badges: ["NO EARNINGS CAP", "MONTHLY PAYOUTS", "LOW THRESHOLD"],
     },
     {
-      icon: <Activity className="w-6 h-6 text-[#283B40]" />,
+      icon: <Activity className="w-6 h-6 text-[#466053]" />,
       topRightText: "LIVE RESEARCH\nDASHBOARD",
       titleMain: "REAL-TIME",
-      titleMainColor: "text-[#283B40] font-serif text-3xl mb-1",
+      titleMainColor: "text-[#466053] font-serif text-3xl mb-1",
       titleSub: "LIVE DATA, NOT A MONTHLY REPORT",
       description:
         "Clicks, conversions, and pending commissions update in your dashboard as they happen, so you can see what's converting while your research content is actively being read.",
       badges: ["LIVE CLICKS", "CONVERSION RATE", "PENDING EARNINGS"],
     },
     {
-      icon: <TrendingUp className="w-6 h-6 text-[#283B40]" />,
+      icon: <TrendingUp className="w-6 h-6 text-[#466053]" />,
       topRightText: "BUILT-IN AUDIENCE\nSAVINGS",
       titleMain: "HIGH",
-      titleMainColor: "text-[#283B40] font-serif text-3xl mb-1",
+      titleMainColor: "text-[#466053] font-serif text-3xl mb-1",
       titleSub: "A DISCOUNT YOUR AUDIENCE ACTUALLY USES",
       description:
         "Referred customers receive an authentic discount at checkout, so your recommendation delivers concrete laboratory value rather than just an empty tracking link.",
@@ -57,7 +57,7 @@ export default function AffiliateBenefitsSection({
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-[11px] font-bold uppercase tracking-wider mb-3">
             Program Advantages
           </div>
-          <h2 className="about-fade text-3xl md:text-4xl lg:text-[40px] font-serif font-normal text-[#283B40] tracking-tight">
+          <h2 className="about-fade text-3xl md:text-4xl lg:text-[40px] font-serif font-normal text-[#466053] tracking-tight">
             What Sets Our Affiliate Program Apart
           </h2>
           <p className="about-fade text-sm sm:text-base text-[#71717A] mt-2.5">
@@ -69,7 +69,7 @@ export default function AffiliateBenefitsSection({
           {features.map((feature, idx) => (
             <div
               key={idx}
-              className="about-stagger-item bg-white p-6 sm:p-8 rounded-[22px] border border-[#E2E8F0] shadow-2xs hover:shadow-[0_16px_36px_rgba(3,27,78,0.08)] hover:border-[#283B40]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="about-stagger-item bg-white p-6 sm:p-8 rounded-[22px] border border-[#E2E8F0] shadow-2xs hover:shadow-[0_16px_36px_rgba(3,27,78,0.08)] hover:border-[#466053]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9] border border-[#E2E8F0] rounded-2xl shadow-2xs">
@@ -84,10 +84,10 @@ export default function AffiliateBenefitsSection({
 
               <div className="mb-4">
                 <h3 className={`tracking-tight ${feature.titleMainColor}`}>{feature.titleMain}</h3>
-                <h4 className="text-sm sm:text-base font-bold text-[#283B40] tracking-wide leading-tight">
+                <h4 className="text-sm sm:text-base font-bold text-[#466053] tracking-wide leading-tight">
                   {feature.titleSub}
                 </h4>
-                <div className="w-10 h-0.5 bg-[#283B40]/20 mt-3 rounded-full" />
+                <div className="w-10 h-0.5 bg-[#466053]/20 mt-3 rounded-full" />
               </div>
 
               <p className="font-inter text-slate-600 text-sm leading-relaxed mb-6">
@@ -101,7 +101,7 @@ export default function AffiliateBenefitsSection({
                     className="flex items-center gap-1.5 bg-[#F8FAFC] px-2.5 py-1 rounded-full border border-[#E2E8F0]"
                   >
                     <CheckCircle2 className="w-3 h-3 text-cyan-600 shrink-0" />
-                    <span className="text-[9px] font-bold text-[#283B40] tracking-wider uppercase">
+                    <span className="text-[9px] font-bold text-[#466053] tracking-wider uppercase">
                       {badge}
                     </span>
                   </div>

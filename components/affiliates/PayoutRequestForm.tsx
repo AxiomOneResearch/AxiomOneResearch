@@ -25,7 +25,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
       )}
 
       <div>
-        <label htmlFor="amount" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="amount" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Withdrawal Amount (USD) &mdash; Minimum ${minimumThreshold.toFixed(2)}
         </label>
         <input
@@ -35,13 +35,13 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           step="0.01"
           min={minimumThreshold}
           required
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
           placeholder="0.00"
         />
       </div>
 
       <div>
-        <label htmlFor="payoutMethod" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="payoutMethod" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Disbursement Method
         </label>
         <select
@@ -49,7 +49,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           name="payoutMethod"
           required
           defaultValue="paypal"
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
         >
           <option value="paypal">PayPal</option>
           <option value="bank_transfer">ACH Direct Deposit / Bank Transfer</option>
@@ -58,7 +58,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
       </div>
 
       <div>
-        <label htmlFor="payoutDetails" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="payoutDetails" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Account / Wallet Coordinates
         </label>
         <input
@@ -66,20 +66,20 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           name="payoutDetails"
           type="text"
           required
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all"
           placeholder="PayPal email, bank account / routing, or wallet address"
         />
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-xs font-semibold uppercase tracking-wider text-[#283B40] mb-1.5">
+        <label htmlFor="notes" className="block text-xs font-semibold uppercase tracking-wider text-[#466053] mb-1.5">
           Accounting Reference Notes (Optional)
         </label>
         <textarea
           id="notes"
           name="notes"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#283B40] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#283B40] focus:ring-1 focus:ring-[#283B40] transition-all resize-none"
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-all resize-none"
           placeholder="e.g. November 2026 partner cycle settlement"
         />
       </div>
@@ -87,7 +87,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#283B40] hover:bg-[#283B40] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#466053] hover:bg-[#466053] disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
       >
         {isPending ? (
           <>
