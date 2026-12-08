@@ -12,7 +12,7 @@ export default function InteractiveBrandChamber() {
         background: "linear-gradient(180deg, #FFFFFF 50%, #EFEFEF 50%)",
       }}
       className="relative w-full pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 md:px-12 lg:px-20 overflow-visible"
-      aria-label="Heramino Quality Verification and Catalog"
+      aria-label="Axiom One Research Quality Verification and Catalog"
     >
       <div className="max-w-7xl mx-auto">
         <div
@@ -32,12 +32,12 @@ export default function InteractiveBrandChamber() {
             }}
           />
 
-          {/* Left Column: Gloved Hand Holding Heramino Vial breaking above top edge */}
+          {/* Left Column: Gloved Hand Holding Axiom One Research Vial breaking above top edge */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-start items-end -mt-24 sm:-mt-28 lg:-mt-32 -mb-10 sm:-mb-12 md:-mb-14">
             <div className="relative w-[240px] sm:w-[350px] lg:w-[400px] aspect-[10/13] drop-shadow-[0_24px_45px_rgba(0,0,0,0.45)]">
               <Image
                 src="/assets/heramino-gloved-hand-cutout-v4.png"
-                alt="Gloved hand holding Heramino Retatrutide 10 mg Verified Research Vial"
+                alt="Gloved hand holding Axiom One Research Retatrutide 10 mg Verified Research Vial"
                 fill
                 unoptimized
                 sizes="(max-width: 640px) 240px, (max-width: 1024px) 350px, 400px"

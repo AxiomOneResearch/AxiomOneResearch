@@ -25,7 +25,7 @@ const PILLARS: PillarItem[] = [
     label: "PEPTIDE SCIENCE",
     headline: "Peptides that\nperform",
     description:
-      "Each Heramino compound is synthesized using automated solid-phase peptide synthesis (SPPS) in US laboratories for reproducible in-vitro and analytical results.",
+      "Each Axiom One Research compound is synthesized using automated solid-phase peptide synthesis (SPPS) in US laboratories for reproducible in-vitro and analytical results.",
     ctaLabel: "Shop Research Peptides",
     ctaHref: "/shop",
     angleOffset: 0,
@@ -92,7 +92,7 @@ export default function KeyPillarsSection() {
       ref={sectionRef}
       id="sec5"
       className="w-full py-20 sm:py-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#FFFFFF] border-y border-[#466053]/10 overflow-hidden"
-      aria-label="Key Pillars — Why researchers trust Heramino"
+      aria-label="Key Pillars — Why researchers trust Axiom One Research"
     >
       <div className="max-w-6xl mx-auto">
         {/* Top Centered Section Header */}
@@ -103,7 +103,7 @@ export default function KeyPillarsSection() {
             verified every batch
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-[#6E655D]">
-            Why researchers trust Heramino.
+            Why researchers trust Axiom One Research.
           </p>
         </div>
 
@@ -231,7 +231,7 @@ export default function KeyPillarsSection() {
                   >
                     <Image
                       src={current.vialSrc}
-                      alt={`Heramino ${current.vialName}`}
+                      alt={`Axiom One Research ${current.vialName}`}
                       fill
                       sizes="(max-width: 640px) 170px, (max-width: 1024px) 220px, 245px"
                       className="object-contain"

@@ -118,7 +118,7 @@ function getAutoIcon(
 }
 
 /**
- * Universal Heramino Breadcrumb Navigation Component.
+ * Universal Axiom One Research Breadcrumb Navigation Component.
  * Styled as a clean rounded container with a Home icon, soft pill chips for intermediate
  * segments, forward-slash separators, and highlighted active current-page text.
  */

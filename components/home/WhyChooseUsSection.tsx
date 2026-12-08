@@ -125,7 +125,7 @@ export default function WhyChooseUsSection() {
             </div>
 
             <p style={{ color: "#4A433D" }} className="text-[11.5px] leading-[1.55]">
-              Every Heramino batch matched its published HPLC &amp; mass spectrometry report with consistent lyophilised quality.
+              Every Axiom One Research batch matched its published HPLC &amp; mass spectrometry report with consistent lyophilised quality.
             </p>
 
             <div className="mt-3">

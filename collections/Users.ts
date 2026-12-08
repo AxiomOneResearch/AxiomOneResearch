@@ -213,6 +213,22 @@ export const Users: CollectionConfig = {
         }
         return data
       },
+      // The `role` field's own access control only lets an existing admin/staff user set
+      // role:"admin" (see the field below) — which makes it impossible for the very first
+      // user ever created (via /pb-console/create-first-user) to become admin, since no
+      // admin exists yet to grant it. That first signup would otherwise silently fall back
+      // to the "customer" default and immediately be locked out of the admin panel. This
+      // hook runs after field-level access, so it can safely force role:"admin" here —
+      // but only when the users table is genuinely empty, so it can never promote anyone
+      // after that first account exists.
+      async ({ data, operation, req }) => {
+        if (operation !== 'create') return data
+        const existing = await req.payload.count({ collection: 'users', overrideAccess: true })
+        if (existing.totalDocs === 0) {
+          data.role = 'admin'
+        }
+        return data
+      },
     ],
     afterChange: [
       async ({ doc, operation, req }) => {

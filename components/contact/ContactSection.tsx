@@ -288,7 +288,7 @@ function DottedReachGlobe() {
             style={{ color: "#111111" }}
             className="block text-xs font-semibold leading-tight"
           >
-            Heramino Central Lab
+            Axiom One Research Central Lab
           </span>
           <span
             style={{ color: "#666666" }}

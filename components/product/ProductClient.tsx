@@ -72,7 +72,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "What is the guaranteed analytical purity threshold?",
     answer:
-      "Heramino guarantees a minimum analytical purity threshold of ≥99.0%. Where a lot-specific certificate has been published for a product, the figure recorded on that certificate is shown on the product page.",
+      "Axiom One Research guarantees a minimum analytical purity threshold of ≥99.0%. Where a lot-specific certificate has been published for a product, the figure recorded on that certificate is shown on the product page.",
   },
   {
     question: "Is a lot-specific Certificate of Analysis (COA) accessible?",
@@ -82,7 +82,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "Is this compound approved for human, clinical, or veterinary use?",
     answer:
-      "No. All peptide formulations provided by Heramino are strictly synthesized for laboratory research, in-vitro investigations, cell culture assays, and analytical calibration only. They are not intended for diagnostic, clinical, therapeutic, or in-vivo administration.",
+      "No. All peptide formulations provided by Axiom One Research are strictly synthesized for laboratory research, in-vitro investigations, cell culture assays, and analytical calibration only. They are not intended for diagnostic, clinical, therapeutic, or in-vivo administration.",
   },
   {
     question: "What does the stated vial dosage (mg) represent?",
@@ -97,7 +97,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "Are volume discounts and institutional purchase orders supported?",
     answer:
-      "Yes. We partner with academic departments, biotechnology firms, and contract research organizations (CROs). For volume quotes, custom lot reservations, and institutional invoicing, contact our institutional support desk at orders@heramino.com.",
+      "Yes. We partner with academic departments, biotechnology firms, and contract research organizations (CROs). For volume quotes, custom lot reservations, and institutional invoicing, contact our institutional support desk at orders@axiomoneresearch.com.",
   },
 ];
 

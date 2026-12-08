@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const BRAND_LETTERS = "Heramino".split("");
+const BRAND_LETTERS = "Axiom One Research".split("");
+// Letters stagger-reveal within the ~1.15s window before the curtain exits (below).
+// Spread the reveal across the whole word regardless of its length, instead of a
+// fixed per-letter delay that only fit the old 8-letter wordmark.
+const LETTER_DELAY = BRAND_LETTERS.length > 1 ? 0.6 / (BRAND_LETTERS.length - 1) : 0;
 
 export default function SitePreloader() {
   const [phase, setPhase] = useState<"fill" | "exit" | "done">("fill");
@@ -73,7 +77,7 @@ export default function SitePreloader() {
       className={`fixed inset-0 h-[100dvh] w-screen z-[99999] flex items-center justify-center select-none touch-none ${
         phase === "exit" ? "pointer-events-none" : "pointer-events-auto cursor-pointer"
       }`}
-      aria-label="Heramino Loading"
+      aria-label="Axiom One Research Loading"
     >
       {/* Centered Minimal Wordmark with Left-to-Right Ink Reveal */}
       <motion.div
@@ -95,7 +99,7 @@ export default function SitePreloader() {
             animate={{ color: "#466053" }}
             transition={{
               duration: 0.28,
-              delay: 0.12 + idx * 0.095,
+              delay: 0.12 + idx * LETTER_DELAY,
               ease: "easeOut",
             }}
           >
