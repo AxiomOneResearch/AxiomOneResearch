@@ -415,16 +415,16 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "CJC-1295 / Ipamorelin",
     slug: "cjc-1295-ipamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 69.99,
+    basePrice: 81.0,
     description: "Analytical grade CJC-1295 / Ipamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg/5mg"],
+    dosageOptions: ["10mg/10mg"],
     variants: [
           {
-                "strength": "5mg/5mg",
+                "strength": "10mg/10mg",
                 "size": "Single",
-                "sku": "CJCIPA-5MG5MG",
-                "price": 69.99
+                "sku": "CJC-1295-IPAMORELIN-10MG-10MG",
+                "price": 81.0
           }
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
