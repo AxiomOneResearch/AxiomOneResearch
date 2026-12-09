@@ -5,19 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
-  FileCheck2,
+  Copy,
   FileDown,
   FlaskConical,
   Heart,
-  Lock,
   Minus,
   Plus,
   ShieldCheck,
+  ShoppingBag,
   Snowflake,
-  Sparkles,
-  Truck,
   X,
   ZoomIn,
 } from "lucide-react";
@@ -125,7 +121,7 @@ export default function ProductClient({
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [addedMessage, setAddedMessage] = useState(false);
-  const [addedRelatedSlug, setAddedRelatedSlug] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [activeTab, setActiveTab] = useState<DossierTab>("overview");
   const [zoomOpen, setZoomOpen] = useState(false);
 
@@ -158,7 +154,6 @@ export default function ProductClient({
           activeImage,
           "/assets/vial_glp3rt.png",
           "/assets/vial_glp2tz.png",
-          "/assets/vial_bpc157.png",
         ];
 
   const currentMainImage = galleryImages[selectedImageIndex] || activeImage;
@@ -181,32 +176,12 @@ export default function ProductClient({
     setTimeout(() => setAddedMessage(false), 2000);
   };
 
-  const handleAddRelated = (e: React.MouseEvent, item: ShopMockProduct) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const dosage =
-      item.dosageOptions && item.dosageOptions.length > 0 ? item.dosageOptions[0] : "Standard";
-    const details = getProductDisplayDetails(item, dosage);
-    const img = resolveProductImageUrl({
-      name: item.name,
-      slug: item.slug,
-      dosage,
-      dbImageUrl: details.image || item.image,
-    });
-    addItem(
-      {
-        id: details.sku,
-        name: item.name,
-        imageUrl: img,
-        slug: item.slug,
-      },
-      details.variantSku,
-      1,
-      details.price,
-      dosage
-    );
-    setAddedRelatedSlug(item.slug);
-    setTimeout(() => setAddedRelatedSlug(null), 1600);
+  const handleCopyLink = () => {
+    if (typeof window !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    }
   };
 
   const coaUrl = resolveMediaUrl(product.coaFile);
@@ -240,122 +215,97 @@ export default function ProductClient({
       : [selectedDosage];
 
   const combinedFaqs =
-    product.faqs && product.faqs.length >= 10 ? product.faqs : PRODUCT_TEN_FAQS;
+    product.faqs && product.faqs.length > 0 ? product.faqs : PRODUCT_TEN_FAQS;
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
-      {/* ========================================================================= */}
-      {/* 1. TOP BREADCRUMBS & 2-COLUMN PRODUCT HERO                                */}
-      {/* ========================================================================= */}
-      <div className="pt-8 sm:pt-12 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 max-w-7xl lg:max-w-[1440px] mx-auto">
-        {/* Left-Aligned Subtle Breadcrumbs */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-7 sm:mb-9"
-        >
-          <Link href="/" className="hover:text-[#466053] transition-colors">
-            Home
-          </Link>
-          <span aria-hidden="true">›</span>
-          <Link href="/shop" className="hover:text-[#466053] transition-colors">
-            Catalog
-          </Link>
-          <span aria-hidden="true">›</span>
-          <span className="text-[#466053] font-semibold">{cardProduct.name}</span>
-        </nav>
+    <main className="min-h-screen bg-[#FFFFFF] text-[#18181B] font-caviar">
+      <div className="pt-8 sm:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-10 max-w-[1160px] mx-auto">
+        {/* ===================================================================== */}
+        {/* 1. CENTERED PAGE TITLE & BREADCRUMB (REFERENCE STYLE)                 */}
+        {/* ===================================================================== */}
+        <header className="text-center mb-10 sm:mb-12">
+          <h1 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#18181B]">
+            Products
+          </h1>
+          <div className="w-8 h-[2px] bg-[#7C9A82] mx-auto mt-2.5 mb-5" />
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center justify-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#71717A]"
+          >
+            <Link href="/" className="hover:text-[#18181B] transition-colors">
+              Home
+            </Link>
+            <span aria-hidden="true">&gt;</span>
+            <Link href="/shop" className="hover:text-[#18181B] transition-colors">
+              Products
+            </Link>
+            <span aria-hidden="true">&gt;</span>
+            <span className="text-[#18181B] font-semibold">{cardProduct.name}</span>
+          </nav>
+        </header>
 
-        {/* 2-Column Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT COLUMN: Gallery + Thumbnail Strip */}
+        {/* ===================================================================== */}
+        {/* 2. 2-COLUMN PRODUCT HERO                                              */}
+        {/* ===================================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* LEFT COLUMN: Clean Square Image + 3-Thumbnail Strip */}
           <div className="lg:col-span-6">
-            {/* Primary Image Card */}
-            <div className="relative w-full aspect-square bg-[#F4F6F5] rounded-lg border border-stone-300/80 overflow-hidden shadow-[0_14px_40px_rgba(7,20,43,0.06)] group">
+            <div className="relative w-full aspect-square bg-[#F4F4F4] overflow-hidden group">
               <Image
                 src={currentMainImage}
                 alt={cardProduct.name}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="object-contain p-6 sm:p-10 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                className="object-contain p-8 sm:p-12 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
               />
               <button
                 type="button"
                 onClick={() => setZoomOpen(true)}
                 aria-label="Zoom product image"
-                className="absolute top-4 right-4 w-9 h-9 rounded-[4px] bg-white/95 border border-stone-300 text-[#466053] flex items-center justify-center shadow-xs hover:bg-white transition-colors cursor-pointer"
+                className="absolute top-3.5 right-3.5 w-8 h-8 bg-white/90 border border-[#E5E7EB] text-[#18181B] flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
               >
-                <ZoomIn className="w-4 h-4" />
+                <ZoomIn className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {/* Thumbnail Carousel with Left/Right Arrows */}
             {galleryImages.length > 1 && (
-              <div className="mt-4 flex items-center gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedImageIndex((prev) =>
-                      prev === 0 ? galleryImages.length - 1 : prev - 1
-                    )
-                  }
-                  aria-label="Previous image"
-                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#466053] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <div className="grid grid-cols-4 gap-2.5 sm:gap-3 flex-1">
-                  {galleryImages.slice(0, 4).map((img, idx) => {
-                    const isSelected = selectedImageIndex === idx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setSelectedImageIndex(idx)}
-                        className={`relative aspect-square rounded-[4px] bg-[#F4F6F5] overflow-hidden border transition-all cursor-pointer ${
-                          isSelected
-                            ? "border-[#466053] ring-1 ring-[#466053]"
-                            : "border-stone-300 opacity-75 hover:opacity-100"
-                        }`}
-                      >
-                        <Image
-                          src={img}
-                          alt={`${cardProduct.name} view ${idx + 1}`}
-                          fill
-                          sizes="120px"
-                          className="object-contain p-2 mix-blend-multiply"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedImageIndex((prev) => (prev + 1) % galleryImages.length)
-                  }
-                  aria-label="Next image"
-                  className="w-8 h-8 rounded-[4px] flex items-center justify-center text-slate-500 hover:text-[#466053] hover:bg-[#F4F6F5] transition-colors shrink-0 cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+              <div className="mt-4 grid grid-cols-3 gap-4">
+                {galleryImages.slice(0, 3).map((img, idx) => {
+                  const isSelected = selectedImageIndex === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSelectedImageIndex(idx)}
+                      className={`relative aspect-square bg-[#F4F4F4] overflow-hidden border transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-[#466053] opacity-100"
+                          : "border-transparent opacity-75 hover:opacity-100 hover:border-[#D4D4D8]"
+                      }`}
+                    >
+                      <Image
+                        src={img}
+                        alt={`${cardProduct.name} view ${idx + 1}`}
+                        fill
+                        sizes="180px"
+                        className="object-contain p-3 mix-blend-multiply"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* RIGHT COLUMN: Editorial Info, Dosage/Quantity, Deep Navy CTA */}
-          <div className="lg:col-span-6 flex flex-col">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-2">
-              AXIOM ONE COLLECTION · {cardProduct.category || "RESEARCH PEPTIDE"}
-            </span>
-
-            <h1 className="font-butler text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.08]">
+          {/* RIGHT COLUMN: Title, Rating, Accent Price, Copy, Dosage, QTY, CTA */}
+          <div className="lg:col-span-6 flex flex-col pt-1">
+            <h2 className="font-butler text-2xl sm:text-3xl font-normal text-[#18181B] leading-tight">
               {cardProduct.name}
-            </h1>
+            </h2>
 
-            {/* Rating + Purity Indicator */}
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            {/* Rating & Purity Row */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.12em] text-[#71717A]">
               <div className="flex items-center gap-0.5 text-[#7C9A82]" aria-label="5 out of 5 rating">
                 <span>★</span>
                 <span>★</span>
@@ -363,54 +313,38 @@ export default function ProductClient({
                 <span>★</span>
                 <span>★</span>
               </div>
-              <span>Lab Verified Standard</span>
+              <span>Lab Verified</span>
               {coaPurity !== null && (
-                <span className="px-2.5 py-0.5 rounded-[4px] bg-[#466053] text-white font-bold text-[10.5px]">
+                <span className="px-2 py-0.5 bg-[#7C9A82]/20 text-[#466053] font-bold">
                   {coaPurity}% Purity
                 </span>
               )}
             </div>
 
             {/* Price */}
-            <div className="mt-4 text-xl sm:text-2xl font-bold text-[#466053]">
-              ${activePrice.toFixed(2)}
+            <div className="mt-4 flex items-baseline gap-3">
+              <span className="text-2xl sm:text-[26px] font-normal text-[#466053]">
+                ${activePrice.toFixed(2)}
+              </span>
+              {coaBatchNumber && (
+                <span className="text-xs text-[#A1A1AA] uppercase tracking-[0.1em]">
+                  Lot {coaBatchNumber}
+                </span>
+              )}
             </div>
 
-            {/* Summary Copy */}
-            <p className="mt-4 text-xs sm:text-sm text-slate-600 leading-[1.7] max-w-lg">
+            {/* Short Description + Hairline Divider */}
+            <p className="mt-4 pb-6 border-b border-[#E5E7EB] text-xs sm:text-[13px] text-[#71717A] leading-[1.8]">
               {cardProduct.description ||
                 product.description ||
                 `${cardProduct.name} synthesized via solid-phase peptide synthesis and lyophilized for high-precision in-vitro laboratory research.`}
             </p>
 
-            {/* Short Hairline Divider */}
-            <div className="w-10 h-[2px] bg-[#466053] my-5" />
-
-            {/* 4 Icon Highlights */}
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-700">
-              <li className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#7C9A82] shrink-0" />
-                <span>≥99% HPLC analytical purity threshold</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <FileCheck2 className="w-4 h-4 text-[#7C9A82] shrink-0" />
-                <span>Third-party mass spectrometry identity verified</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <FlaskConical className="w-4 h-4 text-[#7C9A82] shrink-0" />
-                <span>US-synthesised lyophilized borosilicate vial</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Snowflake className="w-4 h-4 text-[#7C9A82] shrink-0" />
-                <span>Cold-chain packaged with lot-matched COA</span>
-              </li>
-            </ul>
-
-            {/* Dosage & Quantity Side-by-Side */}
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
-              <div>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 mb-2">
-                  Dosage / Size
+            {/* Dosage / Strength Selector (when variants exist) */}
+            {dosageChoices.length > 0 && !(dosageChoices.length === 1 && dosageChoices[0] === "Standard") && (
+              <div className="mt-6">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B] mb-2.5">
+                  Size / Dosage
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {dosageChoices.map((dosage: string) => {
@@ -420,10 +354,10 @@ export default function ProductClient({
                         key={dosage}
                         type="button"
                         onClick={() => setSelectedDosage(dosage)}
-                        className={`px-4 py-2.5 rounded-[4px] border text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-4 py-2 border text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                           active
-                            ? "border-[#466053] bg-[#466053] text-white shadow-xs"
-                            : "border-stone-300 bg-[#F4F6F5] text-[#466053] hover:border-[#466053]"
+                            ? "border-[#18181B] bg-[#18181B] text-white"
+                            : "border-[#E5E7EB] bg-white text-[#52525B] hover:border-[#18181B]"
                         }`}
                       >
                         {dosage}
@@ -432,53 +366,57 @@ export default function ProductClient({
                   })}
                 </div>
               </div>
+            )}
 
-              <div>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 mb-2">
-                  Quantity
+            {/* QTY Stepper */}
+            <div className="mt-6">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#18181B] mb-2.5">
+                QTY
+              </span>
+              <div className="inline-flex items-center border border-[#E5E7EB] bg-white h-9">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                  className="w-9 h-full flex items-center justify-center text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="w-10 text-center text-xs font-semibold text-[#18181B] border-x border-[#E5E7EB] h-full flex items-center justify-center">
+                  {quantity}
                 </span>
-                <div className="inline-flex items-center border border-stone-300 rounded-[4px] bg-[#F4F6F5] h-[38px]">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
-                    className="px-3.5 h-full text-slate-600 hover:text-[#466053] cursor-pointer"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="px-4 text-xs font-bold text-[#466053] min-w-[32px] text-center">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => q + 1)}
-                    aria-label="Increase quantity"
-                    className="px-3.5 h-full text-slate-600 hover:text-[#466053] cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  aria-label="Increase quantity"
+                  className="w-9 h-full flex items-center justify-center text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
               </div>
             </div>
 
-            {/* Deep Navy Add-To-Cart Button + Wishlist Heart */}
-            <div className="mt-6 flex items-center gap-3">
+            {/* Primary CTA + Square Wishlist Button */}
+            <div className="mt-7 flex items-center gap-3">
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className={`flex-1 py-3.5 px-6 rounded-[4px] text-white active:scale-[0.99] transition-all text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 shadow-sm cursor-pointer ${
+                className={`h-11 px-8 text-white transition-colors text-[11px] font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2.5 cursor-pointer ${
                   addedMessage
-                    ? "bg-emerald-700 hover:bg-emerald-800"
-                    : "bg-[#466053] hover:bg-[#374D42]"
+                    ? "bg-[#466053] hover:bg-[#374D42]"
+                    : "bg-[#1F2421] hover:bg-[#466053]"
                 }`}
               >
                 {addedMessage ? (
                   <>
-                    <Check className="w-4 h-4" />
-                    <span>ADDED TO CART</span>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Added to Cart</span>
                   </>
                 ) : (
-                  <span>ADD TO CART &nbsp;•&nbsp; ${(activePrice * quantity).toFixed(2)}</span>
+                  <>
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>Buy Now · ${(activePrice * quantity).toFixed(2)}</span>
+                  </>
                 )}
               </button>
 
@@ -487,81 +425,54 @@ export default function ProductClient({
                 onClick={() => toggleWishlist()}
                 disabled={wishlistPending}
                 aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                className={`w-[44px] h-[44px] rounded-[4px] border flex items-center justify-center transition-colors cursor-pointer ${
+                className={`w-11 h-11 border flex items-center justify-center transition-colors cursor-pointer ${
                   isWishlisted
                     ? "border-red-500 bg-red-50 text-red-600"
-                    : "border-stone-300 bg-[#F4F6F5] text-[#466053] hover:border-[#466053]"
+                    : "border-[#E5E7EB] bg-white text-[#18181B] hover:border-[#18181B]"
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
               </button>
             </div>
 
-            <div className="mt-3.5 flex items-center justify-center sm:justify-start gap-2 text-[11px] text-slate-600">
-              <Truck className="w-3.5 h-3.5 text-[#7C9A82]" />
-              <span>Same-day cold-chain dispatch · Free shipping on orders $150+</span>
+            {/* Minimal Spec & Share Pills (matching reference social/meta pill row) */}
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 border border-[#E5E7EB] bg-white px-2.5 py-1 text-[10px] text-[#52525B]">
+                <ShieldCheck className="w-3 h-3 text-[#7C9A82]" />
+                ≥99% HPLC
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-[#E5E7EB] bg-white px-2.5 py-1 text-[10px] text-[#52525B]">
+                <FlaskConical className="w-3 h-3 text-[#7C9A82]" />
+                Lyophilized Vial
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-[#E5E7EB] bg-white px-2.5 py-1 text-[10px] text-[#52525B]">
+                <Snowflake className="w-3 h-3 text-[#7C9A82]" />
+                Cold-Chain US
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex items-center gap-1.5 border border-[#E5E7EB] bg-white hover:border-[#18181B] px-2.5 py-1 text-[10px] text-[#52525B] transition-colors cursor-pointer"
+              >
+                <Copy className="w-3 h-3 text-[#7C9A82]" />
+                {copiedLink ? "Copied" : "Share"}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* ========================================================================= */}
-        {/* 2. 4-COLUMN OFF-WHITE SPEC STRIP                                          */}
-        {/* ========================================================================= */}
-        <section className="mt-12 sm:mt-16 bg-[#F4F6F5] rounded-lg border border-stone-300/80 py-7 sm:py-8 px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          <div className="flex flex-col items-center">
-            <ShieldCheck className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
-              Purity
-            </span>
-            <span className="text-xs text-slate-600 mt-1">
-              {coaPurity !== null ? `${coaPurity}% Verified` : "≥99% RP-HPLC"}
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <FlaskConical className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
-              Format
-            </span>
-            <span className="text-xs text-slate-600 mt-1">
-              Lyophilized · Vacuum Vial
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <Snowflake className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
-              Storage
-            </span>
-            <span className="text-xs text-slate-600 mt-1">
-              -20°C Dry · 2–8°C Reconstituted
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <FileCheck2 className="w-5 h-5 text-[#7C9A82] mb-2 stroke-[1.6]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#466053]">
-              Documentation
-            </span>
-            <span className="text-xs text-slate-600 mt-1">
-              {coaBatchNumber ? `Lot ${coaBatchNumber}` : "Lot-Matched COA"}
-            </span>
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
-        {/* 3. EDITORIAL VERTICAL-TAB DOSSIER                                         */}
-        {/* ========================================================================= */}
-        <section className="mt-14 sm:mt-20 bg-[#F4F6F5] rounded-lg border border-stone-300/80 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
-          {/* Left Vertical Tab Selector */}
-          <div className="lg:col-span-4 flex flex-row lg:flex-col gap-5 lg:gap-4 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+        {/* ===================================================================== */}
+        {/* 3. HORIZONTAL TABBED DOSSIER (REFERENCE STYLE)                        */}
+        {/* ===================================================================== */}
+        <section className="mt-14 sm:mt-16">
+          <div className="flex flex-wrap border border-b-0 border-[#E5E7EB] bg-white">
             {(
               [
-                { id: "overview", label: "DESCRIPTION & OVERVIEW" },
-                { id: "analytical", label: "ANALYTICAL & COA" },
-                { id: "storage", label: "RECONSTITUTION & STORAGE" },
-                { id: "compliance", label: "RESEARCH COMPLIANCE" },
-                { id: "reviews", label: "LAB REVIEWS" },
+                { id: "overview", label: "Description" },
+                { id: "analytical", label: "Analytical & COA" },
+                { id: "storage", label: "Storage & Handling" },
+                { id: "compliance", label: "Compliance" },
+                { id: "reviews", label: "Reviews" },
               ] as const
             ).map((tab) => {
               const isActive = activeTab === tab.id;
@@ -570,10 +481,10 @@ export default function ProductClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`text-left text-[11px] uppercase tracking-[0.16em] whitespace-nowrap pb-1.5 transition-all cursor-pointer w-fit border-b-2 ${
+                  className={`px-5 sm:px-6 py-3 text-[11px] uppercase tracking-[0.14em] border-r border-[#E5E7EB] transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[#466053] font-bold border-[#7C9A82]"
-                      : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
+                      ? "bg-[#7C9A82]/25 text-[#18181B] font-bold"
+                      : "bg-white text-[#71717A] hover:text-[#18181B] font-medium"
                   }`}
                 >
                   {tab.label}
@@ -582,12 +493,10 @@ export default function ProductClient({
             })}
           </div>
 
-          {/* Right Prose Panel */}
-          <div className="lg:col-span-8 text-xs sm:text-sm text-slate-700 leading-[1.8] min-h-[200px] relative">
+          <div className="border border-[#E5E7EB] bg-white p-6 sm:p-8 text-xs sm:text-[13px] text-[#52525B] leading-[1.8] min-h-[160px]">
             {activeTab === "overview" && (
-              <div>
+              <div className="space-y-4">
                 <DossierProse text={dossierDetails.detailsContent} />
-                <div className="w-8 h-px bg-stone-300 my-5" />
                 <DossierProse text={dossierDetails.researchContent} />
               </div>
             )}
@@ -595,12 +504,12 @@ export default function ProductClient({
             {activeTab === "analytical" && (
               <div className="space-y-5">
                 <DossierProse text={dossierDetails.qualityContent} />
-                <div className="p-5 rounded-[4px] bg-[#FFFFFF]/70 border border-stone-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 bg-[#F4F4F4] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1 text-xs">
-                    <div className="font-bold text-[#466053] uppercase tracking-wider">
+                    <div className="font-bold text-[#18181B] uppercase tracking-wider">
                       Batch Documentation
                     </div>
-                    <div className="text-slate-600">
+                    <div className="text-[#71717A]">
                       {coaBatchNumber ? `Lot #${coaBatchNumber}` : "Lot number printed on vial"}
                       {coaPurity !== null ? ` · Purity ${coaPurity}%` : ""}
                     </div>
@@ -610,7 +519,7 @@ export default function ProductClient({
                       href={coaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1F2421] hover:bg-[#466053] text-white text-[10px] font-bold uppercase tracking-wider transition-colors"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>Download COA PDF</span>
@@ -618,7 +527,7 @@ export default function ProductClient({
                   ) : (
                     <Link
                       href="/certificates"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1F2421] hover:bg-[#466053] text-white text-[10px] font-bold uppercase tracking-wider transition-colors"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>Verify Lot Online</span>
@@ -646,7 +555,7 @@ export default function ProductClient({
             {activeTab === "reviews" && (
               <div>
                 {reviewsSlot || (
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <p className="text-xs sm:text-sm text-[#71717A]">
                     Verified laboratory feedback and batch evaluation records.
                   </p>
                 )}
@@ -655,55 +564,53 @@ export default function ProductClient({
           </div>
         </section>
 
-        {/* ========================================================================= */}
-        {/* 4. "YOU MAY ALSO LIKE" (4-COLUMN CARDS)                                   */}
-        {/* ========================================================================= */}
-        <section className="mt-20 sm:mt-24">
-          <div className="text-center mb-10 sm:mb-12">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-2">
-              Related Compounds
-            </p>
-            <h2 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053]">
-              You May Also Like
-            </h2>
-            <div className="w-10 h-[2px] bg-[#466053] mx-auto mt-3" />
-          </div>
+        {/* ===================================================================== */}
+        {/* 4. "YOU MAY ALSO LIKE" (REFERENCE 4-COLUMN CARD GRID)                 */}
+        {/* ===================================================================== */}
+        <section className="mt-16 sm:mt-20">
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#18181B] mb-6">
+            You May Also Like
+          </h2>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {relatedProducts.slice(0, 4).map((item) => {
-              const isAdded = addedRelatedSlug === item.slug;
               return (
                 <div
                   key={item.id}
-                  className="group bg-[#F4F6F5] border border-stone-300/80 rounded-lg p-4 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(7,20,43,0.04)] hover:border-[#466053]/35 transition-all"
+                  className="group relative bg-[#F4F4F4] p-4 flex flex-col justify-between transition-colors hover:bg-[#EFEFEF]"
                 >
-                  <Link href={`/product/${item.slug}`} className="w-full block">
-                    <div className="relative w-full aspect-square bg-[#FFFFFF]/60 rounded-[4px] border border-stone-300/50 overflow-hidden">
+                  {/* Top Title */}
+                  <div>
+                    <Link
+                      href={`/product/${item.slug}`}
+                      className="text-xs text-[#52525B] hover:text-[#18181B] transition-colors line-clamp-1 block"
+                    >
+                      {item.name}
+                    </Link>
+                  </div>
+
+                  {/* Centered Image */}
+                  <Link href={`/product/${item.slug}`} className="block my-3">
+                    <div className="relative w-full aspect-square overflow-hidden">
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
                         sizes="(max-width: 640px) 50vw, 25vw"
-                        className="object-contain p-4 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+                        className="object-contain p-3 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <h3 className="mt-4 font-butler text-sm sm:text-base font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs font-bold text-slate-600 mt-1 mb-3">
-                      ${item.price.toFixed(2)}
-                    </p>
                   </Link>
 
-                  <button
-                    type="button"
-                    onClick={(e) => handleAddRelated(e, item)}
-                    className={`w-full py-2.5 px-4 rounded-[4px] text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors cursor-pointer ${
-                      isAdded ? "bg-emerald-700" : "bg-[#466053] hover:bg-[#374D42]"
-                    }`}
-                  >
-                    {isAdded ? "ADDED" : "ADD TO CART"}
-                  </button>
+                  {/* Bottom Price + Subtle Purity Tag */}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="text-xs font-medium text-[#52525B]">
+                      ${item.price.toFixed(2)}
+                    </span>
+                    <span className="px-2 py-0.5 bg-[#7C9A82]/25 text-[#466053] text-[10px] font-semibold">
+                      ≥99%
+                    </span>
+                  </div>
                 </div>
               );
             })}
@@ -711,59 +618,9 @@ export default function ProductClient({
         </section>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 5. FULL-WIDTH DEEP NAVY TRUST STRIP                                       */}
-      {/* ========================================================================= */}
-      <section
-        aria-label="Axiom One Research Guarantees"
-        className="w-full py-5 sm:py-6 px-4 sm:px-8 bg-[#466053] text-white border-y border-white/10"
-      >
-        <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-0 lg:px-2 grid grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
-          <div className="flex items-center gap-3 justify-center lg:justify-start">
-            <Truck className="w-5 h-5 shrink-0 text-[#60A5FA]" strokeWidth={1.6} />
-            <div>
-              <div className="font-bold uppercase tracking-[0.1em] text-[10.5px]">
-                Cold-Chain Dispatch
-              </div>
-              <div className="text-[11px] text-slate-300">Free shipping $150+</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 justify-center lg:justify-start">
-            <Lock className="w-5 h-5 shrink-0 text-[#60A5FA]" strokeWidth={1.6} />
-            <div>
-              <div className="font-bold uppercase tracking-[0.1em] text-[10.5px]">
-                Secure Checkout
-              </div>
-              <div className="text-[11px] text-slate-300">Cards &amp; Lab POs</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 justify-center lg:justify-start">
-            <Sparkles className="w-5 h-5 shrink-0 text-[#60A5FA]" strokeWidth={1.6} />
-            <div>
-              <div className="font-bold uppercase tracking-[0.1em] text-[10.5px]">
-                US Lab Synthesis
-              </div>
-              <div className="text-[11px] text-slate-300">≥99% HPLC Purity</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 justify-center lg:justify-start">
-            <FileCheck2 className="w-5 h-5 shrink-0 text-[#60A5FA]" strokeWidth={1.6} />
-            <div>
-              <div className="font-bold uppercase tracking-[0.1em] text-[10.5px]">
-                Lot-Matched COA
-              </div>
-              <div className="text-[11px] text-slate-300">Traceable every vial</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 6. UNIFIED FAQ & FOOTER                                                   */}
-      {/* ========================================================================= */}
+      {/* ======================================================================= */}
+      {/* 5. FAQ & FOOTER                                                         */}
+      {/* ======================================================================= */}
       <FAQSection
         title={
           <>
@@ -777,9 +634,9 @@ export default function ProductClient({
 
       <Footer />
 
-      {/* ========================================================================= */}
-      {/* LIGHTBOX MODAL FOR ZOOM BUTTON                                            */}
-      {/* ========================================================================= */}
+      {/* ======================================================================= */}
+      {/* LIGHTBOX MODAL FOR ZOOM BUTTON                                          */}
+      {/* ======================================================================= */}
       {zoomOpen && (
         <div
           role="dialog"
@@ -789,13 +646,13 @@ export default function ProductClient({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl aspect-square bg-white rounded-xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-xl aspect-square bg-white overflow-hidden shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setZoomOpen(false)}
               aria-label="Close zoom preview"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#1C1410] text-white flex items-center justify-center cursor-pointer"
+              className="absolute top-3 right-3 z-10 w-9 h-9 bg-[#18181B] text-white flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

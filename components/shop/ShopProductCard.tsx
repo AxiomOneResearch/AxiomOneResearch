@@ -112,7 +112,7 @@ export default function ShopProductCard({
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={index < 4}
-            className="object-contain p-3 mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+            className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
           />
         </div>
 

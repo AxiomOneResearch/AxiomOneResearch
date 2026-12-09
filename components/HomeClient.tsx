@@ -34,6 +34,7 @@ import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/components/BlogSection";
 import SearchOverlay from "@/components/nav/SearchOverlay";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import { useCartItemCount, useCartStore } from "@/lib/cart/store";
 
@@ -610,24 +611,8 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
       <header className="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-stone-300/80 shadow-[0_1px_12px_rgba(7,20,43,0.04)]">
         <div className="max-w-7xl mx-auto h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-10 h-10 rounded-lg bg-black overflow-hidden border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <Image
-                src="/assets/axiom-logo.jpeg"
-                alt="Axiom One Logo"
-                width={44}
-                height={44}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#466053]">
-                AXIOM ONE
-              </span>
-              <span className="text-[9px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
-                Research Peptides
-              </span>
-            </div>
+          <Link href="/" className="shrink-0" aria-label="Axiom One Research — Home">
+            <AxiomLogo />
           </Link>
 
           {/* Desktop Center Navigation */}
@@ -873,29 +858,40 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {compoundCards.map((item) => {
                 const isAdded = addedCompoundId === item.id;
                 return (
-                  <div key={item.id} className="group flex flex-col">
-                    <Link href={`/product/${item.slug}`} className="block">
-                      <div className="relative aspect-square w-full rounded-lg bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-5 transition-all duration-300 group-hover:border-[#7C9A82]/60 group-hover:shadow-[0_10px_28px_rgba(7,20,43,0.08)]">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          width={320}
-                          height={320}
-                          className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
-                        />
+                  <div key={item.id} className="group flex flex-col items-center text-center">
+                    <Link href={`/product/${item.slug}`} className="w-full block">
+                      <div className="relative aspect-[4/4.6] w-full rounded-t-[999px] rounded-b-[4px] bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-3 transition-all duration-300 group-hover:border-[#7C9A82]/70 group-hover:shadow-[0_14px_34px_rgba(70,96,83,0.1)]">
+                        <div className="w-full h-full flex items-center justify-center transition-transform duration-500 scale-[1.08] group-hover:scale-[1.13]">
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            width={340}
+                            height={380}
+                            style={{
+                              maskImage:
+                                "radial-gradient(closest-side, #000 50%, transparent 92%)",
+                              WebkitMaskImage:
+                                "radial-gradient(closest-side, #000 50%, transparent 92%)",
+                            }}
+                            className="w-full h-full object-contain mix-blend-multiply"
+                          />
+                        </div>
                       </div>
                     </Link>
 
-                    <div className="mt-3 flex items-start justify-between gap-2">
-                      <Link href={`/product/${item.slug}`} className="min-w-0 flex-1">
-                        <h3 className="text-sm font-semibold text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
+                    <div className="mt-4 flex flex-col items-center">
+                      <Link href={`/product/${item.slug}`} className="block">
+                        <h3 className="font-butler text-lg sm:text-[19px] font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
                           {item.name}
                         </h3>
-                        <p className="mt-0.5 text-sm font-bold text-slate-700">
+                        <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                          {item.category} · {item.dosage}
+                        </p>
+                        <p className="mt-1.5 text-sm font-bold text-[#7C9A82]">
                           {item.priceLabel}
                         </p>
                       </Link>
@@ -903,13 +899,13 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         type="button"
                         onClick={(e) => handleQuickAddCompound(e, item)}
                         aria-label={`Quick add ${item.name} to cart`}
-                        className={`px-2.5 py-1.5 rounded-[4px] text-[10.5px] font-bold uppercase tracking-wider transition-all shrink-0 cursor-pointer ${
+                        className={`mt-3 px-4 py-1.5 rounded-[4px] text-[10px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer ${
                           isAdded
                             ? "bg-emerald-700 text-white"
                             : "bg-[#466053] hover:bg-[#374D42] text-white"
                         }`}
                       >
-                        {isAdded ? "Added ✓" : "+ Add"}
+                        {isAdded ? "Added ✓" : "+ Add to Cart"}
                       </button>
                     </div>
                   </div>

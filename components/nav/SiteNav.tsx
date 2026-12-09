@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { AlertTriangle, Menu, Search, User, X } from "lucide-react";
 import CartTriggerButton from "@/components/cart/CartTriggerButton";
 import SearchOverlay from "@/components/nav/SearchOverlay";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 import { useWishlistStore } from "@/lib/wishlist/store";
 
 const NAV_LINKS = [
@@ -140,25 +140,10 @@ export default function SiteNav({
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="shrink-0"
+            aria-label="Axiom One Research — Home"
           >
-            <div className="w-10 h-10 rounded-lg bg-black overflow-hidden border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <Image
-                src="/assets/axiom-logo.jpeg"
-                alt="Axiom One Logo"
-                width={44}
-                height={44}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-[#466053]">
-                AXIOM ONE
-              </span>
-              <span className="text-[9px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
-                Research Peptides
-              </span>
-            </div>
+            <AxiomLogo />
           </Link>
 
           {/* Desktop Center Navigation */}
