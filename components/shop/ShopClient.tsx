@@ -181,44 +181,36 @@ function ShopClientInner({
             />
           </div>
 
-          {/* Axiom One Deep Navy Hero Card */}
-          <div className="relative w-full rounded-xl bg-[#466053] border border-[#466053]/20 overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)] min-h-[280px] sm:min-h-[340px] flex items-center">
-            {/* Subtle Watermark */}
+          {/* Axiom One Deep Forest-Sage Catalog Hero Banner */}
+          <div className="relative w-full rounded-xl bg-[#24352C] border border-[#466053]/25 overflow-hidden shadow-[0_18px_45px_rgba(24,40,32,0.16)] min-h-[290px] sm:min-h-[350px] flex items-center">
+            {/* Full-Bleed Branded Vials & Forest-Sage Marble Backdrop */}
+            <Image
+              src="/assets/axiom-shop-banner-v2.jpg"
+              alt="Axiom One Research Peptide Vials Catalog"
+              fill
+              priority
+              sizes="(max-width: 1400px) 100vw, 1400px"
+              className="object-cover object-right"
+            />
+            {/* Smooth Left-to-Right Editorial Scrim for Crisp Typography */}
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-4 flex justify-center overflow-hidden opacity-[0.04]"
-            >
-              <span className="font-michroma uppercase whitespace-nowrap text-[11vw] leading-none tracking-[0.06em] text-white">
-                AXIOMONE
-              </span>
-            </div>
-
-            {/* Right-Weighted Dark Studio Lab Visual */}
-            <div className="hidden md:block absolute inset-y-0 right-0 w-[48%] pointer-events-none select-none overflow-hidden">
-              <Image
-                src="/assets/axiom-category-growth.jpg"
-                alt="Axiom One Research Peptide Vials"
-                fill
-                priority
-                sizes="(max-width: 1280px) 48vw, 600px"
-                className="object-cover object-center opacity-80"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#466053] via-[#466053]/55 to-transparent" />
-            </div>
+              className="absolute inset-0 bg-gradient-to-r from-[#213129] via-[#213129]/80 md:via-[#213129]/55 to-transparent pointer-events-none"
+            />
 
             {/* Foreground Left Branding */}
-            <div className="relative z-10 w-full md:w-[60%] px-6 sm:px-10 md:px-14 py-9 sm:py-12 flex flex-col justify-center gap-5">
+            <div className="relative z-10 w-full md:w-[58%] px-6 sm:px-10 md:px-14 py-9 sm:py-12 flex flex-col justify-center gap-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/10 border border-white/15 text-[#A3BFA8] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/10 backdrop-blur-sm border border-white/15 text-[#C8DEC9] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
                   Axiom One Catalog · {activeProducts.length} Compounds
                 </span>
 
-                <span className="px-3 py-1.5 rounded-[4px] bg-white/5 border border-white/15 text-white text-[10px] font-bold uppercase tracking-[0.14em]">
+                <span className="px-3 py-1.5 rounded-[4px] bg-white/8 backdrop-blur-sm border border-white/15 text-white text-[10px] font-bold uppercase tracking-[0.14em]">
                   ≥99% HPLC Verified
                 </span>
 
-                <span className="hidden sm:inline-flex px-3 py-1.5 rounded-[4px] bg-white/5 border border-white/15 text-slate-300 text-[10px] font-bold uppercase tracking-[0.14em]">
+                <span className="hidden sm:inline-flex px-3 py-1.5 rounded-[4px] bg-white/8 backdrop-blur-sm border border-white/15 text-white/80 text-[10px] font-bold uppercase tracking-[0.14em]">
                   Research Use Only
                 </span>
               </div>
@@ -228,11 +220,11 @@ function ShopClientInner({
                   <span className="block">
                     {activeCategory ? formatCategoryTab(activeCategory) : "Research-Grade"}
                   </span>
-                  <span className="block text-[#60A5FA]">
+                  <span className="block italic text-[#A3BFA8]">
                     Compound Catalog
                   </span>
                 </h1>
-                <p className="mt-3.5 text-xs sm:text-sm leading-[1.65] max-w-md font-normal text-slate-300">
+                <p className="mt-3.5 text-xs sm:text-sm leading-[1.65] max-w-md font-normal text-white/80">
                   US-synthesised lyophilized peptides and analytical compounds, independently verified for identity and purity with lot-matched Certificates of Analysis.
                 </p>
               </div>
