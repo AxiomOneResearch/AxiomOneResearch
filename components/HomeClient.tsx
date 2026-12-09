@@ -317,17 +317,17 @@ const NAV_LINKS = [
 
 const DECORATIVE_SHOWCASE_SLIDES = [
   {
-    image: "/assets/bento_molecule.jpg",
-    title: "Lyophilized Vials",
+    image: "/assets/axiom-showcase-helix.jpg",
+    title: "Peptide Synthesis",
     subtitle: "Sterile Laboratory Grade",
   },
   {
-    image: "/assets/guide_hplc_purity.jpg",
+    image: "/assets/axiom-showcase-hplc.jpg",
     title: "HPLC & LC-MS",
     subtitle: "≥99.0% Purity Verified",
   },
   {
-    image: "/assets/guide_coa_verification.jpg",
+    image: "/assets/axiom-showcase-coa.jpg",
     title: "Batch Traceability",
     subtitle: "Certificate of Analysis",
   },
