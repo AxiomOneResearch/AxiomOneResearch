@@ -310,6 +310,7 @@ const NAV_LINKS = [
   { label: "HOME", href: "/" },
   { label: "SHOP", href: "/shop" },
   { label: "COA", href: "/certificates" },
+  { label: "BLOG", href: "/blog" },
   { label: "ABOUT US", href: "/about-us" },
   { label: "CONTACT US", href: "/contact-us" },
 ];
@@ -780,22 +781,21 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         <section className="w-full bg-[#F4F6F5] border-y border-stone-300/80">
           <div className="w-full flex flex-col lg:flex-row items-stretch">
             {/* Left Dark Angled Header Block */}
-            <div className="relative bg-[#466053] text-white px-6 sm:px-10 py-5 lg:py-6 lg:w-[260px] lg:pr-12 shrink-0 flex flex-col justify-center lg:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]">
-              <span className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] leading-snug">
-                TECHNICAL
-                <br />
+            <div className="relative bg-[#466053] text-white px-5 sm:px-8 py-2.5 lg:py-3 lg:w-[230px] lg:pr-10 shrink-0 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-center lg:[clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] leading-tight">
+                TECHNICAL{" "}
+                <br className="hidden lg:block" />
                 SPECIFICATIONS
               </span>
-              <div className="mt-2.5 flex items-center gap-1.5">
-                <span className="w-6 h-[2px] bg-white/80" />
-                <span className="w-1 h-[2px] bg-white/40" />
+              <div className="lg:mt-1.5 flex items-center gap-1">
+                <span className="w-5 h-[2px] bg-white/80" />
                 <span className="w-1 h-[2px] bg-white/40" />
                 <span className="w-1 h-[2px] bg-white/40" />
               </div>
             </div>
 
-            {/* Right 5-Column Interactive Spec Grid */}
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-stone-300/70">
+            {/* Right 5-Column Interactive Spec Grid (Horizontal Slider on Mobile) */}
+            <div className="flex-1 flex overflow-x-auto no-scrollbar snap-x snap-mandatory lg:grid lg:grid-cols-5 divide-x divide-stone-300/70">
               {SPEC_PILLARS.map((spec, idx) => {
                 const isSelected = activeSpecIndex === idx;
                 return (
@@ -804,19 +804,19 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     type="button"
                     onClick={() => setActiveSpecIndex(idx)}
                     onMouseEnter={() => setActiveSpecIndex(idx)}
-                    className={`px-6 py-4 flex flex-col justify-center items-start lg:items-center lg:text-center transition-all cursor-pointer border-b-2 ${
+                    className={`shrink-0 w-[160px] sm:w-[185px] lg:w-auto snap-start px-4 sm:px-5 py-2.5 flex flex-col justify-center items-start lg:items-center lg:text-center transition-all cursor-pointer border-b-2 ${
                       isSelected
-                        ? "bg-white border-[#466053]"
-                        : "bg-transparent border-transparent hover:bg-white/60"
+                        ? "bg-white border-b-[#466053]"
+                        : "bg-transparent border-b-transparent hover:bg-white/60"
                     }`}
                   >
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                    <span className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 leading-none">
                       {spec.eyebrow}
                     </span>
-                    <span className="mt-1 text-sm sm:text-[15px] font-bold text-[#466053] tracking-tight">
+                    <span className="mt-0.5 text-xs sm:text-sm font-bold text-[#466053] tracking-tight leading-tight">
                       {spec.value}
                     </span>
-                    <span className="mt-0.5 text-[11px] text-slate-500">
+                    <span className="text-[10.5px] text-slate-500 leading-tight">
                       {spec.subtitle}
                     </span>
                   </button>
@@ -826,7 +826,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           </div>
 
           {/* Interactive Spec Detail Bar */}
-          <div className="w-full bg-white/80 border-t border-stone-300/60 px-6 sm:px-10 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+          <div className="w-full bg-white/80 border-t border-stone-300/60 px-4 sm:px-8 py-1.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 text-[11px]">
             <div className="flex items-center gap-2 text-slate-600">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#466053] shrink-0" />
               <span>
@@ -858,13 +858,13 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="mt-8 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
               {compoundCards.map((item) => {
                 const isAdded = addedCompoundId === item.id;
                 return (
                   <div key={item.id} className="group flex flex-col items-center text-center">
                     <Link href={`/product/${item.slug}`} className="w-full block">
-                      <div className="relative aspect-[4/4.6] w-full rounded-t-[999px] rounded-b-[4px] bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-3 transition-all duration-300 group-hover:border-[#7C9A82]/70 group-hover:shadow-[0_14px_34px_rgba(70,96,83,0.1)]">
+                      <div className="relative aspect-[4/4.6] w-full rounded-t-[999px] rounded-b-[4px] bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-2 sm:p-3 transition-all duration-300 group-hover:border-[#7C9A82]/70 group-hover:shadow-[0_14px_34px_rgba(70,96,83,0.1)]">
                         <div className="w-full h-full flex items-center justify-center transition-transform duration-500 scale-[1.08] group-hover:scale-[1.13]">
                           <Image
                             src={item.image}
@@ -883,15 +883,15 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       </div>
                     </Link>
 
-                    <div className="mt-4 flex flex-col items-center">
+                    <div className="mt-3 sm:mt-4 flex flex-col items-center">
                       <Link href={`/product/${item.slug}`} className="block">
-                        <h3 className="font-butler text-lg sm:text-[19px] font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
+                        <h3 className="font-butler text-[15px] sm:text-[19px] font-normal text-[#466053] group-hover:text-[#7C9A82] transition-colors line-clamp-1">
                           {item.name}
                         </h3>
-                        <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                        <p className="mt-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-slate-400">
                           {item.category} · {item.dosage}
                         </p>
-                        <p className="mt-1.5 text-sm font-bold text-[#7C9A82]">
+                        <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm font-bold text-[#7C9A82]">
                           {item.priceLabel}
                         </p>
                       </Link>
@@ -899,7 +899,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         type="button"
                         onClick={(e) => handleQuickAddCompound(e, item)}
                         aria-label={`Quick add ${item.name} to cart`}
-                        className={`mt-3 px-4 py-1.5 rounded-[4px] text-[10px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer ${
+                        className={`mt-2.5 sm:mt-3 px-3 sm:px-4 py-1.5 rounded-[4px] text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-all cursor-pointer ${
                           isAdded
                             ? "bg-emerald-700 text-white"
                             : "bg-[#466053] hover:bg-[#374D42] text-white"
@@ -916,7 +916,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </section>
 
         {/* 6. Muted Forest-Sage Stats Banner */}
-        <section className="relative overflow-hidden bg-[#466053] text-white py-12 sm:py-14">
+        <section className="relative overflow-hidden bg-[#466053] text-white py-6 sm:py-10 lg:py-14">
           {/* Subtle decorative hexagon & DNA accents */}
           <div className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 opacity-15 hidden lg:block">
             <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
@@ -942,40 +942,40 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             </svg>
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-8 items-center">
             <div className="lg:col-span-3">
               <ScrollRevealText
                 as="h2"
                 lines={["Backed by Science.", "Built on Trust."]}
                 fromColor="rgba(255,255,255,0.22)"
                 toColor="#FFFFFF"
-                className="font-butler text-2xl sm:text-[28px] font-normal tracking-[-0.01em] leading-tight"
+                className="font-butler text-xl sm:text-2xl lg:text-[28px] font-normal tracking-[-0.01em] leading-tight"
               />
             </div>
 
             <div className="lg:col-span-4">
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+              <p className="text-[11.5px] sm:text-xs lg:text-sm text-white/85 leading-relaxed">
                 At Axiom One, we combine advanced peptide science with uncompromising quality control
                 to deliver confidence in every vial.
               </p>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 border-t lg:border-t-0 lg:border-l border-white/20 pt-6 lg:pt-0 lg:pl-8">
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-6 border-t lg:border-t-0 lg:border-l border-white/20 pt-3.5 lg:pt-0 lg:pl-8">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">100+</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
+                <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">100+</div>
+                <div className="text-[9px] sm:text-[10px] lg:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-0.5 sm:mt-1">
                   PEPTIDES RESEARCHED
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">5000+</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
+                <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">5000+</div>
+                <div className="text-[9px] sm:text-[10px] lg:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-0.5 sm:mt-1">
                   BATCHES TESTED
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">99%</div>
-                <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-1">
+                <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">99%</div>
+                <div className="text-[9px] sm:text-[10px] lg:text-[11px] font-semibold uppercase tracking-wider text-white/85 mt-0.5 sm:mt-1">
                   AVERAGE PURITY
                 </div>
               </div>
@@ -1210,23 +1210,23 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </div>
 
         {/* 8b. Product Feature Section */}
-        <section className="bg-[#FFFFFF] pt-16 sm:pt-20 pb-8 border-b border-stone-300/70">
+        <section className="bg-[#FFFFFF] pt-10 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 border-b border-stone-300/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               PRODUCT FEATURE
             </p>
 
             {/* Top Feature Row */}
-            <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
               {/* Left Vial Card */}
               <div className="lg:col-span-3">
-                <div className="relative aspect-[4/3] w-full rounded-xl bg-[#F4F6F5] border border-stone-300/70 overflow-hidden flex items-center justify-center p-4">
+                <div className="relative h-[180px] sm:h-auto sm:aspect-[4/3] w-full rounded-xl bg-[#F4F6F5] border border-stone-300/70 overflow-hidden">
                   <Image
-                    src="/assets/axiom-retatrutide-vial.png"
-                    alt="Axiom One Retatrutide 10 MG Vial"
-                    width={240}
-                    height={240}
-                    className="w-full h-full object-contain mix-blend-multiply"
+                    src="/assets/axiom-retatrutide-sunlit-desk-v2.jpg"
+                    alt="Axiom One Retatrutide Vial on Sunlit Desk"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -1244,44 +1244,8 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   ]}
                   stagger={0.02}
                   amount={0.35}
-                  className="font-butler text-xl sm:text-2xl lg:text-[28px] font-normal leading-[1.32] tracking-[-0.01em]"
+                  className="font-butler text-lg sm:text-2xl lg:text-[28px] font-normal leading-[1.3] sm:leading-[1.32] tracking-[-0.01em]"
                 />
-
-                {/* Interactive Dosage Pills + Quick Add to Cart */}
-                <div className="pt-1 flex flex-wrap items-center gap-3">
-                  <div className="inline-flex items-center gap-1.5 bg-[#F4F6F5] border border-stone-300/80 rounded-[4px] p-1">
-                    {(["5 mg", "10 mg", "30 mg"] as const).map((dose) => (
-                      <button
-                        key={dose}
-                        type="button"
-                        onClick={() => setSelectedFeatureDosage(dose)}
-                        className={`px-3 py-1 rounded-[3px] text-xs font-bold transition-all cursor-pointer ${
-                          selectedFeatureDosage === dose
-                            ? "bg-[#466053] text-white"
-                            : "text-[#466053] hover:bg-white"
-                        }`}
-                      >
-                        {dose}
-                      </button>
-                    ))}
-                  </div>
-
-                  <span className="text-base font-bold text-[#466053]">
-                    ${FEATURE_DOSAGE_PRICES[selectedFeatureDosage].toFixed(2)}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={handleFeatureAddToCart}
-                    className={`px-4 py-2 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer ${
-                      featureAdded
-                        ? "bg-emerald-700"
-                        : "bg-[#466053] hover:bg-[#374D42]"
-                    }`}
-                  >
-                    {featureAdded ? "Added to Cart ✓" : "Add Featured Vial"}
-                  </button>
-                </div>
               </div>
 
               {/* Right Read More Circular CTA */}
@@ -1299,20 +1263,20 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </div>
             </div>
 
-            {/* Bottom 4 Feature Cards */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Bottom 4 Feature Cards (2x2 on Mobile, 4-Col on Desktop) */}
+            <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {/* Card 1: Light Gray Lab Tested Card */}
               <Link
                 href="/certificates"
-                className="group relative h-[126px] rounded-xl bg-[#F4F6F5] hover:bg-white border border-stone-300/70 p-5 flex items-end justify-between overflow-hidden transition-colors"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-[#F4F6F5] hover:bg-white border border-stone-300/70 p-3.5 sm:p-5 flex items-end justify-between overflow-hidden transition-colors"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-slate-400/60 text-slate-700 flex items-center justify-center group-hover:bg-[#466053] group-hover:border-[#466053] group-hover:text-white transition-colors">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-400/60 text-slate-700 flex items-center justify-center group-hover:bg-[#466053] group-hover:border-[#466053] group-hover:text-white transition-colors">
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
-                <span className="text-sm font-semibold text-[#466053] leading-snug max-w-[110px] z-10">
+                <span className="text-xs sm:text-sm font-semibold text-[#466053] leading-snug max-w-[95px] sm:max-w-[110px] z-10">
                   100% Lab Tested
                 </span>
-                <div className="relative w-20 h-24 shrink-0 -mb-2 -mr-1">
+                <div className="relative w-14 h-16 sm:w-20 sm:h-24 shrink-0 -mb-2 -mr-1">
                   <Image
                     src="/assets/axiom-retatrutide-vial.png"
                     alt="Lab Tested Vial"
@@ -1326,12 +1290,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               {/* Card 2: Sage Gradient Card */}
               <Link
                 href="/shop"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
-                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
                   Research Peptides
                 </span>
               </Link>
@@ -1339,25 +1303,25 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               {/* Card 3: Sage Gradient Card */}
               <Link
                 href="/certificates"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
-                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
                   HPLC &amp; MS Verified
                 </span>
               </Link>
 
-              {/* Card 4: Sage Gradient Card */}
+              {/* Card 4: Deep Forest-Obsidian Gradient Card */}
               <Link
                 href="/shop"
-                className="group relative h-[126px] rounded-xl bg-gradient-to-br from-[#7C9A82] to-[#5B7862] hover:from-[#87A58D] hover:to-[#4F6A56] p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#2C3E35] to-[#1A2520] hover:from-[#374D42] hover:to-[#223029] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#466053] transition-colors">
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
-                <span className="text-sm font-medium leading-snug max-w-[140px]">
+                <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
                   Lyophilized Vials
                 </span>
               </Link>
@@ -1452,7 +1416,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </div>
 
         {/* 9b. Decorative Lab Showcase */}
-        <section className="relative bg-gradient-to-br from-[#F4F6F5] via-white to-[#EDF2EE] py-20 sm:py-28 lg:py-32 overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[#F4F6F5] via-white to-[#EDF2EE] py-12 sm:py-20 lg:py-32 overflow-hidden">
           {/* Soft ambient glow behind center card */}
           <div
             aria-hidden="true"
@@ -1477,24 +1441,20 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             transition={{ duration: 0.75, ease: "easeOut" }}
             className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           >
-            <div className="relative flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0 min-h-[500px] sm:min-h-[600px]">
+            <div className="relative flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-0 lg:min-h-[600px]">
               {/* Left Flanking Typography */}
               <div className="lg:w-[33%] text-center lg:text-left lg:pl-4 lg:pr-8 z-10 select-none">
-                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-normal tracking-[-0.03em] leading-[0.98] text-[#466053]">
-                  Verified
+                <p className="text-3xl sm:text-5xl lg:text-[76px] xl:text-[86px] font-normal tracking-[-0.03em] leading-[1.02] lg:leading-[0.98] text-[#466053]">
+                  Verified{" "}
+                  <span className="lg:block font-semibold text-[#2F443A]">Peptide</span>{" "}
+                  <span className="lg:block">Science</span>
                 </p>
-                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-semibold tracking-[-0.03em] leading-[0.98] text-[#2F443A]">
-                  Peptide
-                </p>
-                <p className="text-5xl sm:text-6xl lg:text-[76px] xl:text-[86px] font-normal tracking-[-0.03em] leading-[0.98] text-[#466053]">
-                  Science
-                </p>
-                <div className="w-12 h-[3px] rounded-full bg-[#7C9A82] mt-6 mx-auto lg:mx-0" />
+                <div className="w-10 sm:w-12 h-[3px] rounded-full bg-[#7C9A82] mt-3 sm:mt-5 lg:mt-6 mx-auto lg:mx-0" />
               </div>
 
               {/* Center Tilted Notched Card */}
               <div className="relative z-20 flex flex-col items-center">
-                <div className="relative w-[320px] sm:w-[390px] lg:w-[440px] h-[420px] sm:h-[500px] lg:h-[560px] -rotate-[8deg] drop-shadow-[0_28px_55px_rgba(70,96,83,0.22)] transition-transform duration-500 hover:-rotate-[5deg]">
+                <div className="relative w-[250px] sm:w-[360px] lg:w-[440px] h-[330px] sm:h-[470px] lg:h-[560px] -rotate-[5deg] lg:-rotate-[8deg] drop-shadow-[0_28px_55px_rgba(70,96,83,0.22)] transition-transform duration-500 hover:-rotate-[5deg]">
                   {/* Crisp White Outer Rim */}
                   <div
                     className="relative w-full h-full bg-white p-[5px]"
@@ -1514,13 +1474,13 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       <div className="absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-transparent" />
 
                       {/* Bright Frosted Glass Label Pill with Vertical Accent Bar */}
-                      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-[82%] rounded-xl bg-white/85 backdrop-blur-md border border-white/90 px-4 py-3 text-[#466053] shadow-lg flex items-center gap-3">
-                        <span className="w-[3px] h-8 rounded-full bg-[#7C9A82] shrink-0" />
+                      <div className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 w-[86%] sm:w-[82%] rounded-xl bg-white/85 backdrop-blur-md border border-white/90 px-3.5 py-2.5 sm:px-4 sm:py-3 text-[#466053] shadow-lg flex items-center gap-2.5 sm:gap-3">
+                        <span className="w-[3px] h-7 sm:h-8 rounded-full bg-[#7C9A82] shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-sm sm:text-[15px] font-bold tracking-tight leading-tight text-[#2F443A]">
+                          <p className="text-xs sm:text-[15px] font-bold tracking-tight leading-tight text-[#2F443A]">
                             {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].title}
                           </p>
-                          <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 truncate">
+                          <p className="text-[10px] sm:text-xs text-slate-600 mt-0.5 truncate">
                             {DECORATIVE_SHOWCASE_SLIDES[activeShowcaseIndex].subtitle}
                           </p>
                         </div>
@@ -1577,14 +1537,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
 
               {/* Right Flanking Typography */}
               <div className="lg:w-[33%] text-center lg:text-left lg:pl-12 z-10 select-none">
-                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
-                  Purity-
-                </p>
-                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
-                  Driven
-                </p>
-                <p className="text-4xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.02] text-[#7C9A82]">
-                  Research
+                <p className="text-2xl sm:text-4xl lg:text-[64px] xl:text-[72px] font-normal tracking-[-0.03em] leading-[1.06] lg:leading-[1.02] text-[#7C9A82]">
+                  Purity-Driven{" "}
+                  <span className="lg:block">Research</span>
                 </p>
               </div>
             </div>
@@ -1596,13 +1551,13 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
             {/* Left Studio Vial Image */}
             <div className="lg:col-span-5">
-              <div className="relative h-full min-h-[380px] sm:min-h-[480px] w-full rounded-[4px] bg-[#F4F6F5] overflow-hidden border border-stone-300/70">
+              <div className="relative h-full min-h-[380px] sm:min-h-[480px] w-full rounded-[4px] overflow-hidden">
                 <Image
                   src="/assets/axiom-commitment-gloved-hands.png"
                   alt="Axiom One Retatrutide 10 MG in gloved laboratory hands"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+                  className="object-cover scale-[1.04]"
                 />
               </div>
             </div>
@@ -1738,14 +1693,14 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             alt="United States flag honoring military, veterans, and first responders"
             fill
             sizes="100vw"
-            className="object-cover object-left opacity-85 contrast-150 brightness-50 saturate-125"
+            className="object-cover object-right lg:object-center opacity-90 contrast-125 brightness-95"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/25 via-[#F4F6F5]/45 to-[#F4F6F5]/88" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/20 lg:bg-gradient-to-r lg:from-black/15 lg:via-[#F4F6F5]/40 lg:to-[#F4F6F5]/85" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Verify Status Form */}
-            <div className="lg:col-span-5">
-              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-bold uppercase tracking-[0.14em] text-[#466053] mb-4">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+            {/* Left Column: Verify Status Form (2nd on Mobile, 1st on Desktop) */}
+            <div className="lg:col-span-5 order-2 lg:order-1">
+              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#466053] mb-3 sm:mb-4">
                 VERIFY STATUS
               </p>
 
@@ -1768,9 +1723,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleMilitarySubmit} className="space-y-3">
+                <form onSubmit={handleMilitarySubmit} className="space-y-2.5 sm:space-y-3">
                   {/* ID Photo Upload */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <CreditCard className="w-5 h-5 text-[#7C9A82] shrink-0" />
                       <div className="min-w-0">
@@ -1801,7 +1756,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </div>
 
                   {/* Full Name */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
                     <User className="w-5 h-5 text-[#7C9A82] shrink-0" />
                     <div className="flex-1">
                       <label
@@ -1824,10 +1779,11 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     </div>
                   </div>
 
-                  {/* Email Address */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
-                    <Mail className="w-5 h-5 text-[#7C9A82] shrink-0" />
-                    <div className="flex-1">
+                  {/* Email Address & Phone (2-Col on Mobile/Small, Stacked on Desktop) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1 min-w-0">
                       <label
                         htmlFor="mil-email"
                         className="block text-[11px] font-bold text-[#466053]"
@@ -1849,9 +1805,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </div>
 
                   {/* Phone Number */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
-                    <Phone className="w-5 h-5 text-[#7C9A82] shrink-0" />
-                    <div className="flex-1">
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#7C9A82] shrink-0" />
+                    <div className="flex-1 min-w-0">
                       <label
                         htmlFor="mil-phone"
                         className="block text-[11px] font-bold text-[#466053]"
@@ -1870,9 +1826,10 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       />
                     </div>
                   </div>
+                  </div>
 
                   {/* Service / Affiliation */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-4 py-3 shadow-sm flex items-center gap-3">
+                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-stone-300/80 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
                     <ShieldCheck className="w-5 h-5 text-[#7C9A82] shrink-0" />
                     <div className="flex-1">
                       <label
@@ -1910,12 +1867,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               )}
             </div>
 
-            {/* Right Column: Copy & Privacy Notice */}
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+            {/* Right Column: Copy & Privacy Notice (1st on Mobile, 2nd on Desktop) */}
+            <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 order-1 lg:order-2 rounded-2xl bg-white/80 backdrop-blur-sm p-4 sm:p-6 lg:bg-transparent lg:backdrop-blur-none lg:p-0">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
                 HONORING THOSE WHO SERVE
               </p>
-              <h2 className="font-butler text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.12]">
+              <h2 className="font-butler text-2xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.12]">
                 Exclusive 30% Military &amp; First Responder Discount
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
@@ -1925,7 +1882,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 DD-214, or first-responder agency ID.
               </p>
 
-              <div className="rounded-xl bg-white/90 backdrop-blur-sm border border-stone-300/80 p-5 flex items-start gap-4 shadow-sm">
+              <div className="rounded-xl bg-white/90 backdrop-blur-sm border border-stone-300/80 p-3.5 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-sm">
                 <div className="w-10 h-10 rounded-full bg-[#466053]/5 text-[#466053] flex items-center justify-center shrink-0">
                   <Lock className="w-4 h-4" />
                 </div>
@@ -1948,27 +1905,27 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </section>
 
         {/* 11a. Frequently Asked Questions */}
-        <section className="bg-[#FFFFFF] py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section className="bg-[#FFFFFF] py-10 sm:py-16 lg:py-20">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
             {/* Left Dark Card */}
-            <div className="lg:col-span-4 bg-[#466053] text-white rounded-xl p-8 shadow-md">
-              <h2 className="font-butler text-2xl sm:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+            <div className="col-span-5 lg:col-span-4 bg-[#466053] text-white rounded-xl p-3.5 sm:p-6 lg:p-8 shadow-md">
+              <h2 className="font-butler text-base sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug">
                 Frequently Asked Questions
               </h2>
-              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="mt-2 sm:mt-3 text-[10.5px] sm:text-xs lg:text-sm text-white/85 leading-snug sm:leading-relaxed">
                 Quick answers to common questions about our research compounds, analytical testing,
                 quality standards, and ordering policies.
               </p>
               <Link
                 href="/faq"
-                className="mt-6 inline-flex items-center justify-center bg-white text-[#466053] hover:bg-slate-100 text-xs font-bold px-5 py-2.5 rounded-[4px] transition-colors"
+                className="mt-3 sm:mt-6 inline-flex items-center justify-center bg-white text-[#466053] hover:bg-slate-100 text-[10px] sm:text-xs font-bold px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-[4px] transition-colors"
               >
                 Learn More
               </Link>
             </div>
 
             {/* Right Accordion */}
-            <div className="lg:col-span-8 space-y-3">
+            <div className="col-span-7 lg:col-span-8 space-y-2 sm:space-y-3">
               {HOME_FAQS.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
@@ -1980,19 +1937,19 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                       aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
+                      className="w-full px-3 py-2.5 sm:px-5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 text-left hover:bg-slate-50/70 transition-colors"
                     >
-                      <span className="text-sm font-bold text-[#466053]">
+                      <span className="text-[11.5px] sm:text-sm font-bold text-[#466053] leading-snug">
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                      <div className="px-3 pb-3 sm:px-5 sm:pb-4 text-[11px] sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-2 sm:pt-3">
                         {faq.answer}
                       </div>
                     )}
@@ -2004,21 +1961,21 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         </section>
 
         {/* 11b. Why Researchers Choose Axiom One Section */}
-        <section className="bg-[#FFFFFF] py-10 sm:py-14">
+        <section className="bg-[#FFFFFF] py-8 sm:py-10 lg:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#141A18] via-[#1F2D26] to-[#2B3E35] text-white px-6 py-12 sm:px-10 sm:py-16 lg:px-12 shadow-lg border border-[#466053]/30">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#141A18] via-[#1F2D26] to-[#2B3E35] text-white px-4 py-8 sm:px-10 sm:py-14 lg:px-12 lg:py-16 shadow-lg border border-[#466053]/30">
               <div className="text-center max-w-2xl mx-auto">
-                <h2 className="font-butler text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.01em] text-white">
+                <h2 className="font-butler text-xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.01em] text-white">
                   Why Researchers Choose{" "}
                   <span className="text-[#A3BFA8]">Axiom One</span>
                 </h2>
-                <p className="mt-2.5 text-xs sm:text-sm text-[#D6DFD8] leading-relaxed">
+                <p className="mt-2 sm:mt-2.5 text-[11.5px] sm:text-sm text-[#D6DFD8] leading-relaxed">
                   From selecting your research materials to secure delivery, every step is
                   designed to be simple and straightforward.
                 </p>
               </div>
 
-              <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 items-start">
+              <div className="mt-6 sm:mt-10 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-4 items-stretch">
                 {[
                   {
                     icon: ShoppingCart,
@@ -2060,14 +2017,14 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       key={step.title}
                       type="button"
                       onClick={() => setActiveWhyStep(index)}
-                      className={`relative flex items-start gap-4 text-left p-3.5 rounded-xl transition-all cursor-pointer border ${
+                      className={`relative flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 text-left p-3 sm:p-3.5 rounded-xl transition-all cursor-pointer border ${
                         isActive
                           ? "bg-white/10 border-[#A3BFA8]/50"
                           : "bg-transparent border-transparent hover:bg-white/5"
                       }`}
                     >
                       <div
-                        className={`w-11 h-11 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                        className={`w-8 h-8 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center shrink-0 sm:mt-0.5 transition-colors ${
                           isActive
                             ? "border-[#A3BFA8] bg-[#466053] text-white"
                             : "border-[#A3BFA8]/35 bg-[#466053]/45 text-[#A3BFA8]"
@@ -2131,12 +2088,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           </div>
         </section>
         {/* 11c. Contact Us Section (Minimalist Editorial Split) */}
-        <section className="bg-[#F4F6F5] py-16 sm:py-24 border-t border-stone-300/80">
+        <section className="bg-[#F4F6F5] py-10 sm:py-16 lg:py-24 border-t border-stone-300/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Top Header Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-12 items-end pb-6 sm:pb-10 lg:pb-12">
               <div className="lg:col-span-6">
-                <h2 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal uppercase tracking-[-0.01em] text-[#466053] leading-none">
+                <h2 className="font-butler text-3xl sm:text-5xl lg:text-[54px] font-normal uppercase tracking-[-0.01em] text-[#466053] leading-none">
                   CONTACT US
                 </h2>
               </div>
@@ -2149,12 +2106,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             </div>
 
             {/* Bottom 2-Column Content */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
               {/* Left Info Column */}
-              <div className="lg:col-span-6 space-y-7">
-                <div>
-                  <h3 className="text-sm font-bold text-[#466053]">Laboratory Support:</h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-5 lg:gap-7">
+                <div className="col-span-2 sm:col-span-1">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#466053]">Laboratory Support:</h3>
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     support@axiomone.com
                     <br />
                     Batch COA &amp; Institutional Desk
@@ -2162,15 +2119,15 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#466053]">Working hours:</h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#466053]">Working hours:</h3>
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-600">
                     Mon–Fri: 09:00–18:00 EST
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#466053]">Research Support Line:</h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                  <h3 className="text-xs sm:text-sm font-bold text-[#466053]">Research Support Line:</h3>
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-600">
                     +1 (800) 555-0194
                   </p>
                 </div>
@@ -2195,7 +2152,8 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleContactSubmit} className="space-y-3">
+                  <form onSubmit={handleContactSubmit} className="space-y-2.5 sm:space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
                     <input
                       id="home-contact-name"
                       type="text"
@@ -2206,7 +2164,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Name"
                       aria-label="Name"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
+                      className="w-full border border-stone-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
 
                     <input
@@ -2219,8 +2177,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Phone number"
                       aria-label="Phone number"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
+                      className="w-full border border-stone-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
+                    </div>
 
                     <input
                       id="home-contact-location"
@@ -2231,7 +2190,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                       }
                       placeholder="Country and city"
                       aria-label="Country and city"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
+                      className="w-full border border-stone-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#466053]"
                     />
 
                     <select
@@ -2241,7 +2200,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         setContactForm((prev) => ({ ...prev, topic: e.target.value }))
                       }
                       aria-label="Inquiry topic"
-                      className="w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-[#466053] focus:outline-none focus:border-[#466053]"
+                      className="w-full border border-stone-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#466053] focus:outline-none focus:border-[#466053]"
                     >
                       <option value="">Type of inquiry</option>
                       <option value="Batch COA Request">Batch COA Request</option>
@@ -2280,15 +2239,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         />
         <div className="pointer-events-none absolute inset-0 bg-black/65" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div>
-              <Image
-                src="/assets/axiom-logo.jpeg"
-                alt="Axiom One Research"
-                width={120}
-                height={120}
-                className="w-24 h-auto object-contain mix-blend-screen mb-4"
-              />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-10">
+            <div className="col-span-2 lg:col-span-1">
+              <AxiomLogo variant="light" className="mb-5" />
               <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
                 GET IN TOUCH
               </h3>
@@ -2367,11 +2320,11 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </ul>
             </div>
 
-            <div>
+            <div className="col-span-2 lg:col-span-1">
               <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
                 RESEARCH RESOURCES
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+              <ul className="mt-3 sm:mt-4 flex flex-wrap gap-x-6 gap-y-2 lg:block lg:space-y-2.5 text-xs text-slate-300">
                 <li>
                   <Link href="/peptide-calculator" className="hover:text-white transition-colors">
                     Peptide Calculator
@@ -2391,8 +2344,20 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-white/10 text-center text-[11px] text-slate-400">
-            © 2026 Axiom One Research. All rights reserved.
+          <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-[11px] text-slate-400">
+            <span>© 2026 Axiom One Research. All rights reserved.</span>
+            <span className="hidden sm:inline text-white/25">·</span>
+            <span>
+              Designed by{" "}
+              <a
+                href="https://www.belkdigital.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-200 hover:text-white underline underline-offset-2 transition-colors"
+              >
+                Belk Digital
+              </a>
+            </span>
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/10">

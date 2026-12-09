@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AlertTriangle, Mail } from "lucide-react";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 
 interface FooterProps {
   giantText?: string;
@@ -28,15 +29,9 @@ export default function Footer(_props: FooterProps = {}) {
       />
       <div className="pointer-events-none absolute inset-0 bg-black/65" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div>
-            <Image
-              src="/assets/axiom-logo.jpeg"
-              alt="Axiom One Research"
-              width={120}
-              height={120}
-              className="w-24 h-auto object-contain mix-blend-screen mb-4"
-            />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
+            <AxiomLogo variant="light" className="mb-5" />
             <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
               GET IN TOUCH
             </h3>
@@ -115,11 +110,11 @@ export default function Footer(_props: FooterProps = {}) {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
               RESEARCH RESOURCES
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
+            <ul className="mt-3 sm:mt-4 flex flex-wrap gap-x-6 gap-y-2 lg:block lg:space-y-2.5 text-xs text-slate-300">
               <li>
                 <Link href="/peptide-calculator" className="hover:text-white transition-colors">
                   Peptide Calculator
@@ -144,8 +139,20 @@ export default function Footer(_props: FooterProps = {}) {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 text-center text-[11px] text-slate-400">
-          © 2026 Axiom One Research. All rights reserved.
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-[11px] text-slate-400">
+          <span>© 2026 Axiom One Research. All rights reserved.</span>
+          <span className="hidden sm:inline text-white/25">·</span>
+          <span>
+            Designed by{" "}
+            <a
+              href="https://www.belkdigital.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-200 hover:text-white underline underline-offset-2 transition-colors"
+            >
+              Belk Digital
+            </a>
+          </span>
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/10">
