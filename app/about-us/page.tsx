@@ -81,11 +81,11 @@ const jsonLd = {
       },
       description:
         "United States supplier of research-grade peptides produced by solid-phase peptide synthesis and verified by independent HPLC and mass spectrometry analysis, with a Certificate of Analysis on every batch. For laboratory research use only.",
-      email: "support@axiomone.com",
+      email: "orders@axiomoneresearch.com",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "support@axiomone.com",
+        email: "orders@axiomoneresearch.com",
         areaServed: "US",
         availableLanguage: "English",
       },

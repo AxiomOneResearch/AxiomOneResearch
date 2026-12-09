@@ -124,7 +124,7 @@ export default function RefundPolicyPage() {
         <h2>7. Support &amp; Lot Assistance</h2>
         <p>
           For assistance with damaged parcels, RMA approvals, or batch documentation, reach our scientific support desk via the{" "}
-          <a href="/contact-us">Contact page</a> or email <strong>support@axiomone.com</strong>.
+          <a href="/contact-us">Contact page</a> or email <strong>orders@axiomoneresearch.com</strong>.
         </p>
       </div>
     </LegalPageLayout>

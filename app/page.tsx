@@ -86,11 +86,11 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
     },
     description:
       "Amino Based is a United States supplier of research-grade peptides. Every lot is analysed by reverse-phase HPLC for purity and by mass spectrometry for molecular identity, and ships with a lot-specific Certificate of Analysis. Products are sold for laboratory research use only and are not drugs, supplements or cosmetics.",
-    email: "support@aminobased.com",
+    email: "orders@axiomoneresearch.com",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "support@aminobased.com",
+      email: "orders@axiomoneresearch.com",
       areaServed: "US",
       availableLanguage: "English",
     },

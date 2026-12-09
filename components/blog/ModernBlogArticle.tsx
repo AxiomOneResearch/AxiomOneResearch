@@ -611,8 +611,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                   <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#71717A] pt-2">
                     <span className="flex items-center gap-1.5">
                       <Mail className="w-3.5 h-3.5 text-[#0096c8]" />
-                      <a href="mailto:research@aminobased.com" className="hover:underline text-[#466053]">
-                        research@aminobased.com
+                      <a href="mailto:orders@axiomoneresearch.com" className="hover:underline text-[#466053]">
+                        orders@axiomoneresearch.com
                       </a>
                     </span>
                     {post.updatedAt && (

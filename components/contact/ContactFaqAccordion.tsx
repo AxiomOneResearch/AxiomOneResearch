@@ -13,12 +13,12 @@ const DEFAULT_CONTACT_FAQS: ContactFaqItem[] = [
   {
     question: "What is the typical turnaround time for laboratory inquiries?",
     answer:
-      "All inquiries submitted via our contact portal or sent to support@aminobased.com receive a direct, detailed response from our technical team within 24 hours during standard laboratory operating hours (Monday through Friday, 8:00 AM – 6:00 PM EST).",
+      "All inquiries submitted via our contact portal or sent to orders@axiomoneresearch.com receive a direct, detailed response from our technical team within 24 hours during standard laboratory operating hours (Monday through Friday, 8:00 AM – 6:00 PM EST).",
   },
   {
     question: "How do I request institutional quotes or volume purchase terms?",
     answer:
-      "Select 'Institutional & Bulk Quote' in the contact form or email orders@aminobased.com with the compound names, desired vial quantities or milligrams, and target procurement timeline. Volume quotes and institutional invoicing terms are processed within one business day.",
+      "Select 'Institutional & Bulk Quote' in the contact form or email orders@axiomoneresearch.com with the compound names, desired vial quantities or milligrams, and target procurement timeline. Volume quotes and institutional invoicing terms are processed within one business day.",
   },
   {
     question: "Do you support custom peptide synthesis for proprietary sequences?",
@@ -81,7 +81,7 @@ export default function ContactFaqAccordion({
                 Can&apos;t find the answer to your question? Send us an inquiry and our scientific support team will get back to you as soon as possible!
               </p>
               <a
-                href="mailto:support@aminobased.com"
+                href="mailto:orders@axiomoneresearch.com"
                 className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#894EF2] hover:bg-[#7C3AED] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(137,78,242,0.35)] hover:shadow-[0_6px_20px_rgba(137,78,242,0.45)] transition-all hover:scale-105 active:scale-95"
               >
                 Send email

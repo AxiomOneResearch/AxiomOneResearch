@@ -44,7 +44,7 @@ export const BLOG_FAQS: FAQItem[] = [
   {
     question: "Can academic institutions or biotechnology researchers suggest topics for upcoming articles?",
     answer:
-      "Absolutely. We collaborate frequently with university researchers, contract research organizations (CROs), and biotech laboratories. If your team requires an in-depth analytical breakdown of a specific peptide sequence or synthesis mechanism, contact our science team at science@aminobased.com.",
+      "Absolutely. We collaborate frequently with university researchers, contract research organizations (CROs), and biotech laboratories. If your team requires an in-depth analytical breakdown of a specific peptide sequence or synthesis mechanism, contact our science team at orders@axiomoneresearch.com.",
   },
   {
     question: "How do I stay updated on the latest peptide research publications from Amino Based?",

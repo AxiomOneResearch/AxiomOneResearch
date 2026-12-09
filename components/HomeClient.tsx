@@ -2112,7 +2112,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 <div className="col-span-2 sm:col-span-1">
                   <h3 className="text-xs sm:text-sm font-bold text-[#466053]">Laboratory Support:</h3>
                   <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    support@axiomone.com
+                    orders@axiomoneresearch.com
                     <br />
                     Batch COA &amp; Institutional Desk
                   </p>
@@ -2251,11 +2251,11 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 deliver reliable products, consistent quality, and transparent documentation.
               </p>
               <a
-                href="mailto:support@axiomone.com"
+                href="mailto:orders@axiomoneresearch.com"
                 className="mt-4 inline-flex items-center gap-2 text-xs text-slate-200 hover:text-white transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#7C9A82]" />
-                <span>support@axiomone.com</span>
+                <span>orders@axiomoneresearch.com</span>
               </a>
             </div>
 

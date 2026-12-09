@@ -157,12 +157,12 @@ export default function ContactUsClient() {
             )}
           </div>
 
-          {/* Right Column: Vertical Laboratory Image + Quick Info */}
+          {/* Right Column: Axiom One Vials Image + Quick Info */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-stone-300/80 shadow-md bg-[#FFFFFF]">
+            <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-stone-300/80 shadow-md bg-[#FFFFFF]">
               <Image
-                src="/assets/axiom-commitment-gloved-hands.png"
-                alt="Axiom One Research laboratory peptide handling"
+                src="/assets/axiom-contact-vials.jpg"
+                alt="Axiom One Research vials — Driven by Curiosity. Defined by Science."
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -173,7 +173,7 @@ export default function ContactUsClient() {
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 pt-1">
               <span className="inline-flex items-center gap-2 font-semibold text-[#466053]">
                 <Mail className="w-4 h-4 text-[#7C9A82]" />
-                support@axiomone.com
+                orders@axiomoneresearch.com
               </span>
               <span className="inline-flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#7C9A82]" />

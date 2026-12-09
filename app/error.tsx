@@ -16,8 +16,8 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       </h1>
       <p className="text-gray-500 max-w-md text-sm md:text-base leading-relaxed mb-4">
         This page couldn't load. Please try again — if it keeps happening, contact{" "}
-        <a href="mailto:support@aminobased.com" className="underline">
-          support@aminobased.com
+        <a href="mailto:orders@axiomoneresearch.com" className="underline">
+          orders@axiomoneresearch.com
         </a>
         .
       </p>

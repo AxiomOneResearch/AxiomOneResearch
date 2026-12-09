@@ -29,12 +29,12 @@ const JSON_LD = {
       name: "Axiom One Research",
       alternateName: "Axiom One",
       url: siteUrl,
-      email: "support@axiomone.com",
+      email: "orders@axiomoneresearch.com",
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "customer support",
-          email: "support@axiomone.com",
+          email: "orders@axiomoneresearch.com",
           areaServed: "US",
           availableLanguage: "English",
         },
