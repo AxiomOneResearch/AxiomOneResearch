@@ -83,18 +83,18 @@ const getPost = cache(async (slug: string): Promise<BlogPost | null> => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Article Not Found | Amino Based" };
+  if (!post) return { title: "Article Not Found | Axiom One Research" };
 
   const cleanSlug = slug.replace(/^\/+/, "");
   // Strict rule: Title max 60 characters
-  let title = `${post.title} | Amino Based`;
+  let title = `${post.title} | Axiom One Research`;
   if (title.length > 60) {
-    const maxTitleLen = 60 - " | Amino Based".length;
-    title = `${post.title.slice(0, maxTitleLen).trim()} | Amino Based`;
+    const maxTitleLen = 60 - " | Axiom One Research".length;
+    title = `${post.title.slice(0, maxTitleLen).trim()} | Axiom One Research`;
   }
 
   // Strict rule: Meta description max 155 characters
-  let description = post.excerpt || "Technical peptide research monograph by the Amino Based research team.";
+  let description = post.excerpt || "Technical peptide research monograph by the Axiom One Research research team.";
   if (description.length > 155) {
     description = description.slice(0, 152).trim() + "...";
   }
@@ -110,7 +110,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       url,
-      siteName: "Amino Based",
+      siteName: "Axiom One Research",
       type: "article",
       publishedTime: post.publishedAt ?? undefined,
       modifiedTime: post.updatedAt ?? post.publishedAt ?? undefined,
@@ -151,12 +151,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ?? post.publishedAt ?? undefined,
         author: {
           "@type": "Organization",
-          name: "Amino Based Research Team",
+          name: "Axiom One Research Research Team",
         },
         publisher: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
-          name: "Amino Based",
+          name: "Axiom One Research",
           logo: { "@type": "ImageObject", url: `${SITE_URL}/heramino-logo.png` },
         },
         articleSection: post.category ?? undefined,

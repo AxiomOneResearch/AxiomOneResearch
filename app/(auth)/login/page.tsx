@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 
-function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
+function GoogleIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <path
@@ -25,6 +26,66 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
       <path
         fill="#EA4335"
         d="M12 4.75c1.76 0 3.35.61 4.6 1.8l3.45-3.45C17.94 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.3 6.58l4.02 3.09c.94-2.82 3.57-4.92 6.68-4.92z"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Multi-layered organic paper-cut wave SVG separating the white form panel
+ * from the Axiom One frosted peptide vial & DNA showcase artwork.
+ */
+function PaperCutWaveOverlay() {
+  return (
+    <svg
+      viewBox="0 0 520 600"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 w-full h-full z-10"
+    >
+      <defs>
+        <filter id="paperShadow1" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="4" dy="4" stdDeviation="7" floodColor="#0F1F18" floodOpacity="0.32" />
+        </filter>
+        <filter id="paperShadow2" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="3" dy="3" stdDeviation="5" floodColor="#0F1F18" floodOpacity="0.22" />
+        </filter>
+        <filter id="paperShadow3" x="-20%" y="-10%" width="140%" height="120%">
+          <feDropShadow dx="2" dy="2" stdDeviation="4" floodColor="#0F1F18" floodOpacity="0.16" />
+        </filter>
+      </defs>
+
+      {/* Deepest Cut Layer */}
+      <path
+        d="M 0 0 L 312 0 C 292 65, 315 115, 282 165 C 248 215, 250 265, 276 315 C 302 365, 255 415, 268 470 C 280 520, 240 562, 200 600 L 0 600 Z"
+        fill="#CFD6D2"
+        filter="url(#paperShadow1)"
+      />
+
+      {/* Mid Cut Layer */}
+      <path
+        d="M 0 0 L 296 0 C 278 65, 300 115, 268 164 C 236 213, 238 263, 262 312 C 288 362, 242 412, 254 468 C 266 518, 224 562, 184 600 L 0 600 Z"
+        fill="#E9ECEA"
+        filter="url(#paperShadow2)"
+      />
+
+      {/* Top Crisp White Paper Layer */}
+      <path
+        d="M 0 0 L 280 0 C 264 68, 285 114, 254 162 C 224 210, 226 260, 250 310 C 274 360, 228 410, 240 466 C 252 516, 210 560, 170 600 L 0 600 Z"
+        fill="#FFFFFF"
+        filter="url(#paperShadow3)"
+      />
+
+      {/* Bottom-Right Subtle Paper Corner Tuck */}
+      <path
+        d="M 520 380 C 482 388, 444 375, 418 415 C 392 455, 428 498, 396 540 C 370 572, 336 588, 308 600 L 520 600 Z"
+        fill="#E9ECEA"
+        filter="url(#paperShadow2)"
+      />
+      <path
+        d="M 520 396 C 486 404, 450 392, 428 430 C 406 468, 438 508, 408 548 C 384 578, 352 590, 326 600 L 520 600 Z"
+        fill="#FFFFFF"
+        filter="url(#paperShadow3)"
       />
     </svg>
   );
@@ -65,81 +126,101 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-[#FFFFFF] font-caviar flex items-center justify-center p-4 sm:p-8 md:p-12 select-none">
-      {/* Subtle Top-Left Return Link */}
-      <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-20">
+    <main className="relative min-h-screen w-full bg-[#EEF2EF] font-caviar flex items-center justify-center p-4 sm:p-8 md:p-12 overflow-hidden select-none">
+      {/* Subtle Ambient Blurred Axiom One Vial Backdrop */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <Image
+          src="/assets/axiom-login-vials-v2.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-20 blur-2xl scale-110"
+        />
+        <div className="absolute inset-0 bg-[#F4F6F5]/75" />
+      </div>
+
+      {/* Top-Left Return Link */}
+      <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#F4F6F5] hover:bg-white border border-stone-300 text-xs font-bold uppercase tracking-wider text-[#466053] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#D4D8D5] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#3A4D43] transition-all shadow-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to site</span>
         </Link>
       </div>
 
-      {/* Centered Split-Card Container */}
-      <div className="w-full max-w-[900px] min-h-[560px] rounded-xl overflow-hidden bg-[#F4F6F5] border border-stone-300 shadow-[0_24px_65px_-18px_rgba(7,20,43,0.22)] grid grid-cols-1 md:grid-cols-2">
-        {/* Left Half: Axiom One Deep Navy Showcase */}
-        <div className="relative min-h-[240px] md:min-h-[560px] w-full overflow-hidden bg-[#466053]">
+      {/* ===================================================================== */}
+      {/* FLOATING PAPER-CUT CARD                                               */}
+      {/* ===================================================================== */}
+      <div className="relative z-20 w-full max-w-[960px] min-h-[580px] rounded-[28px] overflow-hidden bg-white shadow-[0_32px_90px_-20px_rgba(24,40,32,0.22)] flex items-center justify-center md:justify-start">
+        {/* Right-Side / Full-Card Axiom One Branded Vials Showcase */}
+        <div className="absolute inset-0 md:left-[42%] z-0 bg-[#2A3B32]">
           <Image
-            src="/login-showcase.jpg"
-            alt="Axiom One Research laboratory"
+            src="/assets/axiom-login-vials-v2.jpg"
+            alt="Axiom One Research Branded Peptide Vials & Molecular Helix"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 450px"
-            className="object-cover object-center opacity-55"
+            sizes="(max-width: 768px) 100vw, 680px"
+            className="object-cover object-center blur-[1px] scale-[1.02]"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#466053]/80 via-[#466053]/40 to-[#466053]/75 pointer-events-none"
-          />
-          <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 py-12 text-center">
-            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#60A5FA] mb-2">
-              AXIOM ONE RESEARCH
-            </span>
-            <span className="font-butler text-white text-2xl sm:text-3xl font-normal tracking-wide">
-              WELCOME
-            </span>
-          </div>
+          <div className="absolute inset-0 bg-[#1B2B23]/10" />
         </div>
 
-        {/* Right Half: Minimalist Underline Login Form */}
-        <div className="bg-[#F4F6F5] px-8 sm:px-12 md:px-14 py-10 sm:py-12 flex flex-col justify-between">
-          <div className="my-auto w-full max-w-[300px] mx-auto">
-            <h1 className="font-butler text-center text-3xl sm:text-[32px] font-normal tracking-tight text-[#466053] mb-10">
-              Login
+        {/* Desktop Multi-Layered Paper-Cut Wave Divider */}
+        <div className="hidden md:block absolute inset-0 pointer-events-none z-10">
+          <PaperCutWaveOverlay />
+        </div>
+
+        {/* Form Container (Left Half on Desktop, Frosted Floating Card on Mobile) */}
+        <div className="relative z-20 w-full max-w-[330px] mx-4 my-8 md:my-0 md:mx-0 md:ml-10 lg:ml-12 bg-white/90 md:bg-transparent backdrop-blur-md md:backdrop-blur-none rounded-[24px] md:rounded-none p-7 sm:p-8 md:p-4 shadow-xl md:shadow-none">
+          <div className="flex flex-col items-center mb-6">
+            <Link href="/" aria-label="Axiom One Research — Home" className="mb-3">
+              <AxiomLogo showText={false} />
+            </Link>
+            <h1 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1E2B24]">
+              Log in
             </h1>
+          </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {error && (
-                <div className="flex items-center gap-2 px-3 py-2.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
-                  <span>{error}</span>
-                </div>
-              )}
-
-              {/* Email (Underline Style) */}
-              <div>
-                <label htmlFor="email" className="sr-only">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
-                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 text-base sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none transition-colors"
-                />
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
+                <span>{error}</span>
               </div>
+            )}
 
-              {/* Password + Inline Forgot Password (Underline Style) */}
+            {/* Pill Email Input */}
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-[11px] font-medium text-[#5A6B62] mb-1.5 ml-3.5"
+              >
+                Email address
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="researcher@institution.edu"
+                className="w-full h-11 px-5 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#466053] focus:ring-2 focus:ring-[#466053]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
+              />
+            </div>
+
+            {/* Pill Password Input */}
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-[11px] font-medium text-[#5A6B62] mb-1.5 ml-3.5"
+              >
+                Password
+              </label>
               <div className="relative">
-                <label htmlFor="password" className="sr-only">
-                  Password
-                </label>
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -147,79 +228,83 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
-                  className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-[#7C9A82] py-2 pr-36 text-base sm:text-sm text-[#466053] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  placeholder="••••••••"
+                  className="w-full h-11 pl-5 pr-11 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#466053] focus:ring-2 focus:ring-[#466053]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
                 />
-                <div className="absolute right-0 bottom-2 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="text-slate-400 hover:text-[#466053] transition-colors p-0.5 cursor-pointer"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-3.5 h-3.5" />
-                    ) : (
-                      <Eye className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                  <Link
-                    href="/forgot-password"
-                    className="text-[11px] font-bold text-[#7C9A82] hover:underline whitespace-nowrap"
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#717B75] hover:text-[#1E2B24] transition-colors cursor-pointer"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
               </div>
-
-              {/* Primary Deep Navy Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full mt-8 py-3.5 px-6 rounded-[4px] bg-[#466053] hover:bg-[#374D42] active:scale-[0.99] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-[0.14em] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  "Login"
-                )}
-              </button>
-            </form>
-
-            {/* Compact Google OAuth Option */}
-            <div className="mt-6">
-              <div className="relative flex items-center justify-center mb-4">
-                <div className="w-full border-t border-[#466053]/10" />
-                <span className="bg-white px-2.5 text-[11px] text-[#8A827A] whitespace-nowrap">
-                  or
-                </span>
-                <div className="w-full border-t border-[#466053]/10" />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => signIn("google", { callbackUrl: "/account" })}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] border border-stone-300 hover:border-[#466053] bg-white hover:bg-stone-50 text-xs font-semibold text-[#466053] transition-all cursor-pointer"
-              >
-                <GoogleIcon className="w-3.5 h-3.5" />
-                <span>Continue with Google</span>
-              </button>
             </div>
+
+            {/* Primary Pill Log In Button */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full h-11 mt-2 rounded-full bg-[#3A4D43] hover:bg-[#466053] active:scale-[0.99] disabled:opacity-60 text-white font-semibold text-xs sm:text-[13px] tracking-wide transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                "Log in"
+              )}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="relative flex items-center justify-center my-5">
+            <div className="w-full border-t border-[#D4D8D5]" />
+            <span className="px-3 text-[11px] text-[#717B75] whitespace-nowrap bg-transparent">
+              or log in with
+            </span>
+            <div className="w-full border-t border-[#D4D8D5]" />
           </div>
 
-          {/* Bottom Footer Link */}
-          <p className="text-center text-xs text-slate-600 pt-8">
-            Don&apos;t have an account?{" "}
-            <Link
-              href="/register"
-              className="font-bold text-[#7C9A82] hover:underline"
+          {/* Centered Social Icon Tile */}
+          <div className="flex items-center justify-center">
+            <button
+              type="button"
+              onClick={() => signIn("google", { callbackUrl: "/account" })}
+              aria-label="Continue with Google"
+              title="Continue with Google"
+              className="w-11 h-11 rounded-xl border border-[#E2E6E3] bg-white hover:border-[#466053] shadow-xs flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
             >
-              Sign up
-            </Link>
-          </p>
+              <GoogleIcon className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Recovery & Sign Up Links */}
+          <div className="mt-5 text-center space-y-1.5">
+            <div>
+              <Link
+                href="/forgot-password"
+                className="text-[11px] font-medium text-[#5A7D6A] hover:underline"
+              >
+                Forgot login or password?
+              </Link>
+            </div>
+            <p className="text-[11px] text-[#717B75]">
+              Don&apos;t have an account?{" "}
+              <Link
+                href="/register"
+                className="font-semibold text-[#3A4D43] hover:underline"
+              >
+                Sign up
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </main>

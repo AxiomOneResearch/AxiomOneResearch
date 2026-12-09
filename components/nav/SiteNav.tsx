@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Peptides", href: "/shop" },
   { label: "Calculator", href: "/peptide-calculator" },
   { label: "Lab Test", href: "/certificates" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about-us" },
   { label: "Contact", href: "/contact-us" },
 ];

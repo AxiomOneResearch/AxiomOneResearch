@@ -207,7 +207,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Team Byline (Exact rule: Never invent a named author) */}
             <span className="text-xs text-[#466053] font-sans font-semibold">
-              By Amino Based Research Team &bull;{" "}
+              By Axiom One Research Research Team &bull;{" "}
               <span className="text-[#52525B] font-normal">reviewed by in-house research chemists</span>
             </span>
           </div>
@@ -233,7 +233,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 Laboratory Analytical Figure: HPLC Verification and Receptor Interaction Assay
               </span>
               <span className="text-[#0096c8] font-bold">
-                Amino Based Laboratory Quality Standard (RUO)
+                Axiom One Research Laboratory Quality Standard (RUO)
               </span>
             </div>
           </div>
@@ -489,7 +489,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               </h2>
               <p className="text-xs sm:text-sm text-[#78350F] leading-relaxed font-normal">
                 {post.ruoStatement ||
-                  "All peptide compounds, molecular pathways, and chemical structures discussed in this article are presented exclusively for in vitro laboratory research and academic study. Amino Based does not provide dosing, reconstitution protocols, therapeutic guidance, or human administration information under any circumstances."}
+                  "All peptide compounds, molecular pathways, and chemical structures discussed in this article are presented exclusively for in vitro laboratory research and academic study. Axiom One Research does not provide dosing, reconstitution protocols, therapeutic guidance, or human administration information under any circumstances."}
               </p>
             </section>
 
@@ -603,7 +603,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 </div>
                 <div className="space-y-1">
                   <h3 className="text-base font-bold text-[#466053]">
-                    Amino Based Research Team
+                    Axiom One Research Research Team
                   </h3>
                   <p className="text-xs sm:text-sm text-[#52525B]">
                     Reviewed by in-house research chemists &bull; Analytical Quality Assurance
@@ -680,7 +680,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 Inquire About Analytical Compound Standards
               </h2>
               <p className="text-xs sm:text-sm text-[#52525B] max-w-xl mx-auto leading-relaxed font-normal">
-                All Amino Based peptides undergo rigorous HPLC and mass spectrometry testing to ensure verified &ge;99% purity. Browse our laboratory catalog or request lot-specific analytical certificates.
+                All Axiom One Research peptides undergo rigorous HPLC and mass spectrometry testing to ensure verified &ge;99% purity. Browse our laboratory catalog or request lot-specific analytical certificates.
               </p>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <Link

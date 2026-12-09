@@ -6,9 +6,9 @@ import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
 import BlogListingClient from "@/components/blog/BlogListingClient";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Research & Scientific Insights | Amino Based";
+const TITLE = "Research & Scientific Insights | Axiom One Research";
 const DESCRIPTION =
-  "In-depth peer-reviewed articles on peptide synthesis, analytical testing, and cellular mechanisms from the Amino Based research team.";
+  "In-depth peer-reviewed articles on peptide synthesis, analytical testing, and cellular mechanisms from the Axiom One Research team.";
 
 export const metadata = {
   title: TITLE,
@@ -18,15 +18,15 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/blog`,
-    siteName: "Amino Based",
+    siteName: "Axiom One Research",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/blog_hero_wide.png` }],
+    images: [{ url: `${siteUrl}/assets/axiom-blog-banner.png` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/assets/blog_hero_wide.png`],
+    images: [`${siteUrl}/assets/axiom-blog-banner.png`],
   },
 };
 
@@ -82,7 +82,7 @@ export default async function BlogIndexPage() {
     url: `${siteUrl}/blog`,
     publisher: {
       "@type": "Organization",
-      name: "Amino Based",
+      name: "Axiom One Research",
       url: `${siteUrl}/`,
     },
   };

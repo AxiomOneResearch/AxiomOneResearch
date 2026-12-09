@@ -102,8 +102,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           {/* Wide Rounded Lab Photo */}
           <div className="relative w-full aspect-[16/10] sm:aspect-[24/8] lg:aspect-[32/9] rounded-xl overflow-hidden border border-stone-300 shadow-sm bg-[#466053] group">
             <Image
-              src="/assets/blog_hero_wide.png"
-              alt="Laboratory instrumentation and research peptide verification cleanroom"
+              src="/assets/axiom-blog-banner.png"
+              alt="Axiom One Research scholarly chemistry study desk and peptide research documentation"
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
@@ -113,7 +113,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
 
             <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#466053]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white border border-white/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7C9A82]" />
                 <span>Knowledge Base &bull; Peer-Reviewed Standards</span>
               </span>
             </div>
@@ -363,7 +363,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     className="inline-flex items-center gap-2 px-8 py-3 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all cursor-pointer"
                   >
                     <span>Load More Monographs</span>
-                    <span className="text-xs text-[#60A5FA]">
+                    <span className="text-xs text-[#A3BFA8]">
                       ({filteredGridPosts.length - visibleCount} remaining)
                     </span>
                   </button>
@@ -381,8 +381,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-t border-stone-300/80">
         <div className="max-w-4xl mx-auto rounded-xl bg-[#466053] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)]">
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#60A5FA] text-xs uppercase tracking-wider font-bold mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#A3BFA8] text-xs uppercase tracking-wider font-bold mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
             <span>Axiom One Research Dispatch</span>
           </div>
 
