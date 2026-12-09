@@ -57,14 +57,14 @@ const TESTIMONIALS = [
   {
     quote:
       "Every lot we have ordered from Axiom One arrived cold-chain intact with matching HPLC chromatograms and mass spec confirmation. Reproducibility across our receptor assays has been rock-solid.",
-    author: "Dr. Elena Vance",
-    role: "Lead Assay Investigator, Molecular Kinetics Lab",
+    author: "Verified Research Partner",
+    role: "In-Vitro Assay Laboratory · Northeast US",
   },
   {
     quote:
       "Having batch-specific COAs directly verifiable online saves our procurement and compliance team hours on every order. Consistent purity and clean lyophilization across all vials.",
-    author: "Dr. Marcus Sterling",
-    role: "Director of Preclinical Research, BioCore Institute",
+    author: "Verified Institutional Buyer",
+    role: "Biochemical Procurement Team · West Coast US",
   },
 ];
 
