@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
 import TrustMarqueeStrip from "@/components/TrustMarqueeStrip";
 
@@ -28,81 +29,70 @@ interface FAQSectionProps {
 export default function FAQSection({
   id = "faq-section",
   title,
-  subtitle = "Find straightforward information about our products, testing, documentation, ordering, and research-only policies.",
+  subtitle = "Quick answers to common questions about our research compounds, analytical testing, quality standards, and ordering policies.",
   faqs = DEFAULT_FAQS,
+  calloutButtonText = "Learn More",
+  calloutButtonLink = "/faq",
   className = "",
   showMarqueeStrip = true,
 }: FAQSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleItem = (idx: number) => {
-    setOpenIndex((prev) => (prev === idx ? null : idx));
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <>
       {showMarqueeStrip && <TrustMarqueeStrip />}
       <section
         id={id}
-        className={`relative z-20 py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#F4F6F5] border-t border-stone-300/80 overflow-hidden font-caviar ${className}`}
+        className={`relative z-20 bg-[#FFFFFF] py-10 sm:py-16 lg:py-20 border-t border-stone-300/80 font-caviar ${className}`}
       >
-        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Editorial Heading & Subtitle */}
-          <div className="lg:col-span-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-3">
-              Laboratory Standards
-            </p>
-            <h2 className="font-butler font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.015em] text-[#466053]">
-              {title ?? (
-                <>
-                  Questions,
-                  <br />
-                  Answered Clearly
-                </>
-              )}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
+          {/* Left Dark Forest-Sage Card (Matching Homepage) */}
+          <div className="lg:col-span-4 bg-[#466053] text-white rounded-xl p-5 sm:p-6 lg:p-8 shadow-md">
+            <h2 className="font-butler text-xl sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+              {title ?? "Frequently Asked Questions"}
             </h2>
-
             {subtitle && (
-              <p className="mt-4 text-xs sm:text-sm leading-[1.65] max-w-sm font-normal text-slate-600">
+              <p className="mt-2.5 sm:mt-3 text-xs lg:text-sm text-white/85 leading-relaxed">
                 {subtitle}
               </p>
             )}
+            <Link
+              href={calloutButtonLink}
+              className="mt-4 sm:mt-6 inline-flex items-center justify-center bg-white text-[#466053] hover:bg-slate-100 text-xs font-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-[4px] transition-colors"
+            >
+              {calloutButtonText}
+            </Link>
           </div>
 
-          {/* Right Column: Minimalist Hairline-Divided Accordion */}
-          <div className="lg:col-span-7 border-t border-b border-stone-300 divide-y divide-stone-300/80">
-            {faqs.map((item, idx) => {
-              const isOpen = openIndex === idx;
+          {/* Right Rounded Accordion Cards (Matching Homepage) */}
+          <div className="lg:col-span-8 space-y-2.5 sm:space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
               return (
-                <div key={idx}>
+                <div
+                  key={faq.question ?? index}
+                  className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
+                >
                   <button
                     type="button"
-                    onClick={() => toggleItem(idx)}
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full text-left py-5 sm:py-6 flex items-center justify-between gap-6 cursor-pointer focus:outline-none group"
+                    className="w-full px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
                   >
-                    <span className="text-sm sm:text-[15px] font-semibold leading-snug text-[#466053] group-hover:text-[#7C9A82] transition-colors">
-                      {item.question}
+                    <span className="text-xs sm:text-sm font-bold text-[#466053] leading-snug">
+                      {faq.question}
                     </span>
-
-                    <Plus
-                      className={`w-4 h-4 shrink-0 stroke-[1.75] text-[#7C9A82] transition-transform duration-300 ${
-                        isOpen ? "rotate-45" : ""
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
-
-                  <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden min-h-0">
-                      <div className="pb-6 pr-8 text-[13px] sm:text-[14px] leading-[1.7] font-normal text-slate-600">
-                        {item.answer}
-                      </div>
+                  {isOpen && (
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-stone-300/60 pt-3">
+                      {faq.answer}
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}

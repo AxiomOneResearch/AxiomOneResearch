@@ -38,7 +38,7 @@ const DEFAULT_CONTACT_FAQS: ContactFaqItem[] = [
   {
     question: "Can your support team provide dosage or in-vivo administration guidance?",
     answer:
-      "No. In strict compliance with regulatory standards, all peptide compounds synthesized by Amino Based are exclusively for in-vitro laboratory research, cell culture investigations, and analytical assay calibration. We cannot provide instructions for human, veterinary, or clinical use.",
+      "No. In strict compliance with regulatory standards, all peptide compounds synthesized by Axiom One Research are exclusively for in-vitro laboratory research, cell culture investigations, and analytical assay calibration. We cannot provide instructions for human, veterinary, or clinical use.",
   },
 ];
 
@@ -50,92 +50,56 @@ export default function ContactFaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 sm:py-24 md:py-32 bg-white border-t border-[#E4E4E7]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Pill Badge, Large Heading & 'Still have questions?' Callout Card (Matching Homepage) */}
-          <div className="lg:col-span-5 flex flex-col justify-between h-full">
-            <div>
-              {/* Category Pill Badge with active glowing dot */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E4E4E7] shadow-2xs mb-5">
-                <span className="w-2 h-2 rounded-full bg-[#894EF2] animate-pulse" />
-                <span className="text-[11px] font-semibold tracking-wider text-[#894EF2] uppercase">
-                  Support Knowledge Base
-                </span>
-              </div>
+    <section className="py-12 sm:py-16 lg:py-20 bg-[#FFFFFF] border-t border-stone-300/80 font-caviar">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* Left Dark Forest-Sage Card (Matching Homepage) */}
+        <div className="lg:col-span-4 bg-[#466053] text-white rounded-xl p-5 sm:p-6 lg:p-8 shadow-md">
+          <h2 className="font-butler text-xl sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-2.5 sm:mt-3 text-xs lg:text-sm text-white/85 leading-relaxed">
+            Can&apos;t find the answer to your question? Send us an inquiry and our scientific support team will get back to you promptly.
+          </p>
+          <a
+            href="mailto:orders@axiomoneresearch.com"
+            className="mt-4 sm:mt-6 inline-flex items-center justify-center bg-white text-[#466053] hover:bg-slate-100 text-xs font-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-[4px] transition-colors"
+          >
+            Send Email
+          </a>
+        </div>
 
-              {/* Main Display Heading matching homepage */}
-              <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight text-[#0F0F11] leading-[1.08] mb-10 lg:mb-14">
-                Frequently asked <br />
-                questions
-              </h2>
-            </div>
-
-            {/* Callout Card matching exact homepage reference design (sampled #F3F2F8) */}
-            <div className="bg-[#F3F2F8] border border-[#E4E4E7]/70 rounded-3xl p-7 sm:p-8 relative overflow-hidden shadow-2xs mt-auto">
-              <h3 className="text-xl sm:text-2xl font-medium text-[#0F0F11] mb-2.5 tracking-tight">
-                Still have a questions?
-              </h3>
-              <p className="text-xs sm:text-[13px] text-[#71717A] leading-relaxed mb-6 max-w-xs">
-                Can&apos;t find the answer to your question? Send us an inquiry and our scientific support team will get back to you as soon as possible!
-              </p>
-              <a
-                href="mailto:orders@axiomoneresearch.com"
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#894EF2] hover:bg-[#7C3AED] text-white text-xs font-semibold shadow-[0_4px_14px_rgba(137,78,242,0.35)] hover:shadow-[0_6px_20px_rgba(137,78,242,0.45)] transition-all hover:scale-105 active:scale-95"
+        {/* Right Rounded Accordion Cards (Matching Homepage) */}
+        <div className="lg:col-span-8 space-y-2.5 sm:space-y-3">
+          {faqs.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={idx}
+                className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
               >
-                Send email
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Stacked Accordion Cards (sampled #F6F7FB matching homepage) */}
-          <div className="lg:col-span-7 flex flex-col gap-3.5">
-            {faqs.map((item, idx) => {
-              const isOpen = openIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl transition-all duration-300 border ${
-                    isOpen
-                      ? "bg-white border-purple-200/90 shadow-sm"
-                      : "bg-[#F6F7FB] border-[#E4E4E7]/70 hover:bg-white hover:border-purple-200/50"
-                  }`}
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-slate-50/70 transition-colors cursor-pointer select-none"
+                  aria-expanded={isOpen}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-sm sm:text-base font-medium text-[#0F0F11] leading-snug">
-                      {item.question}
-                    </span>
-                    <span className="w-8 h-8 rounded-lg bg-white border border-[#E4E4E7]/80 shadow-2xs flex items-center justify-center shrink-0 text-[#894EF2] transition-colors">
-                      {isOpen ? (
-                        <ChevronUp className="w-4 h-4 stroke-[2.4]" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 stroke-[2.4]" />
-                      )}
-                    </span>
-                  </button>
-
-                      <div
-                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                        }`}
-                      >
-                        <div className={isOpen ? "overflow-visible min-h-0" : "overflow-hidden min-h-0"}>
-                          <div className="px-5 sm:px-6 pb-6 pt-3 text-xs sm:text-sm text-[#71717A] leading-relaxed border-t border-gray-100/80">
-                            {item.answer}
-                          </div>
-                        </div>
-                      </div>
-                </div>
-              );
-            })}
-          </div>
-
+                  <span className="text-xs sm:text-sm font-bold text-[#466053] leading-snug">
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-4 pb-4 sm:px-5 sm:pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-stone-300/60 pt-3">
+                    {item.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

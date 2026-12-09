@@ -161,8 +161,8 @@ export default function ContactUsClient() {
           <div className="lg:col-span-5 space-y-5">
             <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-stone-300/80 shadow-md bg-[#FFFFFF]">
               <Image
-                src="/assets/axiom-contact-vials.jpg"
-                alt="Axiom One Research vials — Driven by Curiosity. Defined by Science."
+                src="/assets/axiom-contact-lab-v2.png"
+                alt="Axiom One Research Contact Us in Laboratory"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 40vw"
