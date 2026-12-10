@@ -49,7 +49,7 @@ export default function PeptideCalculatorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
+      <main className="min-h-screen bg-[#060B18] text-white font-caviar">
         <PeptideCalculatorClient />
       </main>
       <Footer />

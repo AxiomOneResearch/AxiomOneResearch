@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 const statusStyles: Record<string, string> = {
   pending: "text-amber-800 bg-amber-500/10 border-amber-400/30",
   approved: "text-emerald-800 bg-emerald-500/10 border-emerald-400/30",
-  paid: "text-[#466053] bg-cyan-500/10 border-cyan-400/30 font-bold",
+  paid: "text-cyan-300 bg-cyan-500/10 border-cyan-400/30 font-bold",
   rejected: "text-rose-800 bg-rose-500/10 border-rose-400/30",
 };
 
@@ -52,20 +52,20 @@ export default async function AffiliatePayoutsPage() {
     <div className="space-y-6">
       {/* Available balance card */}
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
-        <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-1">
+        <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-1">
           Approved Available Balance
         </h2>
-        <p className="text-3xl font-serif text-[#466053] font-normal mb-1">
+        <p className="text-3xl font-serif text-white font-normal mb-1">
           {formatUsd(affiliate?.totalCommissionApproved)}
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           Verified commission balance cleared for automatic or requested disbursement.
         </p>
       </div>
 
       {/* Request payout */}
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
-        <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-6">
+        <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Submit Payout Request
         </h2>
         <PayoutRequestForm minimumThreshold={minimumThreshold} />
@@ -73,16 +73,16 @@ export default async function AffiliatePayoutsPage() {
 
       {/* Payout history */}
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
-        <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-6">
+        <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Disbursement Records
         </h2>
         {payoutRequests.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center py-12">
-            <div className="w-12 h-12 rounded-full bg-[#466053]/5 border border-[#466053]/10 flex items-center justify-center text-[#466053] mb-3">
+            <div className="w-12 h-12 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/10 flex items-center justify-center text-white mb-3">
               <Inbox className="w-6 h-6" strokeWidth={1.5} />
             </div>
-            <h3 className="text-base font-bold text-[#466053] mb-1">No Disbursements Recorded</h3>
-            <p className="text-slate-500 text-xs sm:text-sm max-w-sm">
+            <h3 className="text-base font-bold text-white mb-1">No Disbursements Recorded</h3>
+            <p className="text-slate-400 text-xs sm:text-sm max-w-sm">
               Your historical withdrawal records and settlement statements will appear here.
             </p>
           </div>
@@ -90,7 +90,7 @@ export default async function AffiliatePayoutsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-[#F8FAFC]">
+                <tr className="border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-[#F8FAFC]">
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Amount</th>
                   <th className="py-3 px-4">Method</th>
@@ -99,9 +99,9 @@ export default async function AffiliatePayoutsPage() {
               </thead>
               <tbody>
                 {payoutRequests.map((req) => (
-                  <tr key={req.id} className="border-b border-[#F1F5F9] text-slate-700 hover:bg-[#F8FAFC]/50 transition-colors">
+                  <tr key={req.id} className="border-b border-[#F1F5F9] text-slate-200 hover:bg-[#F8FAFC]/50 transition-colors">
                     <td className="py-3.5 px-4 text-xs font-medium">{formatDate(req.createdAt)}</td>
-                    <td className="py-3.5 px-4 text-xs font-mono font-bold text-[#466053]">{formatUsd(req.amount)}</td>
+                    <td className="py-3.5 px-4 text-xs font-mono font-bold text-white">{formatUsd(req.amount)}</td>
                     <td className="py-3.5 px-4 text-xs capitalize">{req.payoutMethod}</td>
                     <td className="py-3.5 px-4">
                       <span

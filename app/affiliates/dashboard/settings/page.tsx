@@ -12,7 +12,7 @@ export default async function AffiliateSettingsPage() {
 
   return (
     <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs max-w-2xl">
-      <h2 className="text-xs font-bold tracking-wider text-[#466053] uppercase mb-6">
+      <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
         Partner Profile &amp; Disbursement Preferences
       </h2>
       <SettingsForm affiliate={affiliate} />

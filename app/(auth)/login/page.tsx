@@ -137,14 +137,14 @@ export default function LoginPage() {
           sizes="100vw"
           className="object-cover object-center opacity-20 blur-2xl scale-110"
         />
-        <div className="absolute inset-0 bg-[#F4F6F5]/75" />
+        <div className="absolute inset-0 bg-[#F1F5F9]/75" />
       </div>
 
       {/* Top-Left Return Link */}
       <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#D4D8D5] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#3A4D43] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#D4D8D5] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B162C] transition-all shadow-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to site</span>
@@ -156,7 +156,7 @@ export default function LoginPage() {
       {/* ===================================================================== */}
       <div className="relative z-20 w-full max-w-[960px] min-h-[580px] rounded-[28px] overflow-hidden bg-white shadow-[0_32px_90px_-20px_rgba(24,40,32,0.22)] flex items-center justify-center md:justify-start">
         {/* Right-Side / Full-Card Axiom One Branded Vials Showcase */}
-        <div className="absolute inset-0 md:left-[42%] z-0 bg-[#2A3B32]">
+        <div className="absolute inset-0 md:left-[42%] z-0 bg-[#0B162C]">
           <Image
             src="/assets/axiom-login-vials-v2.jpg"
             alt="Axiom One Research Branded Peptide Vials & Molecular Helix"
@@ -165,7 +165,7 @@ export default function LoginPage() {
             sizes="(max-width: 768px) 100vw, 680px"
             className="object-cover object-center blur-[1px] scale-[1.02]"
           />
-          <div className="absolute inset-0 bg-[#1B2B23]/10" />
+          <div className="absolute inset-0 bg-[#060B18]/10" />
         </div>
 
         {/* Desktop Multi-Layered Paper-Cut Wave Divider */}
@@ -208,7 +208,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="researcher@institution.edu"
-                className="w-full h-11 px-5 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#466053] focus:ring-2 focus:ring-[#466053]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
+                className="w-full h-11 px-5 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#0B162C] focus:ring-2 focus:ring-[#0B162C]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
               />
             </div>
 
@@ -229,7 +229,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full h-11 pl-5 pr-11 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#466053] focus:ring-2 focus:ring-[#466053]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
+                  className="w-full h-11 pl-5 pr-11 rounded-full border border-[#D4D8D5] bg-white/95 focus:border-[#0B162C] focus:ring-2 focus:ring-[#0B162C]/15 text-sm text-[#1E2B24] placeholder:text-[#9CA3AF] focus:outline-none transition-all"
                 />
                 <button
                   type="button"
@@ -250,7 +250,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-11 mt-2 rounded-full bg-[#3A4D43] hover:bg-[#466053] active:scale-[0.99] disabled:opacity-60 text-white font-semibold text-xs sm:text-[13px] tracking-wide transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-11 mt-2 rounded-full bg-[#0B162C] hover:bg-[#0B162C] active:scale-[0.99] disabled:opacity-60 text-white font-semibold text-xs sm:text-[13px] tracking-wide transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -279,7 +279,7 @@ export default function LoginPage() {
               onClick={() => signIn("google", { callbackUrl: "/account" })}
               aria-label="Continue with Google"
               title="Continue with Google"
-              className="w-11 h-11 rounded-xl border border-[#E2E6E3] bg-white hover:border-[#466053] shadow-xs flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
+              className="w-11 h-11 rounded-xl border border-[#E2E6E3] bg-white hover:border-[#0B162C] shadow-xs flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
             >
               <GoogleIcon className="w-5 h-5" />
             </button>
@@ -290,7 +290,7 @@ export default function LoginPage() {
             <div>
               <Link
                 href="/forgot-password"
-                className="text-[11px] font-medium text-[#5A7D6A] hover:underline"
+                className="text-[11px] font-medium text-[#2563EB] hover:underline"
               >
                 Forgot login or password?
               </Link>
@@ -299,7 +299,7 @@ export default function LoginPage() {
               Don&apos;t have an account?{" "}
               <Link
                 href="/register"
-                className="font-semibold text-[#3A4D43] hover:underline"
+                className="font-semibold text-[#0B162C] hover:underline"
               >
                 Sign up
               </Link>

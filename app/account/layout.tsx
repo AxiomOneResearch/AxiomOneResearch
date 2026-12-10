@@ -33,7 +33,7 @@ export default async function AccountLayout({
     // markup. Applies to every /account/* route through layout inheritance.
     // ClarityAnalytics' <body> mask still runs as a second layer.
     <div
-      className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar flex selection:bg-[#7C9A82]/15 selection:text-[#466053]"
+      className="min-h-screen bg-[#060B18] text-white font-caviar flex selection:bg-[#2563EB]/15 selection:text-white"
       data-clarity-mask="true"
     >
       <AccountSidebar userName={userName} userEmail={user.email} />

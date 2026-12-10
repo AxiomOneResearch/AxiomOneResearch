@@ -42,7 +42,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
   const initial = (userName || "A").charAt(0).toUpperCase();
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 shrink-0 h-[calc(100vh-2rem)] sticky top-4 bg-[#466053] text-white rounded-xl border border-white/10 p-5 m-4 shadow-xl justify-between font-caviar">
+    <aside className="hidden lg:flex flex-col w-64 shrink-0 h-[calc(100vh-2rem)] sticky top-4 bg-[#0B162C] text-white rounded-xl border border-white/10 p-5 m-4 shadow-xl justify-between font-caviar">
       <div>
         {/* Brand Header */}
         <Link
@@ -71,7 +71,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
         {/* User Card */}
         <div className="bg-white/[0.06] border border-white/10 rounded-lg p-3.5 my-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[4px] bg-[#7C9A82] text-white font-bold flex items-center justify-center text-sm shrink-0">
+            <div className="w-10 h-10 rounded-[4px] bg-[#2563EB] text-white font-bold flex items-center justify-center text-sm shrink-0">
               {initial}
             </div>
             <div className="min-w-0 flex-1">
@@ -92,7 +92,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-[4px] text-xs font-bold tracking-wide transition-all ${
                   active
-                    ? "bg-white text-[#466053] shadow-sm"
+                    ? "bg-white text-[#0B162C] shadow-sm"
                     : "text-slate-300 hover:text-white hover:bg-white/[0.08]"
                 }`}
               >

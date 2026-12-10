@@ -39,9 +39,9 @@ export default function MilitaryDiscountPage() {
     // and renders the chosen file's NAME as page text, which Clarity's input
     // masking would not cover. Masked at the root because an excluded route has
     // no recording value left to preserve, so over-masking is the safe side.
-    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar" data-clarity-mask="true">
+    <main className="min-h-screen bg-[#060B18] text-white font-caviar" data-clarity-mask="true">
       {/* Hero */}
-      <section className="relative bg-[#F4F6F5] overflow-hidden pt-10 sm:pt-14 pb-14 px-6 md:px-12 lg:px-24 border-b border-stone-300/80">
+      <section className="relative bg-[#0A1120] overflow-hidden pt-10 sm:pt-14 pb-14 px-6 md:px-12 lg:px-24 border-b border-white/10">
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           {/* Wayfinding Breadcrumbs */}
           <div className="flex justify-center mb-6">
@@ -53,16 +53,16 @@ export default function MilitaryDiscountPage() {
             />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mb-6 rounded-[4px] bg-[#466053] text-white text-[11px] font-bold uppercase tracking-[0.16em]">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mb-6 rounded-[4px] bg-[#0B162C] text-white text-[11px] font-bold uppercase tracking-[0.16em]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
             Honoring Our Heroes
           </div>
 
-          <h1 className="font-butler font-normal text-4xl md:text-6xl text-[#466053] leading-[1.12] mb-6">
+          <h1 className="font-butler font-normal text-4xl md:text-6xl text-white leading-[1.12] mb-6">
             Military &amp; Veteran Discount
           </h1>
 
-          <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+          <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
             Active duty, reserve, and veteran researchers receive 30% off with a
             verified Military ID. Submit a photo of your ID below and our team
             will review it and email you a one-time discount code.

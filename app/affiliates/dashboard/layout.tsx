@@ -33,12 +33,12 @@ export default async function AffiliateDashboardLayout({ children }: { children:
       <div className="pt-28 sm:pt-36 pb-20 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 text-xs font-bold tracking-widest text-[#466053] bg-cyan-500/10 border border-cyan-400/30 rounded-full uppercase">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 text-xs font-bold tracking-widest text-white bg-cyan-500/10 border border-cyan-400/30 rounded-full uppercase">
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-600" />
               <span>Partner Dashboard</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-serif text-[#466053] font-normal tracking-tight">
-              Welcome, <span className="font-semibold text-[#466053]">{affiliate.displayName || "Partner"}</span>
+            <h1 className="text-3xl md:text-4xl font-serif text-white font-normal tracking-tight">
+              Welcome, <span className="font-semibold text-white">{affiliate.displayName || "Partner"}</span>
             </h1>
           </div>
 
@@ -52,9 +52,9 @@ export default async function AffiliateDashboardLayout({ children }: { children:
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#466053] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
                     >
-                      <Icon className="w-4 h-4 shrink-0 text-[#466053]" />
+                      <Icon className="w-4 h-4 shrink-0 text-white" />
                       <span>{item.label}</span>
                     </Link>
                   );

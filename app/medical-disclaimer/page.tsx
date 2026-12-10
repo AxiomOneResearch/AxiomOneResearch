@@ -35,16 +35,16 @@ export default function MedicalDisclaimerPage() {
       lastUpdated="November 14, 2026"
     >
       {/* Prominent RUO Compliance Alert Box */}
-      <div className="bg-[#FFFFFF] border border-[#7C9A82]/25 rounded-xl p-5 sm:p-6 mb-10 not-prose">
+      <div className="bg-[#060B18] border border-[#2563EB]/25 rounded-xl p-5 sm:p-6 mb-10 not-prose">
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-[#466053] flex items-center justify-center shrink-0 text-[#60A5FA]">
+          <div className="w-10 h-10 rounded-lg bg-[#0B162C] flex items-center justify-center shrink-0 text-[#60A5FA]">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-xs sm:text-sm font-bold text-[#466053] uppercase tracking-wider">
+            <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
               Mandatory Research Use Only (RUO) Notice
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
               Every peptide sequence, lyophilized compound, and analytical reference standard offered by Axiom One Research is produced
               exclusively for <strong>in-vitro laboratory research, cellular assays, receptor modeling, and chromatographic
               calibration</strong>. None of our compounds are intended for clinical, medical, human, or veterinary use.
