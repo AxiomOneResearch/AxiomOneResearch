@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -408,6 +408,62 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
   const copyOpacity = useTransform(heroScroll, [0, 0.5], [0.88, 1]);
   const scrollHintOpacity = useTransform(heroScroll, [0, 0.22], [1, 0]);
 
+const HERO_SLIDES = [
+  {
+    id: "retatrutide",
+    image: "/assets/axiom-hero-retatrutide-navy.jpg",
+    alt: "Axiom One Research Retatrutide 10 MG — Premium Peptides & Verified Purity",
+    eyebrow: "RESEARCH GRADE · BATCH VERIFIED",
+    titleLine1: "Premium Peptides.",
+    titleLine2: "Verified Purity.",
+    description:
+      "Research-grade peptides engineered for consistency, purity, and traceability.",
+    primaryLabel: "Explore Peptides",
+    primaryHref: "/shop",
+    secondaryLabel: "View COA Portal",
+    secondaryHref: "/certificates",
+    mobileObjectPos: "object-[70%_78%]",
+  },
+  {
+    id: "molecular-rigor",
+    image: "/assets/axiom-hero-ghk-cu-themed.png",
+    alt: "Axiom One Research GHK-Cu 20 MG Vial Array",
+    eyebrow: "INDEPENDENT HPLC · MASS SPECTROMETRY",
+    titleLine1: "Analytical Rigor.",
+    titleLine2: "Lot-Matched COAs.",
+    description:
+      "Every lyophilized batch is third-party screened to ≥99.0% chemical purity with downloadable spectral reports.",
+    primaryLabel: "Browse Catalog",
+    primaryHref: "/shop",
+    secondaryLabel: "Verify Batch COA",
+    secondaryHref: "/certificates",
+    mobileObjectPos: "object-[75%_center]",
+  },
+  {
+    id: "glow-collection",
+    image: "/assets/axiom-hero-glow-themed.png",
+    alt: "Axiom One Research GLOW 20 MG Vial Collection",
+    eyebrow: "LYOPHILIZED BLENDS · COLD-CHAIN SEALED",
+    titleLine1: "Precision Peptides.",
+    titleLine2: "Built for Discovery.",
+    description:
+      "Vacuum-sealed, temperature-monitored research formulations engineered for reproducible laboratory outcomes.",
+    primaryLabel: "Explore Catalog",
+    primaryHref: "/shop",
+    secondaryLabel: "Quality Standards",
+    secondaryHref: "/certificates",
+    mobileObjectPos: "object-[75%_center]",
+  },
+] as const;
+
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, []);
+
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activeCommitmentIndex, setActiveCommitmentIndex] = useState<number>(2);
   const [activeShowcaseIndex, setActiveShowcaseIndex] = useState<number>(0);
@@ -692,19 +748,30 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
           className="relative bg-[#060B18] border-b border-blue-500/50 shadow-[0_4px_24px_rgba(37,99,235,0.28)] h-[140vh] lg:h-[155vh]"
         >
           <div className="sticky top-[88px] sm:top-[96px] lg:top-[104px] h-[calc(100vh-88px)] sm:h-[calc(100vh-96px)] lg:h-[calc(100vh-104px)] min-h-[500px] overflow-hidden flex items-center bg-[#060B18]">
-            {/* Full-Bleed Hero Image Background with Scroll Zoom-Out */}
+            {/* Full-Bleed Hero Image Slider with Scroll Zoom-Out */}
             <motion.div
               style={{ scale: watermarkScale }}
               className="absolute inset-0 z-0 will-change-transform"
             >
-              <Image
-                src="/assets/axiom-hero-retatrutide-navy.jpg"
-                alt="Axiom One Research Retatrutide 10 MG — Premium Peptides & Verified Purity"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-[70%_78%] lg:object-contain lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_50%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_50%)]"
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={HERO_SLIDES[activeHeroSlide].id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={HERO_SLIDES[activeHeroSlide].image}
+                    alt={HERO_SLIDES[activeHeroSlide].alt}
+                    fill
+                    priority
+                    sizes="100vw"
+                    className={`object-cover ${HERO_SLIDES[activeHeroSlide].mobileObjectPos} lg:object-contain lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_50%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_50%)]`}
+                  />
+                </motion.div>
+              </AnimatePresence>
               {/* Seamless Scrim Blending Into Midnight Obsidian-Navy */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/85 via-[#060B18]/45 to-[#060B18]/25 lg:bg-gradient-to-r lg:from-[#060B18] lg:via-[#060B18]/35 lg:to-transparent" />
             </motion.div>
@@ -720,55 +787,107 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               </span>
             </motion.div>
 
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-12 pb-14 sm:pb-16 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-12 pb-16 sm:pb-20 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 items-center">
               {/* Left Editorial Copy */}
               <motion.div
                 style={{ y: copyY, opacity: copyOpacity }}
                 className="lg:col-span-6 space-y-5"
               >
-                <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-sm">
-                  <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#93C5FD]">
-                    RESEARCH GRADE &middot; BATCH VERIFIED
-                  </span>
-                </div>
-
-                <h1 className="font-butler text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.06] text-white drop-shadow-sm">
-                  <span className="block">Premium Peptides.</span>
-                  <span className="block">Verified Purity.</span>
-                </h1>
-
-                <div className="w-8 h-[2px] bg-[#2563EB]" />
-
-                <p className="text-sm sm:text-base text-slate-200/90 max-w-md leading-relaxed">
-                  Research-grade peptides engineered for consistency, purity, and traceability.
-                </p>
-
-                <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="/shop"
-                    className="inline-flex items-center justify-center rounded-[3px] bg-gradient-to-r from-white via-slate-100 to-blue-100 hover:to-white text-[#060B18] text-xs font-bold tracking-[0.12em] uppercase px-7 py-3.5 shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all"
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={HERO_SLIDES[activeHeroSlide].id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    className="space-y-5"
                   >
-                    Explore Peptides
-                  </Link>
-                  <Link
-                    href="/certificates"
-                    className="inline-flex items-center justify-center rounded-[3px] border border-white/25 bg-[#0B1222]/75 hover:border-blue-400/60 hover:bg-[#0F1B33] text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 backdrop-blur-sm transition-colors"
-                  >
-                    View COA Portal
-                  </Link>
-                </div>
+                    <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-sm">
+                      <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#93C5FD]">
+                        {HERO_SLIDES[activeHeroSlide].eyebrow}
+                      </span>
+                    </div>
 
-                {/* Bottom 3 Trust Pills */}
-                <div className="pt-3 flex flex-wrap items-center gap-2.5">
-                  {["LAB TESTED", "COA PER BATCH", "RESEARCH USE ONLY"].map((badge) => (
-                    <span
-                      key={badge}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-sm px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-200"
+                    <h1 className="font-butler text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.06] text-white drop-shadow-sm">
+                      <span className="block">{HERO_SLIDES[activeHeroSlide].titleLine1}</span>
+                      <span className="block">{HERO_SLIDES[activeHeroSlide].titleLine2}</span>
+                    </h1>
+
+                    <div className="w-8 h-[2px] bg-[#2563EB]" />
+
+                    <p className="text-sm sm:text-base text-slate-200/90 max-w-md leading-relaxed">
+                      {HERO_SLIDES[activeHeroSlide].description}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                      <Link
+                        href={HERO_SLIDES[activeHeroSlide].primaryHref}
+                        className="inline-flex items-center justify-center rounded-[3px] bg-gradient-to-r from-white via-slate-100 to-blue-100 hover:to-white text-[#060B18] text-xs font-bold tracking-[0.12em] uppercase px-7 py-3.5 shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all"
+                      >
+                        {HERO_SLIDES[activeHeroSlide].primaryLabel}
+                      </Link>
+                      <Link
+                        href={HERO_SLIDES[activeHeroSlide].secondaryHref}
+                        className="inline-flex items-center justify-center rounded-[3px] border border-white/25 bg-[#0B1222]/75 hover:border-blue-400/60 hover:bg-[#0F1B33] text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 backdrop-blur-sm transition-colors"
+                      >
+                        {HERO_SLIDES[activeHeroSlide].secondaryLabel}
+                      </Link>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Bottom 3 Trust Pills + Slider Dots */}
+                <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {["LAB TESTED", "COA PER BATCH", "RESEARCH USE ONLY"].map((badge) => (
+                      <span
+                        key={badge}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-sm px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-200"
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white via-blue-300 to-blue-600 shadow-[0_0_8px_rgba(96,165,250,0.7)]" />
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Hero Slider Controls */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveHeroSlide((prev) =>
+                          prev === 0 ? HERO_SLIDES.length - 1 : prev - 1
+                        )
+                      }
+                      aria-label="Previous hero slide"
+                      className="w-7 h-7 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
                     >
-                      <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white via-blue-300 to-blue-600 shadow-[0_0_8px_rgba(96,165,250,0.7)]" />
-                      {badge}
-                    </span>
-                  ))}
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    {HERO_SLIDES.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setActiveHeroSlide(idx)}
+                        aria-label={`Go to slide ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          activeHeroSlide === idx
+                            ? "w-6 bg-blue-400"
+                            : "w-2 bg-white/30 hover:bg-white/60"
+                        }`}
+                      />
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+                      }
+                      aria-label="Next hero slide"
+                      className="w-7 h-7 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               </motion.div>
             </div>
@@ -1526,7 +1645,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         prev === 0 ? DECORATIVE_SHOWCASE_SLIDES.length - 1 : prev - 1
                       )
                     }
-                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-white/90 hover:bg-[#0B162C] hover:border-[#0B162C] hover:text-white text-[#0B162C] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-[#0A1120]/90 hover:bg-[#0B162C] hover:border-[#0B162C] hover:text-white text-[#0B162C] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1538,7 +1657,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         prev === DECORATIVE_SHOWCASE_SLIDES.length - 1 ? 0 : prev + 1
                       )
                     }
-                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-white/90 hover:bg-[#0B162C] hover:border-[#0B162C] hover:text-white text-[#0B162C] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                    className="pointer-events-auto w-11 h-11 rounded-full border border-stone-400/70 bg-[#0A1120]/90 hover:bg-[#0B162C] hover:border-[#0B162C] hover:text-white text-[#0B162C] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1593,10 +1712,10 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         key={item.number}
                         type="button"
                         onClick={() => setActiveCommitmentIndex(idx)}
-                        className={`w-full px-4 py-3.5 flex items-center justify-between text-left transition-colors ${
+                        className={`w-full px-4 py-3.5 flex items-center justify-between text-left transition-colors cursor-pointer ${
                           isActive
-                            ? "bg-[#0B162C] text-white"
-                            : "bg-[#0A1120] text-[#0B162C] hover:bg-white"
+                            ? "bg-[#2563EB] text-white"
+                            : "bg-[#0A1120] text-slate-200 hover:bg-[#0F1B33]"
                         }`}
                       >
                         <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em]">
@@ -1705,18 +1824,18 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             sizes="100vw"
             className="object-cover object-right lg:object-center opacity-90 contrast-125 brightness-95"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/20 lg:bg-gradient-to-r lg:from-black/15 lg:via-[#F1F5F9]/40 lg:to-[#0A1120]/85" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060B18]/65 via-[#060B18]/45 to-[#060B18]/80 lg:bg-gradient-to-r lg:from-[#060B18]/85 lg:via-[#060B18]/60 lg:to-[#060B18]/90" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Left Column: Verify Status Form (2nd on Mobile, 1st on Desktop) */}
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <p className="inline-block bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B162C] mb-3 sm:mb-4">
+              <p className="inline-block bg-[#2563EB] px-3 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white mb-3 sm:mb-4">
                 VERIFY STATUS
               </p>
 
               {militarySubmitted ? (
-                <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 p-8 text-center space-y-3 shadow-sm">
-                  <CheckCircle2 className="w-10 h-10 text-[#2563EB] mx-auto" />
+                <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 p-8 text-center space-y-3 shadow-lg">
+                  <CheckCircle2 className="w-10 h-10 text-[#60A5FA] mx-auto" />
                   <h3 className="font-butler text-2xl text-white">
                     Verification Submitted
                   </h3>
@@ -1727,7 +1846,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   <button
                     type="button"
                     onClick={() => setMilitarySubmitted(false)}
-                    className="mt-2 inline-flex items-center justify-center bg-[#0B162C] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px]"
+                    className="mt-2 inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px] cursor-pointer"
                   >
                     Submit Another
                   </button>
@@ -1735,19 +1854,19 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
               ) : (
                 <form onSubmit={handleMilitarySubmit} className="space-y-2.5 sm:space-y-3">
                   {/* ID Photo Upload */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center justify-between gap-3">
+                  <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <CreditCard className="w-5 h-5 text-[#2563EB] shrink-0" />
+                      <CreditCard className="w-5 h-5 text-[#60A5FA] shrink-0" />
                       <div className="min-w-0">
                         <span className="block text-xs font-bold text-white">ID Photo</span>
                         {militaryForm.fileName && (
-                          <span className="block text-[11px] text-slate-400 truncate">
+                          <span className="block text-[11px] text-slate-300 truncate">
                             {militaryForm.fileName}
                           </span>
                         )}
                       </div>
                     </div>
-                    <label className="cursor-pointer inline-flex items-center gap-1.5 border border-dashed border-stone-400 hover:border-[#0B162C] rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition-colors shrink-0">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 border border-dashed border-white/30 hover:border-[#60A5FA] rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition-colors shrink-0">
                       <Upload className="w-3.5 h-3.5" />
                       <span>UPLOAD</span>
                       <input
@@ -1766,12 +1885,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </div>
 
                   {/* Full Name */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
-                    <User className="w-5 h-5 text-[#2563EB] shrink-0" />
+                  <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center gap-3">
+                    <User className="w-5 h-5 text-[#60A5FA] shrink-0" />
                     <div className="flex-1">
                       <label
                         htmlFor="mil-full-name"
-                        className="block text-[11px] font-bold text-white"
+                        className="block text-[11px] font-bold text-slate-200"
                       >
                         Full Name
                       </label>
@@ -1791,12 +1910,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
 
                   {/* Email Address & Phone (2-Col on Mobile/Small, Stacked on Desktop) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
-                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] shrink-0" />
+                  <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center gap-3">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#60A5FA] shrink-0" />
                     <div className="flex-1 min-w-0">
                       <label
                         htmlFor="mil-email"
-                        className="block text-[11px] font-bold text-white"
+                        className="block text-[11px] font-bold text-slate-200"
                       >
                         Email Address
                       </label>
@@ -1815,12 +1934,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </div>
 
                   {/* Phone Number */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
-                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] shrink-0" />
+                  <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center gap-3">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#60A5FA] shrink-0" />
                     <div className="flex-1 min-w-0">
                       <label
                         htmlFor="mil-phone"
-                        className="block text-[11px] font-bold text-white"
+                        className="block text-[11px] font-bold text-slate-200"
                       >
                         Phone Number
                       </label>
@@ -1839,12 +1958,12 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                   </div>
 
                   {/* Service / Affiliation */}
-                  <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-white/10 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-sm flex items-center gap-3">
-                    <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
+                  <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center gap-3">
+                    <ShieldCheck className="w-5 h-5 text-[#60A5FA] shrink-0" />
                     <div className="flex-1">
                       <label
                         htmlFor="mil-affiliation"
-                        className="block text-[11px] font-bold text-white"
+                        className="block text-[11px] font-bold text-slate-200"
                       >
                         Service / Affiliation
                       </label>
@@ -1857,19 +1976,19 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                         }
                         className="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none mt-0.5"
                       >
-                        <option value="">Select your affiliation</option>
-                        <option value="Active Duty Military">Active Duty Military</option>
-                        <option value="Military Veteran">Military Veteran</option>
-                        <option value="Law Enforcement">Law Enforcement</option>
-                        <option value="Firefighter">Firefighter</option>
-                        <option value="EMS / Paramedic">EMS / Paramedic</option>
+                        <option value="" className="bg-[#0A1120] text-slate-300">Select your affiliation</option>
+                        <option value="Active Duty Military" className="bg-[#0A1120] text-white">Active Duty Military</option>
+                        <option value="Military Veteran" className="bg-[#0A1120] text-white">Military Veteran</option>
+                        <option value="Law Enforcement" className="bg-[#0A1120] text-white">Law Enforcement</option>
+                        <option value="Firefighter" className="bg-[#0A1120] text-white">Firefighter</option>
+                        <option value="EMS / Paramedic" className="bg-[#0A1120] text-white">EMS / Paramedic</option>
                       </select>
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-sm transition-colors"
+                    className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition-colors cursor-pointer"
                   >
                     Submit Verification
                   </button>
@@ -1878,22 +1997,22 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
             </div>
 
             {/* Right Column: Copy & Privacy Notice (1st on Mobile, 2nd on Desktop) */}
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 order-1 lg:order-2 rounded-2xl bg-white/80 backdrop-blur-sm p-4 sm:p-6 lg:bg-transparent lg:backdrop-blur-none lg:p-0">
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
+            <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 order-1 lg:order-2 rounded-2xl bg-[#0A1120]/85 backdrop-blur-md p-4 sm:p-6 lg:bg-transparent lg:backdrop-blur-none lg:p-0">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#60A5FA]">
                 HONORING THOSE WHO SERVE
               </p>
               <h2 className="font-butler text-2xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-white leading-[1.12]">
                 Exclusive 30% Military &amp; First Responder Discount
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
                 As a thank you for your service, we are proud to offer an exclusive 30% discount on
                 single peptides to active-duty military, veterans, and first responders, including
                 police, firefighters, and EMS. Select your affiliation and upload your military ID,
                 DD-214, or first-responder agency ID.
               </p>
 
-              <div className="rounded-xl bg-white/90 backdrop-blur-sm border border-white/10 p-3.5 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-[#0B162C]/5 text-white flex items-center justify-center shrink-0">
+              <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 p-3.5 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[#2563EB]/20 text-[#60A5FA] flex items-center justify-center shrink-0">
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
@@ -1905,7 +2024,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                     <strong className="font-bold text-white">redact (black out)</strong>{" "}
                     sensitive information like your SSN. Documents are securely encrypted for review
                     and{" "}
-                    <span className="font-semibold text-[#2563EB]">permanently destroyed</span>{" "}
+                    <span className="font-semibold text-[#60A5FA]">permanently destroyed</span>{" "}
                     from our servers immediately upon approval.
                   </p>
                 </div>
