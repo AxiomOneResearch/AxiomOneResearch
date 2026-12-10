@@ -116,7 +116,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           </div>
 
           <h2
-            style={{ color: "#466053" }}
+            style={{ color: "#0B162C" }}
             className="text-3xl sm:text-4xl lg:text-[44px] font-sans font-semibold tracking-[-0.02em] leading-[1.12] max-w-xl"
           >
             Research insights to move
@@ -157,7 +157,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                 </div>
 
                 <h3
-                  style={{ color: "#466053" }}
+                  style={{ color: "#0B162C" }}
                   className="text-xs sm:text-2xl lg:text-[28px] font-sans font-semibold tracking-tight leading-snug mb-1.5 sm:mb-3 line-clamp-3 sm:line-clamp-none group-hover:opacity-75 transition-opacity"
                 >
                   {featured.title}
@@ -182,7 +182,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                       className="w-3 h-3 sm:w-4 sm:h-4 object-contain invert"
                     />
                   </div>
-                  <span style={{ color: "#466053" }} className="text-[10px] sm:text-xs font-medium truncate">
+                  <span style={{ color: "#0B162C" }} className="text-[10px] sm:text-xs font-medium truncate">
                     {featured.author || "Axiom One Research"}
                   </span>
                 </div>
@@ -229,7 +229,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                 </span>
 
                 <h4
-                  style={{ color: "#466053" }}
+                  style={{ color: "#0B162C" }}
                   className="text-[11px] sm:text-base lg:text-[17px] font-semibold leading-snug tracking-tight line-clamp-3 sm:line-clamp-2 group-hover:opacity-75 transition-opacity"
                 >
                   {post.title}

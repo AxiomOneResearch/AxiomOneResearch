@@ -84,7 +84,7 @@ export default function ShopProductCard({
 
   return (
     <div className="w-full">
-      <div className="group relative bg-[#F4F6F5] rounded-lg p-3 sm:p-4 shadow-[0_2px_12px_rgba(7,20,43,0.04)] hover:shadow-[0_14px_32px_rgba(7,20,43,0.1)] border border-stone-300/80 hover:border-[#466053]/35 flex flex-col justify-between overflow-hidden hover:-translate-y-0.5 transition-all duration-300 w-full font-caviar">
+      <div className="group relative bg-[#0A1120] rounded-lg p-3 sm:p-4 shadow-[0_2px_12px_rgba(7,20,43,0.04)] hover:shadow-[0_14px_32px_rgba(7,20,43,0.1)] border border-white/10 hover:border-[#0B162C]/35 flex flex-col justify-between overflow-hidden hover:-translate-y-0.5 transition-all duration-300 w-full font-caviar">
         {/* Full card clickable link */}
         <Link
           href={`/product/${product.slug}`}
@@ -94,18 +94,18 @@ export default function ShopProductCard({
 
         {/* Top-Left Quality / Status Badge */}
         {product.featured ? (
-          <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-white bg-[#466053] px-2.5 py-1 rounded-[4px] pointer-events-none">
+          <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-white bg-[#0B162C] px-2.5 py-1 rounded-[4px] pointer-events-none">
             <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
             BEST SELLER
           </span>
         ) : product.purity ? (
-          <span className="absolute top-3 left-3 z-10 inline-flex items-center text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-[#466053] bg-white/95 px-2.5 py-1 rounded-[4px] border border-stone-300 pointer-events-none">
+          <span className="absolute top-3 left-3 z-10 inline-flex items-center text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B162C] bg-white/95 px-2.5 py-1 rounded-[4px] border border-white/10 pointer-events-none">
             {product.purity}
           </span>
         ) : null}
 
         {/* Product Image Stage */}
-        <div className="relative w-full aspect-[1/1.1] flex items-center justify-center overflow-hidden rounded-[4px] bg-[#FFFFFF]/65 border border-stone-300/50 pointer-events-none">
+        <div className="relative w-full aspect-[1/1.1] flex items-center justify-center overflow-hidden rounded-lg bg-white border border-white/10 pointer-events-none">
           <Image
             src={displayImage}
             alt={product.name}
@@ -119,17 +119,17 @@ export default function ShopProductCard({
         {/* Content body */}
         <div className="pt-3.5 flex flex-col justify-between flex-1 pointer-events-none">
           <div>
-            <h3 className="font-butler text-sm sm:text-base font-normal text-[#466053] tracking-tight leading-snug line-clamp-1">
+            <h3 className="font-butler text-sm sm:text-base font-normal text-white tracking-tight leading-snug line-clamp-1">
               {product.name}
             </h3>
-            <p className="text-[11px] sm:text-xs font-normal text-slate-600 mt-1 line-clamp-1 leading-snug">
+            <p className="text-[11px] sm:text-xs font-normal text-slate-300 mt-1 line-clamp-1 leading-snug">
               {subtitle}
             </p>
           </div>
 
           {/* Bottom row: Price + Actions */}
-          <div className="mt-3.5 pt-3 border-t border-stone-300/70 flex items-center justify-between gap-2">
-            <span className="text-sm sm:text-base font-bold text-[#466053] tracking-tight">
+          <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-base font-bold text-white tracking-tight">
               {priceText}
             </span>
 
@@ -141,7 +141,7 @@ export default function ShopProductCard({
                 className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-[10.5px] font-bold uppercase tracking-[0.1em] transition-all active:scale-95 cursor-pointer relative z-10 ${
                   addedJustNow
                     ? "bg-emerald-700 text-white"
-                    : "bg-[#466053] hover:bg-[#374D42] text-white"
+                    : "bg-[#0B162C] hover:bg-[#1E3A8A] text-white"
                 }`}
               >
                 {addedJustNow ? (
@@ -162,11 +162,11 @@ export default function ShopProductCard({
                 disabled={wishlistPending}
                 onClick={handleWishlistClick}
                 aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                className="relative z-10 w-8 h-8 rounded-[4px] border border-stone-300 bg-white hover:border-[#466053] text-[#466053] flex items-center justify-center active:scale-90 transition-all touch-manipulation cursor-pointer shrink-0"
+                className="relative z-10 w-8 h-8 rounded-[4px] border border-white/10 bg-white hover:border-[#0B162C] text-[#0B162C] flex items-center justify-center active:scale-90 transition-all touch-manipulation cursor-pointer shrink-0"
               >
                 <Heart
                   className={`w-3.5 h-3.5 transition-colors ${
-                    isWishlisted ? "fill-red-600 text-red-600" : "text-[#466053]"
+                    isWishlisted ? "fill-red-600 text-red-600" : "text-[#0B162C]"
                   }`}
                 />
               </button>

@@ -345,21 +345,21 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
     }
 
     return (
-      <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
+      <div className="min-h-screen bg-[#060B18] text-white font-caviar">
         <div className="px-4 sm:px-8 md:px-12 lg:px-16 pt-10 pb-16 max-w-4xl mx-auto">
           <button
             onClick={() => setStep("details")}
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-[#466053] transition-colors mb-6"
+            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Checkout Details
           </button>
 
-          <h1 className="font-butler text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#466053] mb-8">
+          <h1 className="font-butler text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white mb-8">
             Payment
           </h1>
 
-          <div className="bg-[#F4F6F5] border border-stone-300 rounded-xl p-6 sm:p-10 shadow-xs">
+          <div className="bg-[#0A1120] border border-white/10 rounded-xl p-6 sm:p-10 shadow-xs">
             <Elements
               stripe={stripePromise}
               options={{
@@ -381,14 +381,14 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const itemCount = items.reduce((s, i) => s + i.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar antialiased">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar antialiased">
       <div className="px-4 sm:px-8 md:px-12 lg:px-16 pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto">
         {/* EDITORIAL HEADER */}
         <div className="mb-8 sm:mb-12">
-          <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-2">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-2">
             Axiom One Research · Secure Dispatch
           </span>
-          <h1 className="font-butler text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#466053]">
+          <h1 className="font-butler text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white">
             Checkout
           </h1>
         </div>

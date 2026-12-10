@@ -176,11 +176,11 @@ export default function CertificatesClient({
   }, [allCoaItems, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar">
       {/* =========================================================================
           1. SPLIT HERO — Dark editorial panel + real lab photography
           ========================================================================= */}
-      <section className="relative bg-[#141A18] overflow-hidden">
+      <section className="relative bg-[#060B18] overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           {/* Left: Copy + Search Portal */}
           <div className="lg:col-span-7 px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12 pb-14 lg:py-20">
@@ -194,9 +194,9 @@ export default function CertificatesClient({
               />
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#7C9A82]/15 border border-[#7C9A82]/30 mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#A3BFA8]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#2563EB]/15 border border-[#2563EB]/30 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#60A5FA]">
                 Analytical Transparency
               </span>
             </div>
@@ -232,7 +232,7 @@ export default function CertificatesClient({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search by lot number or compound name..."
-                      className="w-full pl-12 sm:pl-14 pr-11 sm:pr-14 py-4 rounded-[4px] bg-white/10 border border-white/15 focus:border-[#7C9A82] text-base sm:text-sm text-white placeholder-white/40 shadow-sm transition-all outline-none font-medium backdrop-blur-sm"
+                      className="w-full pl-12 sm:pl-14 pr-11 sm:pr-14 py-4 rounded-[4px] bg-white/10 border border-white/15 focus:border-[#2563EB] text-base sm:text-sm text-white placeholder-white/40 shadow-sm transition-all outline-none font-medium backdrop-blur-sm"
                     />
                     {searchQuery && (
                       <button
@@ -252,14 +252,14 @@ export default function CertificatesClient({
                 </p>
 
                 {exactBatchMatch && (
-                  <div className="mt-6 max-w-xl p-4 rounded-[6px] bg-[#7C9A82]/15 border border-[#7C9A82]/30 text-left flex items-start gap-3 animate-in fade-in duration-300">
-                    <CheckCircle2 className="w-5 h-5 text-[#A3BFA8] shrink-0 mt-0.5" />
+                  <div className="mt-6 max-w-xl p-4 rounded-[6px] bg-[#2563EB]/15 border border-[#2563EB]/30 text-left flex items-start gap-3 animate-in fade-in duration-300">
+                    <CheckCircle2 className="w-5 h-5 text-[#60A5FA] shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-[13px] text-white/90 leading-relaxed">
                       <span className="font-bold">Lot Verified: </span>
                       Batch{" "}
                       <span className="font-mono font-bold">{exactBatchMatch.batchNumber}</span>{" "}
                       ({exactBatchMatch.name}) is certified with{" "}
-                      <span className="font-bold text-[#A3BFA8]">
+                      <span className="font-bold text-[#60A5FA]">
                         {exactBatchMatch.purity}% analytical purity
                       </span>{" "}
                       tested on {exactBatchMatch.analyzedDate}.
@@ -307,7 +307,7 @@ export default function CertificatesClient({
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141A18] via-[#141A18]/10 to-transparent lg:bg-gradient-to-r lg:from-[#141A18] lg:via-transparent lg:to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/10 to-transparent lg:bg-gradient-to-r lg:from-[#060B18] lg:via-transparent lg:to-transparent" />
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -319,7 +319,7 @@ export default function CertificatesClient({
                 <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
                   Sample Readout
                 </span>
-                <ShieldCheck className="w-4 h-4 text-[#A3BFA8]" />
+                <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />
               </div>
               <div className="flex items-end justify-between">
                 <span className="text-2xl font-extrabold">99.4%</span>
@@ -330,7 +330,7 @@ export default function CertificatesClient({
                   initial={{ width: 0 }}
                   animate={{ width: "99.4%" }}
                   transition={{ duration: 1.1, delay: 0.5, ease: "easeOut" }}
-                  className="h-full rounded-full bg-[#A3BFA8]"
+                  className="h-full rounded-full bg-[#60A5FA]"
                 />
               </div>
             </motion.div>
@@ -341,10 +341,10 @@ export default function CertificatesClient({
       {/* =========================================================================
           2. THE VERIFICATION PIPELINE — alternating editorial image/text rows
           ========================================================================= */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF]">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#060B18]">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-14 sm:mb-16">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-3">
               The Verification Pipeline
             </p>
             <ScrollRevealText
@@ -352,7 +352,7 @@ export default function CertificatesClient({
               lines={["From Synthesis to Certificate"]}
               className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.1]"
             />
-            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               Four checkpoints stand between a raw synthesis run and a published
               lot report. Nothing skips a step.
             </p>
@@ -374,7 +374,7 @@ export default function CertificatesClient({
                   }`}
                 >
                   <div className="lg:col-span-6">
-                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#F4F6F5] border border-stone-300/70 shadow-sm">
+                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#0A1120] border border-white/10 shadow-sm">
                       <Image
                         src={step.image}
                         alt={step.title}
@@ -382,21 +382,21 @@ export default function CertificatesClient({
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141A18]/55 via-transparent to-transparent" />
-                      <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#466053] shadow-sm">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/55 via-transparent to-transparent" />
+                      <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#0B162C] shadow-sm">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
                   </div>
 
                   <div className="lg:col-span-6">
-                    <span className="text-5xl sm:text-6xl font-butler font-normal text-[#466053]/15 leading-none">
+                    <span className="text-5xl sm:text-6xl font-butler font-normal text-white/15 leading-none">
                       {step.number}
                     </span>
-                    <h3 className="mt-2 font-butler text-2xl sm:text-[28px] font-normal text-[#466053] tracking-[-0.01em]">
+                    <h3 className="mt-2 font-butler text-2xl sm:text-[28px] font-normal text-white tracking-[-0.01em]">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md">
+                    <p className="mt-3 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-md">
                       {step.description}
                     </p>
                   </div>
@@ -410,14 +410,14 @@ export default function CertificatesClient({
       {/* =========================================================================
           3. BATCH ARCHIVE — search + catalog
           ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] border-y border-stone-300/80">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0A1120] border-y border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-stone-300/80">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C9A82] mb-1">
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-1">
                 Published Reports ({filteredItems.length})
               </div>
-              <h2 className="text-2xl sm:text-3xl font-butler font-normal text-[#466053] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-butler font-normal text-white tracking-tight">
                 Search the Batch Archive
               </h2>
             </div>
@@ -433,8 +433,8 @@ export default function CertificatesClient({
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#466053] text-white shadow-xs"
-                          : "bg-white border border-stone-300 text-slate-600 hover:text-[#466053] hover:border-[#466053]"
+                          ? "bg-[#0B162C] text-white shadow-xs"
+                          : "bg-white border border-white/10 text-slate-300 hover:text-[#0B162C] hover:border-[#0B162C]"
                       }`}
                     >
                       {cat}
@@ -462,10 +462,10 @@ export default function CertificatesClient({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45, delay: (idx % 6) * 0.05, ease: "easeOut" }}
-                    className="bg-white border border-stone-300/80 hover:border-[#466053]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
+                    className="bg-white border border-white/10 hover:border-[#0B162C]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
                   >
                     {/* Card Header: Purity Ring + Batch */}
-                    <div className="relative bg-[#141A18] p-5 flex items-center gap-4 text-white">
+                    <div className="relative bg-[#060B18] p-5 flex items-center gap-4 text-white">
                       <div className="relative w-16 h-16 shrink-0">
                         <svg viewBox="0 0 64 64" className="w-16 h-16 -rotate-90">
                           <circle
@@ -481,7 +481,7 @@ export default function CertificatesClient({
                             cy="32"
                             r={radius}
                             fill="none"
-                            stroke="#A3BFA8"
+                            stroke="#60A5FA"
                             strokeWidth="5"
                             strokeLinecap="round"
                             strokeDasharray={circumference}
@@ -505,7 +505,7 @@ export default function CertificatesClient({
                         type="button"
                         onClick={() => setSelectedCoa(item)}
                         aria-label={`Inspect certificate for ${item.name}`}
-                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#141A18] flex items-center justify-center transition-colors cursor-pointer"
+                        className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#060B18] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
@@ -514,18 +514,18 @@ export default function CertificatesClient({
                     {/* Card Body */}
                     <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
                       <div>
-                        <div className="flex items-center justify-between text-xs text-slate-500 mb-2 font-mono">
+                        <div className="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
                           <span>{item.category}</span>
                           <span>{item.analyzedDate}</span>
                         </div>
 
                         <Link href={`/product/${item.slug}`}>
-                          <h3 className="text-base font-bold text-[#466053] group-hover:text-[#7C9A82] transition-colors leading-snug">
+                          <h3 className="text-base font-bold text-white group-hover:text-[#2563EB] transition-colors leading-snug">
                             {item.name}
                           </h3>
                         </Link>
 
-                        <p className="mt-2 text-xs text-slate-500">
+                        <p className="mt-2 text-xs text-slate-400">
                           Tested by {item.testingLab}
                         </p>
                       </div>
@@ -534,7 +534,7 @@ export default function CertificatesClient({
                         <button
                           type="button"
                           onClick={() => setSelectedCoa(item)}
-                          className="text-xs font-bold text-[#466053] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-bold text-white hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>Full Readout</span>
                           <ArrowRight className="w-3 h-3" />
@@ -544,7 +544,7 @@ export default function CertificatesClient({
                           href={item.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F6F5] hover:bg-[#466053] text-slate-700 hover:text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A1120] hover:bg-[#0B162C] text-slate-200 hover:text-white text-xs font-semibold transition-colors"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>PDF</span>
@@ -556,12 +556,12 @@ export default function CertificatesClient({
               })}
             </div>
           ) : allCoaItems.length > 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-stone-300/80 p-8 max-w-xl mx-auto shadow-2xs">
-              <div className="w-12 h-12 rounded-full bg-[#F4F6F5] flex items-center justify-center mx-auto mb-4 text-slate-500">
+            <div className="text-center py-16 bg-white rounded-3xl border border-white/10 p-8 max-w-xl mx-auto shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#0A1120] flex items-center justify-center mx-auto mb-4 text-slate-400">
                 <Search className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#466053] mb-2">No Matching Certificates Found</h3>
-              <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+              <h3 className="text-lg font-bold text-white mb-2">No Matching Certificates Found</h3>
+              <p className="text-xs sm:text-sm text-slate-400 mb-6 leading-relaxed">
                 We couldn&apos;t find a report matching &ldquo;{searchQuery}&rdquo;. Double-check
                 the lot number on your vial label, or reach out for a custom lookup.
               </p>
@@ -571,23 +571,23 @@ export default function CertificatesClient({
                   setSearchQuery("");
                   setSelectedCategory("All");
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#466053] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#374D42] transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[#0B162C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1E3A8A] transition-colors"
               >
                 Reset Search Filters
               </button>
             </div>
           ) : (
-            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-stone-300/80 p-8 sm:p-12 max-w-2xl mx-auto shadow-2xs">
-              <div className="w-14 h-14 rounded-2xl bg-[#466053]/10 text-[#466053] flex items-center justify-center mx-auto mb-5">
+            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-white/10 p-8 sm:p-12 max-w-2xl mx-auto shadow-2xs">
+              <div className="w-14 h-14 rounded-2xl bg-[#0B162C]/10 text-white flex items-center justify-center mx-auto mb-5">
                 <FileCheck2 className="w-7 h-7" />
               </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#466053]/5 border border-[#466053]/15 text-xs font-mono font-bold text-[#466053] uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/15 text-xs font-mono font-bold text-white uppercase tracking-wider mb-3">
                 Laboratory Archiving in Progress
               </div>
-              <h3 className="text-2xl sm:text-3xl font-butler text-[#466053] mb-3">
+              <h3 className="text-2xl sm:text-3xl font-butler text-white mb-3">
                 Certificates Being Cataloged
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto">
+              <p className="text-xs sm:text-sm text-slate-400 mb-8 leading-relaxed max-w-lg mx-auto">
                 Lot-specific reports are currently being archived directly from our
                 independent testing facilities. If you're holding a batch and need
                 immediate verification, our team will dispatch your documentation
@@ -596,14 +596,14 @@ export default function CertificatesClient({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs"
                 >
                   <span>Request Batch COA</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white border border-stone-300 hover:bg-slate-50 text-[#466053] text-xs font-semibold transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white border border-white/10 hover:bg-slate-50 text-[#0B162C] text-xs font-semibold transition-colors"
                 >
                   Browse Research Catalog
                 </Link>
@@ -640,30 +640,30 @@ export default function CertificatesClient({
           ========================================================================= */}
       {selectedCoa && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl border border-stone-300 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-6 sm:p-8">
+          <div className="bg-white rounded-3xl border border-white/10 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative p-6 sm:p-8">
             <button
               type="button"
               onClick={() => setSelectedCoa(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F4F6F5] hover:bg-stone-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#0A1120] hover:bg-stone-200 text-slate-400 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#466053]/5 border border-[#466053]/15 text-xs font-mono font-bold text-[#466053] uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/15 text-xs font-mono font-bold text-white uppercase tracking-wider mb-3">
               Lot Batch Documentation
             </div>
 
-            <h3 className="text-2xl font-butler font-normal text-[#466053] mb-1">
+            <h3 className="text-2xl font-butler font-normal text-white mb-1">
               {selectedCoa.name}
             </h3>
-            <p className="text-xs text-slate-500 font-mono mb-6">
+            <p className="text-xs text-slate-400 font-mono mb-6">
               Category: {selectedCoa.category} &bull; Batch Number: {selectedCoa.batchNumber}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F6F5] border border-stone-300/70 rounded-2xl p-4 mb-6 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#0A1120] border border-white/10 rounded-2xl p-4 mb-6 text-xs">
               <div>
                 <span className="text-slate-400 block text-[11px]">Chemical Purity</span>
-                <span className="font-bold text-[#466053] text-sm">{selectedCoa.purity}%</span>
+                <span className="font-bold text-white text-sm">{selectedCoa.purity}%</span>
               </div>
               <div>
                 <span className="text-slate-400 block text-[11px]">Analysis Date</span>
@@ -680,12 +680,12 @@ export default function CertificatesClient({
             </div>
 
             {/* Chromatogram Readout */}
-            <div className="rounded-2xl border border-stone-300 bg-[#141A18] p-5 text-white mb-6 relative overflow-hidden">
+            <div className="rounded-2xl border border-white/10 bg-[#060B18] p-5 text-white mb-6 relative overflow-hidden">
               <div className="flex items-center justify-between text-xs font-mono text-white/50 mb-3 border-b border-white/10 pb-2">
                 <span>RP-HPLC &bull; C18 Column (4.6 &times; 250mm, 5&micro;m)</span>
-                <span className="text-[#A3BFA8] font-bold">PASS: &ge;99.0%</span>
+                <span className="text-[#60A5FA] font-bold">PASS: &ge;99.0%</span>
               </div>
-              <svg viewBox="0 0 500 160" className="w-full h-36 text-[#A3BFA8]" preserveAspectRatio="none">
+              <svg viewBox="0 0 500 160" className="w-full h-36 text-[#60A5FA]" preserveAspectRatio="none">
                 <path
                   d="M0,140 L100,140 L160,139 L190,135 L215,20 L230,135 L260,140 L340,139 L355,130 L360,140 L500,140"
                   fill="none"
@@ -708,7 +708,7 @@ export default function CertificatesClient({
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
               <Link
                 href={`/product/${selectedCoa.slug}`}
-                className="text-xs font-bold text-[#466053] hover:underline flex items-center gap-1.5"
+                className="text-xs font-bold text-white hover:underline flex items-center gap-1.5"
               >
                 <span>View Product Page</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -718,7 +718,7 @@ export default function CertificatesClient({
                 <button
                   type="button"
                   onClick={() => setSelectedCoa(null)}
-                  className="px-5 py-2.5 rounded-full border border-stone-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 w-full sm:w-auto cursor-pointer"
+                  className="px-5 py-2.5 rounded-full border border-white/10 hover:bg-slate-50 text-xs font-semibold text-slate-200 w-full sm:w-auto cursor-pointer"
                 >
                   Close
                 </button>
@@ -726,7 +726,7 @@ export default function CertificatesClient({
                   href={selectedCoa.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Official COA</span>

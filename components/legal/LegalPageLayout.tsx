@@ -30,11 +30,11 @@ export default function LegalPageLayout({
   const pathname = usePathname();
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#466053]">
+    <main className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/15 selection:text-white">
       {/* ========================================================= */}
       {/* 1. DARK NAVY EDITORIAL HEADER BAND                        */}
       {/* ========================================================= */}
-      <section className="relative bg-[#466053] pt-14 sm:pt-18 pb-16 sm:pb-20 px-4 sm:px-6 text-center overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#0B162C] pt-14 sm:pt-18 pb-16 sm:pb-20 px-4 sm:px-6 text-center overflow-hidden border-b border-white/10">
         {/* Soft Bottom Ambient Cobalt Horizon Glow */}
         <div
           aria-hidden="true"
@@ -67,7 +67,7 @@ export default function LegalPageLayout({
       {/* ========================================================= */}
       <nav
         aria-label="Legal documents navigation"
-        className="sticky top-16 sm:top-[72px] z-20 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-stone-300/80 px-4 sm:px-6 py-3 overflow-x-auto no-scrollbar"
+        className="sticky top-16 sm:top-[72px] z-20 bg-[#060B18]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-3 overflow-x-auto no-scrollbar"
       >
         <div className="max-w-4xl mx-auto flex items-center justify-start sm:justify-center gap-2">
           {LEGAL_TABS.map((tab) => {
@@ -78,8 +78,8 @@ export default function LegalPageLayout({
                 href={tab.href}
                 className={`px-3.5 py-1.5 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[#466053] text-white shadow-sm"
-                    : "bg-transparent text-slate-600 hover:text-[#466053] hover:bg-[#F4F6F5]"
+                    ? "bg-[#0B162C] text-white shadow-sm"
+                    : "bg-transparent text-slate-300 hover:text-[#60A5FA] hover:bg-[#0A1120]"
                 }`}
               >
                 {tab.label}
@@ -92,33 +92,33 @@ export default function LegalPageLayout({
       {/* ========================================================= */}
       {/* 3. TWO-TONE EDITORIAL DOCUMENT BODY                       */}
       {/* ========================================================= */}
-      <section className="bg-[#FFFFFF] py-12 sm:py-16 pb-24 sm:pb-32 px-4 sm:px-6 md:px-12">
-        <div className="max-w-3xl lg:max-w-4xl mx-auto bg-[#F4F6F5] border border-stone-300/80 rounded-2xl p-6 sm:p-10 lg:p-12 shadow-[0_6px_24px_rgba(7,20,43,0.04)]">
+      <section className="bg-[#060B18] py-12 sm:py-16 pb-24 sm:pb-32 px-4 sm:px-6 md:px-12">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto bg-[#0A1120] border border-white/10 rounded-2xl p-6 sm:p-10 lg:p-12 shadow-[0_6px_24px_rgba(7,20,43,0.04)]">
           {intro && (
-            <p className="text-sm sm:text-[15px] text-slate-600 leading-[1.75] mb-10 pb-8 border-b border-stone-300/70">
+            <p className="text-sm sm:text-[15px] text-slate-300 leading-[1.75] mb-10 pb-8 border-b border-white/10">
               {intro}
             </p>
           )}
 
-          <div className="prose max-w-none space-y-7 prose-headings:font-butler prose-headings:font-normal prose-headings:text-[#466053] prose-headings:tracking-[-0.01em] prose-h2:text-2xl sm:prose-h2:text-[32px] prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-caviar prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:text-[#466053] prose-p:text-slate-600 prose-p:leading-[1.75] prose-p:text-xs sm:prose-p:text-sm prose-li:text-slate-600 prose-li:text-xs sm:prose-li:text-sm prose-li:leading-[1.7] prose-strong:text-[#466053] prose-strong:font-semibold prose-a:text-[#7C9A82] prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-[#466053]">
+          <div className="prose max-w-none space-y-7 prose-headings:font-butler prose-headings:font-normal prose-headings:text-white prose-headings:tracking-[-0.01em] prose-h2:text-2xl sm:prose-h2:text-[32px] prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-caviar prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:text-white prose-p:text-slate-300 prose-p:leading-[1.75] prose-p:text-xs sm:prose-p:text-sm prose-li:text-slate-300 prose-li:text-xs sm:prose-li:text-sm prose-li:leading-[1.7] prose-strong:text-white prose-strong:font-semibold prose-a:text-[#2563EB] prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-white">
             {children}
           </div>
 
           {/* Institutional Support Callout */}
-          <div className="mt-14 pt-8 border-t border-stone-300/70">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#FFFFFF] rounded-xl p-6 border border-stone-300/80">
+          <div className="mt-14 pt-8 border-t border-white/10">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#060B18] rounded-xl p-6 border border-white/10">
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#466053] flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-[#7C9A82]" />
+                <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 text-[#2563EB]" />
                   <span>Compliance &amp; Laboratory Support Inquiries</span>
                 </h4>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-slate-300 mt-1">
                   Questions regarding analytical documentation, COA verification, or institutional accounts?
                 </p>
               </div>
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-[#466053] hover:bg-[#374D42] text-white px-5 py-2.5 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.12em] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 bg-[#0B162C] hover:bg-[#1E3A8A] text-white px-5 py-2.5 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.12em] transition-colors shrink-0"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Contact Team</span>

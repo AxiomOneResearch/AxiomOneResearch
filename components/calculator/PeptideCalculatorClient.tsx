@@ -63,7 +63,7 @@ export default function PeptideCalculatorClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar selection:bg-[#7C9A82]/15 selection:text-[#466053]">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/15 selection:text-white">
       {/* ===================================================================== */}
       {/* 1. SLIM INTRO STRIP — breadcrumb, badge, headline. No boxed photo.    */}
       {/* ===================================================================== */}
@@ -78,8 +78,8 @@ export default function PeptideCalculatorClient() {
           />
         </div>
 
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#466053] text-white text-[10.5px] font-bold uppercase tracking-[0.18em]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#0B162C] text-white text-[10.5px] font-bold uppercase tracking-[0.18em]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
           Axiom One Analytical Tool
         </span>
 
@@ -93,11 +93,11 @@ export default function PeptideCalculatorClient() {
           className="font-butler text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-[-0.015em] mt-5"
         />
 
-        <p className="text-xs sm:text-sm text-slate-600 leading-[1.7] mt-4 max-w-2xl mx-auto">
-          Dissolving a lyophilized peptide in a measured diluent volume establishes working strength. Enter <strong className="text-[#466053]">vial mass (mg)</strong> and <strong className="text-[#466053]">diluent volume (mL)</strong> below to compute concentration in <strong className="text-[#466053]">mg/mL</strong> and <strong className="text-[#466053]">mcg/mL</strong> — in real time.
+        <p className="text-xs sm:text-sm text-slate-300 leading-[1.7] mt-4 max-w-2xl mx-auto">
+          Dissolving a lyophilized peptide in a measured diluent volume establishes working strength. Enter <strong className="text-white">vial mass (mg)</strong> and <strong className="text-white">diluent volume (mL)</strong> below to compute concentration in <strong className="text-white">mg/mL</strong> and <strong className="text-white">mcg/mL</strong> — in real time.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 mt-5 text-[11px] font-bold uppercase tracking-wider text-[#7C9A82]">
+        <div className="flex flex-wrap items-center justify-center gap-5 mt-5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
           <span>Research Use Only</span>
           <span className="w-1 h-1 rounded-full bg-stone-300" />
           <span>No Dosing Guidance</span>
@@ -114,7 +114,7 @@ export default function PeptideCalculatorClient() {
         id="calculator"
         className="px-4 sm:px-6 lg:px-8 max-w-7xl lg:max-w-[1400px] mx-auto pb-10 sm:pb-14"
       >
-        <div className="relative rounded-2xl bg-[#141A18] border border-white/10 shadow-[0_30px_70px_rgba(7,20,43,0.2)] overflow-hidden">
+        <div className="relative rounded-2xl bg-[#060B18] border border-white/10 shadow-[0_30px_70px_rgba(7,20,43,0.2)] overflow-hidden">
           {/* Ambient grid texture */}
           <div
             aria-hidden="true"
@@ -129,14 +129,14 @@ export default function PeptideCalculatorClient() {
           {/* Console header bar */}
           <div className="relative z-10 flex items-center justify-between gap-3 px-5 sm:px-8 py-5 border-b border-white/10">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-[4px] bg-[#7C9A82]/25 border border-[#A3BFA8]/30 flex items-center justify-center text-[#A3BFA8]">
+              <div className="w-8 h-8 rounded-[4px] bg-[#2563EB]/25 border border-[#60A5FA]/30 flex items-center justify-center text-[#60A5FA]">
                 <Calculator className="w-4 h-4" />
               </div>
               <div>
                 <h2 className="font-butler text-lg sm:text-xl font-normal text-white leading-none">
                   Concentration Console
                 </h2>
-                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A3BFA8]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#60A5FA]">
                   Live Calculation
                 </span>
               </div>
@@ -160,10 +160,10 @@ export default function PeptideCalculatorClient() {
                 className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-slate-300"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-[#A3BFA8]" />
+                  <Scale className="w-3.5 h-3.5 text-[#60A5FA]" />
                   Vial Mass (mg)
                 </span>
-                <span className="text-[#A3BFA8]">{mass || 0} mg</span>
+                <span className="text-[#60A5FA]">{mass || 0} mg</span>
               </label>
               <input
                 id="calc-mass"
@@ -172,7 +172,7 @@ export default function PeptideCalculatorClient() {
                 step="any"
                 value={Number.isNaN(mass) ? "" : mass}
                 onChange={(e) => setMass(parseFloat(e.target.value))}
-                className="w-full px-4 py-3 rounded-[4px] bg-white/5 border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-[#A3BFA8]"
+                className="w-full px-4 py-3 rounded-[4px] bg-white/5 border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-[#60A5FA]"
               />
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {MASS_PRESETS.map((preset) => (
@@ -182,7 +182,7 @@ export default function PeptideCalculatorClient() {
                     onClick={() => setMass(preset)}
                     className={`px-3 py-1 rounded-[4px] text-[11px] font-bold transition-all cursor-pointer ${
                       mass === preset
-                        ? "bg-[#7C9A82] text-white"
+                        ? "bg-[#2563EB] text-white"
                         : "bg-white/10 text-slate-300 hover:bg-white/20"
                     }`}
                   >
@@ -199,10 +199,10 @@ export default function PeptideCalculatorClient() {
                 className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-slate-300"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Droplets className="w-3.5 h-3.5 text-[#A3BFA8]" />
+                  <Droplets className="w-3.5 h-3.5 text-[#60A5FA]" />
                   Diluent Volume (mL)
                 </span>
-                <span className="text-[#A3BFA8]">{volume || 0} mL</span>
+                <span className="text-[#60A5FA]">{volume || 0} mL</span>
               </label>
               <input
                 id="calc-volume"
@@ -211,7 +211,7 @@ export default function PeptideCalculatorClient() {
                 step="any"
                 value={Number.isNaN(volume) ? "" : volume}
                 onChange={(e) => setVolume(parseFloat(e.target.value))}
-                className="w-full px-4 py-3 rounded-[4px] bg-white/5 border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-[#A3BFA8]"
+                className="w-full px-4 py-3 rounded-[4px] bg-white/5 border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-[#60A5FA]"
               />
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {VOLUME_PRESETS.map((preset) => (
@@ -221,7 +221,7 @@ export default function PeptideCalculatorClient() {
                     onClick={() => setVolume(preset)}
                     className={`px-3 py-1 rounded-[4px] text-[11px] font-bold transition-all cursor-pointer ${
                       volume === preset
-                        ? "bg-[#7C9A82] text-white"
+                        ? "bg-[#2563EB] text-white"
                         : "bg-white/10 text-slate-300 hover:bg-white/20"
                     }`}
                   >
@@ -242,7 +242,7 @@ export default function PeptideCalculatorClient() {
                   cy="80"
                   r="68"
                   fill="none"
-                  stroke="#A3BFA8"
+                  stroke="#60A5FA"
                   strokeWidth="10"
                   strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 68}
@@ -267,7 +267,7 @@ export default function PeptideCalculatorClient() {
                 <span className="block text-[10px] uppercase tracking-[0.16em] text-white/50">
                   mg per mL
                 </span>
-                <div className="mt-1 text-2xl sm:text-3xl font-bold text-[#A3BFA8]">
+                <div className="mt-1 text-2xl sm:text-3xl font-bold text-[#60A5FA]">
                   {isValid ? mgPerMl.toFixed(2) : "—"}
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function PeptideCalculatorClient() {
           </div>
 
           {/* Syringe draw stage — light panel inset into the dark console */}
-          <div className="relative z-10 bg-[#F4F6F5] rounded-t-2xl sm:rounded-t-[28px] border-t border-white/10 p-5 sm:p-8">
+          <div className="relative z-10 bg-[#0A1120] rounded-t-2xl sm:rounded-t-[28px] border-t border-white/10 p-5 sm:p-8">
             <SyringePistonVisualizer
               massMg={mass}
               volumeMl={volume}
@@ -306,14 +306,14 @@ export default function PeptideCalculatorClient() {
       {/* ===================================================================== */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl lg:max-w-[1400px] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#7C9A82] mb-1.5">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-1.5">
             Bench Reference
           </span>
           <ScrollRevealText
             as="h2"
             lines="Reconstitution Manual"
             fromColor="rgba(70,96,83,0.25)"
-            toColor="#466053"
+            toColor="#FFFFFF"
             amount={0.4}
             className="font-butler text-3xl sm:text-4xl font-normal"
           />
@@ -338,12 +338,12 @@ export default function PeptideCalculatorClient() {
                 onClick={() => setActiveGuide(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#466053] border-[#466053] text-white shadow-sm"
-                    : "bg-white border-stone-300/80 text-slate-600 hover:border-[#466053] hover:text-[#466053]"
+                    ? "bg-[#0B162C] border-[#0B162C] text-white shadow-sm"
+                    : "bg-white border-white/10 text-slate-300 hover:border-[#0B162C] hover:text-[#0B162C]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#A3BFA8]" : "text-[#7C9A82]"}`} />
-                <span className={`text-[9.5px] font-bold uppercase tracking-widest ${active ? "text-[#A3BFA8]" : "text-slate-400"}`}>
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#60A5FA]" : "text-[#2563EB]"}`} />
+                <span className={`text-[9.5px] font-bold uppercase tracking-widest ${active ? "text-[#60A5FA]" : "text-slate-400"}`}>
                   {tab.num}
                 </span>
                 <span>{tab.title}</span>
@@ -353,7 +353,7 @@ export default function PeptideCalculatorClient() {
         </div>
 
         {/* Full-width dynamic stage */}
-        <div className="bg-[#F4F6F5] rounded-xl border border-stone-300/80 p-6 sm:p-10 shadow-2xs">
+        <div className="bg-[#0A1120] rounded-xl border border-white/10 p-6 sm:p-10 shadow-2xs">
           <motion.div
             key={activeGuide}
             initial={{ opacity: 0, y: 8 }}
@@ -363,10 +363,10 @@ export default function PeptideCalculatorClient() {
             {activeGuide === "procedure" && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
                     Three Physical Steps
                   </span>
-                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053] mt-1">
+                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-white mt-1">
                     Prep, Transfer &amp; Gentle Dissolution
                   </h3>
                   <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -386,27 +386,27 @@ export default function PeptideCalculatorClient() {
                     ].map((card) => (
                       <div
                         key={card.step}
-                        className="p-5 rounded-lg bg-white border border-stone-300/80 space-y-2"
+                        className="p-5 rounded-lg bg-white border border-white/10 space-y-2"
                       >
-                        <div className="text-xs font-bold uppercase tracking-wider text-[#7C9A82]">
+                        <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                           {card.step}
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed">{card.body}</p>
+                        <p className="text-xs text-slate-300 leading-relaxed">{card.body}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-stone-300/80">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-[#466053] mb-3">
+                <div className="pt-6 border-t border-white/10">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
                     Five Common Errors That Compromise a Vial
                   </h4>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
-                    <li>• <strong className="text-[#466053]">Shaking instead of swirling:</strong> Mechanical shear causes foaming and structural aggregation.</li>
-                    <li>• <strong className="text-[#466053]">Blasting diluent straight onto the cake:</strong> Direct jet impact damages delicate peptide bonds.</li>
-                    <li>• <strong className="text-[#466053]">Using tap or non-sterile water:</strong> Introduces microbes and trace ions that degrade solutions.</li>
-                    <li>• <strong className="text-[#466053]">Decimal-place confusion (mg vs mcg):</strong> 1 mg equals 1,000 mcg — always check unit labels.</li>
-                    <li>• <strong className="text-[#466053]">Repeated freeze-thaw cycles:</strong> Aliquot working volumes instead of refreezing reconstituted vials.</li>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                    <li>• <strong className="text-white">Shaking instead of swirling:</strong> Mechanical shear causes foaming and structural aggregation.</li>
+                    <li>• <strong className="text-white">Blasting diluent straight onto the cake:</strong> Direct jet impact damages delicate peptide bonds.</li>
+                    <li>• <strong className="text-white">Using tap or non-sterile water:</strong> Introduces microbes and trace ions that degrade solutions.</li>
+                    <li>• <strong className="text-white">Decimal-place confusion (mg vs mcg):</strong> 1 mg equals 1,000 mcg — always check unit labels.</li>
+                    <li>• <strong className="text-white">Repeated freeze-thaw cycles:</strong> Aliquot working volumes instead of refreezing reconstituted vials.</li>
                   </ul>
                 </div>
               </div>
@@ -416,21 +416,21 @@ export default function PeptideCalculatorClient() {
               <div className="space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
                       Interactive Lookup Table
                     </span>
-                    <h3 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053] mt-1">
+                    <h3 className="font-butler text-2xl sm:text-3xl font-normal text-white mt-1">
                       Standard Concentration Reference
                     </h3>
                   </div>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-400">
                     Click any row to load into calculator
                   </span>
                 </div>
 
-                <div className="overflow-x-auto rounded-lg border border-stone-300 bg-white">
+                <div className="overflow-x-auto rounded-lg border border-white/10 bg-white">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#466053] text-white uppercase tracking-wider text-[10.5px]">
+                    <thead className="bg-[#0B162C] text-white uppercase tracking-wider text-[10.5px]">
                       <tr>
                         <th className="py-3 px-4">Vial Mass</th>
                         <th className="py-3 px-4">Diluent</th>
@@ -451,15 +451,15 @@ export default function PeptideCalculatorClient() {
                             }}
                             className={`cursor-pointer transition-colors ${
                               isSelected
-                                ? "bg-[#7C9A82]/10 font-bold text-[#466053]"
-                                : "hover:bg-[#F4F6F5] text-slate-700"
+                                ? "bg-[#2563EB]/20 font-bold text-white"
+                                : "hover:bg-[#0A1120] text-slate-200"
                             }`}
                           >
                             <td className="py-2.5 px-4">{row.mass} mg</td>
                             <td className="py-2.5 px-4">{row.vol} mL</td>
                             <td className="py-2.5 px-4">{row.mgml} mg/mL</td>
                             <td className="py-2.5 px-4">{row.mcgml} mcg/mL</td>
-                            <td className="py-2.5 px-4 text-[#7C9A82] font-semibold">{row.perTenth}</td>
+                            <td className="py-2.5 px-4 text-[#2563EB] font-semibold">{row.perTenth}</td>
                           </tr>
                         );
                       })}
@@ -472,39 +472,39 @@ export default function PeptideCalculatorClient() {
             {activeGuide === "storage" && (
               <div className="space-y-6">
                 <div>
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
                     Thermal Stability
                   </span>
-                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053] mt-1">
+                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-white mt-1">
                     Storage &amp; Degradation Controls
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-5 rounded-lg bg-white border border-stone-300/80 space-y-2">
-                    <ThermometerSnowflake className="w-5 h-5 text-[#7C9A82]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#466053]">
+                  <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
+                    <ThermometerSnowflake className="w-5 h-5 text-[#2563EB]" />
+                    <div className="text-xs font-bold uppercase tracking-wider text-white">
                       Dry Lyophilized (-20°C)
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       Sealed dry vials remain stable for 24–36 months at -20°C (or -80°C archival).
                     </p>
                   </div>
-                  <div className="p-5 rounded-lg bg-white border border-stone-300/80 space-y-2">
-                    <Sun className="w-5 h-5 text-[#7C9A82]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#466053]">
+                  <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
+                    <Sun className="w-5 h-5 text-[#2563EB]" />
+                    <div className="text-xs font-bold uppercase tracking-wider text-white">
                       Reconstituted (2–8°C)
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       Keep aqueous solutions refrigerated away from UV light and use within 21–28 days.
                     </p>
                   </div>
-                  <div className="p-5 rounded-lg bg-white border border-stone-300/80 space-y-2">
-                    <Wind className="w-5 h-5 text-[#7C9A82]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#466053]">
+                  <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
+                    <Wind className="w-5 h-5 text-[#2563EB]" />
+                    <div className="text-xs font-bold uppercase tracking-wider text-white">
                       Minimize Agitation
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-300 leading-relaxed">
                       Avoid air exposure, repeated thermal cycling, and mechanical shaking.
                     </p>
                   </div>
@@ -515,10 +515,10 @@ export default function PeptideCalculatorClient() {
             {activeGuide === "glossary" && (
               <div className="space-y-5">
                 <div>
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
                     Definitions
                   </span>
-                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053] mt-1">
+                  <h3 className="font-butler text-2xl sm:text-3xl font-normal text-white mt-1">
                     Key Reconstitution Terms
                   </h3>
                 </div>
@@ -543,12 +543,12 @@ export default function PeptideCalculatorClient() {
                   ].map((item) => (
                     <div
                       key={item.term}
-                      className="p-4 rounded-lg bg-white border border-stone-300/80"
+                      className="p-4 rounded-lg bg-white border border-white/10"
                     >
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#466053] mb-1">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-1">
                         {item.term}
                       </h4>
-                      <p className="text-xs text-slate-600 leading-relaxed">{item.def}</p>
+                      <p className="text-xs text-slate-300 leading-relaxed">{item.def}</p>
                     </div>
                   ))}
                 </div>
@@ -573,17 +573,17 @@ export default function PeptideCalculatorClient() {
         faqs={CALCULATOR_FAQS}
       />
 
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] border-t border-stone-300/80">
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-[#060B18] border-t border-white/10">
         <div className="max-w-7xl lg:max-w-[1400px] mx-auto">
-          <div className="bg-[#F4F6F5] border border-stone-300 rounded-xl p-6 sm:p-8 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-lg bg-[#466053] flex items-center justify-center text-amber-400 shrink-0">
+          <div className="bg-[#0A1120] border border-white/10 rounded-xl p-6 sm:p-8 flex items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-[#0B162C] flex items-center justify-center text-amber-400 shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h4 className="text-xs font-bold tracking-wider uppercase text-[#466053]">
+              <h4 className="text-xs font-bold tracking-wider uppercase text-white">
                 Laboratory Research Use Only (RUO) Notice
               </h4>
-              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
                 All materials referenced on this page are intended strictly for laboratory and in-vitro research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, and are never intended for human or animal consumption. This calculator performs concentration math only and provides no dosing or protocol advice.
               </p>
             </div>

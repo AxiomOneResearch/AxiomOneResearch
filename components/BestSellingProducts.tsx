@@ -71,7 +71,7 @@ function FeaturedEditorialCard({ item }: { item: FeaturedItem }) {
     <Link
       href={`/product/${item.slug}`}
       style={{ fontFamily: "var(--font-opensans), system-ui, sans-serif" }}
-      className="group bg-white rounded-[14px] border border-[#466053]/10 p-3.5 sm:p-4 shadow-[0_2px_12px_rgba(26,23,21,0.04)] hover:shadow-[0_10px_28px_rgba(26,23,21,0.08)] transition-all duration-300 flex flex-col justify-between"
+      className="group bg-white rounded-[14px] border border-[#0B162C]/10 p-3.5 sm:p-4 shadow-[0_2px_12px_rgba(26,23,21,0.04)] hover:shadow-[0_10px_28px_rgba(26,23,21,0.08)] transition-all duration-300 flex flex-col justify-between"
     >
       {/* Top Inner Warm Taupe Image Box */}
       <div className="relative w-full aspect-square rounded-[10px] bg-[#E8E0D8] overflow-hidden flex items-center justify-center">
@@ -87,7 +87,7 @@ function FeaturedEditorialCard({ item }: { item: FeaturedItem }) {
 
       {/* Bottom Product Info & Full-Width Sage Action Button */}
       <div className="pt-4 flex flex-col">
-        <h3 className="text-[15px] sm:text-[16px] font-medium text-[#466053] tracking-tight leading-snug line-clamp-1">
+        <h3 className="text-[15px] sm:text-[16px] font-medium text-white tracking-tight leading-snug line-clamp-1">
           {item.name}
         </h3>
         <span className="mt-1.5 text-[14px] font-normal text-[#4C473E]">
@@ -95,7 +95,7 @@ function FeaturedEditorialCard({ item }: { item: FeaturedItem }) {
         </span>
 
         <span
-          style={{ backgroundColor: "#7C9A82", color: "#466053" }}
+          style={{ backgroundColor: "#2563EB", color: "#0B162C" }}
           className="mt-4 w-full py-2.5 rounded-[8px] text-[12.5px] font-medium text-center transition-opacity group-hover:opacity-90"
         >
           Select options
@@ -206,7 +206,7 @@ export default function BestSellingProducts({ products }: BestSellingProductsPro
   return (
     <section
       id="featured-products"
-      className="w-full bg-[#FFFFFF] py-12 sm:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-20 border-b border-[#466053]/10"
+      className="w-full bg-[#060B18] py-12 sm:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-20 border-b border-[#0B162C]/10"
     >
       <div className="max-w-[1320px] mx-auto w-full">
         {/* Header Row */}
@@ -215,7 +215,7 @@ export default function BestSellingProducts({ products }: BestSellingProductsPro
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#9A7B56] block mb-1.5">
               Featured Compounds
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-[-0.02em] text-[#466053]">
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-normal tracking-[-0.02em] text-white">
               Featured Research Products
             </h2>
           </div>
@@ -256,16 +256,16 @@ export default function BestSellingProducts({ products }: BestSellingProductsPro
             <span
               key={item.id}
               className={`h-[2px] transition-all duration-300 ${
-                idx === activeMobileIndex ? "w-6 bg-[#466053]" : "w-4 bg-[#466053]/20"
+                idx === activeMobileIndex ? "w-6 bg-[#0B162C]" : "w-4 bg-[#0B162C]/20"
               }`}
             />
           ))}
         </div>
 
         <div className="mt-8 hidden sm:flex items-center justify-center gap-2" aria-hidden="true">
-          <span className="w-6 h-[2px] bg-[#466053]" />
-          <span className="w-6 h-[2px] bg-[#466053]/20" />
-          <span className="w-6 h-[2px] bg-[#466053]/20" />
+          <span className="w-6 h-[2px] bg-[#0B162C]" />
+          <span className="w-6 h-[2px] bg-[#0B162C]/20" />
+          <span className="w-6 h-[2px] bg-[#0B162C]/20" />
         </div>
       </div>
     </section>

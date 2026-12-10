@@ -34,7 +34,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
       <p className="text-sm text-[#64748B]">
         <Link
           href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
-          className="underline font-semibold text-[#466053] hover:text-[#466053]"
+          className="underline font-semibold text-white hover:text-white"
         >
           Sign in
         </Link>{" "}
@@ -81,7 +81,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4 mt-6 pt-6 border-t border-[#E2E8F0]">
-      <h3 className="font-serif text-lg font-normal text-[#466053]">Write a Review</h3>
+      <h3 className="font-serif text-lg font-normal text-white">Write a Review</h3>
 
       <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Rating">
         {[1, 2, 3, 4, 5].map((n) => (
@@ -109,7 +109,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
         maxLength={1000}
         rows={4}
         placeholder="Share your analytical assay observations or product feedback (optional)…"
-        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#466053] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-colors"
+        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
       />
 
       {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
@@ -117,7 +117,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
       <button
         type="submit"
         disabled={isPending}
-        className="self-start h-11 px-7 rounded-full bg-[#466053] hover:bg-[#466053] disabled:opacity-50 text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-xs active:scale-98"
+        className="self-start h-11 px-7 rounded-full bg-[#0B162C] hover:bg-[#0B162C] disabled:opacity-50 text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-xs active:scale-98"
       >
         {isPending ? "Submitting…" : "Submit Review"}
       </button>

@@ -14,20 +14,20 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
         return (
           <div
             key={faq.id ?? index}
-            className="border border-stone-300/80 rounded-lg bg-[#F4F6F5] overflow-hidden"
+            className="border border-white/10 rounded-lg bg-[#0A1120] overflow-hidden hover:border-blue-500/30 transition-colors"
           >
             <button
               type="button"
-              className="w-full px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-slate-50/70 transition-colors cursor-pointer select-none"
+              className="w-full px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer select-none"
               onClick={() => setOpenIndex(isOpen ? null : index)}
               aria-expanded={isOpen}
               aria-controls={`blog-faq-answer-${index}`}
             >
-              <span className="text-xs sm:text-sm font-bold text-[#466053] leading-snug">
+              <span className="text-xs sm:text-sm font-bold text-white leading-snug">
                 {faq.question}
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                className={`w-4 h-4 text-[#60A5FA] shrink-0 transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
@@ -35,7 +35,7 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
             {isOpen && (
               <div
                 id={`blog-faq-answer-${index}`}
-                className="px-4 pb-4 sm:px-5 sm:pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-stone-300/60 pt-3"
+                className="px-4 pb-4 sm:px-5 sm:pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-3"
               >
                 {faq.answer}
               </div>

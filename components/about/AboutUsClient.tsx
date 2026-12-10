@@ -77,9 +77,9 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
   const activeTab = ABOUT_TABS.find((t) => t.id === activeTabId) ?? ABOUT_TABS[0];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar">
       {/* 1. Dark Navy Hero Banner */}
-      <section className="relative w-full overflow-hidden bg-[#466053] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-white/10">
+      <section className="relative w-full overflow-hidden bg-[#0B162C] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-white/10">
         <Image
           src="/assets/axiom-about-lab.jpg"
           alt="Axiom One Research analytical laboratory"
@@ -88,7 +88,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           sizes="100vw"
           className="object-cover object-center opacity-30"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#466053]/85 via-[#466053]/75 to-[#466053]/95" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B162C]/85 via-[#0B162C]/75 to-[#0B162C]/95" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-butler text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] text-white">
@@ -105,11 +105,11 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
       </section>
 
       {/* 2. Company About: Overlapping Dual-Image Collage + Checkmarks */}
-      <section className="bg-[#F4F6F5] py-16 sm:py-24 border-b border-stone-300/80">
+      <section className="bg-[#0A1120] py-16 sm:py-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Overlapping Collage */}
           <div className="lg:col-span-6 relative pb-12 sm:pb-16 pr-4 sm:pr-10">
-            <div className="relative aspect-[4/3] w-[86%] rounded-2xl overflow-hidden border border-stone-300/80 shadow-md bg-[#FFFFFF]">
+            <div className="relative aspect-[4/3] w-[86%] rounded-2xl overflow-hidden border border-white/10 shadow-md bg-[#060B18]">
               <Image
                 src="/assets/axiom-about-lab.jpg"
                 alt="Axiom One Research laboratory bench"
@@ -120,15 +120,15 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             </div>
 
             {/* Floating Purity Stat Badge */}
-            <div className="absolute top-6 right-4 sm:right-8 z-20 bg-[#466053] text-white rounded-xl px-5 py-4 shadow-xl border border-white/10">
+            <div className="absolute top-6 right-4 sm:right-8 z-20 bg-[#0B162C] text-white rounded-xl px-5 py-4 shadow-xl border border-white/10">
               <div className="font-butler text-2xl sm:text-3xl leading-none">≥99%</div>
-              <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A3BFA8]">
+              <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#60A5FA]">
                 Verified Purity
               </div>
             </div>
 
             {/* Secondary Overlapping Photo */}
-            <div className="absolute bottom-0 right-0 z-10 w-[56%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F4F6F5] shadow-xl bg-[#FFFFFF]">
+            <div className="absolute bottom-0 right-0 z-10 w-[56%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F1F5F9] shadow-xl bg-[#060B18]">
               <Image
                 src="/assets/axiom-commitment-gloved-hands.png"
                 alt="Axiom One Retatrutide 10 MG vial in gloved hands"
@@ -141,20 +141,20 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
 
           {/* Right Copy Column */}
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
               ABOUT AXIOM ONE
             </p>
-            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.14]">
+            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-white leading-[1.14]">
               Advancing Peptide Research With Analytical Precision
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Axiom One Research supplies US-synthesized, research-grade peptides engineered for
               consistency, molecular accuracy, and full batch traceability. Every vial is backed by
               independent RP-HPLC and ESI-MS verification before release.
             </p>
 
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#466053] mb-3">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-white mb-3">
                 Core Laboratory Standards:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -164,8 +164,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                   "Cold-Chain Protected",
                   "Batch-Specific COAs",
                 ].map((item) => (
-                  <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#466053]">
-                    <CheckCircle2 className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                  <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white">
+                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -175,7 +175,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-[4px] shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-[4px] shadow-sm transition-colors"
               >
                 <span>Explore Compounds</span>
                 <ArrowRight className="w-4 h-4" />
@@ -186,13 +186,13 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
       </section>
 
       {/* 3. Full-Width Muted Forest-Sage Stats Strip */}
-      <section className="w-full bg-[#466053] text-white py-12 sm:py-14 border-b border-white/10">
+      <section className="w-full bg-[#0B162C] text-white py-12 sm:py-14 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {STATS.map((stat) => {
             const Icon = stat.icon;
             return (
               <div key={stat.label} className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full border border-white/20 bg-white/5 text-[#A3BFA8] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-full border border-white/20 bg-white/5 text-[#60A5FA] flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
@@ -208,13 +208,13 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
       </section>
 
       {/* 4. Interactive Mission / Vision / Standards Tabs */}
-      <section className="bg-[#FFFFFF] py-16 sm:py-24 border-b border-stone-300/80">
+      <section className="bg-[#060B18] py-16 sm:py-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
               ABOUT MISSION
             </p>
-            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.15]">
+            <h2 className="font-butler text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] text-white leading-[1.15]">
               Our Main Goal is Supporting Verified Research
             </h2>
 
@@ -229,8 +229,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`px-4 py-2 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${
                       isActive
-                        ? "bg-[#466053] text-white"
-                        : "bg-[#F4F6F5] text-[#466053] border border-stone-300 hover:bg-white"
+                        ? "bg-[#0B162C] text-white"
+                        : "bg-[#0A1120] text-[#0B162C] border border-white/10 hover:bg-white"
                     }`}
                   >
                     {tab.label}
@@ -240,9 +240,9 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             </div>
 
             <div className="pt-2 space-y-3">
-              <h3 className="font-butler text-2xl text-[#466053]">{activeTab.heading}</h3>
+              <h3 className="font-butler text-2xl text-white">{activeTab.heading}</h3>
               {activeTab.paragraphs.map((p, idx) => (
-                <p key={idx} className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p key={idx} className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {p}
                 </p>
               ))}
@@ -250,7 +250,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-stone-300/80 shadow-md bg-[#466053]">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/10 shadow-md bg-[#0B162C]">
               <Image
                 src="/assets/axiom-blog-hplc.jpg"
                 alt="Axiom One HPLC analytical instrumentation"
@@ -264,13 +264,13 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
       </section>
 
       {/* 5. Trusted By Researchers (Testimonials) */}
-      <section className="bg-[#F4F6F5] py-16 sm:py-20 border-b border-stone-300/80">
+      <section className="bg-[#0A1120] py-16 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C9A82]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB]">
               RESEARCHER EXPERIENCES
             </p>
-            <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#466053]">
+            <h2 className="mt-2 font-butler text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-white">
               Trusted By Research Laboratories
             </h2>
           </div>
@@ -279,15 +279,15 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.author}
-                className="rounded-xl bg-white border border-stone-300/80 p-7 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
+                className="rounded-xl bg-white border border-white/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
               >
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   &ldquo;{t.quote}&rdquo;
                 </p>
                 <div className="flex items-center justify-between gap-4 pt-4 border-t border-stone-200">
                   <div>
-                    <div className="text-sm font-bold text-[#466053]">{t.author}</div>
-                    <div className="text-[11px] text-slate-500">{t.role}</div>
+                    <div className="text-sm font-bold text-white">{t.author}</div>
+                    <div className="text-[11px] text-slate-400">{t.role}</div>
                   </div>
                   <div className="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((star) => (

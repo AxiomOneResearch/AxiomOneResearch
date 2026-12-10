@@ -40,7 +40,7 @@ function renderParagraph(text: string, pIdx: number) {
           href={linkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#7C9A82] hover:text-[#466053] underline underline-offset-4 decoration-[#7C9A82]/40 font-semibold inline-flex items-center gap-0.5"
+          className="text-[#2563EB] hover:text-white underline underline-offset-4 decoration-[#2563EB]/40 font-semibold inline-flex items-center gap-0.5"
         >
           {linkText}
           <ExternalLink className="w-3 h-3 inline-block ml-0.5 opacity-70" />
@@ -51,7 +51,7 @@ function renderParagraph(text: string, pIdx: number) {
         <Link
           key={`${pIdx}-${match.index}`}
           href={linkUrl}
-          className="text-[#7C9A82] hover:text-[#466053] underline underline-offset-4 decoration-[#7C9A82]/40 font-semibold"
+          className="text-[#2563EB] hover:text-white underline underline-offset-4 decoration-[#2563EB]/40 font-semibold"
         >
           {linkText}
         </Link>
@@ -65,7 +65,7 @@ function renderParagraph(text: string, pIdx: number) {
   }
 
   return (
-    <p key={pIdx} className="text-xs sm:text-sm text-slate-600 leading-[1.75]">
+    <p key={pIdx} className="text-xs sm:text-sm text-slate-300 leading-[1.75]">
       {parts}
     </p>
   );
@@ -181,7 +181,7 @@ export default function FaqHubClient() {
       {/* ===================================================================== */}
       {/* 1. DARK NAVY HERO WITH UNDERLINE SEARCH & RIGHT PREVIEW PANEL         */}
       {/* ===================================================================== */}
-      <section className="relative bg-[#466053] text-white border-b border-white/10 overflow-hidden">
+      <section className="relative bg-[#0B162C] text-white border-b border-white/10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 lg:pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             {/* Left Column: Support Eyebrow, Title, Subtitle & Underline Search */}
@@ -235,27 +235,27 @@ export default function FaqHubClient() {
       {/* ===================================================================== */}
       {/* 2. TWO-COLUMN FAQ SECTIONS (STICKY LEFT TITLE + RIGHT ACCORDION)      */}
       {/* ===================================================================== */}
-      <section className="bg-[#F4F6F5] text-[#466053]">
+      <section className="bg-[#0A1120] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           {filteredCategories.length === 0 ? (
-            <div className="text-center py-20 my-8 bg-[#FFFFFF]/60 border border-stone-300 rounded-xl p-8">
-              <HelpCircle className="w-10 h-10 text-[#7C9A82] mx-auto mb-3" />
-              <h3 className="font-butler text-2xl text-[#466053] mb-2">
+            <div className="text-center py-20 my-8 bg-[#060B18]/60 border border-white/10 rounded-xl p-8">
+              <HelpCircle className="w-10 h-10 text-[#2563EB] mx-auto mb-3" />
+              <h3 className="font-butler text-2xl text-white mb-2">
                 No matching questions found
               </h3>
-              <p className="text-slate-600 text-sm mb-5">
+              <p className="text-slate-300 text-sm mb-5">
                 Try searching with another keyword or browse all categories below.
               </p>
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="px-6 py-2.5 bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] transition-colors cursor-pointer"
               >
                 Clear Search
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-stone-300/80">
+            <div className="divide-y divide-white/10">
               {filteredCategories.map((category) => (
                 <section
                   key={category.id}
@@ -264,14 +264,14 @@ export default function FaqHubClient() {
                 >
                   {/* Left Sticky Column: Category Title & Intro */}
                   <div className="lg:col-span-4 lg:sticky lg:top-24 self-start space-y-3">
-                    <h2 className="font-butler text-2xl sm:text-3xl font-normal text-[#466053] leading-tight">
+                    <h2 className="font-butler text-2xl sm:text-3xl font-normal text-white leading-tight">
                       {category.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                       {category.intro}{" "}
                       <Link
                         href="/contact-us"
-                        className="text-[#7C9A82] underline underline-offset-4 hover:text-[#466053] font-semibold"
+                        className="text-[#2563EB] underline underline-offset-4 hover:text-white font-semibold"
                       >
                         Chat to our team.
                       </Link>
@@ -280,7 +280,7 @@ export default function FaqHubClient() {
 
                   {/* Right Column: Hairline-Divided Accordion + Optional Asset */}
                   <div className="lg:col-span-8 space-y-8">
-                    <div className="border-t border-b border-stone-300/80 divide-y divide-stone-300/80">
+                    <div className="border-t border-b border-white/10 divide-y divide-white/10">
                       {category.items.map((item) => {
                         const isOpen = !!openItems[item.id];
                         return (
@@ -291,17 +291,17 @@ export default function FaqHubClient() {
                               className="w-full text-left py-5 flex items-start justify-between gap-4 cursor-pointer select-none group"
                               aria-expanded={isOpen}
                             >
-                              <span className="text-sm sm:text-[15px] font-bold text-[#466053] group-hover:text-[#7C9A82] transition-colors leading-snug">
+                              <span className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#2563EB] transition-colors leading-snug">
                                 {item.question}
                               </span>
                               {isOpen ? (
                                 <MinusCircle
-                                  className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-[#7C9A82] transition-colors mt-0.5"
+                                  className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors mt-0.5"
                                   strokeWidth={1.5}
                                 />
                               ) : (
                                 <PlusCircle
-                                  className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-[#7C9A82] transition-colors mt-0.5"
+                                  className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors mt-0.5"
                                   strokeWidth={1.5}
                                 />
                               )}
@@ -326,15 +326,15 @@ export default function FaqHubClient() {
                     {/* Reference Asset if present */}
                     {category.asset && (
                       <div id={category.asset.id} className="scroll-mt-24 space-y-4">
-                        <h3 className="text-sm sm:text-base font-bold text-[#466053]">
+                        <h3 className="text-sm sm:text-base font-bold text-white">
                           {category.asset.title}
                         </h3>
 
                         {category.asset.type === "stages" && category.asset.stages && (
-                          <div className="bg-[#FFFFFF]/60 border border-stone-300 rounded-xl p-6 space-y-4 divide-y divide-stone-300/70">
+                          <div className="bg-[#060B18]/60 border border-white/10 rounded-xl p-6 space-y-4 divide-y divide-white/10">
                             {category.asset.stages.map((stage, idx) => (
                               <div key={idx} className={idx > 0 ? "pt-4" : ""}>
-                                <div className="font-bold text-[#466053] text-sm mb-1">
+                                <div className="font-bold text-white text-sm mb-1">
                                   {stage.label}
                                 </div>
                                 {stage.body ? renderParagraph(stage.body, idx) : null}
@@ -344,10 +344,10 @@ export default function FaqHubClient() {
                         )}
 
                         {category.asset.type === "rows" && category.asset.rows && (
-                          <div className="bg-[#FFFFFF]/60 border border-stone-300 rounded-xl p-6 space-y-4 divide-y divide-stone-300/70">
+                          <div className="bg-[#060B18]/60 border border-white/10 rounded-xl p-6 space-y-4 divide-y divide-white/10">
                             {category.asset.rows.map((row, idx) => (
                               <div key={idx} className={idx > 0 ? "pt-4" : ""}>
-                                <div className="font-bold text-[#466053] text-sm mb-1">
+                                <div className="font-bold text-white text-sm mb-1">
                                   {row.label}
                                 </div>
                                 {row.body ? renderParagraph(row.body, idx) : null}
@@ -358,21 +358,21 @@ export default function FaqHubClient() {
 
                         {category.asset.type === "timeline" && category.asset.timelineRows && (
                           <div className="space-y-4">
-                            <div className="bg-[#FFFFFF]/60 border border-stone-300 rounded-xl p-6 space-y-6 divide-y divide-stone-300/70">
+                            <div className="bg-[#060B18]/60 border border-white/10 rounded-xl p-6 space-y-6 divide-y divide-white/10">
                               {category.asset.timelineRows.map((row, idx) => (
                                 <div key={idx} className={idx > 0 ? "pt-6" : ""}>
-                                  <div className="font-bold text-[#7C9A82] text-sm mb-3">
+                                  <div className="font-bold text-[#2563EB] text-sm mb-3">
                                     {row.label}
                                   </div>
                                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs sm:text-sm">
-                                    <div className="md:col-span-1 text-slate-600">
-                                      <span className="text-[#466053] font-bold block mb-1">Date:</span>
+                                    <div className="md:col-span-1 text-slate-300">
+                                      <span className="text-white font-bold block mb-1">Date:</span>
                                       {row.date}
                                     </div>
                                     <div className="md:col-span-3 space-y-3">
                                       <div>
-                                        <span className="text-[#466053] font-bold block mb-1">Event:</span>
-                                        <p className="text-slate-600 leading-relaxed">{row.event}</p>
+                                        <span className="text-white font-bold block mb-1">Event:</span>
+                                        <p className="text-slate-300 leading-relaxed">{row.event}</p>
                                       </div>
                                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                         <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
@@ -388,8 +388,8 @@ export default function FaqHubClient() {
                                           <p className="text-red-900 text-xs leading-relaxed">{row.notChanged}</p>
                                         </div>
                                       </div>
-                                      <div className="text-xs text-slate-500">
-                                        <span className="font-bold text-[#466053]">Primary source: </span>
+                                      <div className="text-xs text-slate-400">
+                                        <span className="font-bold text-white">Primary source: </span>
                                         {row.source}
                                       </div>
                                     </div>
@@ -398,7 +398,7 @@ export default function FaqHubClient() {
                               ))}
                             </div>
                             {category.asset.closingLine && (
-                              <div className="bg-[#FFFFFF] border border-stone-300 rounded-lg p-4 text-xs text-slate-600 italic leading-relaxed">
+                              <div className="bg-[#060B18] border border-white/10 rounded-lg p-4 text-xs text-slate-300 italic leading-relaxed">
                                 {category.asset.closingLine}
                               </div>
                             )}
@@ -415,7 +415,7 @@ export default function FaqHubClient() {
           {/* ===================================================================== */}
           {/* 3. "STILL HAVE QUESTIONS?" DARK ROUNDED BANNER CARD (REFERENCE MATCH) */}
           {/* ===================================================================== */}
-          <div className="mt-12 sm:mt-16 rounded-2xl bg-[#466053] text-white border border-white/10 overflow-hidden shadow-[0_20px_50px_rgba(7,20,43,0.18)]">
+          <div className="mt-12 sm:mt-16 rounded-2xl bg-[#0B162C] text-white border border-white/10 overflow-hidden shadow-[0_20px_50px_rgba(7,20,43,0.18)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               <div className="lg:col-span-6 p-8 sm:p-12 space-y-5">
                 <h2 className="font-butler text-3xl sm:text-4xl font-normal text-white">
@@ -433,7 +433,7 @@ export default function FaqHubClient() {
                   </Link>
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#466053] text-xs font-bold uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#0B162C] text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     <span>Browse Catalog</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -448,21 +448,21 @@ export default function FaqHubClient() {
           </div>
 
           {/* Author Byline & RUO Notice */}
-          <div className="mt-12 pt-8 border-t border-stone-300/80 space-y-5">
-            <div className="flex items-center gap-2 text-xs text-slate-600">
-              <User className="w-4 h-4 text-[#7C9A82]" />
+          <div className="mt-12 pt-8 border-t border-white/10 space-y-5">
+            <div className="flex items-center gap-2 text-xs text-slate-300">
+              <User className="w-4 h-4 text-[#2563EB]" />
               <span>
                 Written &amp; Curated by:{" "}
-                <strong className="text-[#466053]">Axiom One Scientific Operations</strong>
+                <strong className="text-white">Axiom One Scientific Operations</strong>
               </span>
             </div>
 
-            <div className="p-5 bg-[#FFFFFF] border border-stone-300 rounded-lg space-y-1.5">
-              <p className="text-[#466053] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#7C9A82]" />
+            <div className="p-5 bg-[#060B18] border border-white/10 rounded-lg space-y-1.5">
+              <p className="text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
                 <span>Research Use Only</span>
               </p>
-              <p className="text-slate-600 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Products supplied by Axiom One Research are intended strictly for laboratory and in-vitro research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, and are not intended for human or animal consumption.
               </p>
             </div>

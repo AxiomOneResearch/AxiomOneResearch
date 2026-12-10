@@ -161,13 +161,13 @@ function ShopClientInner({
   }, [activeProducts, activeCategory, queryParam, sort]);
 
   return (
-    <main ref={sectionRef} className="min-h-screen bg-[#FFFFFF] text-[#466053] font-caviar">
+    <main ref={sectionRef} className="min-h-screen bg-[#060B18] text-white font-caviar">
       <div className="shop-laptop-zoom">
       
       {/* ========================================================================= */}
       {/* 1. SHOP HERO BANNER & AXIOM ONE BRANDING                                  */}
       {/* ========================================================================= */}
-      <section className="pt-6 sm:pt-8 pb-6 bg-[#FFFFFF]">
+      <section className="pt-6 sm:pt-8 pb-6 bg-[#060B18]">
         <div className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Wayfinding Breadcrumbs */}
@@ -182,7 +182,7 @@ function ShopClientInner({
           </div>
 
           {/* Axiom One Deep Forest-Sage Catalog Hero Banner */}
-          <div className="relative w-full rounded-xl bg-[#24352C] border border-[#466053]/25 overflow-hidden shadow-[0_18px_45px_rgba(24,40,32,0.16)] min-h-[290px] sm:min-h-[350px] flex items-center">
+          <div className="relative w-full rounded-xl bg-[#060B18] border border-[#0B162C]/25 overflow-hidden shadow-[0_18px_45px_rgba(24,40,32,0.16)] min-h-[290px] sm:min-h-[350px] flex items-center">
             {/* Full-Bleed Branded Vials & Forest-Sage Marble Backdrop */}
             <Image
               src="/assets/axiom-shop-banner-v2.jpg"
@@ -195,14 +195,14 @@ function ShopClientInner({
             {/* Smooth Left-to-Right Editorial Scrim for Crisp Typography */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#213129] via-[#213129]/80 md:via-[#213129]/55 to-transparent pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-r from-[#060B18] via-[#060B18]/80 md:via-[#060B18]/55 to-transparent pointer-events-none"
             />
 
             {/* Foreground Left Branding */}
             <div className="relative z-10 w-full md:w-[58%] px-6 sm:px-10 md:px-14 py-9 sm:py-12 flex flex-col justify-center gap-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/10 backdrop-blur-sm border border-white/15 text-[#C8DEC9] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A3BFA8]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
                   Axiom One Catalog · {activeProducts.length} Compounds
                 </span>
 
@@ -220,7 +220,7 @@ function ShopClientInner({
                   <span className="block">
                     {activeCategory ? formatCategoryTab(activeCategory) : "Research-Grade"}
                   </span>
-                  <span className="block italic text-[#A3BFA8]">
+                  <span className="block italic text-[#60A5FA]">
                     Compound Catalog
                   </span>
                 </h1>
@@ -237,7 +237,7 @@ function ShopClientInner({
       {/* ========================================================================= */}
       {/* 2. CATEGORY NAVIGATION ROW                                                */}
       {/* ========================================================================= */}
-      <div className="sticky top-16 sm:top-[72px] z-20 bg-[#F4F6F5]/95 backdrop-blur-md border-y border-stone-300/80 transition-all">
+      <div className="sticky top-16 sm:top-[72px] z-20 bg-[#0A1120]/95 backdrop-blur-md border-y border-white/10 transition-all">
         <div className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4 py-2 md:py-0">
           
           {/* Horizontal Category Text Tabs */}
@@ -248,12 +248,12 @@ function ShopClientInner({
               onClick={() => setActiveCategory(null)}
               className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
                 activeCategory === null
-                  ? "text-[#466053] font-bold border-[#7C9A82]"
-                  : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
+                  ? "text-white font-bold border-[#2563EB]"
+                  : "text-slate-400 hover:text-[#60A5FA] font-semibold border-transparent"
               }`}
             >
               <span>SHOW ALL</span>
-              <sup className="text-[9px] sm:text-[10px] font-bold text-[#7C9A82]">
+              <sup className="text-[9px] sm:text-[10px] font-bold text-[#2563EB]">
                 {activeProducts.length}
               </sup>
             </button>
@@ -269,12 +269,12 @@ function ShopClientInner({
                   onClick={() => setActiveCategory(category)}
                   className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
                     isActive
-                      ? "text-[#466053] font-bold border-[#7C9A82]"
-                      : "text-slate-500 hover:text-[#466053] font-semibold border-transparent"
+                      ? "text-white font-bold border-[#2563EB]"
+                      : "text-slate-400 hover:text-[#60A5FA] font-semibold border-transparent"
                   }`}
                 >
                   <span>{formatCategoryTab(category)}</span>
-                  <sup className="text-[9px] sm:text-[10px] font-bold text-[#7C9A82]">
+                  <sup className="text-[9px] sm:text-[10px] font-bold text-[#2563EB]">
                     {count}
                   </sup>
                 </button>
@@ -283,7 +283,7 @@ function ShopClientInner({
           </nav>
 
           {/* Right Controls: Search & Sort */}
-          <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-0 pb-1.5 md:py-2 border-t border-stone-300/70 md:border-t-0">
+          <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-0 pb-1.5 md:py-2 border-t border-white/10 md:border-t-0">
             <div className="relative flex-1 min-w-0 md:w-44 lg:w-56 md:flex-initial">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -292,19 +292,19 @@ function ShopClientInner({
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search peptides..."
                 aria-label="Search peptides"
-                className="w-full bg-white border border-stone-300 rounded-[4px] pl-8 pr-2.5 py-2 sm:py-1.5 text-xs text-[#466053] placeholder:text-slate-400 focus:outline-none focus:border-[#7C9A82] transition-all"
+                className="w-full bg-white border border-white/10 rounded-[4px] pl-8 pr-2.5 py-2 sm:py-1.5 text-xs text-[#0B162C] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-all"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 border border-stone-300 hover:border-[#466053] rounded-[4px] px-2.5 sm:px-3 py-2 sm:py-1.5 bg-white transition-colors cursor-pointer shrink-0">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#7C9A82] shrink-0" />
+            <div className="flex items-center gap-1.5 border border-white/10 hover:border-[#0B162C] rounded-[4px] px-2.5 sm:px-3 py-2 sm:py-1.5 bg-white transition-colors cursor-pointer shrink-0">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
               <select
                 value={sort}
                 onChange={(e) =>
                   updateParams({ sort: e.target.value === "featured" ? null : e.target.value })
                 }
                 aria-label="Sort products"
-                className="bg-transparent text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#466053] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-bold uppercase tracking-wide sm:tracking-wider text-white focus:outline-none cursor-pointer"
               >
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -323,22 +323,22 @@ function ShopClientInner({
       <section className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         
         {/* Results Counter / Category Status */}
-        <div className="flex items-center justify-between mb-5 sm:mb-6 pb-2.5 sm:pb-3 border-b border-stone-300/80">
-          <div className="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#7C9A82] shrink-0" />
+        <div className="flex items-center justify-between mb-5 sm:mb-6 pb-2.5 sm:pb-3 border-b border-white/10">
+          <div className="text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[#2563EB] shrink-0" />
             <span>
-              Found <span className="font-bold text-[#466053]">{filteredProducts.length}</span>{" "}
+              Found <span className="font-bold text-white">{filteredProducts.length}</span>{" "}
               {filteredProducts.length === 1 ? "Compound" : "Compounds"}
               {activeCategory && (
                 <span>
                   {" "}
-                  in <span className="text-[#466053] font-semibold">&ldquo;{activeCategory}&rdquo;</span>
+                  in <span className="text-white font-semibold">&ldquo;{activeCategory}&rdquo;</span>
                 </span>
               )}
               {queryParam && (
                 <span>
                   {" "}
-                  matching <span className="text-[#466053] font-semibold">&ldquo;{queryParam}&rdquo;</span>
+                  matching <span className="text-white font-semibold">&ldquo;{queryParam}&rdquo;</span>
                 </span>
               )}
             </span>
@@ -351,7 +351,7 @@ function ShopClientInner({
                 setSearchText("");
                 router.replace(pathname, { scroll: false });
               }}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#7C9A82] hover:text-[#466053] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2563EB] hover:text-white transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -379,7 +379,7 @@ function ShopClientInner({
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-[#466053]/15 rounded-2xl bg-[#F3EDE3]/60">
+          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-[#0B162C]/15 rounded-2xl bg-[#F3EDE3]/60">
             <div className="w-14 h-14 rounded-full bg-[#1C1410]/5 border border-[#1C1410]/15 flex items-center justify-center text-[#1C1410] mb-4">
               <FlaskConical className="w-7 h-7" />
             </div>
@@ -422,16 +422,16 @@ function ShopClientInner({
             return (
               <div
                 key={pillar.title}
-                className="bg-[#F4F6F5] rounded-lg p-5 border border-stone-300/80 shadow-2xs flex items-center gap-3.5 hover:border-[#466053]/35 transition-all"
+                className="bg-[#0A1120] rounded-lg p-5 border border-white/10 shadow-2xs flex items-center gap-3.5 hover:border-[#0B162C]/35 transition-all"
               >
-                <div className="w-10 h-10 rounded-[4px] bg-[#466053] text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-[4px] bg-[#0B162C] text-white flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-[#466053]">
+                  <h3 className="text-xs sm:text-sm font-bold text-white">
                     {pillar.title}
                   </h3>
-                  <p className="text-[11px] text-slate-600 leading-tight mt-0.5">
+                  <p className="text-[11px] text-slate-300 leading-tight mt-0.5">
                     {pillar.desc}
                   </p>
                 </div>
@@ -441,7 +441,7 @@ function ShopClientInner({
         </div>
 
         {/* Deep Navy COA Verification Banner */}
-        <div className="bg-[#466053] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_18px_45px_rgba(7,20,43,0.14)]">
+        <div className="bg-[#0B162C] border border-white/10 rounded-xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_18px_45px_rgba(7,20,43,0.14)]">
           <div className="max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#60A5FA] block mb-1.5">
               Quality Assurance &amp; Compliance
@@ -456,7 +456,7 @@ function ShopClientInner({
 
           <Link
             href="/certificates"
-            className="px-7 py-3.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#466053] text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm shrink-0 flex items-center gap-2 group w-full md:w-auto justify-center"
+            className="px-7 py-3.5 rounded-[4px] bg-white hover:bg-stone-100 text-[#0B162C] text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm shrink-0 flex items-center gap-2 group w-full md:w-auto justify-center"
           >
             <span>Verify Lot COA</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -496,7 +496,7 @@ export default function ShopClient({
   loadError?: boolean;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#060B18]" />}>
       <ShopClientInner products={products} categories={categories} loadError={loadError} />
     </Suspense>
   );

@@ -27,7 +27,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
       <section
         id="sec-military"
         style={{ fontFamily: "var(--font-opensans), system-ui, sans-serif" }}
-        className="relative w-full pt-12 sm:pt-24 pb-14 sm:pb-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#EFE9DC] border-y border-[#466053]/10 overflow-hidden"
+        className="relative w-full pt-12 sm:pt-24 pb-14 sm:pb-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#EFE9DC] border-y border-[#0B162C]/10 overflow-hidden"
       >
         {/* Full-Bleed Military Helmet, US Flag, Sunrise & Olive-Gold Corner Backdrop */}
         <Image
@@ -119,9 +119,9 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             {state.success ? (
-              <div className="my-8 p-6 rounded-2xl bg-[#FFFFFF] border border-[#466053]/10 text-center">
+              <div className="my-8 p-6 rounded-2xl bg-[#060B18] border border-[#0B162C]/10 text-center">
                 <CheckCircle2 className="w-9 h-9 text-[#059669] mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-[#466053]">Verification Submitted</h3>
+                <h3 className="text-lg font-bold text-white">Verification Submitted</h3>
                 <p className="mt-1.5 text-xs text-[#5E554D] max-w-sm mx-auto">
                   Thank you for your service. Our team will review your ID and email your 30% standing discount code within 1&ndash;2 business days.
                 </p>
@@ -144,7 +144,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   {/* Full Name */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="home-mil-name" className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#466053]">
+                      <label htmlFor="home-mil-name" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         FULL NAME *
                       </label>
                       <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">AS ON ID</span>
@@ -157,7 +157,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         type="text"
                         required
                         placeholder="Enter your full name"
-                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#466053] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-[#466053] placeholder:text-[#9E958D] outline-none transition-colors"
+                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B162C] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-white placeholder:text-[#9E958D] outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -165,7 +165,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   {/* Email Address */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="home-mil-email" className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#466053]">
+                      <label htmlFor="home-mil-email" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         EMAIL ADDRESS *
                       </label>
                       <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">CODE DELIVERY</span>
@@ -178,7 +178,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         type="email"
                         required
                         placeholder="Enter your email"
-                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#466053] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-[#466053] placeholder:text-[#9E958D] outline-none transition-colors"
+                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B162C] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-white placeholder:text-[#9E958D] outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -186,7 +186,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   {/* Service Branch */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="home-mil-branch" className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#466053]">
+                      <label htmlFor="home-mil-branch" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         SERVICE BRANCH *
                       </label>
                       <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">SELECT BRANCH</span>
@@ -198,7 +198,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         name="branch"
                         required
                         defaultValue=""
-                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#466053] rounded-xl pl-10 pr-8 py-3 sm:py-2.5 text-base sm:text-xs text-[#466053] outline-none appearance-none transition-colors"
+                        className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B162C] rounded-xl pl-10 pr-8 py-3 sm:py-2.5 text-base sm:text-xs text-white outline-none appearance-none transition-colors"
                       >
                         <option value="" disabled>Select your branch</option>
                         {BRANCHES.map((branch) => (
@@ -212,7 +212,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   {/* ID Photo */}
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#466053]">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         ID PHOTO *
                       </span>
                       <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">REDACT SSN • MAX 3.5MB</span>
@@ -252,12 +252,12 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                     />
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full border border-dashed border-[#D5D0C8] hover:border-[#466053]/50 rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-[#FAF9F7] cursor-pointer transition-colors"
+                      className="w-full border border-dashed border-[#D5D0C8] hover:border-[#0B162C]/50 rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-[#FAF9F7] cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <Upload className="w-4 h-4 text-[#7A7068] shrink-0" />
                         <div className="min-w-0">
-                          <span className="block text-[11px] font-medium text-[#466053] truncate">
+                          <span className="block text-[11px] font-medium text-white truncate">
                             {selectedFile ? selectedFile.name : "Upload ID or browse"}
                           </span>
                           <span className="block text-[9px] text-[#9E958D] truncate">
@@ -265,7 +265,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                           </span>
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-md border border-[#E5E2DC] bg-white text-[9px] font-bold uppercase tracking-wider text-[#466053] shrink-0">
+                      <span className="px-2.5 py-1 rounded-md border border-[#E5E2DC] bg-white text-[9px] font-bold uppercase tracking-wider text-[#0B162C] shrink-0">
                         CHOOSE
                       </span>
                     </div>
@@ -318,8 +318,8 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
           <div className="w-full lg:w-[45%] relative rounded-[22px] md:rounded-[32px] overflow-hidden min-h-[340px] sm:min-h-[420px] md:min-h-[550px] shadow-md group order-2 lg:order-1">
             {/* Overlay badge */}
             <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 bg-white/95 px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-2xl shadow-sm border border-[#E2E8F0]">
-              <span className="text-[#466053] font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#466053]" /> Honoring Our Heroes
+              <span className="text-white font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-white" /> Honoring Our Heroes
               </span>
             </div>
 
@@ -330,21 +330,21 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               priority
               className="object-cover transition-transform duration-1000 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#466053]/55 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C]/55 to-transparent pointer-events-none" />
 
             {/* Privacy card */}
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 md:bottom-8 md:left-8 md:right-8 z-20 bg-white/95 shadow-lg border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 md:p-6 transition-transform duration-500 group-hover:-translate-y-2">
               <div className="flex items-start gap-4">
-                <div className="mt-0.5 bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-full text-[#466053] shrink-0">
+                <div className="mt-0.5 bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-full text-white shrink-0">
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-[#466053] font-normal text-base tracking-tight mb-1">
+                  <h3 className="font-serif text-white font-normal text-base tracking-tight mb-1">
                     Your Privacy, Protected
                   </h3>
                   <p className="text-[#64748B] text-xs leading-relaxed">
                     ID photos are reviewed once for verification, then{" "}
-                    <span className="font-semibold text-[#466053]">permanently deleted</span>. We
+                    <span className="font-semibold text-white">permanently deleted</span>. We
                     never store or share your identification.
                   </p>
                 </div>
@@ -360,7 +360,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 Serve With Honor. Research With Us.
               </span>
 
-              <h2 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-[#466053] leading-[1.15] mb-5">
+              <h2 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-white leading-[1.15] mb-5">
                 Military &amp; Veteran <br className="hidden md:inline" />
                 Research Discount
               </h2>
@@ -373,7 +373,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 order, so you never need to re-verify on repeat purchases.
               </p>
 
-              <h3 className="font-serif font-normal text-xl md:text-2xl text-[#466053] mt-8 mb-2">
+              <h3 className="font-serif font-normal text-xl md:text-2xl text-white mt-8 mb-2">
                 How We Handle Your ID Photo
               </h3>
               <p className="text-[#64748B] text-sm md:text-base leading-relaxed w-full lg:max-w-[85%]">
@@ -389,9 +389,9 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               {state.success ? (
                 <div className="flex flex-col items-center justify-center text-center py-8">
                   <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-400/30 rounded-full flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-[#466053]" />
+                    <CheckCircle2 className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-serif font-normal text-2xl md:text-3xl text-[#466053] mb-4">
+                  <h3 className="font-serif font-normal text-2xl md:text-3xl text-white mb-4">
                     Request Submitted
                   </h3>
                   <p className="text-[#64748B] text-sm leading-relaxed mb-2 max-w-sm">
@@ -407,7 +407,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   }}
                   className="flex flex-col gap-5"
                 >
-                  <h3 className="font-serif font-normal text-2xl text-[#466053] mb-1">
+                  <h3 className="font-serif font-normal text-2xl text-white mb-1">
                     Verify Your Service
                   </h3>
 
@@ -431,7 +431,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="fullName"
                       id="fullName"
                       placeholder="Jane Doe"
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-[#466053] placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-colors"
+                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
                     />
                   </div>
 
@@ -449,7 +449,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="email"
                       id="email"
                       placeholder="you@example.com"
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-[#466053] placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-colors"
+                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
                     />
                   </div>
 
@@ -466,7 +466,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="branch"
                       id="branch"
                       defaultValue=""
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-[#466053] border border-[#E2E8F0] focus:border-[#466053] focus:ring-1 focus:ring-[#466053] transition-colors appearance-none"
+                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors appearance-none"
                     >
                       <option value="" disabled>
                         Select your branch
@@ -523,12 +523,12 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
 
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full border-2 border-dashed border-[#E2E8F0] hover:border-[#466053]/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#F8FAFC] hover:bg-white"
+                      className="w-full border-2 border-dashed border-[#E2E8F0] hover:border-[#0B162C]/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#F8FAFC] hover:bg-white"
                     >
-                      <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-[#466053] mb-2">
+                      <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-white mb-2">
                         <Upload className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-semibold text-[#466053]">
+                      <span className="text-xs font-semibold text-white">
                         {selectedFile ? selectedFile.name : "Click to upload ID photo"}
                       </span>
                       <span className="text-[10px] text-[#94A3B8] mt-0.5">
@@ -547,7 +547,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   <button
                     disabled={isPending}
                     type="submit"
-                    className="w-full py-4 rounded-full bg-[#466053] hover:bg-[#466053] text-white font-semibold text-sm tracking-wide transition-colors mt-2 shadow-sm disabled:opacity-50"
+                    className="w-full py-4 rounded-full bg-[#0B162C] hover:bg-[#0B162C] text-white font-semibold text-sm tracking-wide transition-colors mt-2 shadow-sm disabled:opacity-50"
                   >
                     {isPending ? "Submitting…" : "Submit Verification"}
                   </button>

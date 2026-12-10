@@ -47,7 +47,7 @@ export default function ProductReviews({
               <ShieldCheck className="w-3.5 h-3.5" />
               Verified Feedback
             </div>
-            <h2 className="font-serif font-normal text-2xl md:text-3xl text-[#466053]">
+            <h2 className="font-serif font-normal text-2xl md:text-3xl text-white">
               Customer Reviews
             </h2>
             {count > 0 ? (
@@ -71,7 +71,7 @@ export default function ProductReviews({
               <li key={review.id} className="py-5">
                 <div className="flex flex-wrap items-center gap-3 mb-2">
                   <Stars value={review.rating} />
-                  <span className="text-sm font-semibold text-[#466053]">{review.author}</span>
+                  <span className="text-sm font-semibold text-white">{review.author}</span>
                   {review.verifiedPurchase && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 border border-emerald-400/30 px-2 py-0.5 rounded-full">
                       <BadgeCheck className="w-3.5 h-3.5" /> Verified Order
