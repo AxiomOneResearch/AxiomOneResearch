@@ -644,7 +644,7 @@ export default function CertificatesClient({
             <button
               type="button"
               onClick={() => setSelectedCoa(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#0A1120] hover:bg-stone-200 text-slate-400 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#0A1120] hover:bg-stone-200 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
