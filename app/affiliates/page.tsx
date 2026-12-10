@@ -320,7 +320,7 @@ export default async function AffiliatesPage() {
 
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0B162C] border border-[#E2E8F0] text-xs sm:text-sm font-semibold transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0B162C] border border-white/10 text-xs sm:text-sm font-semibold transition-all"
               >
                 <FlaskConical className="w-4 h-4 text-white" />
                 <span>Explore Research Catalog</span>
@@ -328,19 +328,19 @@ export default async function AffiliatesPage() {
             </div>
 
             <div className="about-fade flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold text-white uppercase tracking-wider">
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
                 {commissionLabel} Commission
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
                 {settings.defaultCookieDurationDays}-Day Cookie
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
                 Dual Link + Code Tracking
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
                 ${settings.defaultMinimumPayoutThreshold} Low Payout
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
                 Monthly Disbursements
               </span>
             </div>
@@ -351,7 +351,7 @@ export default async function AffiliatesPage() {
         {/* 2. PROGRAM BANNER                                         */}
         {/* ========================================================= */}
         <section className="pb-20 sm:pb-24">
-          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto rounded-3xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-sm">
             <img
               src="/email/welcome-hero-amino.jpg"
               alt="Amino Based peptide research affiliate program"
@@ -377,7 +377,7 @@ export default async function AffiliatesPage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-[22px] border border-[#E2E8F0] bg-white shadow-2xs">
+            <div className="overflow-x-auto rounded-[22px] border border-white/10 bg-white shadow-2xs">
               <table className="w-full text-left text-sm">
                 <tbody>
                   {[
@@ -395,7 +395,7 @@ export default async function AffiliatesPage() {
                     ["Approved channels", "Research blogs, newsletters, academic portals, podcasts, laboratory communities"],
                     ["Prohibited promotion", "Human consumption claims, medical/diagnostic advice, branded PPC bidding"],
                   ].map(([term, detail], i) => (
-                    <tr key={term} className={i % 2 === 1 ? "bg-[#F8FAFC]/70" : undefined}>
+                    <tr key={term} className={i % 2 === 1 ? "bg-[#0A1120]/70" : undefined}>
                       <th
                         scope="row"
                         className="px-6 py-3.5 font-bold text-white align-top whitespace-nowrap border-b border-[#F1F5F9] text-xs sm:text-sm"
@@ -498,7 +498,7 @@ export default async function AffiliatesPage() {
               {processSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="about-stagger-item bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#0B162C]/30 hover:-translate-y-1 transition-all duration-300"
+                  className="about-stagger-item bg-white border border-white/10 rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#0B162C]/30 hover:-translate-y-1 transition-all duration-300"
                 >
                   <span className="text-3xl font-serif font-light text-white/30 block mb-3">
                     {step.number}
@@ -516,7 +516,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 7. COMMISSION SIMULATION & STRUCTURE CARD                 */}
         {/* ========================================================= */}
-        <section className="bg-[#F8FAFC]/60 py-20 sm:py-24 border-y border-[#E2E8F0]">
+        <section className="bg-[#0A1120]/60 py-20 sm:py-24 border-y border-white/10">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="about-fade bg-gradient-to-br from-[#05183E] via-[#0B162C] to-[#0B162C] rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_rgba(3,27,78,0.25)] relative overflow-hidden border border-white/10">
               <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
@@ -688,7 +688,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 9. AFFILIATE TOOLKIT (4 Laboratory Resource Cards)        */}
         {/* ========================================================= */}
-        <section className="bg-[#F8FAFC]/70 py-20 sm:py-24 border-t border-[#E2E8F0]">
+        <section className="bg-[#0A1120]/70 py-20 sm:py-24 border-t border-white/10">
           <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
               <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
@@ -729,7 +729,7 @@ export default async function AffiliatesPage() {
                 return (
                   <div
                     key={card.title}
-                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-[#E2E8F0] shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#0B162C]/30 hover:-translate-y-0.5 transition-all"
+                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-white/10 shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#0B162C]/30 hover:-translate-y-0.5 transition-all"
                   >
                     <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-5 text-white">
                       <Icon className="w-6 h-6" />
@@ -746,7 +746,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 10. APPLICATION SECTION (#apply)                          */}
         {/* ========================================================= */}
-        <section id="apply" className="bg-white py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 scroll-mt-28 border-t border-[#E2E8F0]">
+        <section id="apply" className="bg-white py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 scroll-mt-28 border-t border-white/10">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
@@ -761,19 +761,19 @@ export default async function AffiliatesPage() {
               </p>
 
               <div className="about-stagger grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
+                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
                   <BadgePercent className="w-5 h-5 text-white mx-auto mb-1.5" />
                   <div className="font-serif text-2xl font-normal text-white">{commissionLabel}</div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Commission</p>
                 </div>
-                <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
+                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
                   <Clock className="w-5 h-5 text-white mx-auto mb-1.5" />
                   <div className="font-serif text-2xl font-normal text-white">
                     {settings.defaultCookieDurationDays}d
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Cookie</p>
                 </div>
-                <div className="about-stagger-item bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-4 text-center">
+                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
                   <DollarSign className="w-5 h-5 text-white mx-auto mb-1.5" />
                   <div className="font-serif text-2xl font-normal text-white">
                     ${settings.defaultMinimumPayoutThreshold}
@@ -784,7 +784,7 @@ export default async function AffiliatesPage() {
             </div>
 
             {/* Application Shell */}
-            <div className="about-fade bg-white border border-[#E2E8F0] rounded-[24px] p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(3,27,78,0.08)]">
+            <div className="about-fade bg-white border border-white/10 rounded-[24px] p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(3,27,78,0.08)]">
               {!user && (
                 <div className="text-center py-4">
                   <div className="w-14 h-14 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/10 flex items-center justify-center text-white mx-auto mb-4">
@@ -806,7 +806,7 @@ export default async function AffiliatesPage() {
                     </Link>
                     <Link
                       href="/login?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#0B162C] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] transition-colors"
+                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#0B162C] bg-[#0A1120] hover:bg-slate-100 border border-white/10 transition-colors"
                     >
                       Sign In
                     </Link>
@@ -878,7 +878,7 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 12. COMPLIANCE & LEGAL NOTICE                             */}
         {/* ========================================================= */}
-        <section className="bg-slate-50 text-slate-400 py-12 px-4 sm:px-6 md:px-12 border-t border-[#E2E8F0]">
+        <section className="bg-slate-50 text-slate-400 py-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
           <div className="max-w-4xl mx-auto text-center">
             <p className="about-fade font-inter text-xs leading-relaxed">
               <strong className="text-white font-bold">Research Use Only (RUO):</strong> All peptide formulations

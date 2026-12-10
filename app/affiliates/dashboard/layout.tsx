@@ -29,7 +29,7 @@ export default async function AffiliateDashboardLayout({ children }: { children:
     // render payouts, conversions and earnings. Applies to every
     // /affiliates/dashboard/* route through layout inheritance. The public
     // /affiliates landing page sits OUTSIDE this layout and stays recordable.
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-800" data-clarity-mask="true">
+    <main className="min-h-screen bg-[#0A1120] text-slate-200" data-clarity-mask="true">
       <div className="pt-28 sm:pt-36 pb-20 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8">
@@ -45,14 +45,14 @@ export default async function AffiliateDashboardLayout({ children }: { children:
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar */}
             <aside className="lg:w-64 shrink-0">
-              <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible bg-white border border-[#E2E8F0] rounded-2xl p-2.5 shadow-2xs">
+              <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible bg-white border border-white/10 rounded-2xl p-2.5 shadow-2xs">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-[#0A1120] transition-colors whitespace-nowrap"
                     >
                       <Icon className="w-4 h-4 shrink-0 text-white" />
                       <span>{item.label}</span>
