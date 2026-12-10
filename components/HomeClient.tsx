@@ -402,7 +402,7 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
   });
 
   // Scroll-driven watermark & copy reveal
-  const watermarkScale = useTransform(heroScroll, [0, 1], [1.1, 1]);
+  const watermarkScale = useTransform(heroScroll, [0, 1], [1.04, 1]);
   const watermarkY = useTransform(heroScroll, [0, 1], [-18, 12]);
   const copyY = useTransform(heroScroll, [0, 0.7], [20, 0]);
   const copyOpacity = useTransform(heroScroll, [0, 0.5], [0.88, 1]);
@@ -689,9 +689,9 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
         {/* 3. Hero Section (Scroll-Driven Midnight Obsidian-Navy) */}
         <section
           ref={heroRef}
-          className="relative bg-[#060B18] border-b border-blue-500/50 shadow-[0_4px_24px_rgba(37,99,235,0.28)] lg:h-[155vh]"
+          className="relative bg-[#060B18] border-b border-blue-500/50 shadow-[0_4px_24px_rgba(37,99,235,0.28)] h-[140vh] lg:h-[155vh]"
         >
-          <div className="relative lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] min-h-[540px] sm:min-h-[600px] overflow-hidden flex items-center bg-[#060B18]">
+          <div className="sticky top-[88px] sm:top-[96px] lg:top-[104px] h-[calc(100vh-88px)] sm:h-[calc(100vh-96px)] lg:h-[calc(100vh-104px)] min-h-[500px] overflow-hidden flex items-center bg-[#060B18]">
             {/* Full-Bleed Hero Image Background with Scroll Zoom-Out */}
             <motion.div
               style={{ scale: watermarkScale }}
@@ -703,14 +703,10 @@ export default function HomeClient({ products, posts }: HomeClientProps) {
                 fill
                 priority
                 sizes="100vw"
-                style={{
-                  maskImage: "linear-gradient(to right, transparent 28%, #000 50%)",
-                  WebkitMaskImage: "linear-gradient(to right, transparent 28%, #000 50%)",
-                }}
-                className="object-cover object-[center_78%] lg:object-contain lg:object-right"
+                className="object-cover object-[70%_78%] lg:object-contain lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_50%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_50%)]"
               />
-              {/* Seamless Left Scrim Blending Into Midnight Obsidian-Navy */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#060B18] via-[#060B18]/65 lg:via-[#060B18]/35 to-transparent" />
+              {/* Seamless Scrim Blending Into Midnight Obsidian-Navy */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/85 via-[#060B18]/45 to-[#060B18]/25 lg:bg-gradient-to-r lg:from-[#060B18] lg:via-[#060B18]/35 lg:to-transparent" />
             </motion.div>
 
             {/* Giant Subtle Background Brand Watermark */}
