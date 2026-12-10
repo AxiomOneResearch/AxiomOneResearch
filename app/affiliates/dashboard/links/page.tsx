@@ -16,7 +16,7 @@ export default async function AffiliateLinksPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
           Persistent Referral Link
         </h2>
@@ -26,7 +26,7 @@ export default async function AffiliateLinksPage() {
         </p>
         {referralLink ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <p className="flex-1 font-mono text-xs sm:text-sm text-white break-all bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 select-all">
+            <p className="flex-1 font-mono text-xs sm:text-sm text-white break-all bg-[#0A1120] border border-white/10 rounded-xl px-4 py-3 select-all">
               {referralLink}
             </p>
             <CopyLinkButton value={referralLink} />
@@ -38,7 +38,7 @@ export default async function AffiliateLinksPage() {
         )}
       </div>
 
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
           Custom Audience Coupon Code
         </h2>
@@ -48,7 +48,7 @@ export default async function AffiliateLinksPage() {
         </p>
         {affiliate.couponCode ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <p className="flex-1 font-mono text-base sm:text-lg font-bold tracking-wider text-white bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3">
+            <p className="flex-1 font-mono text-base sm:text-lg font-bold tracking-wider text-white bg-[#0A1120] border border-white/10 rounded-xl px-4 py-3">
               {affiliate.couponCode}
             </p>
             <CopyLinkButton value={affiliate.couponCode} />

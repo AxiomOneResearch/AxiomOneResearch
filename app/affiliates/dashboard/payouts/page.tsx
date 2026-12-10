@@ -51,7 +51,7 @@ export default async function AffiliatePayoutsPage() {
   return (
     <div className="space-y-6">
       {/* Available balance card */}
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-1">
           Approved Available Balance
         </h2>
@@ -64,7 +64,7 @@ export default async function AffiliatePayoutsPage() {
       </div>
 
       {/* Request payout */}
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Submit Payout Request
         </h2>
@@ -72,7 +72,7 @@ export default async function AffiliatePayoutsPage() {
       </div>
 
       {/* Payout history */}
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Disbursement Records
         </h2>
@@ -90,7 +90,7 @@ export default async function AffiliatePayoutsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-[#F8FAFC]">
+                <tr className="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-[#0A1120]">
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Amount</th>
                   <th className="py-3 px-4">Method</th>
@@ -99,7 +99,7 @@ export default async function AffiliatePayoutsPage() {
               </thead>
               <tbody>
                 {payoutRequests.map((req) => (
-                  <tr key={req.id} className="border-b border-[#F1F5F9] text-slate-200 hover:bg-[#F8FAFC]/50 transition-colors">
+                  <tr key={req.id} className="border-b border-[#F1F5F9] text-slate-200 hover:bg-[#0A1120]/50 transition-colors">
                     <td className="py-3.5 px-4 text-xs font-medium">{formatDate(req.createdAt)}</td>
                     <td className="py-3.5 px-4 text-xs font-mono font-bold text-white">{formatUsd(req.amount)}</td>
                     <td className="py-3.5 px-4 text-xs capitalize">{req.payoutMethod}</td>
