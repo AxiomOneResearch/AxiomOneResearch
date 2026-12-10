@@ -80,7 +80,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4 mt-6 pt-6 border-t border-[#E2E8F0]">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4 mt-6 pt-6 border-t border-white/10">
       <h3 className="font-serif text-lg font-normal text-white">Write a Review</h3>
 
       <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Rating">
@@ -109,7 +109,7 @@ export default function ReviewForm({ familyProductIds, eligibility }: Props) {
         maxLength={1000}
         rows={4}
         placeholder="Share your analytical assay observations or product feedback (optional)…"
-        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
+        className="w-full bg-[#0A1120] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
       />
 
       {error && <p className="text-xs text-red-600 font-medium">{error}</p>}

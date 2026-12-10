@@ -131,7 +131,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       {/* =========================================================================
           1. BACK LINK, H1, AND META STRIP (Exact Spec Order)
           ========================================================================= */}
-      <header className="relative pt-24 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E4E4E7]/70">
+      <header className="relative pt-24 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 bg-white border-b border-white/10">
         
         {/* Faint oversized hexagon mark behind headline */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] sm:w-[540px] h-[460px] sm:h-[540px] pointer-events-none opacity-[0.035] hidden sm:block">
@@ -171,7 +171,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
           </h1>
 
           {/* Meta Strip: Category, Publication Date, Last-Updated, Read Time, Team Byline */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono text-slate-300 pt-2 border-t border-[#E4E4E7]/70">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono text-slate-300 pt-2 border-t border-white/10">
             
             {/* Node-dot category label */}
             {post.category && (
@@ -183,7 +183,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Publication Date */}
             {post.publishedAt && (
-              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-[#E4E4E7]">
+              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-white/10">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <span>Published: {formatBlogDate(post.publishedAt)}</span>
               </span>
@@ -191,7 +191,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Last-Updated Date */}
             {post.updatedAt && (
-              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-[#E4E4E7]">
+              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-white/10">
                 <Clock className="w-3.5 h-3.5 text-slate-400" />
                 <span>Updated: {formatBlogDate(post.updatedAt)}</span>
               </span>
@@ -199,7 +199,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Read Time */}
             {post.readTime && (
-              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-[#E4E4E7]">
+              <span className="flex items-center gap-1.5 bg-[#F4F4F5] px-3 py-1 rounded-full border border-white/10">
                 <BookOpen className="w-3.5 h-3.5 text-slate-400" />
                 <span>{post.readTime}</span>
               </span>
@@ -218,9 +218,9 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       {/* =========================================================================
           2. HERO IMAGE WITH DESCRIPTIVE ALT TEXT
           ========================================================================= */}
-      <section className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-[#FAFAFC] border-b border-[#E4E4E7]">
+      <section className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-[#FAFAFC] border-b border-white/10">
         <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E4E4E7] bg-white shadow-xs">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-white shadow-xs">
             <div className="aspect-[21/9] sm:aspect-[24/9] w-full relative">
               <img
                 src={imageUrl}
@@ -228,7 +228,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 className="w-full h-full object-cover object-center"
               />
             </div>
-            <div className="p-3 sm:p-4 text-xs font-mono text-slate-300 bg-white border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="p-3 sm:p-4 text-xs font-mono text-slate-300 bg-white border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="font-semibold text-white">
                 Laboratory Analytical Figure: HPLC Verification and Receptor Interaction Assay
               </span>
@@ -246,14 +246,14 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       {post.keyTakeaways && post.keyTakeaways.length > 0 && (
         <section className="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-white">
           <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
-            <div className="rounded-2xl sm:rounded-3xl bg-[#FAFAFC] border border-[#E4E4E7] p-6 sm:p-8 lg:p-10 shadow-2xs">
+            <div className="rounded-2xl sm:rounded-3xl bg-[#FAFAFC] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xs">
               
               <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-[#0096c8] mb-3">
                 <Sparkles className="w-4 h-4" />
                 <span>Key Laboratory Findings</span>
               </div>
 
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight mb-6 pb-4 border-b border-[#E4E4E7]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight mb-6 pb-4 border-b border-white/10">
                 Key Takeaways
               </h2>
 
@@ -261,7 +261,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 {post.keyTakeaways.map((item, idx) => (
                   <li
                     key={item.id ?? idx}
-                    className="p-5 rounded-xl bg-white border border-[#E4E4E7] shadow-2xs flex items-start gap-3.5 text-sm sm:text-base text-[#334155] leading-relaxed"
+                    className="p-5 rounded-xl bg-white border border-white/10 shadow-2xs flex items-start gap-3.5 text-sm sm:text-base text-[#334155] leading-relaxed"
                   >
                     {/* Hexagon-molecule bullet motif */}
                     <span className="w-5 h-5 shrink-0 mt-0.5 text-[#0096c8]" aria-hidden="true">
@@ -283,14 +283,14 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       {/* =========================================================================
           4. STICKY "IN THIS ARTICLE" TOC WITH SCROLLSPY + 5-9 BODY SECTIONS
           ========================================================================= */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14 bg-[#FAFAFC] border-t border-[#E4E4E7]">
+      <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14 bg-[#FAFAFC] border-t border-white/10">
         <div className="w-full flex flex-col md:flex-row items-start gap-8 lg:gap-10 xl:gap-14">
           
           {/* 4. "IN THIS ARTICLE" TABLE OF CONTENTS (Fixed on the Left Middle of the Screen) */}
           <aside className="w-full md:w-[280px] lg:w-[310px] xl:w-[340px] shrink-0 blog-toc-sticky-center">
-            <div className="rounded-2xl bg-white border border-[#E4E4E7] p-5 sm:p-6 shadow-sm max-h-[calc(100vh-100px)] overflow-y-auto no-scrollbar">
+            <div className="rounded-2xl bg-white border border-white/10 p-5 sm:p-6 shadow-sm max-h-[calc(100vh-100px)] overflow-y-auto no-scrollbar">
               
-              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-white mb-4 pb-3 border-b border-[#E4E4E7]">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-white mb-4 pb-3 border-b border-white/10">
                 <Layers className="w-4 h-4 text-[#0096c8]" />
                 <span>In This Article</span>
               </div>
@@ -328,7 +328,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {/* =========================================================================
                 5. SHORT ANSWER (2-3 sentences direct answer) THEN INTRO AND SCOPE
                 ========================================================================= */}
-            <section className="rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs space-y-4">
+            <section className="rounded-2xl bg-white border border-white/10 p-6 sm:p-8 shadow-2xs space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-[#0096c8]">
                 <span className="w-2 h-2 rounded-full bg-[#0096c8]" />
                 <span>Short Answer // Direct Synthesis</span>
@@ -355,7 +355,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               <article key={sec.id} id={sec.id} className="scroll-mt-28 space-y-6">
                 
                 {/* Question-form H2 */}
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight leading-snug pb-3 border-b border-[#E4E4E7]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight leading-snug pb-3 border-b border-white/10">
                   {sec.heading}
                 </h2>
 
@@ -379,15 +379,15 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
                 {/* Evidence or Comparison Table */}
                 {sec.table && (
-                  <div className="my-6 rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-2xs">
+                  <div className="my-6 rounded-2xl overflow-hidden border border-white/10 bg-white shadow-2xs">
                     {sec.table.caption && (
-                      <div className="p-3.5 bg-[#F8FAFC] border-b border-[#E4E4E7] text-xs font-mono font-bold uppercase tracking-wider text-white">
+                      <div className="p-3.5 bg-[#0A1120] border-b border-white/10 text-xs font-mono font-bold uppercase tracking-wider text-white">
                         Table: {sec.table.caption}
                       </div>
                     )}
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="bg-[#0A1120] text-white font-semibold border-b border-[#E4E4E7]">
+                        <thead className="bg-[#0A1120] text-white font-semibold border-b border-white/10">
                           <tr>
                             {sec.table.headers.map((h, hIdx) => (
                               <th key={hIdx} className="p-3 sm:p-4 whitespace-nowrap">
@@ -398,7 +398,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                         </thead>
                         <tbody className="divide-y divide-[#E4E4E7] text-[#334155]">
                           {sec.table.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-[#F8FAFC]">
+                            <tr key={rIdx} className="hover:bg-[#0A1120]">
                               {row.map((cell, cIdx) => (
                                 <td key={cIdx} className="p-3 sm:p-4">
                                   {cell}
@@ -414,14 +414,14 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
                 {/* Captioned in-body visual with descriptive alt text */}
                 {sec.image && (
-                  <figure className="my-6 rounded-2xl overflow-hidden border border-[#E4E4E7] bg-white shadow-2xs">
+                  <figure className="my-6 rounded-2xl overflow-hidden border border-white/10 bg-white shadow-2xs">
                     <img
                       src={sec.image.url}
                       alt={sec.image.alt}
                       className="w-full h-[260px] sm:h-[340px] object-cover"
                     />
                     {sec.image.caption && (
-                      <figcaption className="p-3.5 text-xs text-center text-slate-300 font-mono bg-[#FAFAFC] border-t border-[#E4E4E7]">
+                      <figcaption className="p-3.5 text-xs text-center text-slate-300 font-mono bg-[#FAFAFC] border-t border-white/10">
                         {sec.image.caption}
                       </figcaption>
                     )}
@@ -435,8 +435,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 7. LIMITATIONS SECTION: What the guide does not cover / evidence does not support
                 ========================================================================= */}
             {post.limitations && post.limitations.length > 0 && (
-              <section id="section-limitations" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs">
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight pb-3 border-b border-[#E4E4E7]">
+              <section id="section-limitations" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-white/10 p-6 sm:p-8 shadow-2xs">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight pb-3 border-b border-white/10">
                   Research Scope &amp; Limitations
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
@@ -454,8 +454,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 8. HEADED CONCLUSION / BOTTOM LINE + LINK TO NEXT LOGICAL READ
                 ========================================================================= */}
             {post.conclusion && (
-              <section id="section-conclusion" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs">
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight pb-3 border-b border-[#E4E4E7]">
+              <section id="section-conclusion" className="scroll-mt-28 space-y-4 rounded-2xl bg-white border border-white/10 p-6 sm:p-8 shadow-2xs">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight pb-3 border-b border-white/10">
                   Conclusion &amp; Research Bottom Line
                 </h2>
                 <p className="text-base sm:text-lg text-[#334155] leading-relaxed font-normal">
@@ -463,7 +463,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 </p>
 
                 {post.nextRead && (
-                  <div className="pt-4 border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0096c8]">
                       Next in the Series:
                     </span>
@@ -498,7 +498,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 ========================================================================= */}
             {post.faqs && post.faqs.length > 0 && (
               <section id="section-faqs" className="scroll-mt-28 space-y-6">
-                <div className="border-b border-[#E4E4E7] pb-3">
+                <div className="border-b border-white/10 pb-3">
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                     Frequently Asked Questions
                   </h2>
@@ -516,7 +516,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                         className={`rounded-2xl transition-all border ${
                           isOpen
                             ? "bg-white border-[#0096c8]/50 shadow-xs"
-                            : "bg-white border-[#E4E4E7] hover:border-[#0096c8]/30"
+                            : "bg-white border-white/10 hover:border-[#0096c8]/30"
                         }`}
                       >
                         <button
@@ -561,7 +561,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 11. NUMBERED REFERENCES LIST (Primary Sources Only)
                 ========================================================================= */}
             {post.references && post.references.length > 0 && (
-              <section id="section-references" className="scroll-mt-28 space-y-4 pt-4 border-t border-[#E4E4E7]">
+              <section id="section-references" className="scroll-mt-28 space-y-4 pt-4 border-t border-white/10">
                 <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                   Primary Scientific References
                 </h2>
@@ -570,7 +570,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                   {post.references.map((ref, idx) => (
                     <li
                       key={ref.id ?? idx}
-                      className="p-4 rounded-xl bg-white border border-[#E4E4E7] text-xs sm:text-sm text-[#334155] flex items-start justify-between gap-4 group"
+                      className="p-4 rounded-xl bg-white border border-white/10 text-xs sm:text-sm text-[#334155] flex items-start justify-between gap-4 group"
                     >
                       <div className="flex items-start gap-3">
                         <span className="font-mono text-[#0096c8] font-bold shrink-0 mt-0.5">
@@ -596,7 +596,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {/* =========================================================================
                 12. TEAM AUTHOR BOX (Team Name, Reviewer Line, Contact, Last-Updated Date)
                 ========================================================================= */}
-            <section className="rounded-2xl bg-white border border-[#E4E4E7] p-6 sm:p-8 shadow-2xs space-y-4">
+            <section className="rounded-2xl bg-white border border-white/10 p-6 sm:p-8 shadow-2xs space-y-4">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-[#0B162C] flex items-center justify-center text-white shrink-0">
                   <ShieldCheck className="w-6 h-6 text-[#0096c8]" />
@@ -627,7 +627,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 13. RELATED POSTS: 3 Cards that Return to the Listing Filtered by Category
                 ========================================================================= */}
             {relatedPosts.length > 0 && (
-              <section className="space-y-6 pt-4 border-t border-[#E4E4E7]">
+              <section className="space-y-6 pt-4 border-t border-white/10">
                 <div className="flex items-center justify-between">
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                     Related Research Monographs
@@ -647,7 +647,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                     <Link
                       key={rel.id}
                       href={`/blog/${rel.slug ?? rel.id}`}
-                      className="group flex flex-col p-4 rounded-xl bg-white border border-[#E4E4E7] shadow-2xs hover:border-[#0096c8]/40 hover:shadow-xs transition-all"
+                      className="group flex flex-col p-4 rounded-xl bg-white border border-white/10 shadow-2xs hover:border-[#0096c8]/40 hover:shadow-xs transition-all"
                     >
                       <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden mb-3 bg-gray-100">
                         <img
@@ -675,7 +675,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {/* =========================================================================
                 14. ONE CLOSING CTA (Do not add a second newsletter block inside the article)
                 ========================================================================= */}
-            <section className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-8 sm:p-10 text-center space-y-4">
+            <section className="rounded-2xl bg-[#0A1120] border border-white/10 p-8 sm:p-10 text-center space-y-4">
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                 Inquire About Analytical Compound Standards
               </h2>
@@ -691,7 +691,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 </Link>
                 <Link
                   href="/certificates"
-                  className="px-6 py-2.5 rounded-full bg-white hover:bg-[#F4F4F5] border border-[#E4E4E7] text-[#0B162C] text-xs font-semibold transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-white hover:bg-[#F4F4F5] border border-white/10 text-[#0B162C] text-xs font-semibold transition-colors"
                 >
                   Verify Lot COA Reports
                 </Link>

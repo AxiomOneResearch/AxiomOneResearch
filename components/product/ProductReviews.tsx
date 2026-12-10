@@ -40,7 +40,7 @@ export default function ProductReviews({
 
   return (
     <section id="reviews" className="mb-16">
-      <div className="bg-white border border-[#E2E8F0] rounded-[24px] md:rounded-[32px] shadow-2xs p-6 md:p-10">
+      <div className="bg-white border border-white/10 rounded-[24px] md:rounded-[32px] shadow-2xs p-6 md:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-xs font-bold uppercase tracking-wider">
