@@ -9,7 +9,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-gray-900 flex flex-col items-center justify-center text-center px-6 pt-36 pb-24">
+    <div className="min-h-screen bg-[#060B18] text-gray-900 flex flex-col items-center justify-center text-center px-6 pt-36 pb-24">
       <p className="text-xs font-bold uppercase tracking-widest text-red-500 mb-4">Something went wrong</p>
       <h1 className="text-3xl md:text-5xl font-inter uppercase font-bold tracking-wider text-gray-900 mb-4">
         We hit a snag

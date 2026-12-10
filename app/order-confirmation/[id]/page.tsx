@@ -129,7 +129,7 @@ export default async function OrderConfirmationPage({
     // page with router.push(), a client-side navigation, and the shipping
     // address below renders as plain text in the very first paint.
     // Authorisation above is untouched — this is a presentation attribute only.
-    <div className="min-h-screen bg-[#FAFAFA] text-gray-900" data-clarity-mask="true">
+    <div className="min-h-screen bg-[#060B18] text-gray-900" data-clarity-mask="true">
       <div className="px-4 pt-28 pb-12 md:px-8 md:pt-36 lg:px-12">
       <div className="max-w-3xl mx-auto flex flex-col gap-8">
         {/* Wayfinding Breadcrumbs */}

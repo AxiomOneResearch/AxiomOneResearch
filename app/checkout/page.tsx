@@ -31,7 +31,7 @@ export default function CheckoutPage() {
   }, [hasHydrated, items.length, orderPlaced, router]);
 
   if (!hasHydrated) {
-    return <div className="min-h-screen bg-[#FAFAFA]" />;
+    return <div className="min-h-screen bg-[#060B18]" />;
   }
 
   if (items.length === 0 && !orderPlaced) {
