@@ -753,27 +753,39 @@ const HERO_SLIDES = [
               style={{ scale: watermarkScale }}
               className="absolute inset-0 z-0 will-change-transform"
             >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={HERO_SLIDES[activeHeroSlide].id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7, ease: "easeInOut" }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={HERO_SLIDES[activeHeroSlide].image}
-                    alt={HERO_SLIDES[activeHeroSlide].alt}
-                    fill
-                    priority
-                    sizes="100vw"
-                    className={`object-cover ${HERO_SLIDES[activeHeroSlide].mobileObjectPos} lg:object-contain lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_50%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_50%)]`}
-                  />
-                </motion.div>
-              </AnimatePresence>
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeHeroSlide;
+                return (
+                  <motion.div
+                    key={slide.id}
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      scale: isActive ? 1 : 1.02,
+                    }}
+                    transition={{
+                      opacity: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+                      scale: { duration: 1.5, ease: [0.22, 1, 0.36, 1] },
+                    }}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 will-change-[opacity,transform] ${
+                      isActive ? "" : "pointer-events-none"
+                    }`}
+                  >
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      fill
+                      priority
+                      loading="eager"
+                      sizes="100vw"
+                      className={`object-cover ${slide.mobileObjectPos} lg:object-contain lg:object-right lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_50%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_50%)]`}
+                    />
+                  </motion.div>
+                );
+              })}
               {/* Seamless Scrim Blending Into Midnight Obsidian-Navy */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/85 via-[#060B18]/45 to-[#060B18]/25 lg:bg-gradient-to-r lg:from-[#060B18] lg:via-[#060B18]/35 lg:to-transparent" />
+              <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-t from-[#060B18]/85 via-[#060B18]/45 to-[#060B18]/25 lg:bg-gradient-to-r lg:from-[#060B18] lg:via-[#060B18]/35 lg:to-transparent" />
             </motion.div>
 
             {/* Giant Subtle Background Brand Watermark */}
@@ -793,48 +805,63 @@ const HERO_SLIDES = [
                 style={{ y: copyY, opacity: copyOpacity }}
                 className="lg:col-span-6 space-y-5"
               >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={HERO_SLIDES[activeHeroSlide].id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
-                    className="space-y-5"
-                  >
-                    <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-sm">
-                      <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#93C5FD]">
-                        {HERO_SLIDES[activeHeroSlide].eyebrow}
-                      </span>
-                    </div>
-
-                    <h1 className="font-butler text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.06] text-white drop-shadow-sm">
-                      <span className="block">{HERO_SLIDES[activeHeroSlide].titleLine1}</span>
-                      <span className="block">{HERO_SLIDES[activeHeroSlide].titleLine2}</span>
-                    </h1>
-
-                    <div className="w-8 h-[2px] bg-[#2563EB]" />
-
-                    <p className="text-sm sm:text-base text-slate-200/90 max-w-md leading-relaxed">
-                      {HERO_SLIDES[activeHeroSlide].description}
-                    </p>
-
-                    <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                      <Link
-                        href={HERO_SLIDES[activeHeroSlide].primaryHref}
-                        className="inline-flex items-center justify-center rounded-[3px] bg-gradient-to-r from-white via-slate-100 to-blue-100 hover:to-white text-[#060B18] text-xs font-bold tracking-[0.12em] uppercase px-7 py-3.5 shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all"
+                <div className="grid grid-cols-1 grid-rows-1">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeHeroSlide;
+                    return (
+                      <motion.div
+                        key={slide.id}
+                        initial={false}
+                        animate={{
+                          opacity: isActive ? 1 : 0,
+                          y: isActive ? 0 : 8,
+                        }}
+                        transition={{
+                          opacity: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+                          y: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+                        }}
+                        aria-hidden={!isActive}
+                        className={`col-start-1 row-start-1 space-y-5 will-change-[opacity,transform] ${
+                          isActive ? "z-[1]" : "z-0 pointer-events-none select-none"
+                        }`}
                       >
-                        {HERO_SLIDES[activeHeroSlide].primaryLabel}
-                      </Link>
-                      <Link
-                        href={HERO_SLIDES[activeHeroSlide].secondaryHref}
-                        className="inline-flex items-center justify-center rounded-[3px] border border-white/25 bg-[#0B1222]/75 hover:border-blue-400/60 hover:bg-[#0F1B33] text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 backdrop-blur-sm transition-colors"
-                      >
-                        {HERO_SLIDES[activeHeroSlide].secondaryLabel}
-                      </Link>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                        <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 backdrop-blur-sm">
+                          <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#93C5FD]">
+                            {slide.eyebrow}
+                          </span>
+                        </div>
+
+                        <h1 className="font-butler text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.06] text-white drop-shadow-sm">
+                          <span className="block">{slide.titleLine1}</span>
+                          <span className="block">{slide.titleLine2}</span>
+                        </h1>
+
+                        <div className="w-8 h-[2px] bg-[#2563EB]" />
+
+                        <p className="text-sm sm:text-base text-slate-200/90 max-w-md leading-relaxed">
+                          {slide.description}
+                        </p>
+
+                        <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                          <Link
+                            href={slide.primaryHref}
+                            tabIndex={isActive ? 0 : -1}
+                            className="inline-flex items-center justify-center rounded-[3px] bg-gradient-to-r from-white via-slate-100 to-blue-100 hover:to-white text-[#060B18] text-xs font-bold tracking-[0.12em] uppercase px-7 py-3.5 shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all"
+                          >
+                            {slide.primaryLabel}
+                          </Link>
+                          <Link
+                            href={slide.secondaryHref}
+                            tabIndex={isActive ? 0 : -1}
+                            className="inline-flex items-center justify-center rounded-[3px] border border-white/25 bg-[#0B1222]/75 hover:border-blue-400/60 hover:bg-[#0F1B33] text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 backdrop-blur-sm transition-colors"
+                          >
+                            {slide.secondaryLabel}
+                          </Link>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
 
                 {/* Bottom 3 Trust Pills + Slider Dots */}
                 <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
