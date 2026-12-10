@@ -310,14 +310,14 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
 
   // ─── Full Page Variant with "Verify Your Service" Form ────────────────────
   return (
-    <section id="sec-military" className="bg-[#F8FAFC] py-16 md:py-24 border-t border-[#E2E8F0]">
+    <section id="sec-military" className="bg-[#0A1120] py-16 md:py-24 border-t border-white/10">
       <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch">
 
           {/* Left: Image panel */}
           <div className="w-full lg:w-[45%] relative rounded-[22px] md:rounded-[32px] overflow-hidden min-h-[340px] sm:min-h-[420px] md:min-h-[550px] shadow-md group order-2 lg:order-1">
             {/* Overlay badge */}
-            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 bg-white/95 px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-2xl shadow-sm border border-[#E2E8F0]">
+            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 bg-white/95 px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-2xl shadow-sm border border-white/10">
               <span className="text-white font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-white" /> Honoring Our Heroes
               </span>
@@ -333,7 +333,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C]/55 to-transparent pointer-events-none" />
 
             {/* Privacy card */}
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 md:bottom-8 md:left-8 md:right-8 z-20 bg-white/95 shadow-lg border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 md:p-6 transition-transform duration-500 group-hover:-translate-y-2">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 md:bottom-8 md:left-8 md:right-8 z-20 bg-white/95 shadow-lg border border-white/10 rounded-2xl p-4 sm:p-5 md:p-6 transition-transform duration-500 group-hover:-translate-y-2">
               <div className="flex items-start gap-4">
                 <div className="mt-0.5 bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-full text-white shrink-0">
                   <Lock className="w-4 h-4" />
@@ -385,7 +385,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             {/* Form Card */}
-            <div className="bg-white rounded-[22px] md:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgba(3,27,78,0.06)] border border-[#E2E8F0] w-full mt-auto">
+            <div className="bg-white rounded-[22px] md:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgba(3,27,78,0.06)] border border-white/10 w-full mt-auto">
               {state.success ? (
                 <div className="flex flex-col items-center justify-center text-center py-8">
                   <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-400/30 rounded-full flex items-center justify-center mb-6">
@@ -431,7 +431,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="fullName"
                       id="fullName"
                       placeholder="Jane Doe"
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
+                      className="w-full bg-[#0A1120] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-white/10 focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
                     />
                   </div>
 
@@ -449,7 +449,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="email"
                       id="email"
                       placeholder="you@example.com"
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
+                      className="w-full bg-[#0A1120] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-white/10 focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors"
                     />
                   </div>
 
@@ -466,7 +466,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       name="branch"
                       id="branch"
                       defaultValue=""
-                      className="w-full bg-[#F8FAFC] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white border border-[#E2E8F0] focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors appearance-none"
+                      className="w-full bg-[#0A1120] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white border border-white/10 focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-colors appearance-none"
                     >
                       <option value="" disabled>
                         Select your branch
@@ -523,7 +523,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
 
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full border-2 border-dashed border-[#E2E8F0] hover:border-[#0B162C]/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#F8FAFC] hover:bg-white"
+                      className="w-full border-2 border-dashed border-white/10 hover:border-[#0B162C]/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#0A1120] hover:bg-white"
                     >
                       <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-white mb-2">
                         <Upload className="w-5 h-5" />

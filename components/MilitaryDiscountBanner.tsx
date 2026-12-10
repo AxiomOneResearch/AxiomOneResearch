@@ -16,7 +16,7 @@ const BRANCHES = [
 
 export default function MilitaryDiscountBanner() {
   return (
-    <section className="bg-[#F8FAFC]">
+    <section className="bg-[#0A1120]">
       <div className="relative overflow-hidden min-h-[50vh] flex items-center">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
@@ -64,9 +64,9 @@ export default function MilitaryDiscountBanner() {
             {BRANCHES.map(({ label, icon: Icon }) => (
               <div
                 key={label}
-                className="flex items-center gap-1.5 bg-white border border-[#E2E8F0] rounded-full pl-1.5 pr-3 py-1.5 shadow-2xs"
+                className="flex items-center gap-1.5 bg-white border border-white/10 rounded-full pl-1.5 pr-3 py-1.5 shadow-2xs"
               >
-                <div className="w-6 h-6 rounded-full bg-[#0A1120] border border-[#E2E8F0] flex items-center justify-center text-white shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#0A1120] border border-white/10 flex items-center justify-center text-white shrink-0">
                   <Icon className="w-3 h-3" />
                 </div>
                 <span className="text-[9px] font-bold uppercase tracking-widest text-[#64748B]">
@@ -86,7 +86,7 @@ export default function MilitaryDiscountBanner() {
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <div className="flex items-center gap-3 sm:border-l sm:border-[#E2E8F0] sm:pl-4">
+            <div className="flex items-center gap-3 sm:border-l sm:border-white/10 sm:pl-4">
               <div className="bg-cyan-500/10 border border-cyan-400/30 p-1.5 rounded-full text-white shrink-0">
                 <Lock className="w-3 h-3" />
               </div>

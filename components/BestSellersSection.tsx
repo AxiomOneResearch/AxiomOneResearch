@@ -175,7 +175,7 @@ export default function BestSellersSection({ products }: BestSellersSectionProps
   );
 
   return (
-    <section ref={sectionRef} className="py-24 px-4 md:px-8 lg:px-12 bg-[#FAFAFA] text-gray-900 overflow-hidden">
+    <section ref={sectionRef} className="py-24 px-4 md:px-8 lg:px-12 bg-[#060B18] text-gray-900 overflow-hidden">
       <div className="w-full mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12">
           <div className="bs-title">
