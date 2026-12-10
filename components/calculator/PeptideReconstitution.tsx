@@ -57,7 +57,7 @@ export function PeptideReconstitution() {
       {/* Right: Result */}
       <div className="w-full lg:w-[450px] shrink-0 flex flex-col gap-6">
         <FadeUp delay={0.2} className="h-full">
-          <div className="bg-[#FAFAFA] rounded-2xl border border-black/5 p-8 md:p-10 flex flex-col items-center justify-between text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] min-h-[360px] relative">
+          <div className="bg-[#060B18] rounded-2xl border border-black/5 p-8 md:p-10 flex flex-col items-center justify-between text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] min-h-[360px] relative">
             <div className="w-full text-center pb-6 border-b border-black/5">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <FlaskConical className="w-4 h-4 text-indigo-600" />

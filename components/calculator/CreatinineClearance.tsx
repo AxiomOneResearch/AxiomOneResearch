@@ -85,7 +85,7 @@ export function CreatinineClearance() {
               Creatinine Clearance Configurator
             </h2>
             <div className="flex items-center gap-4">
-              <div className="flex bg-[#FAFAFA] p-1 rounded-xl border border-black/5">
+              <div className="flex bg-[#060B18] p-1 rounded-xl border border-black/5">
                 {(["imperial", "metric"] as System[]).map((sys) => (
                   <button
                     type="button"
@@ -144,7 +144,7 @@ export function CreatinineClearance() {
       {/* Right: Result */}
       <div className="w-full lg:w-[450px] shrink-0">
         <FadeUp delay={0.2} className="h-full">
-          <div className="bg-[#FAFAFA] rounded-2xl border border-black/5 p-8 md:p-10 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] min-h-[400px] relative">
+          <div className="bg-[#060B18] rounded-2xl border border-black/5 p-8 md:p-10 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] min-h-[400px] relative">
             <h3 className="font-inter absolute top-8 font-bold uppercase tracking-[0.2em] text-gray-400 text-xs">
               Estimated CrCl
             </h3>

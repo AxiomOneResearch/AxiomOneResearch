@@ -102,7 +102,7 @@ export function BmiBmrCalculator() {
               BMI &amp; BMR Configurator
             </h2>
             <div className="flex items-center gap-4">
-              <div className="flex bg-[#FAFAFA] p-1 rounded-xl border border-black/5">
+              <div className="flex bg-[#060B18] p-1 rounded-xl border border-black/5">
                 {(["imperial", "metric"] as System[]).map((sys) => (
                   <button
                     type="button"
@@ -174,7 +174,7 @@ export function BmiBmrCalculator() {
       {/* Right: Results */}
       <div className="w-full lg:w-[450px] shrink-0 flex flex-col gap-6 h-full">
         <FadeUp delay={0.2} className="flex-1">
-          <div className="bg-[#FAFAFA] rounded-2xl border border-black/5 p-8 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] relative min-h-[250px]">
+          <div className="bg-[#060B18] rounded-2xl border border-black/5 p-8 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] relative min-h-[250px]">
             <h3 className="font-inter absolute top-8 font-bold uppercase tracking-[0.2em] text-gray-400 text-xs">
               Body Mass Index (BMI)
             </h3>
@@ -219,7 +219,7 @@ export function BmiBmrCalculator() {
         </FadeUp>
 
         <FadeUp delay={0.3} className="flex-1">
-          <div className="bg-[#FAFAFA] rounded-2xl border border-black/5 p-8 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] relative min-h-[220px]">
+          <div className="bg-[#060B18] rounded-2xl border border-black/5 p-8 flex flex-col items-center justify-center text-center h-full shadow-[inset_0_2px_20px_rgba(0,0,0,0.02)] relative min-h-[220px]">
             <h3 className="font-inter absolute top-8 font-bold uppercase tracking-[0.2em] text-gray-400 text-xs">
               Basal Metabolic Rate
             </h3>

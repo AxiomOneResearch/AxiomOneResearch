@@ -117,7 +117,7 @@ export default function SyringePistonVisualizer({
   return (
     <div
       id="syringe-visualizer"
-      className={`mt-6 pt-5 border-t border-[#E4E4E7] ${className}`}
+      className={`mt-6 pt-5 border-t border-white/10 ${className}`}
     >
       {/* ========================================================= */}
       {/* COMPACT DOSE CONTROLS & LIVE PISTON READOUT BAR           */}
@@ -132,7 +132,7 @@ export default function SyringePistonVisualizer({
           </span>
 
           {/* Stepper with number input */}
-          <div className="inline-flex items-center gap-1 bg-[#F6F7FB] border border-[#E4E4E7] rounded-full p-1 pr-2.5 shadow-2xs">
+          <div className="inline-flex items-center gap-1 bg-[#F6F7FB] border border-white/10 rounded-full p-1 pr-2.5 shadow-2xs">
             <button
               type="button"
               onClick={() => adjustDose(-50)}
@@ -176,7 +176,7 @@ export default function SyringePistonVisualizer({
                   className={`px-2.5 py-1 rounded-full text-[11px] font-mono transition-all cursor-pointer ${
                     isSelected
                       ? "bg-neutral-900 text-white font-bold shadow-2xs"
-                      : "bg-[#F6F7FB] border border-[#E4E4E7] text-neutral-600 hover:text-black hover:bg-white"
+                      : "bg-[#F6F7FB] border border-white/10 text-neutral-600 hover:text-black hover:bg-white"
                   }`}
                 >
                   {d}
@@ -212,7 +212,7 @@ export default function SyringePistonVisualizer({
             ? "border-black shadow-md cursor-grabbing"
             : isHoveringBarrel
             ? "border-neutral-400 shadow-sm cursor-grab"
-            : "border-[#E4E4E7] cursor-grab"
+            : "border-white/10 cursor-grab"
         }`}
         onMouseEnter={() => setIsHoveringBarrel(true)}
         onMouseLeave={() => setIsHoveringBarrel(false)}
