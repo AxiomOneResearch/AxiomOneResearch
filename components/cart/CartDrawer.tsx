@@ -39,7 +39,7 @@ export default function CartDrawer() {
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 bg-[#466053]/55 backdrop-blur-sm z-[90] transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-[#0B162C]/55 backdrop-blur-sm z-[90] transition-opacity duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={closeCart}
@@ -48,7 +48,7 @@ export default function CartDrawer() {
 
       {/* Axiom One Drawer Shell */}
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md sm:max-w-lg z-[100] bg-[#FFFFFF] text-[#466053] border-l border-stone-300 flex flex-col overflow-hidden transition-all duration-300 ease-in-out font-caviar ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md sm:max-w-lg z-[100] bg-[#060B18] text-white border-l border-white/10 flex flex-col overflow-hidden transition-all duration-300 ease-in-out font-caviar ${
           isOpen
             ? "translate-x-0 shadow-[0_25px_70px_rgba(7,20,43,0.28)] pointer-events-auto visible"
             : "translate-x-full shadow-none pointer-events-none invisible"
@@ -58,16 +58,16 @@ export default function CartDrawer() {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-stone-300/80 bg-[#F4F6F5]">
+        <div className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A1120]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[4px] bg-[#466053] flex items-center justify-center text-white shadow-xs">
+            <div className="w-9 h-9 rounded-[4px] bg-[#0B162C] flex items-center justify-center text-white shadow-xs">
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-butler text-xl font-normal text-[#466053] leading-tight">
+              <h2 className="font-butler text-xl font-normal text-white leading-tight">
                 Your Research Cart
               </h2>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                 {itemCount} {itemCount === 1 ? "compound" : "compounds"} selected
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function CartDrawer() {
           <button
             type="button"
             onClick={closeCart}
-            className="w-9 h-9 rounded-[4px] flex items-center justify-center text-slate-600 hover:text-[#466053] hover:bg-stone-200/70 border border-stone-300/80 transition-colors"
+            className="w-9 h-9 rounded-[4px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-stone-200/70 border border-white/10 transition-colors"
             aria-label="Close cart"
           >
             <X className="w-4 h-4" />
@@ -85,24 +85,24 @@ export default function CartDrawer() {
 
         {/* Free Shipping Progress Meter */}
         {items.length > 0 && (
-          <div className="relative z-10 px-6 py-3 bg-[#F4F6F5]/80 border-b border-stone-300/80">
+          <div className="relative z-10 px-6 py-3 bg-[#0A1120]/80 border-b border-white/10">
             <div className="flex items-center justify-between text-xs mb-1.5">
               {remainingForFreeShipping > 0 ? (
-                <span className="text-slate-700 text-[11px] font-medium">
-                  Add <strong className="text-[#7C9A82] font-bold">${remainingForFreeShipping.toFixed(2)}</strong> for Free Expedited Shipping
+                <span className="text-slate-200 text-[11px] font-medium">
+                  Add <strong className="text-[#2563EB] font-bold">${remainingForFreeShipping.toFixed(2)}</strong> for Free Expedited Shipping
                 </span>
               ) : (
                 <span className="text-emerald-700 text-[11px] font-semibold flex items-center gap-1">
                   <Check className="w-3.5 h-3.5" /> Free Expedited Shipping Unlocked
                 </span>
               )}
-              <span className="text-[10px] font-bold text-[#466053]">
+              <span className="text-[10px] font-bold text-white">
                 {Math.round(shippingProgressPct)}%
               </span>
             </div>
             <div className="w-full h-1.5 bg-stone-300 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#7C9A82] rounded-full transition-all duration-500"
+                className="h-full bg-[#2563EB] rounded-full transition-all duration-500"
                 style={{ width: `${shippingProgressPct}%` }}
               />
             </div>
@@ -113,19 +113,19 @@ export default function CartDrawer() {
         <div className="relative z-10 flex-1 overflow-y-auto px-5 sm:px-6 py-6">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4">
-              <div className="w-16 h-16 rounded-lg bg-[#F4F6F5] border border-stone-300 flex items-center justify-center text-[#466053] mb-4 shadow-sm">
+              <div className="w-16 h-16 rounded-lg bg-[#0A1120] border border-white/10 flex items-center justify-center text-white mb-4 shadow-sm">
                 <ShoppingBag className="w-7 h-7" strokeWidth={1.5} />
               </div>
-              <h3 className="font-butler text-2xl font-normal text-[#466053] mb-1.5">
+              <h3 className="font-butler text-2xl font-normal text-white mb-1.5">
                 Your Cart is Empty
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm font-normal max-w-xs mb-6 leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-sm font-normal max-w-xs mb-6 leading-relaxed">
                 Explore our laboratory catalog of HPLC-verified peptide formulations and analytical research supplies.
               </p>
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[4px] text-xs font-bold uppercase tracking-[0.14em] text-white bg-[#466053] hover:bg-[#374D42] transition-all shadow-sm"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[4px] text-xs font-bold uppercase tracking-[0.14em] text-white bg-[#0B162C] hover:bg-[#1E3A8A] transition-all shadow-sm"
               >
                 Browse Catalog
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -136,10 +136,10 @@ export default function CartDrawer() {
               {items.map((line) => (
                 <div
                   key={line.lineId}
-                  className="flex gap-3.5 bg-[#F4F6F5] border border-stone-300/80 hover:border-[#466053]/30 rounded-lg p-3.5 sm:p-4 shadow-[0_1px_8px_rgba(7,20,43,0.04)] transition-all"
+                  className="flex gap-3.5 bg-[#0A1120] border border-white/10 hover:border-[#0B162C]/30 rounded-lg p-3.5 sm:p-4 shadow-[0_1px_8px_rgba(7,20,43,0.04)] transition-all"
                 >
                   {/* Thumbnail */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-[4px] bg-[#FFFFFF]/70 border border-stone-300/70 flex items-center justify-center overflow-hidden relative">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-[4px] bg-white border border-white/10 flex items-center justify-center overflow-hidden relative">
                     {line.product.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -159,7 +159,7 @@ export default function CartDrawer() {
                         <Link
                           href={`/product/${line.product.slug}`}
                           onClick={closeCart}
-                          className="font-butler text-sm sm:text-base font-normal text-[#466053] hover:text-[#7C9A82] leading-snug line-clamp-1 transition-colors"
+                          className="font-butler text-sm sm:text-base font-normal text-white hover:text-[#2563EB] leading-snug line-clamp-1 transition-colors"
                         >
                           {line.product.name}
                         </Link>
@@ -175,7 +175,7 @@ export default function CartDrawer() {
 
                       {line.variantTitle && (
                         <div className="mt-1">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#466053]/5 border border-[#466053]/15 text-[#466053] text-[10px] font-bold uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#0B162C]/5 border border-[#0B162C]/15 text-white text-[10px] font-bold uppercase tracking-wider">
                             {line.variantTitle}
                           </span>
                         </div>
@@ -184,29 +184,29 @@ export default function CartDrawer() {
 
                     {/* Quantity & Price */}
                     <div className="flex items-center justify-between mt-3">
-                      <div className="inline-flex items-center border border-stone-300 rounded-[4px] overflow-hidden bg-white h-7 px-1">
+                      <div className="inline-flex items-center border border-white/10 rounded-[4px] overflow-hidden bg-white h-7 px-1">
                         <button
                           type="button"
                           onClick={() => updateQuantity(line.lineId, line.quantity - 1)}
-                          className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#466053] hover:bg-stone-100 transition-colors"
+                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-stone-100 transition-colors"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="w-6 text-center text-xs font-bold text-[#466053]">
+                        <span className="w-6 text-center text-xs font-bold text-white">
                           {line.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(line.lineId, line.quantity + 1)}
-                          className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#466053] hover:bg-stone-100 transition-colors"
+                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-stone-100 transition-colors"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
 
-                      <span className="font-butler text-base sm:text-lg font-normal text-[#466053]">
+                      <span className="font-butler text-base sm:text-lg font-normal text-white">
                         ${(line.priceSnapshot * line.quantity).toFixed(2)}
                       </span>
                     </div>
@@ -219,36 +219,36 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="relative z-10 border-t border-stone-300 px-6 py-5 space-y-4 bg-[#F4F6F5]">
+          <div className="relative z-10 border-t border-white/10 px-6 py-5 space-y-4 bg-[#0A1120]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">
                 Estimated Subtotal
               </span>
-              <span className="font-butler text-2xl font-normal text-[#466053]">
+              <span className="font-butler text-2xl font-normal text-white">
                 ${subtotal.toFixed(2)}
               </span>
             </div>
 
-            <p className="text-[11px] text-slate-500 text-center">
+            <p className="text-[11px] text-slate-400 text-center">
               Taxes &amp; cold-chain shipping calculated at checkout.
             </p>
 
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="w-full h-12 rounded-[4px] bg-[#466053] hover:bg-[#374D42] text-white font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-sm flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-[4px] bg-[#0B162C] hover:bg-[#1E3A8A] text-white font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-sm flex items-center justify-center gap-2"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <div className="flex items-center justify-center gap-4 text-[10px] text-slate-500 pt-1">
+            <div className="flex items-center justify-center gap-4 text-[10px] text-slate-400 pt-1">
               <span className="flex items-center gap-1">
-                <Lock className="w-3 h-3 text-[#7C9A82]" /> 256-Bit SSL
+                <Lock className="w-3 h-3 text-[#2563EB]" /> 256-Bit SSL
               </span>
               <span>•</span>
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-[#7C9A82]" /> RUO Verified
+                <ShieldCheck className="w-3 h-3 text-[#2563EB]" /> RUO Verified
               </span>
               <span>•</span>
               <span>Same-Day US Dispatch</span>

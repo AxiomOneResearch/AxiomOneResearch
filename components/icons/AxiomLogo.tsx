@@ -127,7 +127,7 @@ export default function AxiomLogo({
           </span>
           <span
             className={`text-[9px] font-semibold tracking-[0.24em] uppercase mt-0.5 ${
-              isLight ? "text-[#A3BFA8]" : "text-[#52525B]"
+              isLight ? "text-[#93C5FD]" : "text-[#52525B]"
             }`}
           >
             Research Peptides

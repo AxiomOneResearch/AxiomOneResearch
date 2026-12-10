@@ -126,16 +126,15 @@ export default function SiteNav({
         }}
       />
 
-      {/* 1. Top Warning Announcement Bar */}
-      <div className="w-full bg-[#466053] text-white py-2 px-4 text-center border-b border-white/10 font-caviar">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide">
-          <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-          <span>For Research Use Only | Not for Human Consumption</span>
+      {/* 1. Top Royal Cobalt Announcement Bar */}
+      <div className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1D4ED8] text-white py-2 px-4 text-center border-b border-blue-400/20 font-caviar">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <span>Research Use Only &middot; Every Batch Lab Tested &middot; COA Portal &rsaquo;</span>
         </div>
       </div>
 
-      {/* 2. Sticky Warm Stone Header */}
-      <header className="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-stone-300/80 shadow-[0_1px_12px_rgba(7,20,43,0.04)] font-caviar">
+      {/* 2. Sticky Midnight Obsidian-Navy Header */}
+      <header className="sticky top-0 z-50 w-full bg-[#060B18]/95 backdrop-blur-md border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.45)] font-caviar">
         <div className="max-w-7xl mx-auto h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
@@ -144,7 +143,7 @@ export default function SiteNav({
             className="shrink-0"
             aria-label="Axiom One Research — Home"
           >
-            <AxiomLogo />
+            <AxiomLogo variant="light" />
           </Link>
 
           {/* Desktop Center Navigation */}
@@ -157,8 +156,8 @@ export default function SiteNav({
                   href={item.href}
                   className={`text-[12.5px] font-semibold tracking-[0.08em] transition-colors ${
                     active
-                      ? "text-[#7C9A82] border-b-2 border-[#7C9A82] pb-0.5"
-                      : "text-slate-700 hover:text-[#7C9A82]"
+                      ? "text-[#60A5FA] border-b-2 border-[#3B82F6] pb-0.5"
+                      : "text-slate-200 hover:text-[#60A5FA]"
                   }`}
                 >
                   {item.label}
@@ -173,7 +172,7 @@ export default function SiteNav({
               href={status === "authenticated" ? "/account" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
               aria-label={status === "authenticated" ? "Account" : "Sign in"}
-              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
+              className="p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
             >
               <User className="w-5 h-5" />
             </Link>
@@ -185,19 +184,19 @@ export default function SiteNav({
               }}
               aria-label="Search compounds"
               title="Search catalog (Ctrl+K)"
-              className="p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
+              className="p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
 
-            <CartTriggerButton className="relative p-1.5 !text-slate-700 hover:!text-[#466053] transition-colors cursor-pointer" />
+            <CartTriggerButton className="relative p-1.5 !text-slate-200 hover:!text-[#60A5FA] transition-colors cursor-pointer" />
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-1.5 text-slate-700 hover:text-[#466053] transition-colors"
+              className="lg:hidden p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -206,7 +205,7 @@ export default function SiteNav({
 
         {/* Mobile Nav Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-stone-300 bg-[#FFFFFF] px-4 py-4 space-y-2">
+          <div className="lg:hidden border-t border-white/10 bg-[#0A1120] px-4 py-4 space-y-2">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
               return (
@@ -216,8 +215,8 @@ export default function SiteNav({
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block py-2 px-2 text-xs font-semibold tracking-[0.1em] rounded transition-colors ${
                     active
-                      ? "text-[#7C9A82] bg-[#F4F6F5]"
-                      : "text-slate-700 hover:text-[#7C9A82] hover:bg-[#F4F6F5]"
+                      ? "text-[#60A5FA] bg-white/10"
+                      : "text-slate-200 hover:text-[#60A5FA] hover:bg-white/5"
                   }`}
                 >
                   {item.label}

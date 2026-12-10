@@ -21,7 +21,7 @@ interface BreadcrumbsProps {
 export default function Breadcrumbs({
   items,
   className = "",
-  theme = "light",
+  theme = "dark",
 }: BreadcrumbsProps) {
   if (!items || items.length === 0) return null;
 
@@ -35,7 +35,7 @@ export default function Breadcrumbs({
       <ol
         role="list"
         className={`flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] ${
-          isDark ? "text-white/65" : "text-[#71717A]"
+          isDark ? "text-white/65" : "text-slate-400"
         }`}
       >
         {items.map((item, index) => {
@@ -56,7 +56,7 @@ export default function Breadcrumbs({
                 <span
                   aria-current={isLast ? "page" : undefined}
                   className={`font-semibold truncate max-w-[240px] sm:max-w-none ${
-                    isDark ? "text-white" : "text-[#18181B]"
+                    isDark ? "text-white" : "text-white"
                   }`}
                 >
                   {item.label}
@@ -65,7 +65,7 @@ export default function Breadcrumbs({
                 <Link
                   href={item.href}
                   className={`transition-colors truncate max-w-[180px] sm:max-w-none ${
-                    isDark ? "hover:text-white" : "hover:text-[#18181B]"
+                    isDark ? "hover:text-white" : "hover:text-white"
                   }`}
                 >
                   {item.label}

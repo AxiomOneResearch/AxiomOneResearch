@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --background: #060B18;
+  --foreground: #f8fafc;
 }
 
 html {
@@ -91,8 +91,8 @@ body {
 }
 
 .homepage-ondo {
-  background-color: #FFFFFF;
-  color: #466053;
+  background-color: #060B18;
+  color: #F8FAFC;
 }
 
 .stroke-text {

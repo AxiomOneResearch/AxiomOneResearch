@@ -60,14 +60,14 @@ export default function AgeGate() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-[999999] flex items-center justify-center p-3 sm:p-6 bg-[#374D42]/80 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-[999999] flex items-center justify-center p-3 sm:p-6 bg-[#1E3A8A]/80 backdrop-blur-md overflow-y-auto"
         >
           <motion.div
             initial={{ y: 24, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 16, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="relative w-full max-w-[1000px] bg-white rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(30,45,49,0.45)] border border-stone-300/80 my-auto font-caviar"
+            className="relative w-full max-w-[1000px] bg-white rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(30,45,49,0.45)] border border-white/10 my-auto font-caviar"
           >
             <AnimatePresence mode="wait">
               {!isDenied ? (
@@ -77,7 +77,7 @@ export default function AgeGate() {
                     <div>
                       {/* Axiom One Brand Header */}
                       <div className="flex items-center gap-2.5 mb-7">
-                        <div className="w-9 h-9 rounded-lg bg-black overflow-hidden border border-stone-300/90 shadow-sm flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-lg bg-black overflow-hidden border border-white/10 shadow-sm flex items-center justify-center shrink-0">
                           <Image
                             src="/assets/axiom-logo.jpeg"
                             alt="Axiom One Logo"
@@ -87,41 +87,41 @@ export default function AgeGate() {
                           />
                         </div>
                         <div className="flex flex-col leading-none">
-                          <span className="text-[16px] font-extrabold tracking-[0.12em] text-[#466053]">
+                          <span className="text-[16px] font-extrabold tracking-[0.12em] text-white">
                             AXIOM ONE
                           </span>
-                          <span className="text-[8.5px] font-semibold tracking-[0.24em] text-[#7C9A82] uppercase mt-0.5">
+                          <span className="text-[8.5px] font-semibold tracking-[0.24em] text-[#2563EB] uppercase mt-0.5">
                             Research Peptides
                           </span>
                         </div>
                       </div>
 
                       {/* Eyebrow */}
-                      <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#7C9A82] mb-2.5">
+                      <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#2563EB] mb-2.5">
                         Restricted Access · 21+
                       </p>
 
                       {/* Main Title */}
-                      <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-[#466053] leading-[1.06] mb-4 font-butler">
+                      <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.015em] text-white leading-[1.06] mb-4 font-butler">
                         Age Verification
                       </h2>
 
-                      <div className="w-10 h-[2px] bg-[#7C9A82] mb-5" />
+                      <div className="w-10 h-[2px] bg-[#2563EB] mb-5" />
 
                       {/* Research Purposes Statement */}
-                      <div className="rounded-xl bg-[#F4F6F5] border border-stone-300/70 p-4 mb-5">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#466053] mb-1.5">
-                          <ShieldCheck className="w-4 h-4 text-[#7C9A82] shrink-0" />
+                      <div className="rounded-xl bg-[#0A1120] border border-white/10 p-4 mb-5">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-white mb-1.5">
+                          <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
                           <span>Laboratory Research Use Only</span>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed">
+                        <p className="text-xs text-slate-300 leading-relaxed">
                           All compounds offered by Axiom One Research are strictly for in-vitro
                           laboratory research and scientific investigation. Not for human
                           consumption, supplements, or diagnostic use.
                         </p>
                       </div>
 
-                      <p className="text-xs sm:text-[13px] font-bold text-[#466053] leading-relaxed mb-7">
+                      <p className="text-xs sm:text-[13px] font-bold text-white leading-relaxed mb-7">
                         By entering, you confirm that you are 21 years of age or older and a
                         qualified researcher.
                       </p>
@@ -131,7 +131,7 @@ export default function AgeGate() {
                         <button
                           type="button"
                           onClick={handleConfirm}
-                          className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full bg-[#466053] hover:bg-[#374D42] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm cursor-pointer"
+                          className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-sm cursor-pointer"
                         >
                           <span>I Am 21 or Older</span>
                           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -140,7 +140,7 @@ export default function AgeGate() {
                         <button
                           type="button"
                           onClick={handleDeny}
-                          className="px-6 py-3.5 rounded-full border border-stone-300 bg-[#F4F6F5] hover:bg-stone-200/70 text-[#466053] text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
+                          className="px-6 py-3.5 rounded-full border border-white/10 bg-[#0A1120] hover:bg-stone-200/70 text-white text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
                         >
                           Under 21
                         </button>
@@ -152,14 +152,14 @@ export default function AgeGate() {
                       By entering, you agree to our{" "}
                       <Link
                         href="/terms-and-conditions"
-                        className="text-[#466053] hover:text-[#7C9A82] underline underline-offset-2 transition-colors"
+                        className="text-white hover:text-[#2563EB] underline underline-offset-2 transition-colors"
                       >
                         Terms &amp; Conditions
                       </Link>{" "}
                       and{" "}
                       <Link
                         href="/privacy-policy"
-                        className="text-[#466053] hover:text-[#7C9A82] underline underline-offset-2 transition-colors"
+                        className="text-white hover:text-[#2563EB] underline underline-offset-2 transition-colors"
                       >
                         Privacy Policy
                       </Link>
@@ -168,7 +168,7 @@ export default function AgeGate() {
                   </div>
 
                   {/* Right Column: Axiom One Laboratory Visual */}
-                  <div className="relative min-h-[300px] md:min-h-[480px] bg-[#466053] overflow-hidden flex flex-col justify-end">
+                  <div className="relative min-h-[300px] md:min-h-[480px] bg-[#0B162C] overflow-hidden flex flex-col justify-end">
                     <Image
                       src="/assets/axiom-commitment-gloved-hands.png"
                       alt="Axiom One Research Retatrutide 10 MG laboratory vial"
@@ -177,10 +177,10 @@ export default function AgeGate() {
                       sizes="(max-width: 768px) 100vw, 420px"
                       className="object-cover object-center opacity-85"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#466053]/95 via-[#466053]/30 to-[#466053]/50" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B162C]/95 via-[#0B162C]/30 to-[#0B162C]/50" />
 
                     <div className="relative z-10 p-6 sm:p-8 lg:p-9 select-none pointer-events-none flex flex-col items-start">
-                      <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#7C9A82]/30 border border-[#A3BFA8]/40 text-[#A3BFA8] text-[10px] font-bold tracking-[0.18em] uppercase mb-3">
+                      <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#2563EB]/30 border border-[#60A5FA]/40 text-[#60A5FA] text-[10px] font-bold tracking-[0.18em] uppercase mb-3">
                         Purity Guaranteed
                       </span>
                       <p className="font-butler text-3xl sm:text-[36px] font-normal tracking-tight text-white leading-none">
@@ -201,15 +201,15 @@ export default function AgeGate() {
                   exit={{ opacity: 0 }}
                   className="p-8 sm:p-14 text-center max-w-lg mx-auto bg-white"
                 >
-                  <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#466053]/5 border border-[#466053]/15 flex items-center justify-center text-[#466053]">
+                  <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/15 flex items-center justify-center text-white">
                     <Lock className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#466053] mb-3 font-butler">
+                  <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-white mb-3 font-butler">
                     Access Restricted
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     You must be at least 21 years of age to access Axiom One Research and order
                     laboratory research compounds.
                   </p>
@@ -217,7 +217,7 @@ export default function AgeGate() {
                   <button
                     type="button"
                     onClick={handleGoBack}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#466053] hover:bg-[#374D42] text-white text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer"
                   >
                     Go Back
                   </button>

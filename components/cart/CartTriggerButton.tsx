@@ -16,7 +16,7 @@ export default function CartTriggerButton({ className }: { className?: string })
     >
       <ShoppingBag className="w-5 h-5" />
       {itemCount > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full bg-[#466053] text-[10px] font-bold text-white shadow-2xs leading-none">
+        <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full bg-[#0B162C] text-[10px] font-bold text-white shadow-2xs leading-none">
           {itemCount > 99 ? "99+" : itemCount}
         </span>
       )}

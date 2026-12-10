@@ -96,7 +96,7 @@ export default function SitePreloader() {
           <motion.span
             key={idx}
             initial={{ color: "#C2BDB4" }}
-            animate={{ color: "#466053" }}
+            animate={{ color: "#0B162C" }}
             transition={{
               duration: 0.28,
               delay: 0.12 + idx * LETTER_DELAY,
