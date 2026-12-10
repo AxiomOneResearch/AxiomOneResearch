@@ -51,7 +51,7 @@ export default function AffiliateBenefitsSection({
   ];
 
   return (
-    <section className="bg-[#F8FAFC]/80 py-20 sm:py-24 px-4 md:px-8 lg:px-12 border-y border-[#E2E8F0]">
+    <section className="bg-[#0A1120]/80 py-20 sm:py-24 px-4 md:px-8 lg:px-12 border-y border-white/10">
       <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-[11px] font-bold uppercase tracking-wider mb-3">
@@ -69,10 +69,10 @@ export default function AffiliateBenefitsSection({
           {features.map((feature, idx) => (
             <div
               key={idx}
-              className="about-stagger-item bg-white p-6 sm:p-8 rounded-[22px] border border-[#E2E8F0] shadow-2xs hover:shadow-[0_16px_36px_rgba(3,27,78,0.08)] hover:border-[#0B162C]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="about-stagger-item bg-white p-6 sm:p-8 rounded-[22px] border border-white/10 shadow-2xs hover:shadow-[0_16px_36px_rgba(3,27,78,0.08)] hover:border-[#0B162C]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex justify-between items-start mb-6">
-                <div className="p-3 bg-gradient-to-b from-[#F8FAFC] to-[#0A1120] border border-[#E2E8F0] rounded-2xl shadow-2xs">
+                <div className="p-3 bg-gradient-to-b from-[#F8FAFC] to-[#0A1120] border border-white/10 rounded-2xl shadow-2xs">
                   {feature.icon}
                 </div>
                 <div className="text-right">
@@ -98,7 +98,7 @@ export default function AffiliateBenefitsSection({
                 {feature.badges.map((badge, bIdx) => (
                   <div
                     key={bIdx}
-                    className="flex items-center gap-1.5 bg-[#F8FAFC] px-2.5 py-1 rounded-full border border-[#E2E8F0]"
+                    className="flex items-center gap-1.5 bg-[#0A1120] px-2.5 py-1 rounded-full border border-white/10"
                   >
                     <CheckCircle2 className="w-3 h-3 text-cyan-600 shrink-0" />
                     <span className="text-[9px] font-bold text-white tracking-wider uppercase">
