@@ -92,7 +92,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
       <PaymentElement options={{ layout: "tabs" }} />
 
       {error && (
-        <div className="text-xs text-red-600 bg-red-50 border border-red-200 p-3">
+        <div className="text-xs text-red-300 bg-red-950/50 border border-red-500/30 p-3 rounded-md">
           {error}
         </div>
       )}
@@ -100,7 +100,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
       <button
         type="submit"
         disabled={!stripe || !elements || isProcessing}
-        className="w-full py-4.5 bg-[#121214] hover:bg-black disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-98 cursor-pointer"
+        className="w-full py-4.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] active:scale-98 cursor-pointer"
       >
         {isProcessing ? "PROCESSING PAYMENT…" : `PAY AND PLACE ORDER — $${amount.toFixed(2)}`}
       </button>
