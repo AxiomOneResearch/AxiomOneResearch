@@ -2,12 +2,14 @@ import { escapeHtml } from "./escapeHtml";
 import { SITE_URL } from "@/lib/siteUrl";
 
 const BRAND_NAME = "Axiom One Research";
-const NAVY = "#07142B"; // Axiom One Deep Navy
-const ACCENT = "#1D4ED8"; // Axiom One Royal Blue accent
+const NAVY = "#060B18"; // Axiom One Midnight Obsidian-Navy
+const ELEVATED_NAVY = "#0B1222"; // Elevated Obsidian Card Surface
+const ACCENT = "#2563EB"; // Axiom One Royal Blue accent
 const SKY = "#60A5FA"; // Sky blue accent on dark navy
-const CANVAS = "#E6E5E3"; // Warm Stone page canvas
-const SURFACE = "#F7F6F4"; // Warm Off-White elevated card surface
-const BORDER = "#D6D3CD"; // Warm stone border
+const SKY_LIGHT = "#93C5FD"; // Eyebrow pill text on dark navy
+const CANVAS = "#060B18"; // Midnight Obsidian-Navy outer email canvas
+const SURFACE = "#F8FAFC"; // Clinical Slate-White elevated card surface
+const BORDER = "#E2E8F0"; // Cool slate border
 
 // No fallback address: an unset SUPPORT_EMAIL previously routed new-user alerts, password-reset
 // warnings and Stripe dispute notices to another company inbox. sendTrackedEmail skips delivery
@@ -56,7 +58,7 @@ export const emailButton = (
   { label, href }: EmailButton,
   opts: { variant?: "solid" | "outline"; color?: string } = {}
 ) => {
-  const color = opts.color ?? NAVY;
+  const color = opts.color ?? ACCENT;
   const outline = opts.variant === "outline";
   return `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0;">
     <tr><td align="center">
@@ -102,28 +104,33 @@ export function emailLayout(opts: {
     <title>${escapeHtml(title)}</title>
   </head>
   <body style="margin:0;padding:0;background-color:${CANVAS};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${CANVAS};padding:32px 16px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${CANVAS};padding:36px 16px;">
       <tr>
         <td align="center">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid ${BORDER};border-radius:10px;overflow:hidden;box-shadow:0 12px 32px rgba(7,20,43,0.08);">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #1E293B;border-radius:12px;overflow:hidden;box-shadow:0 20px 48px rgba(0,0,0,0.45);">
 
             <!-- Top RUO Announcement Strip -->
             <tr>
-              <td style="background-color:#0B1B36;padding:8px 20px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.1);">
-                <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FBBF24;">
-                  For Research Use Only &nbsp;|&nbsp; Not for Human Consumption
+              <td style="background-color:#040812;padding:9px 20px;text-align:center;border-bottom:1px solid rgba(37,99,235,0.35);">
+                <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${SKY_LIGHT};">
+                  For Research Use Only &nbsp;&bull;&nbsp; Not for Human Consumption
                 </p>
               </td>
             </tr>
 
             <!-- Header -->
             <tr>
-              <td style="background-color:${NAVY};padding:26px 32px;text-align:center;border-bottom:3px solid ${ACCENT};">
+              <td style="background-color:${NAVY};padding:28px 32px 26px 32px;text-align:center;border-bottom:3px solid ${ACCENT};">
                 <a href="${SITE_URL}" target="_blank" style="text-decoration:none;display:inline-block;">
-                  <img src="${LOGO_URL}" alt="${escapeHtml(BRAND_NAME)}" width="52" height="52" style="width:52px;height:52px;object-fit:contain;border-radius:8px;display:block;margin:0 auto 10px auto;border:1px solid rgba(255,255,255,0.18);" />
-                  <span style="display:block;font-size:18px;font-weight:800;letter-spacing:0.18em;color:#ffffff;text-transform:uppercase;line-height:1.1;">AXIOM ONE</span>
-                  <span style="display:block;font-size:9px;font-weight:700;letter-spacing:0.24em;color:${SKY};text-transform:uppercase;margin-top:4px;">Research Peptides</span>
+                  <img src="${LOGO_URL}" alt="${escapeHtml(BRAND_NAME)}" width="54" height="54" style="width:54px;height:54px;object-fit:contain;border-radius:10px;display:block;margin:0 auto 12px auto;border:1px solid rgba(96,165,250,0.32);" />
+                  <span style="display:block;font-size:19px;font-weight:800;letter-spacing:0.2em;color:#ffffff;text-transform:uppercase;line-height:1.1;">AXIOM ONE</span>
+                  <span style="display:block;font-size:9px;font-weight:700;letter-spacing:0.26em;color:${SKY};text-transform:uppercase;margin-top:5px;">Research Peptides</span>
                 </a>
+                <div style="margin-top:14px;">
+                  <span style="display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(96,165,250,0.32);background-color:rgba(37,99,235,0.16);font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${SKY_LIGHT};">
+                    US Lab Tested &nbsp;&middot;&nbsp; &ge;99% Purity
+                  </span>
+                </div>
               </td>
             </tr>
             ${
@@ -144,17 +151,17 @@ export function emailLayout(opts: {
               </td>
             </tr>
 
-            <!-- Signature & Deep Navy Footer -->
+            <!-- Signature & Midnight Obsidian-Navy Footer -->
             <tr>
-              <td style="background-color:${NAVY};padding:32px 32px;text-align:center;border-top:1px solid rgba(255,255,255,0.1);">
-                <p style="margin:0 0 6px 0;font-weight:800;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;">
+              <td style="background-color:${NAVY};padding:32px 32px;text-align:center;border-top:2px solid ${ACCENT};">
+                <p style="margin:0 0 6px 0;font-weight:800;font-size:14px;letter-spacing:0.18em;text-transform:uppercase;">
                   <a href="${SITE_URL}" target="_blank" style="color:#ffffff;text-decoration:none;">${escapeHtml(BRAND_NAME)}</a>
                 </p>
-                <p style="margin:0 0 14px 0;color:#CBD5E1;font-size:12px;">Research-grade peptides engineered for consistency, purity, and traceability.</p>
-                <p style="margin:0 0 18px 0;color:#94A3B8;font-size:12px;">Need help? Reply to this email${SUPPORT_CONTACT_SUFFIX}</p>
-                <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:16px;margin-top:4px;">
-                  <p style="margin:0 0 12px 0;color:#94A3B8;font-size:11px;line-height:1.6;text-align:left;">
-                    <strong style="color:#FBBF24;">Disclaimer:</strong> All products sold by ${escapeHtml(BRAND_NAME)} are intended
+                <p style="margin:0 0 12px 0;color:#CBD5E1;font-size:12px;">Research-grade peptides engineered for consistency, purity, and traceability.</p>
+                <p style="margin:0 0 20px 0;color:#94A3B8;font-size:12px;">Need help? Reply to this email${SUPPORT_CONTACT_SUFFIX}</p>
+                <div style="background-color:${ELEVATED_NAVY};border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:16px 18px;text-align:left;">
+                  <p style="margin:0 0 10px 0;color:#94A3B8;font-size:11px;line-height:1.6;">
+                    <strong style="color:${SKY};">Research Use Only Disclaimer:</strong> All products sold by ${escapeHtml(BRAND_NAME)} are intended
                     strictly for laboratory research and educational purposes only. They are not intended for human or animal
                     consumption, and are not approved for medical, diagnostic, or therapeutic applications.
                   </p>
