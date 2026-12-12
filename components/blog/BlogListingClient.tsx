@@ -138,16 +138,16 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
         <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#0A1120] border-b border-white/10">
           <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
             
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#2563EB] mb-4">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#60A5FA] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
               <span>Latest Research Feature</span>
             </div>
 
             <Link
               href={`/blog/${featuredPost.slug ?? featuredPost.id}`}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-xl bg-white border border-white/10 shadow-2xs hover:shadow-md hover:border-[#0B162C]/35 transition-all duration-300"
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-xl bg-[#0B1222] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:border-blue-500/50 transition-all duration-300"
             >
-              <div className="lg:col-span-6 relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-lg overflow-hidden bg-stone-200">
+              <div className="lg:col-span-6 relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-lg overflow-hidden bg-[#060B18] border border-white/10">
                 <img
                   src={resolveBlogMediaUrl(featuredPost.featuredImage) || "/blog-1.jpg"}
                   alt={featuredPost.title}
@@ -157,7 +157,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
 
               <div className="lg:col-span-6 space-y-4">
                 {featuredPost.category && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#0B162C]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] text-xs font-bold uppercase tracking-wider text-[#93C5FD] bg-blue-500/15 border border-blue-400/30">
                     <span>{featuredPost.category}</span>
                   </span>
                 )}
@@ -165,19 +165,19 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 <div className="flex items-center gap-3 text-xs text-slate-400">
                   {featuredPost.publishedAt && (
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
+                      <Calendar className="w-3.5 h-3.5 text-[#60A5FA]" />
                       {formatBlogDate(featuredPost.publishedAt)}
                     </span>
                   )}
                   {featuredPost.readTime && (
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" />
+                      <Clock className="w-3.5 h-3.5 text-[#60A5FA]" />
                       {featuredPost.readTime}
                     </span>
                   )}
                 </div>
 
-                <h2 className="font-butler text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight group-hover:text-[#2563EB] transition-colors">
+                <h2 className="font-butler text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight group-hover:text-[#60A5FA] transition-colors">
                   {featuredPost.title}
                 </h2>
 
@@ -188,7 +188,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 )}
 
                 <div className="pt-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#2563EB] transition-colors">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#93C5FD] group-hover:text-white transition-colors">
                     <span>Read Full Research Article</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -219,8 +219,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   }}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] text-xs uppercase tracking-wider font-bold transition-all whitespace-nowrap cursor-pointer ${
                     isSelected
-                      ? "bg-[#0B162C] text-white shadow-2xs"
-                      : "bg-white text-slate-300 hover:text-[#0B162C] border border-white/10"
+                      ? "bg-[#2563EB] text-white border border-[#2563EB] shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+                      : "bg-[#0B1222] text-slate-300 hover:text-white hover:border-blue-400/40 border border-white/15"
                   }`}
                 >
                   <span>{cat}</span>
@@ -239,7 +239,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 setVisibleCount(6);
               }}
               placeholder="Search research monographs..."
-              className="w-full pl-9 pr-8 py-2 rounded-[4px] bg-white border border-white/10 focus:border-[#2563EB] text-xs sm:text-sm text-[#0B162C] placeholder-slate-400 outline-none transition-all"
+              className="w-full pl-9 pr-8 py-2 rounded-[4px] bg-[#0B1222] border border-white/15 focus:border-[#2563EB] text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition-all"
             />
             {searchQuery && (
               <button
@@ -302,16 +302,16 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     <Link
                       key={post.id}
                       href={`/blog/${post.slug ?? post.id}`}
-                      className="group flex flex-col p-5 sm:p-6 rounded-lg bg-[#0A1120] border border-white/10 shadow-2xs hover:shadow-md hover:border-[#0B162C]/35 hover:-translate-y-0.5 transition-all duration-300"
+                      className="group flex flex-col p-5 sm:p-6 rounded-lg bg-[#0A1120] border border-white/10 shadow-2xs hover:shadow-md hover:border-blue-500/50 hover:-translate-y-0.5 transition-all duration-300"
                     >
-                      <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden mb-4 bg-stone-200">
+                      <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden mb-4 bg-[#060B18]">
                         <img
                           src={postImageUrl}
                           alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                         />
                         {post.category && (
-                          <div className="absolute top-2.5 left-2.5 bg-[#0B162C]/90 backdrop-blur-md px-2.5 py-1 rounded-[4px] text-[10px] font-bold tracking-wider text-white uppercase">
+                          <div className="absolute top-2.5 left-2.5 bg-[#060B18]/85 border border-white/15 backdrop-blur-md px-2.5 py-1 rounded-[4px] text-[10px] font-bold tracking-wider text-white uppercase">
                             {post.category}
                           </div>
                         )}
@@ -334,7 +334,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                             )}
                           </div>
 
-                          <h3 className="font-butler text-xl sm:text-[22px] font-normal text-white leading-snug group-hover:text-[#2563EB] transition-colors mb-2.5">
+                          <h3 className="font-butler text-xl sm:text-[22px] font-normal text-white leading-snug group-hover:text-[#60A5FA] transition-colors mb-2.5">
                             {post.title}
                           </h3>
 
@@ -345,7 +345,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                           )}
                         </div>
 
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#2563EB] transition-colors mt-auto pt-3 border-t border-white/10">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#93C5FD] group-hover:text-white transition-colors mt-auto pt-3 border-t border-white/10">
                           <span>Read Full Article</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
@@ -379,7 +379,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           NEWSLETTER CTA
           ========================================================================= */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0A1120] border-t border-white/10">
-        <div className="max-w-4xl mx-auto rounded-xl bg-[#0B162C] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)]">
+        <div className="max-w-4xl mx-auto rounded-xl bg-[#0B1222] border border-white/10 text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.35)]">
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#60A5FA] text-xs uppercase tracking-wider font-bold mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
@@ -401,7 +401,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="researcher@institution.edu"
               required
-              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-white border border-white/10 text-xs sm:text-sm text-[#0B162C] placeholder-slate-400 outline-none shadow-xs transition-all"
+              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-[#060B18] border border-white/15 focus:border-[#2563EB] text-xs sm:text-sm text-white placeholder-slate-400 outline-none shadow-xs transition-all"
             />
             <button
               type="submit"
