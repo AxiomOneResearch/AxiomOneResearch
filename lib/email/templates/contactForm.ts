@@ -28,8 +28,8 @@ function sanitiseSubjectFragment(value: string): string {
 }
 
 const LABEL_STYLE =
-  "margin:0 0 2px 0;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5A5A;font-weight:700;";
-const VALUE_STYLE = "margin:0 0 16px 0;font-size:15px;color:#1A1A1A;word-break:break-word;";
+  "margin:0 0 4px 0;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#64748B;font-weight:700;";
+const VALUE_STYLE = "margin:0 0 16px 0;font-size:15px;color:#060B18;font-weight:600;word-break:break-word;";
 
 function field(label: string, value: string): string {
   return `<p style="${LABEL_STYLE}">${escapeHtml(label)}</p>
@@ -57,27 +57,29 @@ export function generateContactFormEmail(args: {
     <meta name="color-scheme" content="light" />
     <title>${escapeHtml(subject)}</title>
   </head>
-  <body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1A1A1A;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
+  <body style="margin:0;padding:0;background-color:#060B18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#060B18;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#060B18;padding:32px 16px;">
       <tr>
-        <td align="left" style="padding:24px;">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+        <td align="center">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #1E293B;border-radius:12px;overflow:hidden;">
             <tr>
-              <td style="padding-bottom:16px;border-bottom:1px solid #DDDDDD;">
-                <p style="margin:0;font-size:13px;font-weight:700;color:#1A1A1A;">${escapeHtml(BRAND_NAME)}</p>
-                <p style="margin:4px 0 0 0;font-size:18px;font-weight:700;color:#1A1A1A;">New contact form submission</p>
+              <td style="background-color:#060B18;padding:20px 28px;border-bottom:3px solid #2563EB;">
+                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#60A5FA;">${escapeHtml(BRAND_NAME)}</p>
+                <p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:400;color:#ffffff;">New Contact Form Submission</p>
               </td>
             </tr>
             <tr>
-              <td style="padding-top:20px;">
+              <td style="padding:28px;background-color:#ffffff;">
                 ${field("Name", displayName)}
                 ${field("Email", args.email)}
                 ${args.subject ? field("Subject", args.subject) : ""}
                 <p style="${LABEL_STYLE}">Message</p>
-                <p style="margin:0 0 20px 0;font-size:15px;color:#1A1A1A;line-height:1.6;white-space:pre-wrap;">${escapeHtml(
-                  args.message
-                )}</p>
-                <p style="margin:0;padding-top:16px;border-top:1px solid #DDDDDD;font-size:13px;color:#5A5A5A;line-height:1.6;">
+                <div style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #2563EB;border-radius:0 8px 8px 0;padding:16px 18px;margin:0 0 20px 0;">
+                  <p style="margin:0;font-size:15px;color:#334155;line-height:1.65;white-space:pre-wrap;">${escapeHtml(
+                    args.message
+                  )}</p>
+                </div>
+                <p style="margin:0;padding-top:16px;border-top:1px solid #E2E8F0;font-size:13px;color:#64748B;line-height:1.6;">
                   Reply to this email to respond to ${escapeHtml(replyTarget)} directly.
                 </p>
               </td>
