@@ -333,9 +333,9 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   if (step === "payment" && paymentMethod === "stripe" && pendingOrderInput) {
     if (!stripePromise) {
       return (
-        <div className="min-h-screen bg-[#F8F8F9] text-neutral-900 flex items-center justify-center px-4 pt-24">
-          <div className="bg-white border border-neutral-200 p-8 max-w-md text-center shadow-xs">
-            <p className="text-sm text-neutral-600">
+        <div className="min-h-screen bg-[#060B18] text-white flex flex-col items-center justify-center px-4 pt-24">
+          <div className="bg-[#0B1222] border border-white/10 rounded-xl p-8 max-w-md text-center shadow-xs mb-12">
+            <p className="text-sm text-slate-300">
               Stripe is not configured. Please set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY.
             </p>
           </div>
@@ -366,7 +366,14 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 mode: "payment",
                 amount: Math.max(50, Math.round(total * 100)),
                 currency: "usd",
-                appearance: { theme: "stripe" },
+                appearance: {
+                  theme: "night",
+                  variables: {
+                    colorPrimary: "#2563EB",
+                    colorBackground: "#060B18",
+                    colorText: "#ffffff",
+                  },
+                },
               }}
             >
               <StripeCheckoutForm amount={total} orderInput={pendingOrderInput} onOrderPlaced={onOrderPlaced} />
@@ -385,7 +392,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       <div className="px-4 sm:px-8 md:px-12 lg:px-16 pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto">
         {/* EDITORIAL HEADER */}
         <div className="mb-8 sm:mb-12">
-          <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-2">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#60A5FA] mb-2">
             Axiom One Research · Secure Dispatch
           </span>
           <h1 className="font-butler text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white">
@@ -403,23 +410,23 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           <div className="flex flex-col gap-10 sm:gap-12">
             {/* 1. INFORMATION SECTION */}
             <section>
-              <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3 mb-6">
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
+              <div className="flex items-baseline justify-between border-b border-white/15 pb-3 mb-6">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                   Information
                 </h2>
                 {!session && (
                   <Link
                     href="/login?callbackUrl=/checkout"
-                    className="text-xs text-neutral-500 hover:text-neutral-900 transition-colors"
+                    className="text-xs text-slate-400 hover:text-white transition-colors"
                   >
-                    Already have an account? <span className="underline font-medium text-neutral-900">Log in</span>
+                    Already have an account? <span className="underline font-medium text-[#60A5FA]">Log in</span>
                   </Link>
                 )}
               </div>
 
               {/* Personal Information */}
               <div className="mb-8">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                   Personal Information
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -427,11 +434,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="First name"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("firstName")}
                     />
                     {errors.firstName && (
-                      <p className="text-xs text-red-600 mt-1">{errors.firstName.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.firstName.message}</p>
                     )}
                   </div>
 
@@ -439,11 +446,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Last name"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("lastName")}
                     />
                     {errors.lastName && (
-                      <p className="text-xs text-red-600 mt-1">{errors.lastName.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.lastName.message}</p>
                     )}
                   </div>
 
@@ -451,11 +458,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="tel"
                       placeholder="Phone number"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("phone")}
                     />
                     {errors.phone && (
-                      <p className="text-xs text-red-600 mt-1">{errors.phone.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.phone.message}</p>
                     )}
                   </div>
 
@@ -463,11 +470,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="email"
                       placeholder="Email"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("guestEmail")}
                     />
                     {errors.guestEmail && (
-                      <p className="text-xs text-red-600 mt-1">{errors.guestEmail.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.guestEmail.message}</p>
                     )}
                   </div>
                 </div>
@@ -475,7 +482,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {/* Shipping Information */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                   Shipping Information
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -483,11 +490,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Country / Region"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.country")}
                     />
                     {errors.shippingAddress?.country && (
-                      <p className="text-xs text-red-600 mt-1">{errors.shippingAddress.country.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.shippingAddress.country.message}</p>
                     )}
                   </div>
 
@@ -495,11 +502,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="City"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.city")}
                     />
                     {errors.shippingAddress?.city && (
-                      <p className="text-xs text-red-600 mt-1">{errors.shippingAddress.city.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.shippingAddress.city.message}</p>
                     )}
                   </div>
 
@@ -507,11 +514,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Address line 1"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.line1")}
                     />
                     {errors.shippingAddress?.line1 && (
-                      <p className="text-xs text-red-600 mt-1">{errors.shippingAddress.line1.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.shippingAddress.line1.message}</p>
                     )}
                   </div>
 
@@ -519,7 +526,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Apartment, suite, unit (optional)"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.line2")}
                     />
                   </div>
@@ -528,11 +535,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="State / Province"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.state")}
                     />
                     {errors.shippingAddress?.state && (
-                      <p className="text-xs text-red-600 mt-1">{errors.shippingAddress.state.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.shippingAddress.state.message}</p>
                     )}
                   </div>
 
@@ -540,21 +547,21 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Zip / Postal code"
-                      className="w-full bg-transparent border-b border-neutral-300 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 transition-colors"
+                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
                       {...register("shippingAddress.postalCode")}
                     />
                     {errors.shippingAddress?.postalCode && (
-                      <p className="text-xs text-red-600 mt-1">{errors.shippingAddress.postalCode.message}</p>
+                      <p className="text-xs text-red-400 mt-1">{errors.shippingAddress.postalCode.message}</p>
                     )}
                   </div>
                 </div>
 
                 {/* Billing address checkbox */}
                 <div className="mt-5 pt-3">
-                  <label className="inline-flex items-center gap-2.5 text-xs text-neutral-600 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded border-neutral-300 text-neutral-900 accent-neutral-900"
+                      className="w-4 h-4 rounded border-white/30 bg-transparent text-[#2563EB] accent-[#2563EB]"
                       {...register("billingSameAsShipping")}
                     />
                     <span>Billing address same as shipping</span>
@@ -563,8 +570,8 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
                 {/* Billing Address Details if unchecked */}
                 {!billingSameAsShipping && (
-                  <div className="mt-6 p-5 border border-neutral-200 bg-white">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-4">
+                  <div className="mt-6 p-5 border border-white/15 bg-[#0B1222] rounded-lg">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                       Billing Address
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -572,18 +579,18 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="Billing address"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.line1")}
                         />
                         {errors.billingAddress?.line1 && (
-                          <p className="text-xs text-red-600 mt-1">{errors.billingAddress.line1.message}</p>
+                          <p className="text-xs text-red-400 mt-1">{errors.billingAddress.line1.message}</p>
                         )}
                       </div>
                       <div className="sm:col-span-2">
                         <input
                           type="text"
                           placeholder="Apartment, suite (optional)"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.line2")}
                         />
                       </div>
@@ -591,44 +598,44 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="City"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.city")}
                         />
                         {errors.billingAddress?.city && (
-                          <p className="text-xs text-red-600 mt-1">{errors.billingAddress.city.message}</p>
+                          <p className="text-xs text-red-400 mt-1">{errors.billingAddress.city.message}</p>
                         )}
                       </div>
                       <div>
                         <input
                           type="text"
                           placeholder="State"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.state")}
                         />
                         {errors.billingAddress?.state && (
-                          <p className="text-xs text-red-600 mt-1">{errors.billingAddress.state.message}</p>
+                          <p className="text-xs text-red-400 mt-1">{errors.billingAddress.state.message}</p>
                         )}
                       </div>
                       <div>
                         <input
                           type="text"
                           placeholder="ZIP / Postal code"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.postalCode")}
                         />
                         {errors.billingAddress?.postalCode && (
-                          <p className="text-xs text-red-600 mt-1">{errors.billingAddress.postalCode.message}</p>
+                          <p className="text-xs text-red-400 mt-1">{errors.billingAddress.postalCode.message}</p>
                         )}
                       </div>
                       <div>
                         <input
                           type="text"
                           placeholder="Country"
-                          className="w-full bg-transparent border-b border-neutral-300 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                           {...register("billingAddress.country")}
                         />
                         {errors.billingAddress?.country && (
-                          <p className="text-xs text-red-600 mt-1">{errors.billingAddress.country.message}</p>
+                          <p className="text-xs text-red-400 mt-1">{errors.billingAddress.country.message}</p>
                         )}
                       </div>
                     </div>
@@ -639,17 +646,17 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
             {/* 2. DELIVERY SECTION — Clean Linoge Minimalist Radio Rows */}
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4 pb-2 border-b border-white/15">
                 Delivery
               </h2>
 
               {isLoadingShipping ? (
-                <div className="flex items-center gap-2 py-4 text-xs text-neutral-500">
-                  <Loader2 className="w-4 h-4 animate-spin text-neutral-700" />
+                <div className="flex items-center gap-2 py-4 text-xs text-slate-400">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#60A5FA]" />
                   Calculating courier options…
                 </div>
               ) : (
-                <div className="divide-y divide-neutral-200 border-b border-neutral-200">
+                <div className="divide-y divide-white/10 border-b border-white/10">
                   {shippingMethods.map((method) => {
                     const isFree = appliedCoupon?.freeShipping && !method.isInternational;
                     const displayPrice = isFree ? 0 : method.price;
@@ -663,22 +670,22 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                           <input
                             type="radio"
                             name="shippingMethodOption"
-                            className="w-4 h-4 accent-neutral-900 cursor-pointer"
+                            className="w-4 h-4 accent-[#2563EB] cursor-pointer"
                             checked={isSelected}
                             onChange={() => setSelectedMethodName(method.method)}
                           />
                           <div>
-                            <span className={`text-sm tracking-tight ${isSelected ? "font-bold text-neutral-900" : "font-normal text-neutral-800"}`}>
+                            <span className={`text-sm tracking-tight ${isSelected ? "font-bold text-white" : "font-normal text-slate-300"}`}>
                               {method.method}
                             </span>
                             {method.estimatedDays && (
-                              <p className="text-[11px] text-neutral-400">
+                              <p className="text-[11px] text-slate-400">
                                 Delivery within {method.estimatedDays} business day{method.estimatedDays === 1 ? "" : "s"}
                               </p>
                             )}
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-neutral-900">
+                        <span className="text-xs font-semibold text-white">
                           {displayPrice === 0 ? "Free" : `$${displayPrice.toFixed(2)}`}
                         </span>
                       </label>
@@ -691,22 +698,22 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             {/* 3. OPTIONAL ADD-ONS (IF CONFIGURED) */}
             {optionalFees.length > 0 && (
               <section>
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4 pb-2 border-b border-white/15">
                   Laboratory Add-ons
                 </h2>
-                <div className="divide-y divide-neutral-200 border-b border-neutral-200">
+                <div className="divide-y divide-white/10 border-b border-white/10">
                   {optionalFees.map((fee) => (
                     <label key={fee.id} className="flex items-center justify-between py-3 cursor-pointer group select-none">
-                      <span className="flex items-center gap-3 text-sm text-neutral-800">
+                      <span className="flex items-center gap-3 text-sm text-slate-200">
                         <input
                           type="checkbox"
-                          className="w-4 h-4 rounded accent-neutral-900 cursor-pointer"
+                          className="w-4 h-4 rounded accent-[#2563EB] cursor-pointer"
                           checked={selectedFeeIds.includes(fee.id)}
                           onChange={() => toggleOptionalFee(fee.id)}
                         />
                         {fee.name}
                       </span>
-                      <span className="text-xs font-semibold text-neutral-900">
+                      <span className="text-xs font-semibold text-white">
                         {fee.type === "percentage" ? `${fee.amount}%` : `$${fee.amount.toFixed(2)}`}
                       </span>
                     </label>
@@ -717,11 +724,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
             {/* 4. PAYMENT SECTION — Minimalist Radio Rows with Badges */}
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mb-4 pb-2 border-b border-neutral-200">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4 pb-2 border-b border-white/15">
                 Payment
               </h2>
 
-              <div className="divide-y divide-neutral-200 border-b border-neutral-200 mb-6">
+              <div className="divide-y divide-white/10 border-b border-white/10 mb-6">
                 {PAYMENT_METHODS.map((pm) => {
                   const isSelected = paymentMethod === pm.value;
                   return (
@@ -733,20 +740,20 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="radio"
                           name="paymentMethodSelection"
-                          className="w-4 h-4 accent-neutral-900 cursor-pointer"
+                          className="w-4 h-4 accent-[#2563EB] cursor-pointer"
                           checked={isSelected}
                           onChange={() => setPaymentMethod(pm.value)}
                         />
                         <div>
-                          <p className={`text-sm ${isSelected ? "font-bold text-neutral-900" : "font-normal text-neutral-800"}`}>
+                          <p className={`text-sm ${isSelected ? "font-bold text-white" : "font-normal text-slate-300"}`}>
                             {pm.label}
                           </p>
-                          <p className="text-[11px] text-neutral-400">
+                          <p className="text-[11px] text-slate-400">
                             {pm.description}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs uppercase tracking-wider font-bold text-neutral-500">
+                      <span className="text-xs uppercase tracking-wider font-bold text-[#93C5FD]">
                         {pm.label}
                       </span>
                     </label>
@@ -756,39 +763,39 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {/* Research agreement checkbox */}
               <div className="mb-6">
-                <label className="flex items-start gap-2.5 text-xs text-neutral-600 cursor-pointer select-none">
+                <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     {...register("researchAgreement")}
-                    className="w-4 h-4 mt-0.5 rounded border-neutral-300 text-neutral-900 accent-neutral-900"
+                    className="w-4 h-4 mt-0.5 rounded border-white/30 text-[#2563EB] accent-[#2563EB]"
                   />
                   <span>
                     I confirm that all items are ordered strictly for laboratory in-vitro research use only (RUO) and agree to data processing policies.
                   </span>
                 </label>
                 {errors.researchAgreement && (
-                  <p className="text-xs text-red-600 mt-1">{errors.researchAgreement.message}</p>
+                  <p className="text-xs text-red-400 mt-1">{errors.researchAgreement.message}</p>
                 )}
               </div>
 
               {/* Validation errors summary near the button */}
               {Object.keys(errors).length > 0 && (
-                <div className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 mb-4 rounded-md">
+                <div className="text-xs font-semibold text-red-300 bg-red-950/50 border border-red-500/30 p-3 mb-4 rounded-md">
                   Please complete the required details above before placing your order.
                 </div>
               )}
 
               {submitError && (
-                <div className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 mb-6">
+                <div className="text-xs text-red-300 bg-red-950/50 border border-red-500/30 p-3 mb-6 rounded-md">
                   {submitError}
                 </div>
               )}
 
-              {/* PAY AND PLACE ORDER BUTTON — Full Width Clean Black (Matches Linoge reference) */}
+              {/* PAY AND PLACE ORDER BUTTON */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4.5 bg-[#121214] hover:bg-black disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-98 cursor-pointer"
+                className="w-full py-4.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] active:scale-98 cursor-pointer"
               >
                 {isSubmitting
                   ? "PROCESSING ORDER…"
@@ -800,19 +807,19 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           </div>
 
           {/* ========================================================================= */}
-          {/* RIGHT COLUMN: SHOPPING BAG (3) & ORDER SUMMARY                             */}
+          {/* RIGHT COLUMN: SHOPPING BAG & ORDER SUMMARY                                */}
           {/* ========================================================================= */}
-          <div className="lg:sticky lg:top-28">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 pb-3 border-b border-neutral-200 mb-4">
+          <div className="lg:sticky lg:top-28 bg-[#0B1222] border border-white/10 rounded-xl p-6 sm:p-7 shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white pb-3 border-b border-white/15 mb-4">
               Shopping Bag ({itemCount})
             </h2>
 
             {/* Item List with Dividers & Portrait Thumbnails */}
-            <div className="divide-y divide-neutral-200 border-b border-neutral-200 max-h-[380px] overflow-y-auto pr-1">
+            <div className="divide-y divide-white/10 border-b border-white/10 max-h-[380px] overflow-y-auto pr-1">
               {items.map((line) => (
                 <div key={line.lineId} className="py-4 flex gap-4 items-center justify-between">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-14 h-18 sm:w-16 sm:h-20 shrink-0 bg-white border border-neutral-200 overflow-hidden flex items-center justify-center relative">
+                    <div className="w-14 h-18 sm:w-16 sm:h-20 shrink-0 bg-white border border-white/15 rounded overflow-hidden flex items-center justify-center relative">
                       {line.product.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -821,15 +828,15 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                           className="w-full h-full max-h-full max-w-full object-contain p-1"
                         />
                       ) : (
-                        <span className="text-[9px] text-neutral-400 font-mono">VIAL</span>
+                        <span className="text-[9px] text-slate-400 font-mono">VIAL</span>
                       )}
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold uppercase text-neutral-900 truncate">
+                      <p className="text-xs sm:text-sm font-semibold uppercase text-white truncate">
                         {line.product.name}
                       </p>
-                      <div className="text-[11px] text-neutral-500 space-y-0.5 mt-0.5">
+                      <div className="text-[11px] text-slate-400 space-y-0.5 mt-0.5">
                         {line.variantTitle && <p>Size: {line.variantTitle}</p>}
                         <p>Quantity: {line.quantity}</p>
                       </div>
@@ -837,7 +844,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-xs sm:text-sm font-bold text-neutral-900">
+                    <span className="text-xs sm:text-sm font-bold text-white">
                       ${(line.priceSnapshot * line.quantity).toFixed(2)}
                     </span>
                   </div>
@@ -846,16 +853,16 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             </div>
 
             {/* Promocode Input Row */}
-            <div className="py-4 border-b border-neutral-200">
+            <div className="py-4 border-b border-white/10">
               {appliedCoupon ? (
-                <div className="flex items-center justify-between bg-neutral-100 px-3 py-2 text-xs">
-                  <span className="text-neutral-800 font-medium">
-                    Code <strong className="font-bold">{appliedCoupon.code}</strong> applied (-${appliedCoupon.discount.toFixed(2)})
+                <div className="flex items-center justify-between bg-[#060B18] border border-white/15 rounded px-3 py-2 text-xs">
+                  <span className="text-slate-200 font-medium">
+                    Code <strong className="font-bold text-[#60A5FA]">{appliedCoupon.code}</strong> applied (-${appliedCoupon.discount.toFixed(2)})
                   </span>
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    className="text-neutral-500 hover:text-neutral-900 ml-2"
+                    className="text-slate-400 hover:text-white ml-2"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -867,32 +874,32 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     placeholder="Promocode"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    className="flex-1 bg-transparent border border-neutral-300 px-3 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                    className="flex-1 bg-[#060B18] border border-white/20 rounded-[4px] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isVerifyingCoupon}
-                    className="px-5 py-2 bg-neutral-200 hover:bg-neutral-300 disabled:opacity-50 text-neutral-900 text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                    className="px-5 py-2 bg-white hover:bg-blue-50 disabled:opacity-50 text-[#060B18] rounded-[4px] text-xs font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
                   >
                     {isVerifyingCoupon ? "…" : "APPLY"}
                   </button>
                 </div>
               )}
-              {couponError && <p className="text-xs text-red-600 mt-1">{couponError}</p>}
+              {couponError && <p className="text-xs text-red-400 mt-1">{couponError}</p>}
             </div>
 
             {/* Cost Breakdown */}
-            <div className="py-4 space-y-2.5 text-xs text-neutral-600 border-b border-neutral-200">
+            <div className="py-4 space-y-2.5 text-xs text-slate-300 border-b border-white/10">
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span className="text-neutral-900 font-medium">
+                <span className="text-white font-medium">
                   {shippingCost === 0 ? "Free" : `$${shippingCost.toFixed(2)}`}
                 </span>
               </div>
 
               {discount > 0 && (
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-emerald-400">
                   <span>Discount</span>
                   <span className="font-medium">-${discount.toFixed(2)}</span>
                 </div>
@@ -901,27 +908,27 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {feeTotal > 0 && (
                 <div className="flex justify-between">
                   <span>Processing / Fees</span>
-                  <span className="text-neutral-900 font-medium">${feeTotal.toFixed(2)}</span>
+                  <span className="text-white font-medium">${feeTotal.toFixed(2)}</span>
                 </div>
               )}
             </div>
 
             {/* Total Row */}
-            <div className="pt-4 flex items-baseline justify-between text-neutral-900">
+            <div className="pt-4 flex items-baseline justify-between text-white">
               <span className="text-sm font-semibold uppercase tracking-wider">Total:</span>
-              <span className="text-2xl sm:text-3xl font-light tracking-tight">
+              <span className="text-2xl sm:text-3xl font-light tracking-tight text-white">
                 ${total.toFixed(2)}
               </span>
             </div>
 
             {/* Trust Assurance Bar */}
-            <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-[10px] text-neutral-400">
+            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
               <span className="flex items-center gap-1">
-                <Lock className="w-3 h-3 text-neutral-600" /> Encrypted Checkout
+                <Lock className="w-3 h-3 text-[#60A5FA]" /> Encrypted Checkout
               </span>
               <span>•</span>
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-neutral-600" /> RUO Verified
+                <ShieldCheck className="w-3 h-3 text-[#60A5FA]" /> RUO Verified
               </span>
               <span>•</span>
               <span>Cold-Chain Transit</span>
