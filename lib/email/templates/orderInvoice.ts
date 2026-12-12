@@ -341,15 +341,15 @@ export function generateOrderEmail(
   const bill = order.billingAddress?.line1 ? order.billingAddress : ship;
   const addressesHtml = ship?.line1
     ? `
-    <div style="background-color:#F7F6F4;border-radius:8px;border:1px solid #D6D3CD;padding:24px;margin-bottom:32px;">
+    <div style="background-color:#F8FAFC;border-radius:8px;border:1px solid #E2E8F0;padding:24px;margin-bottom:32px;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td width="50%" valign="top" style="padding-bottom:24px;">${addressBlock("Shipping Address", customerName, ship)}</td>
           <td width="50%" valign="top" style="padding-bottom:24px;">${bill ? addressBlock("Billing Address", customerName, bill) : ""}</td>
         </tr>
         <tr>
-          <td colspan="2" style="padding-top:24px;border-top:1px solid #e2ddd3;">
-            <p style="margin:0 0 12px 0;font-size:13px;font-weight:700;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;">Contact Information</p>
+          <td colspan="2" style="padding-top:24px;border-top:1px solid #E2E8F0;">
+            <p style="margin:0 0 12px 0;font-size:13px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.1em;">Contact Information</p>
             <p style="margin:0;font-size:14px;color:#2A2A2A;line-height:1.5;">
               ${customerEmail ? `Email: ${escapeHtml(customerEmail)}<br />` : ""}
               ${order.customerPhone ? `Phone: ${escapeHtml(order.customerPhone)}` : ""}
