@@ -59,8 +59,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
   {
     id: "retatrutide",
     name: "Retatrutide (10 MG)",
-    priceLabel: "$ 89.00 – $ 149.00",
-    price: 89,
+    priceLabel: "$ 54.98 – $ 124.98",
+    price: 54.98,
     category: "Metabolic",
     dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
@@ -69,8 +69,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
   {
     id: "bpc-157",
     name: "BPC-157",
-    priceLabel: "$ 39.00 – $ 49.00",
-    price: 39,
+    priceLabel: "$ 39.98 – $ 46.98",
+    price: 39.98,
     category: "Recovery",
     dosage: "5 mg",
     image: "/assets/axiom-retatrutide-vial.png",
@@ -79,18 +79,18 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
   {
     id: "bpc-157-tb-500",
     name: "BPC-157 + TB-500 Blend",
-    priceLabel: "$ 69.00",
-    price: 69,
+    priceLabel: "$ 55.98 – $ 69.98",
+    price: 55.98,
     category: "Recovery",
-    dosage: "10 mg",
+    dosage: "5 mg / 5 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "bpc-157-tb-500",
   },
   {
     id: "tirzepatide",
     name: "Tirzepatide",
-    priceLabel: "$ 69.00 – $ 119.00",
-    price: 69,
+    priceLabel: "$ 46.98 – $ 91.98",
+    price: 46.98,
     category: "Metabolic",
     dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
@@ -99,28 +99,28 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
   {
     id: "semaglutide",
     name: "Semaglutide",
-    priceLabel: "$ 59.00 – $ 99.00",
-    price: 59,
+    priceLabel: "$ 49.98 – $ 60.98",
+    price: 49.98,
     category: "Metabolic",
-    dosage: "5 mg",
+    dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "semaglutide",
   },
   {
     id: "cjc-1295-ipamorelin",
     name: "CJC-1295 + Ipamorelin 10mg",
-    priceLabel: "$ 69.00",
-    price: 69,
+    priceLabel: "$ 55.98",
+    price: 55.98,
     category: "Recovery",
-    dosage: "10 mg",
+    dosage: "10 mg / 10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
     slug: "cjc-1295-ipamorelin",
   },
   {
     id: "epithalon",
     name: "Epithalon",
-    priceLabel: "$ 40.00 – $ 80.00",
-    price: 40,
+    priceLabel: "$ 41.98 – $ 76.98",
+    price: 41.98,
     category: "Longevity",
     dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
@@ -129,8 +129,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
   {
     id: "ghk-cu",
     name: "GHK-Cu",
-    priceLabel: "$ 39.00 – $ 49.00",
-    price: 39,
+    priceLabel: "$ 37.98 – $ 49.98",
+    price: 37.98,
     category: "Longevity",
     dosage: "50 mg",
     image: "/assets/axiom-retatrutide-vial.png",
@@ -309,6 +309,7 @@ const HOME_FAQS = [
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
   { label: "SHOP", href: "/shop" },
+  { label: "CALCULATOR", href: "/peptide-calculator" },
   { label: "COA", href: "/certificates" },
   { label: "BLOG", href: "/blog" },
   { label: "ABOUT US", href: "/about-us" },
@@ -355,37 +356,37 @@ function formatCompoundPrice(product: ShopMockProduct): string {
 
 const FALLBACK_ARTICLES: BlogPostCardData[] = [
   {
-    id: "hplc-purity-testing",
-    tag: "Analytical Methods",
-    date: "NOVEMBER 2026",
-    readTime: "4 min read",
-    title: "Understanding Reverse-Phase HPLC & LC-MS Peptide Verification",
-    excerpt:
-      "How chromatographic peak integration and mass spectrometry confirm amino acid sequence identity and ≥99% purity.",
-    image: "/assets/axiom-blog-hplc.jpg",
-    slug: "understanding-hplc-lc-ms-peptide-verification",
-  },
-  {
-    id: "lyophilized-storage",
-    tag: "Lab Protocols",
-    date: "NOVEMBER 2026",
+    id: "spps-fmoc-synthesis",
+    tag: "Synthesis Chemistry",
+    date: "DECEMBER 2026",
     readTime: "5 min read",
-    title: "Best Practices for Lyophilized Peptide Storage & Cold-Chain Handling",
+    title: "Solid-Phase Peptide Synthesis (SPPS): Fmoc Chemistry & Resin Cleavage",
     excerpt:
-      "Maintaining molecular stability from synthesis to bench-top reconstitution with controlled temperature protocols.",
-    image: "/assets/axiom-blog-storage.jpg",
-    slug: "lyophilized-peptide-storage-cold-chain",
+      "How orthogonal Fmoc deprotection, carbodiimide coupling, and scavenger-tuned resin cleavage minimize deletion sequences.",
+    image: "/assets/axiom-blog-spps.jpg",
+    slug: "fmoc-solid-phase-peptide-synthesis-optimization",
   },
   {
-    id: "triple-agonist-kinetics",
-    tag: "Metabolic Research",
-    date: "OCTOBER 2026",
-    readTime: "6 min read",
-    title: "Triple-Receptor Agonist Kinetics in In-Vitro Metabolic Assays",
+    id: "endotoxin-lal-assay",
+    tag: "Quality Assurance",
+    date: "DECEMBER 2026",
+    readTime: "4 min read",
+    title: "Endotoxin Screening (LAL Assay) & Bioburden Controls in Research Peptides",
     excerpt:
-      "Reviewing GLP-1, GIP, and glucagon receptor binding affinities in contemporary metabolic research models.",
-    image: "/assets/axiom-blog-kinetics.jpg",
-    slug: "triple-receptor-agonist-kinetics",
+      "Why kinetic chromogenic LAL testing and sterile 0.22 µm filtration protect sensitive in-vitro cell culture assays from pyrogenic artifacts.",
+    image: "/assets/axiom-blog-endotoxin.jpg",
+    slug: "endotoxin-lal-assay-bioburden-controls",
+  },
+  {
+    id: "ghk-cu-ecm-signaling",
+    tag: "Cellular Biology",
+    date: "NOVEMBER 2026",
+    readTime: "6 min read",
+    title: "Copper-Binding Peptides (GHK-Cu) & Extracellular Matrix Signaling",
+    excerpt:
+      "Exploring glycyl-L-histidyl-L-lysine copper chelation geometry, fibroblast gene modulation, and collagen remodeling pathways in vitro.",
+    image: "/assets/axiom-blog-copper-ecm.jpg",
+    slug: "ghk-cu-copper-peptide-ecm-signaling",
   },
 ];
 
@@ -540,9 +541,9 @@ const HERO_SLIDES = [
 
   const blogArticles = React.useMemo(() => {
     const newBanners = [
-      "/assets/axiom-blog-hplc.jpg",
-      "/assets/axiom-blog-storage.jpg",
-      "/assets/axiom-blog-kinetics.jpg",
+      "/assets/axiom-blog-spps.jpg",
+      "/assets/axiom-blog-endotoxin.jpg",
+      "/assets/axiom-blog-copper-ecm.jpg",
     ];
     if (posts && posts.length > 0) {
       return posts.slice(0, 3).map((post, idx) => ({
@@ -1426,13 +1427,13 @@ const HERO_SLIDES = [
                 href="/certificates"
                 className="group relative h-[96px] sm:h-[126px] rounded-xl bg-[#0A1120] hover:bg-[#0F1B33] border border-white/10 p-3.5 sm:p-5 flex items-end justify-between overflow-hidden transition-colors"
               >
-                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-400/60 text-slate-200 flex items-center justify-center group-hover:bg-[#2563EB] group-hover:border-[#2563EB] group-hover:text-white transition-colors">
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-400/60 text-slate-200 flex items-center justify-center group-hover:bg-white group-hover:border-white group-hover:text-[#060B18] transition-colors z-10">
                   <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-white leading-snug max-w-[95px] sm:max-w-[110px] z-10">
                   100% Lab Tested
                 </span>
-                <div className="relative w-14 h-16 sm:w-20 sm:h-24 shrink-0 -mb-2 -mr-1 rounded-md bg-white p-1">
+                <div className="relative w-12 h-14 sm:w-16 sm:h-20 shrink-0 -mb-2 mr-7 sm:mr-9 rounded-md bg-white p-1">
                   <Image
                     src="/assets/axiom-retatrutide-vial.png"
                     alt="Lab Tested Vial"
@@ -1443,12 +1444,12 @@ const HERO_SLIDES = [
                 </div>
               </Link>
 
-              {/* Card 2: Sage Gradient Card */}
+              {/* Card 2: Deep Midnight Slate Card */}
               <Link
                 href="/shop"
-                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#1E40AF] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#13223F] to-[#0B1528] hover:from-[#1A2E54] hover:to-[#101E38] border border-blue-400/25 p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0B162C] transition-colors">
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/35 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#060B18] transition-colors">
                   <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
                 <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
@@ -1456,25 +1457,25 @@ const HERO_SLIDES = [
                 </span>
               </Link>
 
-              {/* Card 3: Sage Gradient Card */}
+              {/* Card 3: Brushed Ice-Silver Metallic Card */}
               <Link
                 href="/certificates"
-                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#1E40AF] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#E2E8F0] via-[#F8FAFC] to-[#CBD5E1] hover:from-white hover:to-[#E2E8F0] border border-white/40 p-3.5 sm:p-5 flex items-end justify-between text-[#060B18] overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0B162C] transition-colors">
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#060B18]/30 text-[#060B18] flex items-center justify-center group-hover:bg-[#060B18] group-hover:text-white transition-colors">
                   <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
-                <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
+                <span className="text-xs sm:text-sm font-semibold leading-snug max-w-[120px] sm:max-w-[140px]">
                   HPLC &amp; MS Verified
                 </span>
               </Link>
 
-              {/* Card 4: Deep Forest-Obsidian Gradient Card */}
+              {/* Card 4: Deep Obsidian Gradient Card */}
               <Link
                 href="/shop"
-                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#0F172A] to-[#060B18] hover:from-[#1E3A8A] hover:to-[#223029] p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
+                className="group relative h-[96px] sm:h-[126px] rounded-xl bg-gradient-to-br from-[#0F172A] to-[#060B18] hover:from-[#162238] hover:to-[#0A1120] border border-white/15 p-3.5 sm:p-5 flex items-end justify-between text-white overflow-hidden shadow-sm transition-all"
               >
-                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/45 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#0B162C] transition-colors">
+                <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/35 text-white flex items-center justify-center group-hover:bg-white group-hover:text-[#060B18] transition-colors">
                   <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
                 <span className="text-xs sm:text-sm font-medium leading-snug max-w-[120px] sm:max-w-[140px]">
@@ -1801,7 +1802,7 @@ const HERO_SLIDES = [
                   <div>
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B162C]">
                       <Image
-                        src={article.image || "/assets/axiom-blog-hplc.jpg"}
+                        src={article.image || "/assets/axiom-blog-spps.jpg"}
                         alt={article.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
@@ -1843,15 +1844,73 @@ const HERO_SLIDES = [
 
         {/* 11. Military & First Responder Program (Full-Width Interactive Form) */}
         <section className="relative w-full overflow-hidden bg-[#0A1120] text-white border-y border-white/10">
-          {/* Darker Rich USA Flag Background */}
-          <Image
-            src="/assets/axiom-usa-flag-bg.jpg"
-            alt="United States flag honoring military, veterans, and first responders"
-            fill
-            sizes="100vw"
-            className="object-cover object-right lg:object-center opacity-90 contrast-125 brightness-95"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060B18]/65 via-[#060B18]/45 to-[#060B18]/80 lg:bg-gradient-to-r lg:from-[#060B18]/85 lg:via-[#060B18]/60 lg:to-[#060B18]/90" />
+          {/* SVG Wind-Displacement Filter for Realistic Cloth Ripples */}
+          <svg
+            aria-hidden="true"
+            width="0"
+            height="0"
+            className="absolute pointer-events-none"
+          >
+            <defs>
+              <filter id="usa-flag-wind" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.010 0.028"
+                  numOctaves="2"
+                  seed="7"
+                  result="windNoise"
+                >
+                  <animate
+                    attributeName="baseFrequency"
+                    values="0.010 0.028;0.014 0.038;0.010 0.028"
+                    dur="6s"
+                    repeatCount="indefinite"
+                  />
+                </feTurbulence>
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="windNoise"
+                  scale="28"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>
+
+          {/* Animated Hoisted USA Flag Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-6 z-0 overflow-hidden"
+          >
+            <div
+              className="relative w-full h-full scale-[1.06]"
+              style={{ filter: "url(#usa-flag-wind)" }}
+            >
+              <Image
+                src="/assets/axiom-usa-flag-bg.jpg"
+                alt="United States flag honoring military, veterans, and first responders"
+                fill
+                sizes="100vw"
+                className="object-cover object-right lg:object-center opacity-90 contrast-125 brightness-95"
+              />
+            </div>
+            {/* Unidirectional Wind-Driven Highlight & Shadow Folds (Left to Right) */}
+            <motion.div
+              animate={{ x: ["-50%", "0%"] }}
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute inset-y-0 left-0 w-[200%] opacity-50 mix-blend-soft-light will-change-transform"
+              style={{
+                background:
+                  "repeating-linear-gradient(104deg, rgba(6,11,24,0.42) 0%, rgba(255,255,255,0.28) 12.5%, rgba(6,11,24,0.42) 25%)",
+              }}
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#060B18]/65 via-[#060B18]/45 to-[#060B18]/80 lg:bg-gradient-to-r lg:from-[#060B18]/85 lg:via-[#060B18]/60 lg:to-[#060B18]/90" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Left Column: Verify Status Form (2nd on Mobile, 1st on Desktop) */}
@@ -2063,18 +2122,18 @@ const HERO_SLIDES = [
         {/* 11a. Frequently Asked Questions */}
         <section className="bg-[#060B18] py-10 sm:py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
-            {/* Left Dark Card */}
-            <div className="col-span-5 lg:col-span-4 bg-[#0B162C] text-white rounded-xl p-3.5 sm:p-6 lg:p-8 shadow-md">
-              <h2 className="font-butler text-base sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug">
+            {/* Left White Contrast Card */}
+            <div className="col-span-5 lg:col-span-4 bg-white text-[#060B18] border border-white/20 rounded-xl p-3.5 sm:p-6 lg:p-8 shadow-[0_14px_40px_rgba(0,0,0,0.45)]">
+              <h2 className="font-butler text-base sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug text-[#060B18]">
                 Frequently Asked Questions
               </h2>
-              <p className="mt-2 sm:mt-3 text-[10.5px] sm:text-xs lg:text-sm text-white/85 leading-snug sm:leading-relaxed">
+              <p className="mt-2 sm:mt-3 text-[10.5px] sm:text-xs lg:text-sm text-slate-600 leading-snug sm:leading-relaxed">
                 Quick answers to common questions about our research compounds, analytical testing,
                 quality standards, and ordering policies.
               </p>
               <Link
                 href="/faq"
-                className="mt-3 sm:mt-6 inline-flex items-center justify-center bg-white text-[#0B162C] hover:bg-slate-100 text-[10px] sm:text-xs font-bold px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-[4px] transition-colors"
+                className="mt-3 sm:mt-6 inline-flex items-center justify-center bg-[#0B162C] hover:bg-[#2563EB] text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-[4px] transition-colors"
               >
                 Learn More
               </Link>
@@ -2087,25 +2146,25 @@ const HERO_SLIDES = [
                 return (
                   <div
                     key={faq.question}
-                    className="border border-white/10 rounded-lg bg-[#0A1120] overflow-hidden"
+                    className="border border-white/10 rounded-lg bg-[#0A1120] overflow-hidden hover:border-blue-500/30 transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                       aria-expanded={isOpen}
-                      className="w-full px-3 py-2.5 sm:px-5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 text-left hover:bg-slate-50/70 transition-colors"
+                      className="w-full px-3 py-2.5 sm:px-5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
                     >
                       <span className="text-[11.5px] sm:text-sm font-bold text-white leading-snug">
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#60A5FA] shrink-0 transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-3 pb-3 sm:px-5 sm:pb-4 text-[11px] sm:text-sm text-slate-300 leading-relaxed border-t border-slate-100 pt-2 sm:pt-3">
+                      <div className="px-3 pb-3 sm:px-5 sm:pb-4 text-[11px] sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-2 sm:pt-3">
                         {faq.answer}
                       </div>
                     )}
@@ -2119,13 +2178,13 @@ const HERO_SLIDES = [
         {/* 11b. Why Researchers Choose Axiom One Section */}
         <section className="bg-[#060B18] py-8 sm:py-10 lg:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#060B18] via-[#1F2D26] to-[#2B3E35] text-white px-4 py-8 sm:px-10 sm:py-14 lg:px-12 lg:py-16 shadow-lg border border-[#0B162C]/30">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#283446] via-[#364459] to-[#1E293B] text-white px-4 py-8 sm:px-10 sm:py-14 lg:px-12 lg:py-16 shadow-[0_20px_50px_rgba(0,0,0,0.45)] border border-slate-300/25">
               <div className="text-center max-w-2xl mx-auto">
                 <h2 className="font-butler text-xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.01em] text-white">
                   Why Researchers Choose{" "}
-                  <span className="text-[#60A5FA]">Axiom One</span>
+                  <span className="italic text-[#BAE6FD]">Axiom One</span>
                 </h2>
-                <p className="mt-2 sm:mt-2.5 text-[11.5px] sm:text-sm text-[#D6DFD8] leading-relaxed">
+                <p className="mt-2 sm:mt-2.5 text-[11.5px] sm:text-sm text-slate-200/85 leading-relaxed">
                   From selecting your research materials to secure delivery, every step is
                   designed to be simple and straightforward.
                 </p>
@@ -2175,15 +2234,15 @@ const HERO_SLIDES = [
                       onClick={() => setActiveWhyStep(index)}
                       className={`relative flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 text-left p-3 sm:p-3.5 rounded-xl transition-all cursor-pointer border ${
                         isActive
-                          ? "bg-white/10 border-[#60A5FA]/50"
+                          ? "bg-white/15 border-[#BAE6FD]/50"
                           : "bg-transparent border-transparent hover:bg-white/5"
                       }`}
                     >
                       <div
                         className={`w-8 h-8 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center shrink-0 sm:mt-0.5 transition-colors ${
                           isActive
-                            ? "border-[#60A5FA] bg-[#0B162C] text-white"
-                            : "border-[#60A5FA]/35 bg-[#0B162C]/45 text-[#60A5FA]"
+                            ? "border-white bg-white text-[#1E293B]"
+                            : "border-white/30 bg-[#1E293B]/60 text-[#BAE6FD]"
                         }`}
                       >
                         <Icon className="w-5 h-5" />
@@ -2192,7 +2251,7 @@ const HERO_SLIDES = [
                         <h3 className="text-sm sm:text-[15px] font-bold text-white">
                           {step.title}
                         </h3>
-                        <p className="mt-1.5 text-xs text-[#D6DFD8]/85 leading-relaxed">
+                        <p className="mt-1.5 text-xs text-slate-200/80 leading-relaxed">
                           {step.description}
                         </p>
                       </div>
@@ -2208,9 +2267,9 @@ const HERO_SLIDES = [
               </div>
 
               {/* Interactive Step Action Bar */}
-              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-xs text-[#D6DFD8]">
-                  <strong className="text-[#60A5FA]">
+              <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs text-slate-200">
+                  <strong className="text-[#BAE6FD]">
                     Step 0{activeWhyStep + 1}:
                   </strong>{" "}
                   {[
@@ -2227,7 +2286,7 @@ const HERO_SLIDES = [
                     "/certificates",
                     "/shipping-policy",
                   ][activeWhyStep]}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#60A5FA] hover:bg-white text-[#060B18] text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-white hover:bg-[#BAE6FD] text-[#1E293B] text-xs font-bold uppercase tracking-wider transition-colors shrink-0 shadow-sm"
                 >
                   <span>
                     {[
@@ -2320,7 +2379,7 @@ const HERO_SLIDES = [
                       }
                       placeholder="Name"
                       aria-label="Name"
-                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C]"
+                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
                     />
 
                     <input
@@ -2333,7 +2392,7 @@ const HERO_SLIDES = [
                       }
                       placeholder="Phone number"
                       aria-label="Phone number"
-                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C]"
+                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
                     />
                     </div>
 
@@ -2346,7 +2405,7 @@ const HERO_SLIDES = [
                       }
                       placeholder="Country and city"
                       aria-label="Country and city"
-                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C]"
+                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
                     />
 
                     <select
@@ -2367,7 +2426,7 @@ const HERO_SLIDES = [
 
                     <button
                       type="submit"
-                      className="w-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white text-xs font-bold tracking-[0.08em] py-4 transition-colors"
+                      className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold tracking-[0.08em] py-4 rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] transition-colors cursor-pointer"
                     >
                       Submit a request
                     </button>
@@ -2496,6 +2555,16 @@ const HERO_SLIDES = [
                     Shipping Policy
                   </Link>
                 </li>
+                <li>
+                  <Link href="/blog" className="hover:text-white transition-colors">
+                    Research Journal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/affiliates" className="hover:text-white transition-colors">
+                    Affiliate Program
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
@@ -2528,6 +2597,44 @@ const HERO_SLIDES = [
               from this website, you confirm that you are a qualified researcher or laboratory
               professional and will use all products in a controlled research environment only.
             </p>
+          </div>
+
+          {/* Giant Outlined AXIOM Wordmark */}
+          <div
+            aria-hidden="true"
+            className="mt-12 sm:mt-16 pt-4 pb-2 flex justify-center overflow-hidden select-none pointer-events-none"
+          >
+            <span
+              className="footer-display-wordmark uppercase tracking-[-0.03em] leading-[0.88] text-[22vw] sm:text-[18vw] lg:text-[210px] xl:text-[245px] text-transparent"
+              style={{
+                WebkitTextStroke: "1px rgba(255, 255, 255, 0.2)",
+              }}
+            >
+              AXIOM
+            </span>
+          </div>
+
+          {/* Bottom Utility Bar */}
+          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400">
+            <span>© 2026 AXIOM</span>
+            <span className="text-center text-slate-500">
+              HIGH PURITY. LOT VERIFIED.
+            </span>
+            <div className="flex items-center gap-5">
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                PRIVACY
+              </Link>
+              <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                TERMS
+              </Link>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="hover:text-white transition-colors uppercase cursor-pointer"
+              >
+                BACK TO TOP ↑
+              </button>
+            </div>
           </div>
         </div>
       </footer>
