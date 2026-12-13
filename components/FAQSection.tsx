@@ -46,19 +46,19 @@ export default function FAQSection({
         className={`relative z-20 bg-[#060B18] py-12 sm:py-16 lg:py-20 border-t border-white/10 font-caviar ${className}`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
-          {/* Left Cobalt-Accented Obsidian Card */}
-          <div className="lg:col-span-4 bg-gradient-to-br from-[#0F1B35] to-[#0A1120] text-white border border-blue-500/25 rounded-xl p-5 sm:p-6 lg:p-8 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
-            <h2 className="font-butler text-xl sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug text-white">
+          {/* Left White Contrast Card */}
+          <div className="lg:col-span-4 bg-white text-[#060B18] border border-white/20 rounded-xl p-5 sm:p-6 lg:p-8 shadow-[0_14px_40px_rgba(0,0,0,0.45)]">
+            <h2 className="font-butler text-xl sm:text-2xl lg:text-[30px] font-normal tracking-[-0.01em] leading-snug text-[#060B18]">
               {title ?? "Frequently Asked Questions"}
             </h2>
             {subtitle && (
-              <p className="mt-2.5 sm:mt-3 text-xs lg:text-sm text-slate-300 leading-relaxed">
+              <p className="mt-2.5 sm:mt-3 text-xs lg:text-sm text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
             <Link
               href={calloutButtonLink}
-              className="mt-4 sm:mt-6 inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.12em] px-5 py-2.5 rounded-[4px] transition-colors shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+              className="mt-4 sm:mt-6 inline-flex items-center justify-center bg-[#0B162C] hover:bg-[#2563EB] text-white text-xs font-bold uppercase tracking-[0.12em] px-5 py-2.5 rounded-[4px] transition-colors shadow-sm"
             >
               {calloutButtonText}
             </Link>

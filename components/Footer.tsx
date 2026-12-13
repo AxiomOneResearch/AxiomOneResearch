@@ -135,6 +135,11 @@ export default function Footer(_props: FooterProps = {}) {
                   Research Journal
                 </Link>
               </li>
+              <li>
+                <Link href="/affiliates" className="hover:text-white transition-colors">
+                  Affiliate Program
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -167,6 +172,44 @@ export default function Footer(_props: FooterProps = {}) {
             from this website, you confirm that you are a qualified researcher or laboratory
             professional and will use all products in a controlled research environment only.
           </p>
+        </div>
+
+        {/* Giant Outlined AXIOM Wordmark */}
+        <div
+          aria-hidden="true"
+          className="mt-12 sm:mt-16 pt-4 pb-2 flex justify-center overflow-hidden select-none pointer-events-none"
+        >
+          <span
+            className="footer-display-wordmark uppercase tracking-[-0.03em] leading-[0.88] text-[22vw] sm:text-[18vw] lg:text-[210px] xl:text-[245px] text-transparent"
+            style={{
+              WebkitTextStroke: "1px rgba(255, 255, 255, 0.2)",
+            }}
+          >
+            AXIOM
+          </span>
+        </div>
+
+        {/* Bottom Utility Bar */}
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400">
+          <span>© 2026 AXIOM</span>
+          <span className="text-center text-slate-500">
+            HIGH PURITY. LOT VERIFIED.
+          </span>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              PRIVACY
+            </Link>
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+              TERMS
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="hover:text-white transition-colors uppercase cursor-pointer"
+            >
+              BACK TO TOP ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>
