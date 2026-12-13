@@ -140,8 +140,10 @@ export function resolveCardVariant(
   const variants = product.variants ?? [];
   if (variants.length === 0) return null;
   const want = (selectedDosage ?? "").trim().toLowerCase();
+  const wantCompact = want.replace(/\s+/g, "");
   return (
     variants.find((v) => (v.label ?? "").trim().toLowerCase() === want) ??
+    variants.find((v) => (v.label ?? "").replace(/\s+/g, "").toLowerCase() === wantCompact) ??
     variants.find((v) => v.sku.toLowerCase() === want) ??
     null
   );
