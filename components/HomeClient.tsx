@@ -1352,15 +1352,15 @@ const HERO_SLIDES = [
           </div>
         </section>
 
-        {/* 8. Dark Navy Ticker Strip */}
-        <div className="w-full bg-[#0B162C] text-white py-3.5 overflow-hidden border-y border-white/10">
+        {/* 8. Ice-Slate Ticker Strip */}
+        <div className="w-full bg-[#EEF3F9] text-[#07142B] py-3.5 overflow-hidden border-y border-slate-300/70">
           <div className="animate-marquee whitespace-nowrap flex items-center gap-10 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase">
             {[0, 1].map((loop) => (
               <div key={loop} className="flex items-center gap-10 pr-10">
-                <span>• RESEARCH-GRADE COMPOUNDS</span>
-                <span>• HIGH-PURITY PEPTIDES</span>
-                <span>• FAST AND RELIABLE SHIPPING</span>
-                <span>• THIRD-PARTY TESTED</span>
+                <span><span className="text-[#2563EB] mr-2">•</span>RESEARCH-GRADE COMPOUNDS</span>
+                <span><span className="text-[#2563EB] mr-2">•</span>HIGH-PURITY PEPTIDES</span>
+                <span><span className="text-[#2563EB] mr-2">•</span>FAST AND RELIABLE SHIPPING</span>
+                <span><span className="text-[#2563EB] mr-2">•</span>THIRD-PARTY TESTED</span>
               </div>
             ))}
           </div>
@@ -1549,7 +1549,7 @@ const HERO_SLIDES = [
         </section>
 
         {/* 9a. Verification Ticker Strip */}
-        <div className="w-full bg-[#0B162C] text-white py-4 overflow-hidden border-y border-white/10">
+        <div className="w-full bg-[#EEF3F9] text-[#07142B] py-4 overflow-hidden border-y border-slate-300/70">
           <div className="animate-marquee whitespace-nowrap flex items-center gap-12 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase">
             {[0, 1].map((loop) => (
               <div key={loop} className="flex items-center gap-12 pr-12">

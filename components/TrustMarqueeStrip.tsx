@@ -12,27 +12,27 @@ const TRUST_ITEMS = [
 ];
 
 /**
- * Shared deep navy marquee trust strip rendered directly above FAQ sections across the site.
+ * Shared light laboratory-slate marquee trust strip rendered directly above FAQ sections across the site.
  */
 export default function TrustMarqueeStrip() {
   return (
     <section
       aria-label="Axiom One Research Laboratory Standards"
       data-motion-owner="true"
-      className="relative w-full py-4 sm:py-5 bg-[#0B162C] border-y border-white/10 overflow-hidden select-none font-caviar"
+      className="relative w-full py-4 sm:py-5 bg-[#EEF3F9] border-y border-slate-300/70 overflow-hidden select-none font-caviar"
     >
       {/* Left & Right Soft Edge Fades */}
       <div
         aria-hidden="true"
         style={{
-          background: "linear-gradient(90deg, #0B162C 0%, rgba(7, 20, 43, 0) 100%)",
+          background: "linear-gradient(90deg, #EEF3F9 0%, rgba(238, 243, 249, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10"
       />
       <div
         aria-hidden="true"
         style={{
-          background: "linear-gradient(270deg, #0B162C 0%, rgba(7, 20, 43, 0) 100%)",
+          background: "linear-gradient(270deg, #EEF3F9 0%, rgba(238, 243, 249, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10"
       />
@@ -45,7 +45,7 @@ export default function TrustMarqueeStrip() {
         {[...Array(4)].map((_, i) => (
           <div
             key={i}
-            className="flex items-center gap-7 sm:gap-9 mx-4 font-butler text-base sm:text-lg font-normal tracking-wide text-white shrink-0 whitespace-nowrap"
+            className="flex items-center gap-7 sm:gap-9 mx-4 font-butler text-base sm:text-lg font-normal tracking-wide text-[#07142B] shrink-0 whitespace-nowrap"
           >
             {TRUST_ITEMS.map((item) => (
               <span key={item} className="contents">
@@ -54,7 +54,7 @@ export default function TrustMarqueeStrip() {
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"
-                  fill="#60A5FA"
+                  fill="#2563EB"
                   aria-hidden="true"
                   className="shrink-0"
                 >
