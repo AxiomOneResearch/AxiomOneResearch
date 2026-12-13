@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Military & Veteran Discount | Amino Based";
+const TITLE = "Military & Veteran Discount | Axiom One Research";
 const DESCRIPTION =
   "Active duty, reserve, and veteran researchers get 30% off with a verified Military ID. Submit your verification to receive a one-time discount code.";
 
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/military-discount`,
-    siteName: "Amino Based",
+    siteName: "Axiom One Research",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
   },
 };
 

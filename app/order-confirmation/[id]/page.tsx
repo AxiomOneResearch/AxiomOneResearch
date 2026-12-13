@@ -185,7 +185,7 @@ export default async function OrderConfirmationPage({
                           re-encoding or resampling risks corrupting the modules. */}
                       <Image
                         src={paymentInfo.qrPath}
-                        alt={`${paymentInfo.label} payment QR code for Amino Based`}
+                        alt={`${paymentInfo.label} payment QR code for Axiom One Research`}
                         width={200}
                         height={200}
                         unoptimized

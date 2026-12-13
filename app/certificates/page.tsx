@@ -6,9 +6,9 @@ import CertificatesClient from "@/components/certificates/CertificatesClient";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Certificates of Analysis (COA) | HPLC & MS Verified | Amino Based";
+const TITLE = "Certificates of Analysis (COA) | HPLC & MS | Axiom One Research";
 const DESCRIPTION =
-  "Access batch-specific Certificates of Analysis for all Amino Based research peptides. View reverse-phase HPLC purity chromatograms and mass spectrometry reports.";
+  "Verify lot-specific Certificates of Analysis for Axiom One Research peptides, including reverse-phase HPLC purity profiles and mass spectrometry data.";
 
 export const metadata = {
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/certificates`,
-    siteName: "Amino Based",
+    siteName: "Axiom One Research",
     type: "website",
     images: [{ url: `${siteUrl}/assets/certificates/coa-hero-lab.jpg` }],
   },

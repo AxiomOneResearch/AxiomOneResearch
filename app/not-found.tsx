@@ -2,8 +2,8 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Page Not Found | Amino Based",
-  description: "The requested page or research protocol could not be located in the Amino Based archive.",
+  title: "Page Not Found | Axiom One Research",
+  description: "The requested page or research protocol could not be located in the Axiom One Research archive.",
   robots: { index: false, follow: false },
 };
 
