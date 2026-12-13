@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Syncopate, Michroma, Open_Sans, Cormorant_Garamond, Bodoni_Moda, Josefin_Sans } from "next/font/google";
+import { Syncopate, Michroma, Open_Sans, Cormorant_Garamond, Josefin_Slab, EB_Garamond } from "next/font/google";
 import "./globals.css";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SessionProvider from "@/components/providers/SessionProvider";
@@ -37,15 +37,17 @@ const cormorantFont = Cormorant_Garamond({
   variable: "--font-cormorant",
 });
 
-const butlerFont = Bodoni_Moda({
+const butlerFont = Josefin_Slab({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-butler",
 });
 
-const caviarFont = Josefin_Sans({
+const caviarFont = EB_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-caviar",
 });
 
