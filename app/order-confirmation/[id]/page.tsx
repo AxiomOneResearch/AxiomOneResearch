@@ -129,7 +129,7 @@ export default async function OrderConfirmationPage({
     // page with router.push(), a client-side navigation, and the shipping
     // address below renders as plain text in the very first paint.
     // Authorisation above is untouched — this is a presentation attribute only.
-    <div className="min-h-screen bg-[#060B18] text-gray-900" data-clarity-mask="true">
+    <div className="min-h-screen bg-[#060B18] text-white" data-clarity-mask="true">
       <div className="px-4 pt-28 pb-12 md:px-8 md:pt-36 lg:px-12">
       <div className="max-w-3xl mx-auto flex flex-col gap-8">
         {/* Wayfinding Breadcrumbs */}
@@ -146,24 +146,24 @@ export default async function OrderConfirmationPage({
           <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
             <CheckCircle2 className="w-8 h-8 text-emerald-500" />
           </div>
-          <h1 className="text-2xl md:text-4xl font-inter uppercase font-bold tracking-wider text-gray-900">
+          <h1 className="text-2xl md:text-4xl font-inter uppercase font-bold tracking-wider text-white">
             Order Confirmed
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-slate-300">
             Order{" "}
-            <span className="text-gray-900 font-medium">#{order.orderNumber || order.id}</span> has
+            <span className="text-[#60A5FA] font-semibold">#{order.orderNumber || order.id}</span> has
             been received.
           </p>
         </div>
 
         {isPendingManualPayment && (
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex items-start gap-4">
-            <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="bg-[#181C24] border border-amber-400/35 rounded-2xl p-6 flex items-start gap-4">
+            <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-sm font-bold text-amber-800 uppercase tracking-widest">
+              <h2 className="text-sm font-bold text-amber-300 uppercase tracking-widest">
                 Payment Pending Confirmation
               </h2>
-              <p className="text-xs text-amber-700 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                 {order.paymentMethod === "zelle" &&
                   "We've reserved your order. Please complete your Zelle payment for the total amount below and our team will confirm receipt shortly."}
                 {order.paymentMethod === "venmo" &&
@@ -191,25 +191,25 @@ export default async function OrderConfirmationPage({
                         unoptimized
                         className="block h-[200px] w-[200px]"
                       />
-                      <p className="mt-2 text-[11px] text-amber-700">
+                      <p className="mt-2 text-[11px] text-slate-700">
                         Scan with your banking app to open {paymentInfo.label}
                       </p>
                     </div>
                   )}
                   {paymentInfo.recipient ? (
-                    <p className="text-xs text-amber-800">
-                      Send to: <strong>{paymentInfo.recipient}</strong>
+                    <p className="text-xs text-amber-200">
+                      Send to: <strong className="text-white">{paymentInfo.recipient}</strong>
                     </p>
                   ) : (
-                    <p className="text-xs text-amber-800">
+                    <p className="text-xs text-amber-200">
                       {paymentInfo.qrPath
                         ? `If the QR code above will not scan, contact us and we will send your ${paymentInfo.label} payment details.`
                         : `Please contact us before sending payment and we will confirm the ${paymentInfo.label} details for your order.`}
                     </p>
                   )}
-                  <p className="text-xs text-amber-700">
-                    Send <strong>${Number(order.total || 0).toFixed(2)}</strong> and include order{" "}
-                    <strong>#{order.orderNumber || order.id}</strong> in the payment note.
+                  <p className="text-xs text-slate-300">
+                    Send <strong className="text-white">${Number(order.total || 0).toFixed(2)}</strong> and include order{" "}
+                    <strong className="text-white">#{order.orderNumber || order.id}</strong> in the payment note.
                   </p>
                 </div>
               )}
@@ -217,9 +217,9 @@ export default async function OrderConfirmationPage({
           </div>
         )}
 
-        <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-6">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 mb-5 border-b border-black/10 pb-4 flex items-center gap-2">
-            <Package className="w-4 h-4" />
+        <div className="bg-[#181C24] border border-white/15 rounded-2xl shadow-sm p-6">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-white mb-5 border-b border-white/10 pb-4 flex items-center gap-2">
+            <Package className="w-4 h-4 text-[#60A5FA]" />
             Items
           </h2>
           <div className="flex flex-col gap-5">
@@ -233,32 +233,32 @@ export default async function OrderConfirmationPage({
                 return (
                   <div key={item.id || idx} className="flex items-center justify-between gap-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium text-gray-900">{title}</span>
+                      <span className="text-sm font-medium text-white">{title}</span>
                       {item.variantTitle && (
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mt-1">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#93C5FD] mt-1">
                           {item.variantTitle}
                         </span>
                       )}
-                      <span className="text-xs text-gray-500 mt-1">Qty {quantity}</span>
+                      <span className="text-xs text-slate-400 mt-1">Qty {quantity}</span>
                     </div>
-                    <span className="text-sm font-light text-gray-900 shrink-0">
+                    <span className="text-sm font-medium text-white shrink-0">
                       ${(price * quantity).toFixed(2)}
                     </span>
                   </div>
                 );
               })
             ) : (
-              <p className="text-sm text-gray-500">No items recorded.</p>
+              <p className="text-sm text-slate-400">No items recorded.</p>
             )}
           </div>
         </div>
 
         {shippingAddress?.line1 && (
-          <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-6">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 mb-4 border-b border-black/10 pb-4">
+          <div className="bg-[#181C24] border border-white/15 rounded-2xl shadow-sm p-6">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white mb-4 border-b border-white/10 pb-4">
               Shipping Address
             </h2>
-            <div className="flex flex-col gap-1 text-sm text-gray-600">
+            <div className="flex flex-col gap-1 text-sm text-slate-300">
               <span>{shippingAddress.line1}</span>
               {shippingAddress.line2 && <span>{shippingAddress.line2}</span>}
               <span>
@@ -269,39 +269,39 @@ export default async function OrderConfirmationPage({
           </div>
         )}
 
-        <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-6 flex flex-col gap-3">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-black/10 pb-4 mb-1">
+        <div className="bg-[#181C24] border border-white/15 rounded-2xl shadow-sm p-6 flex flex-col gap-3">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-white border-b border-white/10 pb-4 mb-1">
             Order Summary
           </h2>
-          <div className="flex justify-between text-sm text-gray-500">
+          <div className="flex justify-between text-sm text-slate-300">
             <span>Subtotal</span>
-            <span>${Number(order.subtotal || 0).toFixed(2)}</span>
+            <span className="text-white">${Number(order.subtotal || 0).toFixed(2)}</span>
           </div>
           {!!order.discountTotal && (
-            <div className="flex justify-between text-sm text-emerald-600">
+            <div className="flex justify-between text-sm text-emerald-400">
               <span>Discount</span>
               <span>-${Number(order.discountTotal).toFixed(2)}</span>
             </div>
           )}
-          <div className="flex justify-between text-sm text-gray-500">
+          <div className="flex justify-between text-sm text-slate-300">
             <span>Shipping</span>
-            <span>{order.shippingTotal ? `$${Number(order.shippingTotal).toFixed(2)}` : "Free"}</span>
+            <span className="text-white">{order.shippingTotal ? `$${Number(order.shippingTotal).toFixed(2)}` : "Free"}</span>
           </div>
           {!!order.feeTotal && (
-            <div className="flex justify-between text-sm text-gray-500">
+            <div className="flex justify-between text-sm text-slate-300">
               <span>Fees</span>
-              <span>${Number(order.feeTotal).toFixed(2)}</span>
+              <span className="text-white">${Number(order.feeTotal).toFixed(2)}</span>
             </div>
           )}
-          <div className="flex justify-between items-center pt-3 mt-1 border-t border-black/10 text-gray-900 font-medium">
+          <div className="flex justify-between items-center pt-3 mt-1 border-t border-white/10 text-white font-medium">
             <span className="text-sm">Total</span>
-            <span className="text-2xl font-light">${Number(order.total || 0).toFixed(2)}</span>
+            <span className="text-2xl font-light text-white">${Number(order.total || 0).toFixed(2)}</span>
           </div>
         </div>
 
         <Link
           href="/shop"
-          className="w-fit mx-auto px-8 py-3 bg-gray-900 text-white text-sm font-bold uppercase tracking-wider rounded-full hover:bg-gray-700 transition-colors"
+          className="w-fit mx-auto px-8 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold uppercase tracking-wider rounded-full transition-colors shadow-[0_8px_24px_rgba(37,99,235,0.3)]"
         >
           Continue Shopping
         </Link>

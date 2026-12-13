@@ -100,7 +100,7 @@ export default function CartDrawer() {
                 {Math.round(shippingProgressPct)}%
               </span>
             </div>
-            <div className="w-full h-1.5 bg-stone-300 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
               <div
                 className="h-full bg-[#2563EB] rounded-full transition-all duration-500"
                 style={{ width: `${shippingProgressPct}%` }}
@@ -166,7 +166,7 @@ export default function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => removeItem(line.lineId)}
-                          className="w-7 h-7 rounded-[4px] flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0"
+                          className="w-7 h-7 rounded-[4px] flex items-center justify-center text-slate-400 hover:text-red-400 hover:bg-red-950/40 transition-colors shrink-0 cursor-pointer"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ export default function CartDrawer() {
 
                       {line.variantTitle && (
                         <div className="mt-1">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#0B162C]/5 border border-[#0B162C]/15 text-white text-[10px] font-bold uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-blue-500/15 border border-blue-400/30 text-[#93C5FD] text-[10px] font-bold uppercase tracking-wider">
                             {line.variantTitle}
                           </span>
                         </div>
@@ -184,11 +184,11 @@ export default function CartDrawer() {
 
                     {/* Quantity & Price */}
                     <div className="flex items-center justify-between mt-3">
-                      <div className="inline-flex items-center border border-white/10 rounded-[4px] overflow-hidden bg-white h-7 px-1">
+                      <div className="inline-flex items-center border border-white/15 rounded-[4px] overflow-hidden bg-[#181C24] h-7 px-1">
                         <button
                           type="button"
                           onClick={() => updateQuantity(line.lineId, line.quantity - 1)}
-                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-stone-100 transition-colors"
+                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
@@ -199,7 +199,7 @@ export default function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(line.lineId, line.quantity + 1)}
-                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-stone-100 transition-colors"
+                          className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
@@ -236,7 +236,7 @@ export default function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="w-full h-12 rounded-[4px] bg-[#0B162C] hover:bg-[#1E3A8A] text-white font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-sm flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-[4px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs uppercase tracking-[0.14em] transition-colors shadow-[0_8px_24px_rgba(37,99,235,0.3)] flex items-center justify-center gap-2"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />
