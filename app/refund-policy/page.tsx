@@ -1,9 +1,9 @@
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Refund, Return & Replacement Policy | Axiom One Research";
+const TITLE = "Refund & Return Policy | Axiom One Research";
 const DESCRIPTION =
-  "Axiom One Research policy covering damaged-in-transit replacements, unopened vial RMAs, pre-dispatch cancellations, and refund timelines.";
+  "Axiom One Research policy for transit-damaged replacements, unopened vial RMAs, pre-dispatch cancellations, and refund timelines.";
 
 export const metadata = {
   title: TITLE,
@@ -30,101 +30,98 @@ export default function RefundPolicyPage() {
     <LegalPageLayout
       eyebrow="Order Assurance"
       title="Refund & Return Policy"
-      intro="Because lyophilized research peptides require unbroken cold-chain custody and seal integrity, Axiom One Research enforces strict quality controls on returns, replacements, and order cancellations."
-      lastUpdated="November 14, 2026"
+      intro="Lyophilized research reagents require uninterrupted cold-chain custody and intact tamper seals. Axiom One Research maintains strict standards for returns, replacements, and order cancellations."
+      lastUpdated="December 14, 2026"
     >
       <div>
-        <h2>1. Chain-of-Custody &amp; Seal Integrity</h2>
+        <h2>1. Seal Integrity &amp; Custody</h2>
         <p>
-          Axiom One Research manufactures analytical-grade reagents strictly for laboratory research. Once a vial leaves our controlled
-          custody, external temperature swings, handling, or seal tampering compromise chemical sterility and lot reliability.
-          Accordingly, <strong>opened, unsealed, or reconstituted vials cannot be returned under any circumstances</strong>.
+          Axiom One Research supplies analytical reagents solely for laboratory research. Once a vial leaves our
+          facility, external handling or temperature exposure can compromise sterility and lot reliability. For this
+          reason, <strong>opened, unsealed, or reconstituted vials are never eligible for return</strong>.
         </p>
         <p>
-          This safeguard ensures that every vial dispatched from our facility is freshly synthesized and never restocked from
-          an unverified environment.
+          This policy guarantees that every vial shipped from our inventory is freshly synthesized and never restocked
+          from an uncontrolled environment.
         </p>
       </div>
 
       <div>
-        <h2>2. Damaged, Compromised, or Incorrect Orders (7-Day Guarantee)</h2>
+        <h2>2. Damaged or Incorrect Shipments (7-Day Guarantee)</h2>
         <p>
-          If your shipment arrives with cracked borosilicate glass, compromised stoppers, missing units, or an item that does
-          not match your order manifest, Axiom One Research will issue a complimentary replacement or full refund:
+          If a parcel arrives with broken glass, compromised crimp seals, missing vials, or an item differing from your
+          order manifest, Axiom One Research will provide a free replacement or full refund:
         </p>
         <ul>
           <li>
-            <strong>Reporting Window:</strong> Notify our support team within <strong>7 calendar days</strong> of courier
-            delivery through our <a href="/contact-us">Contact page</a>.
+            <strong>Reporting Window:</strong> Contact our support team within <strong>7 calendar days</strong> of
+            delivery via our <a href="/contact-us">Contact page</a>.
           </li>
           <li>
-            <strong>Verification Photos:</strong> Include your order number, a brief description, and clear photos showing the
-            shipping carton, affected vial(s), and printed batch lot label.
+            <strong>Photo Evidence:</strong> Include your order number, a brief note, and clear photos of the outer box,
+            affected vial(s), and printed batch label.
           </li>
           <li>
-            <strong>Prompt Resolution:</strong> Following review, we will dispatch an expedited replacement at zero cost or
-            credit 100% back to your original payment method.
+            <strong>Resolution:</strong> Once verified, we will ship an expedited replacement at no charge or refund 100%
+            to your original payment method.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>3. Unopened Vial Returns &amp; RMA Process (14-Day Window)</h2>
-        <p>
-          If an order was placed in error, completely unopened vials may qualify for return under the following conditions:
-        </p>
+        <h2>3. Unopened Vial Returns &amp; RMA (14-Day Window)</h2>
+        <p>Unopened orders placed in error may qualify for return under the following conditions:</p>
         <ul>
-          <li>The return request is logged within <strong>14 calendar days</strong> of delivery.</li>
+          <li>The return request is submitted within <strong>14 calendar days</strong> of courier delivery.</li>
           <li>
-            All vials remain factory-sealed with tamper-evident caps intact, stoppers unpunctured, and original thermal
-            packaging preserved.
+            All vials remain factory-sealed with intact tamper-evident caps, unpunctured stoppers, and original
+            insulated packaging.
           </li>
           <li>
-            You obtain an approved <strong>Return Merchandise Authorization (RMA)</strong> number prior to shipping. Unauthorized
-            returns arriving without an RMA cannot be accepted or refunded.
+            An approved <strong>Return Merchandise Authorization (RMA)</strong> number is issued before shipping. Parcels
+            returned without an RMA cannot be processed.
           </li>
           <li>
-            Approved returns of unopened reagents undergo quarantine inspection and incur a 15% restocking and disposal
-            assessment. Return cold-pack courier postage is the responsibility of the sender.
+            Approved unopened returns undergo quarantine inspection and carry a 15% restocking and disposal fee. Return
+            express postage is covered by the sender.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>4. Pre-Dispatch Order Cancellations</h2>
+        <h2>4. Pre-Dispatch Cancellations</h2>
         <p>
-          You may cancel an order for a full 100% refund any time <strong>before thermal packing assembly and courier handoff</strong>.
-          Once a parcel enters insulated pack-out or carrier transit, it can no longer be intercepted and is governed by the
-          return terms above. For urgent cancellations, contact us immediately with &ldquo;URGENT CANCELLATION&rdquo; in your
-          message subject.
+          Orders may be cancelled for a full 100% refund any time <strong>prior to pack-out and carrier handoff</strong>.
+          Once a shipment enters thermal packing or courier transit, it cannot be intercepted and falls under the return
+          terms above. For urgent cancellations, include &ldquo;URGENT CANCELLATION&rdquo; in your message subject.
         </p>
       </div>
 
       <div>
-        <h2>5. Non-Refundable Cases</h2>
-        <p>Refunds and replacements are not available in the following situations:</p>
+        <h2>5. Non-Eligible Items</h2>
+        <p>Refunds or replacements cannot be issued in the following cases:</p>
         <ul>
-          <li>Vials with removed flip-off caps, punctured stoppers, or powder dissolved in bacteriostatic water or solvent.</li>
-          <li>Degradation caused by improper post-delivery storage (such as leaving vials unrefrigerated instead of at -20&deg;C).</li>
-          <li>Bespoke custom-synthesized sequences, unless independent analytical purity falls below our &ge;99% guarantee.</li>
-          <li>Transit delays caused by international customs holds, regulatory seizures, or inaccurate checkout addresses.</li>
-          <li>Original shipping fees, unless the shipment failure resulted from an error on our part.</li>
+          <li>Vials with removed caps, punctured stoppers, or reconstituted solutions.</li>
+          <li>Degradation resulting from improper post-delivery storage (e.g., failing to store at -20&deg;C).</li>
+          <li>Custom-synthesized sequences, unless independent testing falls below our &ge;99% purity standard.</li>
+          <li>Delays caused by international customs holds, regulatory inspection, or incorrect shipping addresses.</li>
+          <li>Original shipping charges, unless the issue resulted from an Axiom One Research fulfillment error.</li>
         </ul>
       </div>
 
       <div>
-        <h2>6. Refund Settlement Timeline</h2>
+        <h2>6. Refund Processing Time</h2>
         <p>
-          Once a qualifying return passes inspection or a refund is approved, credits are initiated immediately to your original
-          payment method. Depending on your card issuer or bank, funds typically post within <strong>5 to 10 business days</strong>.
+          Approved refunds are issued immediately to the original payment method upon inspection or approval. Depending on
+          your financial institution, credits typically appear within <strong>5 to 10 business days</strong>.
         </p>
       </div>
 
       <div>
         <h2>7. Support &amp; Lot Assistance</h2>
         <p>
-          For assistance with damaged parcels, RMA approvals, or batch documentation, reach our scientific support desk via the{" "}
-          <a href="/contact-us">Contact page</a> or email <strong>orders@axiomoneresearch.com</strong>.
+          For assistance with transit damage, RMA requests, or batch documentation, reach us through the{" "}
+          <a href="/contact-us">Contact page</a> or email <strong>support@axiomone.com</strong>.
         </p>
       </div>
     </LegalPageLayout>
