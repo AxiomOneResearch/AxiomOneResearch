@@ -2,220 +2,230 @@ import type { BlogPost } from "./types/blog";
 
 export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
   {
-    id: "hplc-purity-testing",
-    slug: "understanding-hplc-lc-ms-peptide-verification",
-    title: "Understanding Reverse-Phase HPLC & LC-MS Peptide Verification",
+    id: "spps-fmoc-synthesis",
+    slug: "fmoc-solid-phase-peptide-synthesis-optimization",
+    title: "Solid-Phase Peptide Synthesis (SPPS): Fmoc Chemistry & Resin Cleavage",
     status: "published",
-    category: "Analytical Methods",
-    publishedAt: "2026-11-15T12:00:00.000Z",
-    updatedAt: "2026-11-16T14:00:00.000Z",
-    readTime: "4 min read",
-    featuredImage: {
-      id: "media-axiom-blog-hplc",
-      url: "/assets/axiom-blog-hplc.jpg",
-      alt: "Reverse-Phase HPLC and LC-MS peptide purity chromatogram verification",
-    },
-    excerpt:
-      "How chromatographic peak integration and mass spectrometry confirm amino acid sequence identity and ≥99% purity.",
-    keyTakeaways: [
-      {
-        text: "Reverse-phase HPLC (RP-HPLC) separates target peptide sequences from deletion, truncation, and oxidized impurities on a hydrophobic C18 stationary phase.",
-      },
-      {
-        text: "Peak integration at 214 nm UV absorbance quantifies peptide amide-bond purity to confirm ≥99.0% analytical purity.",
-      },
-      {
-        text: "Electrospray ionization mass spectrometry (ESI-MS) verifies intact monoisotopic molecular mass within ±0.5 Da of theoretical stoichiometry.",
-      },
-      {
-        text: "Combining chromatographic purity with orthogonal mass identity eliminates false positives from co-eluting synthesis byproducts.",
-      },
-    ],
-    shortAnswer:
-      "Reverse-phase HPLC measures chemical purity by separating peptide species by hydrophobicity and integrating UV absorbance at 214 nm, while LC-MS confirms exact molecular identity by matching observed mass-to-charge ions against the theoretical amino acid sequence.",
-    introScope:
-      "This analytical protocol monograph outlines the dual RP-HPLC and ESI-MS verification workflow used to qualify research-grade lyophilized peptides at Axiom One Research.",
-    structuredSections: [
-      {
-        id: "section-rp-hplc",
-        heading: "How Does Reverse-Phase HPLC Quantify Peptide Purity?",
-        subsections: [
-          {
-            heading: "Gradient Elution & UV 214 nm Detection",
-            content:
-              "Synthetic peptides are injected onto an analytical C18 column and eluted across a linear acetonitrile/water gradient buffered with 0.1% trifluoroacetic acid (TFA). Because peptide amide bonds absorb strongly at 214 nm, peak area integration provides an accurate, label-free purity percentage.",
-          },
-          {
-            heading: "Identifying Deletion & Oxidation Peaks",
-            content:
-              "Single-amino-acid deletion sequences or methionine/cysteine oxidation products exhibit subtle hydrophobicity shifts that resolve as satellite shoulders before or after the primary target peak.",
-          },
-        ],
-      },
-      {
-        id: "section-lc-ms",
-        heading: "Why Is Mass Spectrometry Required Alongside HPLC?",
-        subsections: [
-          {
-            heading: "Orthogonal Molecular Weight Confirmation",
-            content:
-              "While HPLC confirms homogeneity, LC-MS confirms identity. Multiply charged ion envelopes ([M+2H]2+, [M+3H]3+) are deconvoluted to verify that the dominant chromatographic peak corresponds to the exact calculated monoisotopic mass.",
-          },
-        ],
-      },
-    ],
-    limitations: [
-      "Analytical characterization applies strictly to in-vitro laboratory qualification and reference standards.",
-      "HPLC purity does not account for residual counter-ions (e.g., TFA or acetate salts) or trace moisture content.",
-    ],
-    faqs: [
-      {
-        question: "What purity threshold does Axiom One Research require?",
-        answer:
-          "Every research peptide lot is qualified to ≥99.0% purity by analytical RP-HPLC with matching LC-MS molecular mass confirmation.",
-      },
-      {
-        question: "Where can I inspect lot-specific analytical data?",
-        answer:
-          "Published lot Certificates of Analysis (COAs) can be viewed directly on our Certificates page (/certificates).",
-      },
-    ],
-  },
-  {
-    id: "lyophilized-storage",
-    slug: "lyophilized-peptide-storage-cold-chain",
-    title: "Best Practices for Lyophilized Peptide Storage & Cold-Chain Handling",
-    status: "published",
-    category: "Lab Protocols",
-    publishedAt: "2026-11-08T12:00:00.000Z",
-    updatedAt: "2026-11-09T10:00:00.000Z",
+    category: "Synthesis Chemistry",
+    publishedAt: "2026-12-08T12:00:00.000Z",
+    updatedAt: "2026-12-09T14:00:00.000Z",
     readTime: "5 min read",
     featuredImage: {
-      id: "media-axiom-blog-storage",
-      url: "/assets/axiom-blog-storage.jpg",
-      alt: "Lyophilized peptide vials in cold-chain laboratory storage",
+      id: "media-axiom-blog-spps",
+      url: "/assets/axiom-blog-spps.jpg",
+      alt: "Automated solid-phase peptide synthesizer glass reaction vessels and stainless manifolds",
     },
     excerpt:
-      "Maintaining molecular stability from synthesis to bench-top reconstitution with controlled temperature protocols.",
+      "How orthogonal Fmoc deprotection, carbodiimide coupling, and scavenger-tuned resin cleavage minimize deletion sequences.",
     keyTakeaways: [
       {
-        text: "Solid-state lyophilized peptides remain thermodynamically stable for 24–36 months when stored sealed at -20°C away from light and moisture.",
+        text: "Fmoc/tBu solid-phase synthesis enables mild base-labile N-terminal deprotection while acid-labile side-chain protecting groups remain intact until final cleavage.",
       },
       {
-        text: "Always allow frozen vials to equilibrate to ambient temperature (20–30 minutes) before breaking the seal to prevent atmospheric condensation.",
+        text: "Double-coupling hindered beta-branched residues (Val, Ile, Thr) with Oxyma/DIC reduces internal deletion impurities before preparative purification.",
       },
       {
-        text: "Introduce sterile solvent gently down the glass wall and swirl smoothly—avoid vigorous vortexing that can shear tertiary peptide structures.",
+        text: "Optimized trifluoroacetic acid (TFA) scavenger cocktails (TIS/H2O/DODT) prevent carbocation alkylation of sensitive Trp, Cys, and Met side chains.",
       },
       {
-        text: "Store reconstituted aqueous aliquots at 2°C–8°C and avoid repeated freeze-thaw cycles.",
+        text: "In-process Kaiser/chloranil colorimetric checks verify complete acylation at difficult hydrophobic chain intervals.",
       },
     ],
     shortAnswer:
-      "Store sealed lyophilized vials at -20°C protected from light and humidity; equilibrate to room temperature before opening, reconstitute gently along the vial wall, and refrigerate working solutions at 2°C–8°C.",
+      "Fmoc solid-phase peptide synthesis builds defined amino acid sequences on an insoluble polymer resin using iterative piperidine deprotection and carbodiimide coupling, followed by scavenger-protected TFA cleavage to yield high-purity crude peptide.",
     introScope:
-      "This laboratory handling guide summarizes temperature, moisture, and reconstitution controls that preserve peptide assay reproducibility across multi-week experimental timelines.",
+      "This technical synthesis note details the solid-phase coupling, capping, and resin cleavage controls used at Axiom One Research to achieve clean crude profiles prior to preparative RP-HPLC.",
     structuredSections: [
       {
-        id: "section-lyophilized-stability",
-        heading: "How Should Lyophilized Vials Be Stored Upon Arrival?",
+        id: "section-fmoc-cycles",
+        heading: "How Does Fmoc Cycle Control Prevent Sequence Deletions?",
         subsections: [
           {
-            heading: "Solid-State vs. Solution Stability",
+            heading: "Coupling Reagents & Epimerization Suppression",
             content:
-              "Lyophilization removes water under vacuum to arrest hydrolytic cleavage and deamidation. Kept sealed in Type-1 borosilicate glass at -20°C, peptides maintain >99% integrity for extended archival periods.",
+              "Activating Fmoc-amino acids with N,N'-diisopropylcarbodiimide (DIC) and Ethyl cyanohydroxyiminoacetate (Oxyma Pure) accelerates amide bond formation while suppressing oxazolone-mediated racemization. Sterically hindered residues undergo automated double-coupling and acetic anhydride capping to prevent (n-1) deletion peptides.",
           },
           {
-            heading: "Preventing Moisture Ingress",
+            heading: "Resin Swelling & Hydrophobic Aggregation",
             content:
-              "Opening a sub-zero vial directly in humid lab air causes rapid condensation onto the hygroscopic peptide cake. Equilibrating the sealed vial at room temperature for 20–30 minutes eliminates moisture uptake.",
+              "Longer amphipathic sequences can self-associate on polystyrene supports through beta-sheet hydrogen bonding. Using low-loading PEG-polystyrene resins alongside chaotropic co-solvents maintains chain solvation and quantitative reagent diffusion.",
           },
         ],
       },
       {
-        id: "section-reconstitution",
-        heading: "What Is the Optimal Bench-Top Reconstitution Workflow?",
+        id: "section-cleavage",
+        heading: "Why Is Scavenger Composition Critical During Resin Cleavage?",
         subsections: [
           {
-            heading: "Gentle Dissolution & Aliquoting",
+            heading: "Trapping Tert-Butyl & Trityl Cations",
             content:
-              "Dispense bacteriostatic water or assay buffer slowly along the interior glass wall and rotate gently until clear. Divide working stocks into single-use microcentrifuge aliquots if experiments span multiple weeks.",
+              "Global deprotection in concentrated TFA liberates reactive tert-butyl, Pbf, and trityl carbocations. Triisopropylsilane (TIS) and thiol-free/odourless scavengers rapidly quench these electrophiles so electron-rich indole and thioether side chains remain unmodified.",
           },
         ],
       },
     ],
     limitations: [
-      "Protocols are intended exclusively for in-vitro laboratory reagent preparation and stability control.",
-      "Peptides containing cysteine, tryptophan, or methionine residues may require inert headspace protection during long-term solution storage.",
+      "Synthesis parameters apply strictly to laboratory chemical manufacturing and reference reagent preparation.",
+      "Sequence-specific cyclization or disulfide folding requires dedicated orthogonal solution-phase oxidation steps.",
     ],
     faqs: [
       {
-        question: "Does domestic cold-chain transit degrade lyophilized peptides?",
+        question: "Why does Axiom One Research use Fmoc/tBu over Boc chemistry?",
         answer:
-          "No. In solid lyophilized form, peptides tolerate short-term ambient fluctuations well, and orders ship in insulated cold-chain packaging.",
+          "Fmoc/tBu synthesis avoids repeated harsh HF/TFA acidolysis cycles, preserving acid-sensitive modifications and yielding cleaner crude intermediates.",
+      },
+      {
+        question: "How is crude peptide purity upgraded after cleavage?",
+        answer:
+          "Crude material undergoes multi-column preparative RP-HPLC fractionation before lyophilization and third-party analytical COA qualification.",
       },
     ],
   },
   {
-    id: "triple-agonist-kinetics",
-    slug: "triple-receptor-agonist-kinetics",
-    title: "Triple-Receptor Agonist Kinetics in In-Vitro Metabolic Assays",
+    id: "endotoxin-lal-assay",
+    slug: "endotoxin-lal-assay-bioburden-controls",
+    title: "Endotoxin Screening (LAL Assay) & Bioburden Controls in Research Peptides",
     status: "published",
-    category: "Metabolic Research",
-    publishedAt: "2026-10-22T12:00:00.000Z",
-    updatedAt: "2026-10-24T09:30:00.000Z",
-    readTime: "6 min read",
+    category: "Quality Assurance",
+    publishedAt: "2026-12-01T12:00:00.000Z",
+    updatedAt: "2026-12-02T10:30:00.000Z",
+    readTime: "4 min read",
     featuredImage: {
-      id: "media-axiom-blog-kinetics",
-      url: "/assets/axiom-blog-kinetics.jpg",
-      alt: "Triple-receptor GLP-1, GIP, and glucagon agonist assay modeling",
+      id: "media-axiom-blog-endotoxin",
+      url: "/assets/axiom-blog-endotoxin.jpg",
+      alt: "Cleanroom biosafety bench with microplate reader and 96-well optical absorbance assay plate",
     },
     excerpt:
-      "Reviewing GLP-1, GIP, and glucagon receptor binding affinities in contemporary metabolic research models.",
+      "Why kinetic chromogenic LAL testing and sterile 0.22 µm filtration protect sensitive in-vitro cell culture assays from pyrogenic artifacts.",
     keyTakeaways: [
       {
-        text: "Triple-agonist peptide scaffolds simultaneously engage GLP-1R, GIPR, and GCGR class-B G-protein coupled receptors in reporter cell lines.",
+        text: "Lipopolysaccharide (LPS) endotoxins from Gram-negative bacteria can trigger TLR4 cytokine cascades in mammalian cell cultures even at picogram-per-milliliter concentrations.",
       },
       {
-        text: "Balanced EC50 potency across all three receptors enables coordinated investigation of cAMP accumulation, lipid mobilization, and cellular bioenergetics.",
+        text: "Kinetic chromogenic Limulus Amebocyte Lysate (LAL) assays quantify endotoxin activity in Endotoxin Units (EU/mg) using 405 nm optical microplate kinetics.",
       },
       {
-        text: "Site-specific fatty-acyl side chains and Aib substitutions confer proteolytic stability in serum-containing in-vitro culture media.",
+        text: "Pre-lyophilization sterile filtration through 0.22 µm low-protein-binding PVDF membranes removes particulate bioburden without adsorbing peptide.",
       },
       {
-        text: "Verified ≥99% peptide homogeneity ensures reproducible receptor dose-response curves without truncated antagonist interference.",
+        text: "Depyrogenated Type-1 borosilicate glassware and endotoxin-free WFI-grade solvents prevent downstream contamination before vacuum sealing.",
       },
     ],
     shortAnswer:
-      "Triple-receptor agonists co-activate GLP-1, GIP, and glucagon receptors to drive integrated Gs-coupled cAMP signaling, enabling researchers to study synergistic glucose partitioning and oxidative bioenergetics in vitro.",
+      "Kinetic chromogenic LAL screening measures trace Gram-negative lipopolysaccharide contamination in EU/mg, while 0.22 µm sterile filtration and depyrogenated vials keep research peptides free from pyrogenic interference in cell assays.",
     introScope:
-      "This research monograph reviews receptor selectivity profiles, second-messenger kinetics, and assay controls for multi-receptor incretin/glucagon peptide ligands.",
+      "This quality assurance monograph reviews endotoxin quantification, interference spike-recovery controls, and cleanroom filtration steps that protect sensitive in-vitro receptor and immune assays.",
     structuredSections: [
       {
-        id: "section-triple-agonism",
-        heading: "How Do Triple Agonists Coordinate GLP-1, GIP, and Glucagon Signaling?",
+        id: "section-lal-kinetics",
+        heading: "How Does Kinetic Chromogenic LAL Quantify Endotoxins?",
         subsections: [
           {
-            heading: "Class-B GPCR Cross-Talk & cAMP Kinetics",
+            heading: "Enzymatic Cascade & 405 nm Absorbance",
             content:
-              "All three target receptors couple primarily through Gs alpha subunits to stimulate adenylyl cyclase and elevate intracellular cAMP. Tuned N-terminal and mid-chain residue substitutions determine relative receptor residence times and biased beta-arrestin recruitment.",
+              "When bacterial endotoxin binds Factor C in LAL reagent, a proteolytic cascade cleaves a synthetic p-nitroaniline (pNA) chromogenic substrate. Measuring the onset time to reach threshold optical density at 405 nm against USP Reference Standard Endotoxin curves yields precise EU/mg values.",
           },
           {
-            heading: "Bioenergetic & Lipid Flux Readouts",
+            heading: "Positive Product Control (PPC) Spike Recovery",
             content:
-              "Adding controlled glucagon receptor engagement alongside GLP-1R and GIPR allows hepatocyte and adipocyte co-culture models to probe mitochondrial oxygen consumption rates and substrate oxidation simultaneously.",
+              "Basic or polycationic peptides can chelate divalent cations or inhibit the LAL enzyme cascade. Including a known 0.5 EU/mL PPC spike in parallel wells verifies 50%–200% recovery and rules out false negatives.",
+          },
+        ],
+      },
+      {
+        id: "section-cleanroom-filtration",
+        heading: "What Sterile Controls Are Applied Prior to Lyophilization?",
+        subsections: [
+          {
+            heading: "0.22 µm Filtration & Depyrogenated Vials",
+            content:
+              "Purified peptide pools are dissolved in low-endotoxin water and passed through sterile 0.22 µm PVDF syringe/capsule filters into dry-heat depyrogenated borosilicate vials inside ISO Class 5 laminar flow hoods before freeze-drying.",
           },
         ],
       },
     ],
     limitations: [
-      "Discusses isolated in-vitro receptor reporter assays and cell culture kinetics only; not intended for clinical or therapeutic extrapolation.",
+      "LAL screening data supports in-vitro cell culture and biochemical reagent qualification only; products are not sterile injectables for human or veterinary use.",
     ],
     faqs: [
       {
-        question: "Why is ≥99% purity critical for receptor EC50 assays?",
+        question: "Why can unscreened peptides distort cell-based assays?",
         answer:
-          "Trace truncation impurities can act as partial agonists or competitive antagonists, skewing Hill slopes and apparent EC50 values.",
+          "Trace LPS activates NF-κB and cytokine release in immune or primary cell lines, confounding receptor-specific assay readouts.",
+      },
+    ],
+  },
+  {
+    id: "ghk-cu-ecm-signaling",
+    slug: "ghk-cu-copper-peptide-ecm-signaling",
+    title: "Copper-Binding Peptides (GHK-Cu) & Extracellular Matrix Signaling",
+    status: "published",
+    category: "Cellular Biology",
+    publishedAt: "2026-11-22T12:00:00.000Z",
+    updatedAt: "2026-11-23T09:15:00.000Z",
+    readTime: "6 min read",
+    featuredImage: {
+      id: "media-axiom-blog-copper-ecm",
+      url: "/assets/axiom-blog-copper-ecm.jpg",
+      alt: "Translucent sapphire-blue and copper-tinted GHK-Cu tripeptide molecular complex under microscope",
+    },
+    excerpt:
+      "Exploring glycyl-L-histidyl-L-lysine copper chelation geometry, fibroblast gene modulation, and collagen remodeling pathways in vitro.",
+    keyTakeaways: [
+      {
+        text: "GHK (Gly-His-Lys) forms a high-affinity square-planar complex with Cu(II) ions via its N-terminal amine, amide nitrogen, and histidine imidazole ring.",
+      },
+      {
+        text: "In-vitro fibroblast models demonstrate coordinated regulation of type I/III procollagen, decorin, and matrix metalloproteinase (MMP/TIMP) transcripts.",
+      },
+      {
+        text: "Exact 1:1 Cu(II) stoichiometry produces the characteristic royal-sapphire absorbance profile without excess unbound free copper cytotoxicity.",
+      },
+      {
+        text: "Avoiding strong chelators such as EDTA in assay buffers preserves the intact GHK-Cu coordination complex during cellular incubation.",
+      },
+    ],
+    shortAnswer:
+      "GHK-Cu coordinates divalent copper in a stable 1:1 tripeptide complex that modulates extracellular matrix remodeling, antioxidant enzyme expression, and TGF-β signaling pathways in cultured dermal and stromal cell models.",
+    introScope:
+      "This cellular biology review examines the coordination chemistry of GHK-Cu, its in-vitro transcriptional footprint across ECM-remodeling genes, and buffer compatibility for cell culture assays.",
+    structuredSections: [
+      {
+        id: "section-chelation",
+        heading: "What Defines the GHK-Cu Coordination Geometry?",
+        subsections: [
+          {
+            heading: "Square-Planar Cu(II) Binding & Complex Stability",
+            content:
+              "Glycyl-L-histidyl-L-lysine binds Cu2+ with a high stability constant (log K ≈ 16.4), wrapping the metal ion through the glycine alpha-amino nitrogen, the deprotonated His amide nitrogen, and the histidine N-delta imidazole nitrogen. Proper 1:1 chelation prevents Fenton-type free-copper radical generation.",
+          },
+          {
+            heading: "Buffer & Chelator Compatibility",
+            content:
+              "EDTA, EGTA, or high concentrations of dithiothreitol (DTT) strip Cu2+ from the tripeptide ligand. Researchers should reconstitute GHK-Cu in chelator-free PBS or ultrapure water and verify the intact blue-violet absorbance peak.",
+          },
+        ],
+      },
+      {
+        id: "section-ecm-pathways",
+        heading: "How Does GHK-Cu Influence Extracellular Matrix Remodeling?",
+        subsections: [
+          {
+            heading: "Collagen & TIMP/MMP Transcript Balance",
+            content:
+              "Published microarray and qPCR studies in human fibroblast cultures show upregulation of procollagen alpha chains, elastin-associated proteoglycans, and tissue inhibitors of metalloproteinases (TIMP-1/2), supporting balanced structural matrix turnover.",
+          },
+        ],
+      },
+    ],
+    limitations: [
+      "Summarizes published in-vitro biochemical and cellular gene-expression literature strictly for laboratory research reference.",
+    ],
+    faqs: [
+      {
+        question: "Why should EDTA be excluded from GHK-Cu working buffers?",
+        answer:
+          "EDTA competitively chelates Cu2+ away from the GHK tripeptide, dissociating the active metal-peptide complex.",
       },
     ],
   },
