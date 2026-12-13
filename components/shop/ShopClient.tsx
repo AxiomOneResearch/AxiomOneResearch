@@ -15,6 +15,8 @@ import {
   ArrowRight,
   Layers,
   ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import ShopProductCard from "@/components/shop/ShopProductCard";
@@ -75,6 +77,11 @@ function ShopClientInner({
   const router = useRouter();
   const pathname = usePathname();
   const sectionRef = useRef<HTMLDivElement>(null);
+  const categoryNavRef = useRef<HTMLElement>(null);
+
+  const scrollCategories = (dir: -1 | 1) => {
+    categoryNavRef.current?.scrollBy({ left: dir * 240, behavior: "smooth" });
+  };
 
   // No static fallback. Showing the 98-entry master catalog here advertised products that do
   // not exist in the database and cannot be bought — checkout resolves every line against
@@ -181,21 +188,21 @@ function ShopClientInner({
             />
           </div>
 
-          {/* Axiom One Deep Forest-Sage Catalog Hero Banner */}
-          <div className="relative w-full rounded-xl bg-[#060B18] border border-[#0B162C]/25 overflow-hidden shadow-[0_18px_45px_rgba(24,40,32,0.16)] min-h-[290px] sm:min-h-[350px] flex items-center">
-            {/* Full-Bleed Branded Vials & Forest-Sage Marble Backdrop */}
+          {/* Axiom One Catalog Hero Banner */}
+          <div className="relative w-full rounded-xl bg-[#060B18] border border-white/10 overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.35)] min-h-[290px] sm:min-h-[350px] lg:min-h-[380px] flex items-center">
+            {/* Branded Vials Backdrop — object-contain on desktop so vial caps & bases fit cleanly */}
             <Image
               src="/assets/axiom-shop-banner-v2.jpg"
               alt="Axiom One Research Peptide Vials Catalog"
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-right"
+              className="object-cover object-[75%_center] md:object-contain md:object-right md:[mask-image:linear-gradient(to_right,transparent_28%,#000_48%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_28%,#000_48%)]"
             />
             {/* Smooth Left-to-Right Editorial Scrim for Crisp Typography */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#060B18] via-[#060B18]/80 md:via-[#060B18]/55 to-transparent pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-r from-[#060B18] via-[#060B18]/80 md:via-[#060B18]/45 to-transparent pointer-events-none"
             />
 
             {/* Foreground Left Branding */}
@@ -235,81 +242,105 @@ function ShopClientInner({
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. CATEGORY NAVIGATION ROW                                                */}
+      {/* 2. CATEGORY NAVIGATION & FILTER TOOLBAR                                   */}
       {/* ========================================================================= */}
       <div className="sticky top-16 sm:top-[72px] z-20 bg-[#0A1120]/95 backdrop-blur-md border-y border-white/10 transition-all">
-        <div className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4 py-2 md:py-0">
+        <div className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
           
-          {/* Horizontal Category Text Tabs */}
-          <nav className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-2 md:py-3.5 w-full md:w-auto min-w-0 md:flex-1 overscroll-x-contain">
-            {/* SHOW ALL */}
+          {/* Compact Single-Row Category Strip with Left/Right Scroll Arrows */}
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
             <button
               type="button"
-              onClick={() => setActiveCategory(null)}
-              className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
-                activeCategory === null
-                  ? "text-white font-bold border-[#2563EB]"
-                  : "text-slate-400 hover:text-[#60A5FA] font-semibold border-transparent"
-              }`}
+              onClick={() => scrollCategories(-1)}
+              aria-label="Scroll categories left"
+              className="hidden sm:inline-flex w-7 h-7 items-center justify-center rounded-[4px] bg-[#181C24] border border-white/15 text-slate-300 hover:text-white hover:border-[#2563EB] transition-colors shrink-0 cursor-pointer"
             >
-              <span>SHOW ALL</span>
-              <sup className="text-[9px] sm:text-[10px] font-bold text-[#2563EB]">
-                {activeProducts.length}
-              </sup>
+              <ChevronLeft className="w-3.5 h-3.5" />
             </button>
 
-            {/* Categories with superscript count */}
-            {activeCategoryList.map((category) => {
-              const isActive = activeCategory === category;
-              const count = categoryCounts[category] || 0;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap transition-all pb-2 md:pb-3.5 md:-mb-[15px] border-b-2 flex items-baseline gap-1 cursor-pointer ${
-                    isActive
-                      ? "text-white font-bold border-[#2563EB]"
-                      : "text-slate-400 hover:text-[#60A5FA] font-semibold border-transparent"
-                  }`}
-                >
-                  <span>{formatCategoryTab(category)}</span>
-                  <sup className="text-[9px] sm:text-[10px] font-bold text-[#2563EB]">
-                    {count}
-                  </sup>
-                </button>
-              );
-            })}
-          </nav>
+            <nav
+              ref={categoryNavRef}
+              aria-label="Compound categories"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0 overscroll-x-contain scroll-smooth [mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-16px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-16px),transparent)] px-2"
+            >
+              {/* SHOW ALL */}
+              <button
+                type="button"
+                onClick={() => setActiveCategory(null)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-[10px] uppercase tracking-[0.1em] whitespace-nowrap transition-all shrink-0 cursor-pointer ${
+                  activeCategory === null
+                    ? "bg-[#2563EB] text-white font-bold border border-[#2563EB]"
+                    : "bg-[#181C24] text-slate-300 hover:text-white border border-white/15 hover:border-[#2563EB]/60 font-semibold"
+                }`}
+              >
+                <span>All</span>
+                <span className={activeCategory === null ? "text-blue-100" : "text-[#60A5FA]"}>
+                  {activeProducts.length}
+                </span>
+              </button>
+
+              {/* Category Pills */}
+              {activeCategoryList.map((category) => {
+                const isActive = activeCategory === category;
+                const count = categoryCounts[category] || 0;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-[10px] uppercase tracking-[0.1em] whitespace-nowrap transition-all shrink-0 cursor-pointer ${
+                      isActive
+                        ? "bg-[#2563EB] text-white font-bold border border-[#2563EB]"
+                        : "bg-[#181C24] text-slate-300 hover:text-white border border-white/15 hover:border-[#2563EB]/60 font-semibold"
+                    }`}
+                  >
+                    <span>{formatCategoryTab(category)}</span>
+                    <span className={isActive ? "text-blue-100" : "text-[#60A5FA]"}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => scrollCategories(1)}
+              aria-label="Scroll categories right"
+              className="hidden sm:inline-flex w-7 h-7 items-center justify-center rounded-[4px] bg-[#181C24] border border-white/15 text-slate-300 hover:text-white hover:border-[#2563EB] transition-colors shrink-0 cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
 
           {/* Right Controls: Search & Sort */}
-          <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-0 pb-1.5 md:py-2 border-t border-white/10 md:border-t-0">
-            <div className="relative flex-1 min-w-0 md:w-44 lg:w-56 md:flex-initial">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="flex items-center justify-between lg:justify-end gap-2 w-full lg:w-auto shrink-0 pt-2 lg:pt-0 border-t border-white/10 lg:border-t-0">
+            <div className="relative flex-1 min-w-0 lg:w-48">
+              <Search className="w-3.5 h-3.5 text-[#60A5FA] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search peptides..."
                 aria-label="Search peptides"
-                className="w-full bg-white border border-white/10 rounded-[4px] pl-8 pr-2.5 py-2 sm:py-1.5 text-xs text-[#0B162C] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-all"
+                className="w-full bg-[#181C24] border border-white/15 rounded-[4px] pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-all"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 border border-white/10 hover:border-[#0B162C] rounded-[4px] px-2.5 sm:px-3 py-2 sm:py-1.5 bg-white transition-colors cursor-pointer shrink-0">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+            <div className="flex items-center gap-1.5 border border-white/15 hover:border-[#2563EB] rounded-[4px] px-2.5 py-1.5 bg-[#181C24] transition-colors cursor-pointer shrink-0">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
               <select
                 value={sort}
                 onChange={(e) =>
                   updateParams({ sort: e.target.value === "featured" ? null : e.target.value })
                 }
                 aria-label="Sort products"
-                className="bg-transparent text-xs font-bold uppercase tracking-wide sm:tracking-wider text-white focus:outline-none cursor-pointer"
+                className="bg-[#181C24] text-[10px] font-bold uppercase tracking-[0.1em] text-white focus:outline-none cursor-pointer"
               >
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="name">Name: A–Z</option>
+                <option value="featured" className="bg-[#181C24] text-white">Featured</option>
+                <option value="price-asc" className="bg-[#181C24] text-white">Price: Low to High</option>
+                <option value="price-desc" className="bg-[#181C24] text-white">Price: High to Low</option>
+                <option value="name" className="bg-[#181C24] text-white">Name: A–Z</option>
               </select>
             </div>
           </div>
@@ -379,12 +410,12 @@ function ShopClientInner({
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-[#0B162C]/15 rounded-2xl bg-[#F3EDE3]/60">
-            <div className="w-14 h-14 rounded-full bg-[#1C1410]/5 border border-[#1C1410]/15 flex items-center justify-center text-[#1C1410] mb-4">
+          <div className="flex flex-col items-center justify-center text-center py-20 px-4 border border-dashed border-white/15 rounded-2xl bg-[#181C24]">
+            <div className="w-14 h-14 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mb-4">
               <FlaskConical className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-semibold text-[#1C1410] mb-1.5">No Matching Research Peptides</h3>
-            <p className="text-xs sm:text-sm text-[#6E655D] max-w-md leading-relaxed mb-6">
+            <h3 className="text-lg font-semibold text-white mb-1.5">No Matching Research Peptides</h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed mb-6">
               {queryParam
                 ? `No chemical formulations matched "${queryParam}". Try searching by peptide name (e.g., BPC-157, Semax) or view all categories.`
                 : "No products currently listed in this category."}
@@ -395,7 +426,7 @@ function ShopClientInner({
                 setSearchText("");
                 router.replace(pathname, { scroll: false });
               }}
-              className="px-6 py-2.5 rounded-full bg-[#1C1410] hover:bg-[#2E221C] text-[#F5F1EB] text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
             >
               View Full Catalog
             </button>

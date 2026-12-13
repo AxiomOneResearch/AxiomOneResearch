@@ -356,8 +356,8 @@ export default function ProductClient({
                         onClick={() => setSelectedDosage(dosage)}
                         className={`px-4 py-2 border text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                           active
-                            ? "border-blue-500 bg-[#18181B] text-white"
-                            : "border-white/10 bg-white text-slate-300 hover:border-blue-500"
+                            ? "border-[#2563EB] bg-[#2563EB] text-white"
+                            : "border-white/15 bg-[#181C24] text-slate-200 hover:text-white hover:border-[#2563EB]"
                         }`}
                       >
                         {dosage}
@@ -373,7 +373,7 @@ export default function ProductClient({
               <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-white mb-2.5">
                 QTY
               </span>
-              <div className="inline-flex items-center border border-white/10 bg-white h-9">
+              <div className="inline-flex items-center border border-white/15 bg-[#181C24] h-9">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -427,34 +427,34 @@ export default function ProductClient({
                 aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                 className={`w-11 h-11 border flex items-center justify-center transition-colors cursor-pointer ${
                   isWishlisted
-                    ? "border-red-500 bg-red-50 text-red-600"
-                    : "border-white/10 bg-white text-white hover:border-blue-500"
+                    ? "border-red-500/60 bg-red-950/40 text-red-400"
+                    : "border-white/15 bg-[#181C24] text-slate-200 hover:text-white hover:border-[#2563EB]"
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
               </button>
             </div>
 
-            {/* Minimal Spec & Share Pills (matching reference social/meta pill row) */}
+            {/* Minimal Spec & Share Pills */}
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-white/10 bg-white px-2.5 py-1 text-[10px] text-slate-300">
-                <ShieldCheck className="w-3 h-3 text-[#2563EB]" />
+              <span className="inline-flex items-center gap-1.5 border border-white/15 bg-[#181C24] px-2.5 py-1 text-[10px] text-slate-200">
+                <ShieldCheck className="w-3 h-3 text-[#60A5FA]" />
                 ≥99% HPLC
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-white/10 bg-white px-2.5 py-1 text-[10px] text-slate-300">
-                <FlaskConical className="w-3 h-3 text-[#2563EB]" />
+              <span className="inline-flex items-center gap-1.5 border border-white/15 bg-[#181C24] px-2.5 py-1 text-[10px] text-slate-200">
+                <FlaskConical className="w-3 h-3 text-[#60A5FA]" />
                 Lyophilized Vial
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-white/10 bg-white px-2.5 py-1 text-[10px] text-slate-300">
-                <Snowflake className="w-3 h-3 text-[#2563EB]" />
+              <span className="inline-flex items-center gap-1.5 border border-white/15 bg-[#181C24] px-2.5 py-1 text-[10px] text-slate-200">
+                <Snowflake className="w-3 h-3 text-[#60A5FA]" />
                 Cold-Chain US
               </span>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 border border-white/10 bg-white hover:border-blue-500 px-2.5 py-1 text-[10px] text-slate-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#181C24] hover:border-[#2563EB] hover:text-white px-2.5 py-1 text-[10px] text-slate-200 transition-colors cursor-pointer"
               >
-                <Copy className="w-3 h-3 text-[#2563EB]" />
+                <Copy className="w-3 h-3 text-[#60A5FA]" />
                 {copiedLink ? "Copied" : "Share"}
               </button>
             </div>
@@ -465,7 +465,7 @@ export default function ProductClient({
         {/* 3. HORIZONTAL TABBED DOSSIER (REFERENCE STYLE)                        */}
         {/* ===================================================================== */}
         <section className="mt-14 sm:mt-16">
-          <div className="flex flex-wrap border border-b-0 border-white/10 bg-white">
+          <div className="flex flex-wrap border border-b-0 border-white/15 bg-[#11151C]">
             {(
               [
                 { id: "overview", label: "Description" },
@@ -481,10 +481,10 @@ export default function ProductClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 sm:px-6 py-3 text-[11px] uppercase tracking-[0.14em] border-r border-white/10 transition-colors cursor-pointer ${
+                  className={`px-5 sm:px-6 py-3 text-[11px] uppercase tracking-[0.14em] border-r border-white/15 transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-[#2563EB]/25 text-white font-bold"
-                      : "bg-white text-slate-400 hover:text-white font-medium"
+                      ? "bg-[#2563EB] text-white font-bold"
+                      : "bg-[#11151C] text-slate-300 hover:text-white font-medium"
                   }`}
                 >
                   {tab.label}
@@ -493,7 +493,7 @@ export default function ProductClient({
             })}
           </div>
 
-          <div className="border border-white/10 bg-white p-6 sm:p-8 text-xs sm:text-[13px] text-slate-300 leading-[1.8] min-h-[160px]">
+          <div className="border border-white/15 bg-[#181C24] p-6 sm:p-8 text-xs sm:text-[13px] text-slate-200 leading-[1.8] min-h-[160px]">
             {activeTab === "overview" && (
               <div className="space-y-4">
                 <DossierProse text={dossierDetails.detailsContent} />
@@ -577,7 +577,7 @@ export default function ProductClient({
               return (
                 <div
                   key={item.id}
-                  className="group relative bg-[#0A1120] p-4 flex flex-col justify-between transition-colors hover:bg-[#EFEFEF]"
+                  className="group relative bg-[#0A1120] border border-white/10 p-4 flex flex-col justify-between transition-colors hover:bg-[#181C24] hover:border-[#2563EB]/60"
                 >
                   {/* Top Title */}
                   <div>
