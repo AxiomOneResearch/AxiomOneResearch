@@ -40,17 +40,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "5-Amino-1MQ",
     slug: "5-amino-1mq",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 77.00,
+    basePrice: 46.98,
     description: "Analytical grade 5-Amino-1MQ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["150mg"],
+    dosageOptions: ["10mg","50mg"],
     variants: [
+          
           {
-                "strength": "150mg",
-                "size": "Single",
-                "sku": "5AMINO-150MG",
-                "price": 77.0
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "5AMINO-10MG",
+                    "price": 46.98
+          },
+          {
+                    "strength": "50mg",
+                    "size": "Single",
+                    "sku": "5AMINO-50MG",
+                    "price": 55.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -82,23 +90,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "AHK-CU",
     slug: "ahk-cu",
     category: "Cosmetic & Skin Research Compounds",
-    basePrice: 49.99,
+    basePrice: 41.98,
     description: "Analytical grade AHK-CU synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["50mg", "100mg"],
+    dosageOptions: ["50mg","100mg"],
     variants: [
+          
           {
-                "strength": "50mg",
-                "size": "Single",
-                "sku": "AHKCU-50MG",
-                "price": 49.99
+                    "strength": "50mg",
+                    "size": "Single",
+                    "sku": "AHKCU-50MG",
+                    "price": 41.98
           },
           {
-                "strength": "100mg",
-                "size": "Single",
-                "sku": "AHKCU-100MG",
-                "price": 59.99
+                    "strength": "100mg",
+                    "size": "Single",
+                    "sku": "AHKCU-100MG",
+                    "price": 46.98
           }
+
     ],
     image: "/assets/shelf_vial_bpc157.png",
     isSpray: false,
@@ -136,23 +146,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "AOD9604",
     slug: "aod9604",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 49.99,
+    basePrice: 55.98,
     description: "Analytical grade AOD9604 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg", "10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "AOD960-5MG",
-                "price": 49.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "AOD9604-5MG",
+                    "price": 55.98
           },
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "AOD960-10MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "AOD9604-10MG",
+                    "price": 71.98
           }
+
     ],
     image: "/assets/shelf_vial_glp3rta.png",
     isSpray: false,
@@ -190,17 +202,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "ARA-290",
     slug: "ara-290",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 44.99,
+    basePrice: 55.98,
     description: "Analytical grade ARA-290 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "ARA290-10MG",
-                "price": 44.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "ARA290-10MG",
+                    "price": 55.98
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -235,26 +249,28 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     basePrice: 9.00,
     description: "Analytical grade BAC Water synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["3mL", "10mL", "30mL"],
+    dosageOptions: ["3mL","10mL","30mL"],
     variants: [
+          
           {
-                "strength": "3mL",
-                "size": "Single",
-                "sku": "BACWAT-3ML",
-                "price": 9.0
+                    "strength": "3mL",
+                    "size": "Single",
+                    "sku": "BAC-3ML",
+                    "price": 9
           },
           {
-                "strength": "10mL",
-                "size": "Single",
-                "sku": "BACWAT-10ML",
-                "price": 15.0
+                    "strength": "10mL",
+                    "size": "Single",
+                    "sku": "BAC-10ML",
+                    "price": 15
           },
           {
-                "strength": "30mL",
-                "size": "Single",
-                "sku": "BACWAT-30ML",
-                "price": 28.0
+                    "strength": "30mL",
+                    "size": "Single",
+                    "sku": "BAC-30ML",
+                    "price": 28
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -265,23 +281,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "BPC-157",
     slug: "bpc-157",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 59.99,
+    basePrice: 39.98,
     description: "Analytical grade BPC-157 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg", "10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "BPC157-5MG",
-                "price": 59.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "BPC157-5MG",
+                    "price": 39.98
           },
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "BPC157-10MG",
-                "price": 69.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "BPC157-10MG",
+                    "price": 46.98
           }
+
     ],
     image: "/assets/shelf_vial_bpc157.png",
     isSpray: false,
@@ -292,23 +310,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "BPC-157 / TB-500 Blend",
     slug: "bpc-157-tb-500-blend",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 69.99,
+    basePrice: 55.98,
     description: "Analytical grade BPC-157 / TB-500 Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg/5mg", "10mg/10mg"],
+    dosageOptions: ["5mg/5mg","10mg/10mg"],
     variants: [
+          
           {
-                "strength": "5mg/5mg",
-                "size": "Single",
-                "sku": "BPCTB5-55",
-                "price": 69.99
+                    "strength": "5mg/5mg",
+                    "size": "Single",
+                    "sku": "BPCTB-5MG5MG",
+                    "price": 55.98
           },
           {
-                "strength": "10mg/10mg",
-                "size": "Single",
-                "sku": "BPCTB5-1010",
-                "price": 94.99
+                    "strength": "10mg/10mg",
+                    "size": "Single",
+                    "sku": "BPCTB-10MG10MG",
+                    "price": 69.98
           }
+
     ],
     image: "/assets/shelf_vial_bpc157.png",
     isSpray: false,
@@ -373,17 +393,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Cagrilintide",
     slug: "cagrilintide",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 74.99,
+    basePrice: 60.98,
     description: "Analytical grade Cagrilintide synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "CAGRIL-10MG",
-                "price": 74.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "CAGRILINTIDE-5MG",
+                    "price": 60.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "CAGRILINTIDE-10MG",
+                    "price": 67.98
           }
+
     ],
     image: "/assets/shelf_vial_glp3rta.png",
     isSpray: false,
@@ -415,17 +443,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "CJC-1295 / Ipamorelin",
     slug: "cjc-1295-ipamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 81.0,
+    basePrice: 55.98,
     description: "Analytical grade CJC-1295 / Ipamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg/10mg"],
     variants: [
+          
           {
-                "strength": "10mg/10mg",
-                "size": "Single",
-                "sku": "CJC-1295-IPAMORELIN-10MG-10MG",
-                "price": 81.0
+                    "strength": "10mg/10mg",
+                    "size": "Single",
+                    "sku": "CJCIPA-10MG10MG",
+                    "price": 55.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -457,17 +487,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "CJC-1295 No DAC",
     slug: "cjc-1295-no-dac",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 79.99,
+    basePrice: 51.98,
     description: "Analytical grade CJC-1295 No DAC synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "CJC129-10MG",
-                "price": 79.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "CJC-NODAC-5MG",
+                    "price": 51.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "CJC-NODAC-10MG",
+                    "price": 60.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -499,17 +537,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "CJC-1295 with DAC",
     slug: "cjc-1295-with-dac",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 69.99,
+    basePrice: 67.98,
     description: "Analytical grade CJC-1295 with DAC synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "CJCWDA-5MG",
-                "price": 69.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "CJC-DAC-5MG",
+                    "price": 67.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "CJC-DAC-10MG",
+                    "price": 71.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -604,17 +650,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "DSIP",
     slug: "dsip",
     category: "Cognitive & Nootropic Research Compounds",
-    basePrice: 49.99,
+    basePrice: 41.98,
     description: "Analytical grade DSIP synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "DSIP-10MG",
-                "price": 49.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "DSIP-5MG",
+                    "price": 41.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "DSIP-10MG",
+                    "price": 49.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -646,23 +700,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Epitalon",
     slug: "epitalon",
     category: "Longevity & Anti-Aging Research Compounds",
-    basePrice: 44.99,
+    basePrice: 41.98,
     description: "Analytical grade Epitalon synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "50mg"],
+    dosageOptions: ["10mg","50mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "EPITAL-10MG",
-                "price": 44.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "EPITALON-10MG",
+                    "price": 41.98
           },
           {
-                "strength": "50mg",
-                "size": "Single",
-                "sku": "EPITAL-50MG",
-                "price": 79.99
+                    "strength": "50mg",
+                    "size": "Single",
+                    "sku": "EPITALON-50MG",
+                    "price": 76.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -700,23 +756,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "GHK-CU",
     slug: "ghk-cu",
     category: "Cosmetic & Skin Research Compounds",
-    basePrice: 49.99,
+    basePrice: 37.98,
     description: "Analytical grade GHK-CU synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["50mg", "100mg"],
+    dosageOptions: ["50mg","100mg"],
     variants: [
+          
           {
-                "strength": "50mg",
-                "size": "Single",
-                "sku": "GHKCU-50MG",
-                "price": 49.99
+                    "strength": "50mg",
+                    "size": "Single",
+                    "sku": "GHKCU-50MG",
+                    "price": 37.98
           },
           {
-                "strength": "100mg",
-                "size": "Single",
-                "sku": "GHKCU-100MG",
-                "price": 80.0
+                    "strength": "100mg",
+                    "size": "Single",
+                    "sku": "GHKCU-100MG",
+                    "price": 49.98
           }
+
     ],
     image: "/assets/shelf_vial_bpc157.png",
     isSpray: false,
@@ -838,17 +896,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Glow",
     slug: "glow",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 94.99,
+    basePrice: 74.98,
     description: "Analytical grade Glow synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["Standard"],
+    dosageOptions: ["70mg"],
     variants: [
+          
           {
-                "strength": "Standard",
-                "size": "Single",
-                "sku": "GLOW-STD",
-                "price": 94.99
+                    "strength": "70mg",
+                    "size": "Single",
+                    "sku": "GLOW-70MG",
+                    "price": 74.98
           }
+
     ],
     image: "/assets/shelf_vial_bpc157.png",
     isSpray: false,
@@ -880,35 +940,43 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "GLP-1TRZ",
     slug: "glp-1trz",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 59.99,
+    basePrice: 46.98,
     description: "Analytical grade GLP-1TRZ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "20mg", "30mg", "60mg"],
+    dosageOptions: ["10mg","20mg","30mg","40mg","60mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "TIRZEP-10MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "GLP1TRZ-10MG",
+                    "price": 46.98
           },
           {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "TIRZEP-20MG",
-                "price": 79.99
+                    "strength": "20mg",
+                    "size": "Single",
+                    "sku": "GLP1TRZ-20MG",
+                    "price": 55.98
           },
           {
-                "strength": "30mg",
-                "size": "Single",
-                "sku": "TIRZEP-30MG",
-                "price": 104.99
+                    "strength": "30mg",
+                    "size": "Single",
+                    "sku": "GLP1TRZ-30MG",
+                    "price": 63.98
           },
           {
-                "strength": "60mg",
-                "size": "Single",
-                "sku": "TIRZEP-60MG",
-                "price": 159.99
+                    "strength": "40mg",
+                    "size": "Single",
+                    "sku": "GLP1TRZ-40MG",
+                    "price": 69.98
+          },
+          {
+                    "strength": "60mg",
+                    "size": "Single",
+                    "sku": "GLP1TRZ-60MG",
+                    "price": 91.98
           }
+
     ],
     image: "/assets/shelf_vial_glp1trz.png",
     isSpray: false,
@@ -958,35 +1026,49 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "GLP-3RTA",
     slug: "glp-3rta",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 79.99,
+    basePrice: 54.98,
     description: "Analytical grade GLP-3RTA synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "20mg", "30mg", "60mg"],
+    dosageOptions: ["10mg","15mg","20mg","30mg","40mg","60mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "RETATR-10MG",
-                "price": 79.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-10MG",
+                    "price": 54.98
           },
           {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "RETATR-20MG",
-                "price": 124.99
+                    "strength": "15mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-15MG",
+                    "price": 64.98
           },
           {
-                "strength": "30mg",
-                "size": "Single",
-                "sku": "RETATR-30MG",
-                "price": 174.99
+                    "strength": "20mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-20MG",
+                    "price": 77.98
           },
           {
-                "strength": "60mg",
-                "size": "Single",
-                "sku": "RETATR-60MG",
-                "price": 249.99
+                    "strength": "30mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-30MG",
+                    "price": 82.98
+          },
+          {
+                    "strength": "40mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-40MG",
+                    "price": 99.98
+          },
+          {
+                    "strength": "60mg",
+                    "size": "Single",
+                    "sku": "GLP3RTA-60MG",
+                    "price": 124.98
           }
+
     ],
     image: "/assets/shelf_vial_glp3rta.png",
     isSpray: false,
@@ -1036,23 +1118,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Glutathione",
     slug: "glutathione",
     category: "Longevity & Anti-Aging Research Compounds",
-    basePrice: 49.99,
+    basePrice: 44.98,
     description: "Analytical grade Glutathione synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["600mg", "1500mg"],
+    dosageOptions: ["600mg","1500mg"],
     variants: [
+          
           {
-                "strength": "600mg",
-                "size": "Single",
-                "sku": "GLUTAT-600MG",
-                "price": 49.99
+                    "strength": "600mg",
+                    "size": "Single",
+                    "sku": "GLUTATHIONE-600MG",
+                    "price": 44.98
           },
           {
-                "strength": "1500mg",
-                "size": "Single",
-                "sku": "GLUTAT-1500MG",
-                "price": 69.99
+                    "strength": "1500mg",
+                    "size": "Single",
+                    "sku": "GLUTATHIONE-1500MG",
+                    "price": 51.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1228,23 +1312,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Ipamorelin",
     slug: "ipamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 44.99,
+    basePrice: 41.98,
     description: "Analytical grade Ipamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg", "10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "IPAMOR-5MG",
-                "price": 44.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "IPAMORELIN-5MG",
+                    "price": 41.98
           },
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "IPAMOR-10MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "IPAMORELIN-10MG",
+                    "price": 46.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1282,17 +1368,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Kisspeptin",
     slug: "kisspeptin",
     category: "Sexual & Hormonal Research Compounds",
-    basePrice: 59.99,
+    basePrice: 49.98,
     description: "Analytical grade Kisspeptin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "KISSPE-10MG",
-                "price": 59.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "KISSPEPTIN-5MG",
+                    "price": 49.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "KISSPEPTIN-10MG",
+                    "price": 55.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1324,17 +1418,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Klow",
     slug: "klow",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 109.99,
+    basePrice: 80.98,
     description: "Analytical grade Klow synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["Standard"],
+    dosageOptions: ["80mg"],
     variants: [
+          
           {
-                "strength": "Standard",
-                "size": "Single",
-                "sku": "KLOW-STD",
-                "price": 109.99
+                    "strength": "80mg",
+                    "size": "Single",
+                    "sku": "KLOW-80MG",
+                    "price": 80.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1366,17 +1462,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "KPV",
     slug: "kpv",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 59.99,
+    basePrice: 41.98,
     description: "Analytical grade KPV synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "KPV-10MG",
-                "price": 59.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "KPV-5MG",
+                    "price": 41.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "KPV-10MG",
+                    "price": 49.98
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -1492,17 +1596,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "LL-37",
     slug: "ll-37",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 49.99,
+    basePrice: 55.98,
     description: "Analytical grade LL-37 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["Standard"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "Standard",
-                "size": "Single",
-                "sku": "LL37-STD",
-                "price": 49.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "LL37-5MG",
+                    "price": 55.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "LL37-10MG",
+                    "price": 67.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1576,17 +1688,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Melanotan-1",
     slug: "melanotan-1",
     category: "Cosmetic & Skin Research Compounds",
-    basePrice: 44.99,
+    basePrice: 49.98,
     description: "Analytical grade Melanotan-1 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "MELANO1-10MG",
-                "price": 44.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "MT1-10MG",
+                    "price": 49.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1597,17 +1711,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Melanotan-2",
     slug: "melanotan-2",
     category: "Cosmetic & Skin Research Compounds",
-    basePrice: 44.99,
+    basePrice: 44.98,
     description: "Analytical grade Melanotan-2 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "MELANO2-10MG",
-                "price": 44.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "MT2-10MG",
+                    "price": 44.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1618,23 +1734,31 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "MOTS-C",
     slug: "mots-c",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 59.99,
+    basePrice: 44.98,
     description: "Analytical grade MOTS-C synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "40mg"],
+    dosageOptions: ["10mg","20mg","40mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "MOTSC-10MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "MOTSC-10MG",
+                    "price": 44.98
           },
           {
-                "strength": "40mg",
-                "size": "Single",
-                "sku": "MOTSC-40MG",
-                "price": 89.99
+                    "strength": "20mg",
+                    "size": "Single",
+                    "sku": "MOTSC-20MG",
+                    "price": 60.98
+          },
+          {
+                    "strength": "40mg",
+                    "size": "Single",
+                    "sku": "MOTSC-40MG",
+                    "price": 83.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1672,23 +1796,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "NAD+",
     slug: "nad",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 64.99,
+    basePrice: 51.98,
     description: "Analytical grade NAD+ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["500mg", "1000mg"],
+    dosageOptions: ["500mg","1000mg"],
     variants: [
+          
           {
-                "strength": "500mg",
-                "size": "Single",
-                "sku": "NAD-500MG",
-                "price": 64.99
+                    "strength": "500mg",
+                    "size": "Single",
+                    "sku": "NAD-500MG",
+                    "price": 51.98
           },
           {
-                "strength": "1000mg",
-                "size": "Single",
-                "sku": "NAD-1000MG",
-                "price": 89.99
+                    "strength": "1000mg",
+                    "size": "Single",
+                    "sku": "NAD-1000MG",
+                    "price": 63.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1726,17 +1852,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Oxytocin",
     slug: "oxytocin",
     category: "Sexual & Hormonal Research Compounds",
-    basePrice: 71.99,
+    basePrice: 46.98,
     description: "Analytical grade Oxytocin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "OXYTOC-10MG",
-                "price": 71.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "OXYTOCIN-5MG",
+                    "price": 46.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "OXYTOCIN-10MG",
+                    "price": 51.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1768,17 +1902,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "PT-141",
     slug: "pt-141",
     category: "Sexual & Hormonal Research Compounds",
-    basePrice: 59.99,
+    basePrice: 44.98,
     description: "Analytical grade PT-141 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "PT141-10MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "PT141-10MG",
+                    "price": 44.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1810,17 +1946,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Selank",
     slug: "selank",
     category: "Cognitive & Nootropic Research Compounds",
-    basePrice: 44.99,
+    basePrice: 39.98,
     description: "Analytical grade Selank synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SELANK-10MG",
-                "price": 44.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "SELANK-5MG",
+                    "price": 39.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SELANK-10MG",
+                    "price": 49.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1858,35 +2002,31 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Semaglutide",
     slug: "semaglutide",
     category: "GLP-1 & Metabolic Research Compounds",
-    basePrice: 54.99,
+    basePrice: 49.98,
     description: "Analytical grade Semaglutide synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg", "10mg", "20mg", "30mg"],
+    dosageOptions: ["10mg","20mg","30mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "SEMAGL-5MG",
-                "price": 54.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SEMAGLUTIDE-10MG",
+                    "price": 49.98
           },
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SEMAGL-10MG",
-                "price": 69.99
+                    "strength": "20mg",
+                    "size": "Single",
+                    "sku": "SEMAGLUTIDE-20MG",
+                    "price": 53.98
           },
           {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "SEMAGL-20MG",
-                "price": 94.99
-          },
-          {
-                "strength": "30mg",
-                "size": "Single",
-                "sku": "SEMAGL-30MG",
-                "price": 119.99
+                    "strength": "30mg",
+                    "size": "Single",
+                    "sku": "SEMAGLUTIDE-30MG",
+                    "price": 60.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1936,23 +2076,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Semax",
     slug: "semax",
     category: "Cognitive & Nootropic Research Compounds",
-    basePrice: 49.99,
+    basePrice: 39.98,
     description: "Analytical grade Semax synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "30mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SEMAX-10MG",
-                "price": 49.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "SEMAX-5MG",
+                    "price": 39.98
           },
           {
-                "strength": "30mg",
-                "size": "Single",
-                "sku": "SEMAX-30MG",
-                "price": 79.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SEMAX-10MG",
+                    "price": 46.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -1963,17 +2105,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Semax + Selank Blend",
     slug: "semax-selank-blend",
     category: "Cognitive & Nootropic Research Compounds",
-    basePrice: 69.99,
+    basePrice: 53.98,
     description: "Analytical grade Semax + Selank Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg/10mg"],
     variants: [
+          
           {
-                "strength": "10mg/10mg",
-                "size": "Single",
-                "sku": "SEMAXS-10MG10MG",
-                "price": 69.99
+                    "strength": "10mg/10mg",
+                    "size": "Single",
+                    "sku": "SEMAXSELANK-10MG10MG",
+                    "price": 53.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2026,23 +2170,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Sermorelin",
     slug: "sermorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 69.99,
+    basePrice: 46.98,
     description: "Analytical grade Sermorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "20mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SERMOR-10MG",
-                "price": 69.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "SERMORELIN-5MG",
+                    "price": 46.98
           },
           {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "SERMOR-20MG",
-                "price": 99.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SERMORELIN-10MG",
+                    "price": 53.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2080,23 +2226,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Snap-8",
     slug: "snap-8",
     category: "Cosmetic & Skin Research Compounds",
-    basePrice: 44.99,
+    basePrice: 44.98,
     description: "Analytical grade Snap-8 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "20mg"],
+    dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SNAP8-10MG",
-                "price": 44.99
-          },
-          {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "SNAP8-20MG",
-                "price": 59.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SNAP8-10MG",
+                    "price": 44.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2134,23 +2276,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "SS-31",
     slug: "ss-31",
     category: "Longevity & Anti-Aging Research Compounds",
-    basePrice: 64.99,
+    basePrice: 53.98,
     description: "Analytical grade SS-31 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "50mg"],
+    dosageOptions: ["10mg","50mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "SS31-10MG",
-                "price": 64.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "SS31-10MG",
+                    "price": 53.98
           },
           {
-                "strength": "50mg",
-                "size": "Single",
-                "sku": "SS31-50MG",
-                "price": 119.99
+                    "strength": "50mg",
+                    "size": "Single",
+                    "sku": "SS31-50MG",
+                    "price": 94.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2188,23 +2332,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "TB-500",
     slug: "tb-500",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 49.99,
+    basePrice: 49.98,
     description: "Analytical grade TB-500 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["5mg", "10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "5mg",
-                "size": "Single",
-                "sku": "TB500-5MG",
-                "price": 49.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "TB500-5MG",
+                    "price": 49.98
           },
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "TB500-10MG",
-                "price": 74.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "TB500-10MG",
+                    "price": 63.98
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -2242,23 +2388,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Tesamorelin",
     slug: "tesamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 74.99,
+    basePrice: 60.98,
     description: "Analytical grade Tesamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg", "20mg"],
+    dosageOptions: ["10mg","20mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "TESAMO-10MG",
-                "price": 74.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "TESAMORELIN-10MG",
+                    "price": 60.98
           },
           {
-                "strength": "20mg",
-                "size": "Single",
-                "sku": "TESAMO-20MG",
-                "price": 109.99
+                    "strength": "20mg",
+                    "size": "Single",
+                    "sku": "TESAMORELIN-20MG",
+                    "price": 87.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2269,23 +2417,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Tesamorelin + Ipamorelin Blend",
     slug: "tesamorelin-ipamorelin-blend",
     category: "Growth Hormone Secretagogue Research Compounds",
-    basePrice: 89.99,
+    basePrice: 69.98,
     description: "Analytical grade Tesamorelin + Ipamorelin Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["6.3mg", "13mg"],
+    dosageOptions: ["5mg/5mg"],
     variants: [
+          
           {
-                "strength": "6.3mg",
-                "size": "Single",
-                "sku": "TESALP-63MG",
-                "price": 89.99
-          },
-          {
-                "strength": "13mg",
-                "size": "Single",
-                "sku": "TESALP-13MG",
-                "price": 129.99
+                    "strength": "5mg/5mg",
+                    "size": "Single",
+                    "sku": "TESAIPA-5MG5MG",
+                    "price": 69.98
           }
+
     ],
     image: "/assets/shelf_vial_semaglutide.webp",
     isSpray: false,
@@ -2350,17 +2494,19 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "Thymosin Alpha-1",
     slug: "thymosin-alpha-1",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 69.99,
+    basePrice: 67.98,
     description: "Analytical grade Thymosin Alpha-1 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["Standard"],
+    dosageOptions: ["10mg"],
     variants: [
+          
           {
-                "strength": "Standard",
-                "size": "Single",
-                "sku": "THYMOS-STD",
-                "price": 69.99
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "TA1-10MG",
+                    "price": 67.98
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -2392,17 +2538,25 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     name: "VIP",
     slug: "vip",
     category: "Healing & Recovery Research Compounds",
-    basePrice: 74.99,
+    basePrice: 55.98,
     description: "Analytical grade VIP synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
     purity: "≥99.0% Purity",
-    dosageOptions: ["10mg"],
+    dosageOptions: ["5mg","10mg"],
     variants: [
+          
           {
-                "strength": "10mg",
-                "size": "Single",
-                "sku": "VIP-10MG",
-                "price": 74.99
+                    "strength": "5mg",
+                    "size": "Single",
+                    "sku": "VIP-5MG",
+                    "price": 55.98
+          },
+          {
+                    "strength": "10mg",
+                    "size": "Single",
+                    "sku": "VIP-10MG",
+                    "price": 63.98
           }
+
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: false,
@@ -2427,6 +2581,69 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     ],
     image: "/assets/shelf_vial_tb500.png",
     isSpray: true,
+    featured: false,
+  },
+  {
+    id: "adamax",
+    name: "Adamax",
+    slug: "adamax",
+    category: "Cognitive & Nootropic Research Compounds",
+    basePrice: 60.98,
+    description: "Analytical grade Adamax synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    purity: "≥99.0% Purity",
+    dosageOptions: ["10mg"],
+    variants: [
+      {
+        strength: "10mg",
+        size: "Single",
+        sku: "ADAMAX-10MG",
+        price: 60.98,
+      },
+    ],
+    image: "/assets/shelf_vial_bpc157.png",
+    isSpray: false,
+    featured: false,
+  },
+  {
+    id: "b-12",
+    name: "B-12",
+    slug: "b-12",
+    category: "Longevity & Anti-Aging Research Compounds",
+    basePrice: 41.98,
+    description: "Analytical grade B-12 synthesized for laboratory in-vitro assays and cellular metabolism studies.",
+    purity: "≥99.0% Purity",
+    dosageOptions: ["10mg"],
+    variants: [
+      {
+        strength: "10mg",
+        size: "Single",
+        sku: "B12-10MG",
+        price: 41.98,
+      },
+    ],
+    image: "/assets/shelf_vial_bpc157.png",
+    isSpray: false,
+    featured: false,
+  },
+  {
+    id: "pinealon",
+    name: "Pinealon",
+    slug: "pinealon",
+    category: "Cognitive & Nootropic Research Compounds",
+    basePrice: 53.98,
+    description: "Analytical grade Pinealon synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    purity: "≥99.0% Purity",
+    dosageOptions: ["10mg"],
+    variants: [
+      {
+        strength: "10mg",
+        size: "Single",
+        sku: "PINEALON-10MG",
+        price: 53.98,
+      },
+    ],
+    image: "/assets/shelf_vial_bpc157.png",
+    isSpray: false,
     featured: false,
   },
 ];
