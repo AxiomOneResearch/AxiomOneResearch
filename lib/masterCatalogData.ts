@@ -41,7 +41,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "5-amino-1mq",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 46.98,
-    description: "Analytical grade 5-Amino-1MQ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized 5-Amino-1MQ research reagent prepared for in-vitro metabolic pathway and incretin receptor binding studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","50mg"],
     variants: [
@@ -70,7 +70,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "5-amino-1mq-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade 5-Amino-1MQ Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade 5-Amino-1MQ Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg"],
     variants: [
@@ -91,7 +91,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ahk-cu",
     category: "Cosmetic & Skin Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade AHK-CU synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-tested AHK-CU compound formulated for controlled in-vitro pigmentation and dermal-cell culture models.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg","100mg"],
     variants: [
@@ -120,7 +120,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ahk-cu-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade AHK-Cu Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered AHK-Cu Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg", "100mg"],
     variants: [
@@ -147,7 +147,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "aod9604",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade AOD9604 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity AOD9604 lyophilized compound supplied for non-clinical cellular glucose and energy-signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -176,7 +176,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "aod9604-spray",
     category: "Nasal Sprays",
     basePrice: 69.99,
-    description: "Analytical grade AOD9604 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified AOD9604 Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg", "10mg"],
     variants: [
@@ -203,7 +203,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ara-290",
     category: "Healing & Recovery Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade ARA-290 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade ARA-290 lyophilized peptide supplied for in-vitro cellular migration and tissue-repair signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -226,7 +226,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ara-290-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade ARA-290 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade ARA-290 Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -247,7 +247,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "bac-water",
     category: "Reconstitution & Lab Supplies",
     basePrice: 9.00,
-    description: "Analytical grade BAC Water synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Sterile BAC Water laboratory diluent prepared for non-clinical peptide reconstitution and analytical workflows.",
     purity: "≥99.0% Purity",
     dosageOptions: ["3mL","10mL","30mL"],
     variants: [
@@ -282,7 +282,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "bpc-157",
     category: "Healing & Recovery Research Compounds",
     basePrice: 39.98,
-    description: "Analytical grade BPC-157 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade BPC-157 lyophilized peptide supplied for in-vitro cellular migration and tissue-repair signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -311,7 +311,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "bpc-157-tb-500-blend",
     category: "Healing & Recovery Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade BPC-157 / TB-500 Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified BPC-157 / TB-500 Blend laboratory reagent prepared for non-clinical extracellular matrix and angiogenic pathway studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg/5mg","10mg/10mg"],
     variants: [
@@ -340,7 +340,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "bpc-157-tb-500-blend-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade BPC-157 / TB-500 Blend Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified BPC-157 / TB-500 Blend Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg/5mg", "10mg/10mg"],
     variants: [
@@ -367,7 +367,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "bpc-157-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade BPC-157 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered BPC-157 Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg", "10mg"],
     variants: [
@@ -394,7 +394,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cagrilintide",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 60.98,
-    description: "Analytical grade Cagrilintide synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Cagrilintide lyophilized compound supplied for non-clinical cellular glucose and energy-signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -423,7 +423,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cagrilintide-spray",
     category: "Nasal Sprays",
     basePrice: 89.99,
-    description: "Analytical grade Cagrilintide Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Cagrilintide Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -444,7 +444,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-ipamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade CJC-1295 / Ipamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized CJC-1295 / Ipamorelin research peptide supplied for in-vitro pituitary receptor signaling and pulse-kinetics assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg/10mg"],
     variants: [
@@ -467,7 +467,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-ipamorelin-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade CJC-1295 / Ipamorelin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade CJC-1295 / Ipamorelin Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg/5mg"],
     variants: [
@@ -488,7 +488,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-no-dac",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 51.98,
-    description: "Analytical grade CJC-1295 No DAC synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified CJC-1295 No DAC reagent formulated for controlled in-vitro endocrine receptor binding and assay calibration.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -517,7 +517,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-no-dac-spray",
     category: "Nasal Sprays",
     basePrice: 94.99,
-    description: "Analytical grade CJC-1295 No DAC Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered CJC-1295 No DAC Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -538,7 +538,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-with-dac",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 67.98,
-    description: "Analytical grade CJC-1295 with DAC synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity CJC-1295 with DAC compound prepared for non-clinical ghrelin-receptor and somatotropic pathway investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -567,7 +567,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "cjc-1295-with-dac-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade CJC-1295 with DAC Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified CJC-1295 with DAC Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg"],
     variants: [
@@ -588,7 +588,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "dhea",
     category: "Longevity & Anti-Aging Research Compounds",
     basePrice: 70.00,
-    description: "Analytical grade DHEA synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified DHEA laboratory reagent prepared for in-vitro cellular senescence, telomere, and mitochondrial studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -609,7 +609,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "dihexa",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 65.99,
-    description: "Analytical grade Dihexa synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized Dihexa compound prepared for non-clinical neurotrophic signaling and receptor-binding investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -630,7 +630,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "dihexa-spray",
     category: "Nasal Sprays",
     basePrice: 69.99,
-    description: "Analytical grade Dihexa Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Dihexa Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -651,7 +651,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "dsip",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade DSIP synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity DSIP neuropeptide reagent supplied for in-vitro synaptic plasticity and neurochemical assay models.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -680,7 +680,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "dsip-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade DSIP Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade DSIP Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -701,7 +701,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "epitalon",
     category: "Longevity & Anti-Aging Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade Epitalon synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-tested Epitalon lyophilized standard formulated for in-vitro bioenergetics and cellular resilience research.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","50mg"],
     variants: [
@@ -730,7 +730,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "epitalon-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade Epitalon Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Epitalon Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "50mg"],
     variants: [
@@ -757,7 +757,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghk-cu",
     category: "Cosmetic & Skin Research Compounds",
     basePrice: 37.98,
-    description: "Analytical grade GHK-CU synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified GHK-CU laboratory reagent prepared for non-clinical skin-barrier and extracellular matrix studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg","100mg"],
     variants: [
@@ -786,7 +786,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghk-cu-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade GHK-CU Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified GHK-CU Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg", "100mg"],
     variants: [
@@ -813,7 +813,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghrp-2",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 44.99,
-    description: "Analytical grade GHRP-2 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized GHRP-2 research peptide supplied for in-vitro pituitary receptor signaling and pulse-kinetics assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -834,7 +834,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghrp-2-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade GHRP-2 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade GHRP-2 Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -855,7 +855,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghrp-6",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 44.99,
-    description: "Analytical grade GHRP-6 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified GHRP-6 reagent formulated for controlled in-vitro endocrine receptor binding and assay calibration.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -876,7 +876,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ghrp-6-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade GHRP-6 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered GHRP-6 Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -897,7 +897,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glow",
     category: "Healing & Recovery Research Compounds",
     basePrice: 74.98,
-    description: "Analytical grade Glow synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified Glow laboratory reagent prepared for non-clinical extracellular matrix and angiogenic pathway studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["70mg"],
     variants: [
@@ -920,7 +920,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glow-blend-spray",
     category: "Nasal Sprays",
     basePrice: 109.99,
-    description: "Analytical grade Glow Blend Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Glow Blend Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["70mg"],
     variants: [
@@ -941,7 +941,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glp-1trz",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 46.98,
-    description: "Analytical grade GLP-1TRZ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized GLP-1TRZ research reagent prepared for in-vitro metabolic pathway and incretin receptor binding studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","20mg","30mg","40mg","60mg"],
     variants: [
@@ -988,7 +988,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glp-1trz-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade GLP-1TRZ Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade GLP-1TRZ Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "20mg", "30mg", "60mg"],
     variants: [
@@ -1027,7 +1027,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glp-3rta",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 54.98,
-    description: "Analytical grade GLP-3RTA synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified GLP-3RTA peptide standard formulated for in-vitro receptor affinity and metabolic kinetics research.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","15mg","20mg","30mg","40mg","60mg"],
     variants: [
@@ -1080,7 +1080,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glp-3rta-spray",
     category: "Nasal Sprays",
     basePrice: 94.99,
-    description: "Analytical grade GLP-3RTA Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered GLP-3RTA Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "20mg", "30mg", "60mg"],
     variants: [
@@ -1119,7 +1119,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glutathione",
     category: "Longevity & Anti-Aging Research Compounds",
     basePrice: 44.98,
-    description: "Analytical grade Glutathione synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade Glutathione compound supplied for non-clinical oxidative-stress and longevity pathway experiments.",
     purity: "≥99.0% Purity",
     dosageOptions: ["600mg","1500mg"],
     variants: [
@@ -1148,7 +1148,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "glutathione-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade Glutathione Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Glutathione Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["600mg", "1500mg"],
     variants: [
@@ -1175,7 +1175,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "h-frag",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 49.99,
-    description: "Analytical grade H Frag synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized H Frag research reagent prepared for in-vitro metabolic pathway and incretin receptor binding studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg"],
     variants: [
@@ -1196,7 +1196,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "h-frag-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade H Frag Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade H Frag Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg"],
     variants: [
@@ -1217,7 +1217,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "hcg",
     category: "Sexual & Hormonal Research Compounds",
     basePrice: 59.99,
-    description: "Analytical grade HCG synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified HCG compound formulated for controlled in-vitro peptide-hormone receptor characterization.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5000 IU", "10000 IU"],
     variants: [
@@ -1244,7 +1244,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "hcg-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade HCG Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered HCG Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5000 IU", "10000 IU"],
     variants: [
@@ -1271,7 +1271,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "igf-1-lr3",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 69.99,
-    description: "Analytical grade IGF-1 LR3 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity IGF-1 LR3 compound prepared for non-clinical ghrelin-receptor and somatotropic pathway investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["1mg"],
     variants: [
@@ -1292,7 +1292,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "igf-1-lr3-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade IGF-1 LR3 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified IGF-1 LR3 Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["1mg"],
     variants: [
@@ -1313,7 +1313,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ipamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade Ipamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized Ipamorelin research peptide supplied for in-vitro pituitary receptor signaling and pulse-kinetics assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1342,7 +1342,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ipamorelin-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade Ipamorelin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade Ipamorelin Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg", "10mg"],
     variants: [
@@ -1369,7 +1369,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "kisspeptin",
     category: "Sexual & Hormonal Research Compounds",
     basePrice: 49.98,
-    description: "Analytical grade Kisspeptin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Kisspeptin compound formulated for controlled in-vitro peptide-hormone receptor characterization.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1398,7 +1398,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "kisspeptin-spray",
     category: "Nasal Sprays",
     basePrice: 94.99,
-    description: "Analytical grade Kisspeptin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Kisspeptin Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1419,7 +1419,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "klow",
     category: "Healing & Recovery Research Compounds",
     basePrice: 80.98,
-    description: "Analytical grade Klow synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified Klow laboratory reagent prepared for non-clinical extracellular matrix and angiogenic pathway studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["80mg"],
     variants: [
@@ -1442,7 +1442,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "klow-blend-spray",
     category: "Nasal Sprays",
     basePrice: 124.99,
-    description: "Analytical grade KLOW Blend Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified KLOW Blend Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["80mg"],
     variants: [
@@ -1463,7 +1463,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "kpv",
     category: "Healing & Recovery Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade KPV synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade KPV lyophilized peptide supplied for in-vitro cellular migration and tissue-repair signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1492,7 +1492,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "kpv-spray",
     category: "Nasal Sprays",
     basePrice: 85.00,
-    description: "Analytical grade KPV Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade KPV Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg"],
     variants: [
@@ -1513,7 +1513,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "l-carnitine",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 25.00,
-    description: "Analytical grade L-Carnitine synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified L-Carnitine peptide standard formulated for in-vitro receptor affinity and metabolic kinetics research.",
     purity: "≥99.0% Purity",
     dosageOptions: ["Standard"],
     variants: [
@@ -1534,7 +1534,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "l-carnitine-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade L-Carnitine Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered L-Carnitine Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["400mg"],
     variants: [
@@ -1555,7 +1555,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "lipo-c",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 39.99,
-    description: "Analytical grade Lipo-C synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Lipo-C lyophilized compound supplied for non-clinical cellular glucose and energy-signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["Standard"],
     variants: [
@@ -1576,7 +1576,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "lipo-c-spray",
     category: "Nasal Sprays",
     basePrice: 54.99,
-    description: "Analytical grade Lipo-C Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Lipo-C Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["120mg"],
     variants: [
@@ -1597,7 +1597,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ll-37",
     category: "Healing & Recovery Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade LL-37 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade LL-37 lyophilized peptide supplied for in-vitro cellular migration and tissue-repair signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1626,7 +1626,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ll-37-spray",
     category: "Nasal Sprays",
     basePrice: 64.99,
-    description: "Analytical grade LL-37 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade LL-37 Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["1mg"],
     variants: [
@@ -1647,7 +1647,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "melanotan-1-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade Melanotan 1 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Melanotan 1 Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1668,7 +1668,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "melanotan-2-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade Melanotan II Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Melanotan II Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1689,7 +1689,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "melanotan-1",
     category: "Cosmetic & Skin Research Compounds",
     basePrice: 49.98,
-    description: "Analytical grade Melanotan-1 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified Melanotan-1 laboratory reagent prepared for non-clinical skin-barrier and extracellular matrix studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1712,7 +1712,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "melanotan-2",
     category: "Cosmetic & Skin Research Compounds",
     basePrice: 44.98,
-    description: "Analytical grade Melanotan-2 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-tested Melanotan-2 compound formulated for controlled in-vitro pigmentation and dermal-cell culture models.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1735,7 +1735,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "mots-c",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 44.98,
-    description: "Analytical grade MOTS-C synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized MOTS-C research reagent prepared for in-vitro metabolic pathway and incretin receptor binding studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","20mg","40mg"],
     variants: [
@@ -1770,7 +1770,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "mots-c-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade MOTS-c Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade MOTS-c Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "40mg"],
     variants: [
@@ -1797,7 +1797,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "nad",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 51.98,
-    description: "Analytical grade NAD+ synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified NAD+ peptide standard formulated for in-vitro receptor affinity and metabolic kinetics research.",
     purity: "≥99.0% Purity",
     dosageOptions: ["500mg","1000mg"],
     variants: [
@@ -1826,7 +1826,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "nad-spray",
     category: "Nasal Sprays",
     basePrice: 83.00,
-    description: "Analytical grade NAD+ Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered NAD+ Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["50mg", "100mg"],
     variants: [
@@ -1853,7 +1853,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "oxytocin",
     category: "Sexual & Hormonal Research Compounds",
     basePrice: 46.98,
-    description: "Analytical grade Oxytocin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Oxytocin reagent prepared for non-clinical neuroendocrine and reproductive signaling investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1882,7 +1882,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "oxytocin-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade Oxytocin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Oxytocin Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1903,7 +1903,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "pt-141",
     category: "Sexual & Hormonal Research Compounds",
     basePrice: 44.98,
-    description: "Analytical grade PT-141 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized PT-141 research peptide supplied for in-vitro melanocortin and hypothalamic receptor binding assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1926,7 +1926,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "pt-141-spray",
     category: "Nasal Sprays",
     basePrice: 74.99,
-    description: "Analytical grade PT-141 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade PT-141 Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -1947,7 +1947,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "selank",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 39.98,
-    description: "Analytical grade Selank synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Selank research peptide formulated for controlled in-vitro neural pathway and stability studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -1976,7 +1976,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "selank-spray",
     category: "Nasal Sprays",
     basePrice: 75.00,
-    description: "Analytical grade Selank Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Selank Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["100mcg", "300mcg"],
     variants: [
@@ -2003,7 +2003,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semaglutide",
     category: "GLP-1 & Metabolic Research Compounds",
     basePrice: 49.98,
-    description: "Analytical grade Semaglutide synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Semaglutide lyophilized compound supplied for non-clinical cellular glucose and energy-signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","20mg","30mg"],
     variants: [
@@ -2038,7 +2038,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semaglutide-spray",
     category: "Nasal Sprays",
     basePrice: 69.99,
-    description: "Analytical grade Semaglutide Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Semaglutide Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg", "10mg", "20mg", "30mg"],
     variants: [
@@ -2077,7 +2077,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semax",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 39.98,
-    description: "Analytical grade Semax synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Semax neuropeptide reagent supplied for in-vitro synaptic plasticity and neurochemical assay models.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -2106,7 +2106,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semax-selank-blend",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 53.98,
-    description: "Analytical grade Semax + Selank Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized Semax + Selank Blend compound prepared for non-clinical neurotrophic signaling and receptor-binding investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg/10mg"],
     variants: [
@@ -2129,7 +2129,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semax-selank-blend-spray",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 120.00,
-    description: "Analytical grade Semax + Selank Blend Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Semax + Selank Blend Spray research peptide formulated for controlled in-vitro neural pathway and stability studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["300mcg"],
     variants: [
@@ -2150,7 +2150,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "semax-spray",
     category: "Nasal Sprays",
     basePrice: 75.00,
-    description: "Analytical grade Semax Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Semax Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg"],
     variants: [
@@ -2171,7 +2171,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "sermorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 46.98,
-    description: "Analytical grade Sermorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Sermorelin compound prepared for non-clinical ghrelin-receptor and somatotropic pathway investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -2200,7 +2200,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "sermorelin-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade Sermorelin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Sermorelin Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "20mg"],
     variants: [
@@ -2227,7 +2227,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "snap-8",
     category: "Cosmetic & Skin Research Compounds",
     basePrice: 44.98,
-    description: "Analytical grade Snap-8 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade Snap-8 peptide complex supplied for in-vitro dermal fibroblast and collagen-expression assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2250,7 +2250,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "snap-8-spray",
     category: "Nasal Sprays",
     basePrice: 59.99,
-    description: "Analytical grade Snap-8 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade Snap-8 Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "20mg"],
     variants: [
@@ -2277,7 +2277,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ss-31",
     category: "Longevity & Anti-Aging Research Compounds",
     basePrice: 53.98,
-    description: "Analytical grade SS-31 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-tested SS-31 lyophilized standard formulated for in-vitro bioenergetics and cellular resilience research.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","50mg"],
     variants: [
@@ -2306,7 +2306,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "ss-31-spray",
     category: "Nasal Sprays",
     basePrice: 79.99,
-    description: "Analytical grade SS-31 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered SS-31 Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "50mg"],
     variants: [
@@ -2333,7 +2333,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tb-500",
     category: "Healing & Recovery Research Compounds",
     basePrice: 49.98,
-    description: "Analytical grade TB-500 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified TB-500 laboratory reagent prepared for non-clinical extracellular matrix and angiogenic pathway studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -2362,7 +2362,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tb-500-spray",
     category: "Nasal Sprays",
     basePrice: 69.99,
-    description: "Analytical grade TB-500 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified TB-500 Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg", "10mg"],
     variants: [
@@ -2389,7 +2389,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tesamorelin",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 60.98,
-    description: "Analytical grade Tesamorelin synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized Tesamorelin research peptide supplied for in-vitro pituitary receptor signaling and pulse-kinetics assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg","20mg"],
     variants: [
@@ -2418,7 +2418,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tesamorelin-ipamorelin-blend",
     category: "Growth Hormone Secretagogue Research Compounds",
     basePrice: 69.98,
-    description: "Analytical grade Tesamorelin + Ipamorelin Blend synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "High-purity Tesamorelin + Ipamorelin Blend compound prepared for non-clinical ghrelin-receptor and somatotropic pathway investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg/5mg"],
     variants: [
@@ -2441,7 +2441,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tesamorelin-ipamorelin-spray",
     category: "Nasal Sprays",
     basePrice: 104.99,
-    description: "Analytical grade Tesamorelin / Ipamorelin Blend Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Tesamorelin / Ipamorelin Blend Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["6mg/3mg", "13mg/3mg"],
     variants: [
@@ -2468,7 +2468,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "tesamorelin-spray",
     category: "Nasal Sprays",
     basePrice: 94.99,
-    description: "Analytical grade Tesamorelin Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Metered Tesamorelin Spray research solution prepared for non-clinical mucosal absorption and in-vitro formulation studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg", "20mg"],
     variants: [
@@ -2495,7 +2495,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "thymosin-alpha-1",
     category: "Healing & Recovery Research Compounds",
     basePrice: 67.98,
-    description: "Analytical grade Thymosin Alpha-1 synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Purified Thymosin Alpha-1 laboratory reagent prepared for non-clinical extracellular matrix and angiogenic pathway studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2518,7 +2518,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "thymosin-alpha-1-spray",
     category: "Nasal Sprays",
     basePrice: 84.99,
-    description: "Analytical grade Thymosin Alpha-1 Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Thymosin Alpha-1 Spray research spray reagent formulated for controlled non-clinical delivery-model testing.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2539,7 +2539,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "vip",
     category: "Healing & Recovery Research Compounds",
     basePrice: 55.98,
-    description: "Analytical grade VIP synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Research-grade VIP lyophilized peptide supplied for in-vitro cellular migration and tissue-repair signaling assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["5mg","10mg"],
     variants: [
@@ -2568,7 +2568,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "vip-spray",
     category: "Nasal Sprays",
     basePrice: 89.99,
-    description: "Analytical grade VIP Spray synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Laboratory-grade VIP Spray aqueous spray formulation supplied strictly for in-vitro analytical and stability assays.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2589,7 +2589,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "adamax",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 60.98,
-    description: "Analytical grade Adamax synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lot-verified Adamax research peptide formulated for controlled in-vitro neural pathway and stability studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2610,7 +2610,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "b-12",
     category: "Longevity & Anti-Aging Research Compounds",
     basePrice: 41.98,
-    description: "Analytical grade B-12 synthesized for laboratory in-vitro assays and cellular metabolism studies.",
+    description: "Purified B-12 laboratory reagent prepared for in-vitro cellular senescence, telomere, and mitochondrial studies.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
@@ -2631,7 +2631,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
     slug: "pinealon",
     category: "Cognitive & Nootropic Research Compounds",
     basePrice: 53.98,
-    description: "Analytical grade Pinealon synthesized for laboratory in-vitro assays and scientific receptor kinetics.",
+    description: "Lyophilized Pinealon compound prepared for non-clinical neurotrophic signaling and receptor-binding investigations.",
     purity: "≥99.0% Purity",
     dosageOptions: ["10mg"],
     variants: [
