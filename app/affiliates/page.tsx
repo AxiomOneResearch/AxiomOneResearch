@@ -4,21 +4,16 @@ import config from "@payload-config";
 import {
   AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
   BadgePercent,
-  BarChart3,
   CheckCircle2,
   Clock,
   DollarSign,
-  FileText,
-  Link2,
+  FlaskConical,
   LineChart,
   LogIn,
   ShieldCheck,
   TrendingUp,
   XCircle,
-  FlaskConical,
-  Sparkles,
 } from "lucide-react";
 import { getPayloadUser } from "@/lib/auth/getPayloadUser";
 import { getAffiliateForUser } from "@/lib/affiliate/getAffiliateForUser";
@@ -32,7 +27,7 @@ import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
 const PAGE_URL = `${siteUrl}/affiliates`;
-const TITLE = "Peptide Affiliate Program | 10% Commission | Amino Based";
+const TITLE = "Peptide Affiliate Program | 10% Commission | Axiom One Research";
 const DESCRIPTION =
   "Earn 10% commission promoting research-grade peptides. 30-day cookie, dual link and code tracking, $50 minimum payout, paid monthly. Apply free in minutes.";
 
@@ -41,19 +36,19 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Peptide Affiliate Program | 10% Commission",
+    title: "Peptide Affiliate Program | Axiom One Research",
     description:
       "Earn 10% commission with a 30-day cookie, dual link and code attribution, a $50 minimum payout and monthly payments. Research use only positioning throughout.",
     url: PAGE_URL,
-    siteName: "Amino Based",
+    siteName: "Axiom One Research",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/assets/axiom-affiliate-hero.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/assets/axiom-affiliate-hero.jpg`],
   },
 };
 
@@ -101,7 +96,7 @@ const processSteps = [
     number: "04",
     title: "Automated Monthly Payouts",
     description:
-      "Commissions accrue in real time as orders settle. Once your balance clears the $50 threshold, payments disburse automatically each month.",
+      "Commissions accrue in real time as orders settle. Once your balance clears the threshold, payments disburse automatically each month.",
   },
 ];
 
@@ -131,8 +126,8 @@ const purposeFeatures = [
 const prohibitedPractices = [
   "No medical, therapeutic, diagnostic, or human-use claims regarding any research peptide",
   "No athletic performance enhancement, cosmetic, or weight-loss outcome framing",
-  "No PPC bidding on “Amino Based” or trademarked brand terms in paid search",
-  "No unauthorized alteration of the Amino Based seal, logos, or Certificate of Analysis files",
+  "No PPC bidding on “Axiom One” or trademarked brand terms in paid search",
+  "No unauthorized alteration of the Axiom One Research seal, logos, or Certificate of Analysis files",
   "No therapeutic promises, health claims, or consumer ingestion recommendations",
   "No deceptive income representations or multi-tier recruitment tactics",
 ];
@@ -175,9 +170,9 @@ function buildJsonLd(
       {
         "@type": "HowTo",
         "@id": `${PAGE_URL}#howto`,
-        name: "How to join the Amino Based affiliate program",
+        name: "How to join the Axiom One Research affiliate program",
         description:
-          "The four steps to join the Amino Based research peptide affiliate program, from application through to monthly commission payout.",
+          "The four steps to join the Axiom One Research peptide affiliate program, from application through to monthly commission payout.",
         step: processSteps.map((step, i) => ({
           "@type": "HowToStep",
           position: i + 1,
@@ -191,7 +186,7 @@ function buildJsonLd(
         mainEntity: [
           {
             "@type": "Question",
-            name: "What commission rate does the Amino Based affiliate program pay?",
+            name: "What commission rate does the Axiom One Research affiliate program pay?",
             acceptedAnswer: {
               "@type": "Answer",
               text: `${commissionLabel} of order value on every qualifying sale, with no cap and no tiering. We track referrals through both your referral link, which carries a ${settings.defaultCookieDurationDays}-day cookie, and your personal discount code, which has no expiry.`,
@@ -217,11 +212,6 @@ export default async function AffiliatesPage() {
     ? `${settings.defaultCommissionRate}%`
     : `$${settings.defaultCommissionRate}`;
 
-  const exampleOrder = 200;
-  const exampleCommission = isPercentage
-    ? (exampleOrder * settings.defaultCommissionRate) / 100
-    : settings.defaultCommissionRate;
-
   const avgOrder = 150;
   const perReferralCommission = isPercentage
     ? (avgOrder * settings.defaultCommissionRate) / 100
@@ -229,7 +219,7 @@ export default async function AffiliatesPage() {
 
   const faqs = [
     {
-      question: "How does the Amino Based partner program work?",
+      question: "How does the Axiom One Research partner program work?",
       answer: `You apply, undergo content review, and receive your verified tracking link and custom coupon code. When researchers order within your ${settings.defaultCookieDurationDays}-day cookie window, you earn ${commissionLabel} commission.`,
     },
     {
@@ -275,11 +265,10 @@ export default async function AffiliatesPage() {
 
       <AboutPageAnimator>
         {/* ========================================================= */}
-        {/* 1. HERO SECTION (Amino Based Editorial Header)            */}
+        {/* 1. HERO SECTION                                           */}
         {/* ========================================================= */}
-        <section className="px-4 sm:px-6 md:px-12 lg:px-24 pb-14 sm:pb-18 text-center">
+        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 text-center">
           <div className="max-w-3xl mx-auto">
-            {/* Wayfinding Breadcrumbs */}
             <div className="flex justify-center mb-6">
               <Breadcrumbs
                 items={[
@@ -289,20 +278,20 @@ export default async function AffiliatesPage() {
               />
             </div>
 
-            <div className="about-fade inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-xs font-bold uppercase tracking-wider mb-6">
-              <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
-              <span>Amino Based Research Partner Network</span>
+            <div className="about-fade inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-[#93C5FD] text-xs font-bold uppercase tracking-[0.14em] mb-6">
+              <ShieldCheck className="w-4 h-4 text-[#60A5FA] shrink-0" />
+              <span>Axiom One Research Partner Network</span>
             </div>
 
-            <h1 className="about-fade font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.12] mb-5">
-              Peptide Research <span className="italic text-white">Affiliate Program</span>
+            <h1 className="about-fade font-butler text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.08] mb-5">
+              Peptide Research <span className="italic text-[#60A5FA]">Affiliate Program</span>
             </h1>
 
-            <p className="about-fade font-inter text-slate-400 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+            <p className="about-fade text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
               Partner with a verified United States peptide synthesis supplier. Earn{" "}
               <strong className="text-white font-bold">{commissionLabel} commission</strong> on every
               qualifying referral of{" "}
-              <Link href="/shop" className="text-white font-semibold underline underline-offset-4 hover:text-white">
+              <Link href="/shop" className="text-[#60A5FA] font-semibold underline underline-offset-4 hover:text-white">
                 ≥99% HPLC verified research peptides
               </Link>
               . Dual attribution tracks both your {settings.defaultCookieDurationDays}-day link and indefinite
@@ -312,7 +301,7 @@ export default async function AffiliatesPage() {
             <div className="about-fade flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
               <Link
                 href="#apply"
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0B162C] hover:bg-[#0B162C] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_10px_25px_rgba(3,27,78,0.2)] hover:shadow-[0_14px_30px_rgba(3,27,78,0.3)] hover:-translate-y-0.5 group"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-[4px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_8px_24px_rgba(37,99,235,0.32)] group"
               >
                 <span>Apply to the Program</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -320,27 +309,27 @@ export default async function AffiliatesPage() {
 
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0B162C] border border-white/10 text-xs sm:text-sm font-semibold transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#181C24] hover:border-[#2563EB] text-white border border-white/15 text-xs sm:text-sm font-semibold transition-all"
               >
-                <FlaskConical className="w-4 h-4 text-white" />
+                <FlaskConical className="w-4 h-4 text-[#60A5FA]" />
                 <span>Explore Research Catalog</span>
               </Link>
             </div>
 
-            <div className="about-fade flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold text-white uppercase tracking-wider">
-              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
+            <div className="about-fade flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-semibold text-slate-200 uppercase tracking-wider">
+              <span className="px-3 py-1.5 rounded-full bg-[#181C24] border border-white/15">
                 {commissionLabel} Commission
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
+              <span className="px-3 py-1.5 rounded-full bg-[#181C24] border border-white/15">
                 {settings.defaultCookieDurationDays}-Day Cookie
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
+              <span className="px-3 py-1.5 rounded-full bg-[#181C24] border border-white/15">
                 Dual Link + Code Tracking
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
+              <span className="px-3 py-1.5 rounded-full bg-[#181C24] border border-white/15">
                 ${settings.defaultMinimumPayoutThreshold} Low Payout
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#0A1120] border border-white/10">
+              <span className="px-3 py-1.5 rounded-full bg-[#181C24] border border-white/15">
                 Monthly Disbursements
               </span>
             </div>
@@ -348,36 +337,53 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 2. PROGRAM BANNER                                         */}
+        {/* 2. GENERATED HERO VISUAL BANNER                           */}
         {/* ========================================================= */}
-        <section className="pb-20 sm:pb-24">
-          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-sm">
+        <section className="px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
+          <div className="about-fade max-w-6xl mx-auto relative rounded-2xl overflow-hidden border border-white/15 bg-[#0A1120] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <img
-              src="/email/welcome-hero-amino.jpg"
-              alt="Amino Based peptide research affiliate program"
-              className="w-full h-[280px] sm:h-[360px] md:h-[440px] object-cover object-center"
+              src="/assets/axiom-affiliate-hero.jpg"
+              alt="Axiom One Research crystal-clear peptide vials and HPLC analytical spectrum"
+              className="w-full h-[260px] sm:h-[360px] lg:h-[440px] object-cover object-center"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/85 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
+              <span className="px-3.5 py-1.5 rounded-[4px] bg-[#060B18]/85 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                US Synthesized · ≥99% Purity Benchmarked
+              </span>
+              <span className="px-3.5 py-1.5 rounded-[4px] bg-[#060B18]/85 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                Lot-Matched COAs Included
+              </span>
+            </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* 3. PROGRAM TERMS AT A GLANCE (Clean Laboratory Table)      */}
+        {/* 3. PROGRAM ADVANTAGES (4 CARDS)                           */}
         {/* ========================================================= */}
-        <section className="pb-20 sm:pb-24">
-          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
+        <AffiliateBenefitsSection
+          cookieDurationDays={settings.defaultCookieDurationDays}
+          minimumPayoutThreshold={settings.defaultMinimumPayoutThreshold}
+        />
+
+        {/* ========================================================= */}
+        {/* 4. PROGRAM TERMS AT A GLANCE                              */}
+        {/* ========================================================= */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#060B18]">
+          <div className="about-fade max-w-6xl mx-auto">
             <div className="max-w-2xl mb-10">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#60A5FA] mb-2">
                 Operational Overview
               </div>
-              <h2 className="text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
+              <h2 className="text-3xl md:text-4xl font-butler font-normal text-white tracking-tight mb-3">
                 Program Terms at a Glance
               </h2>
-              <p className="font-inter text-slate-400 text-sm md:text-base leading-relaxed">
+              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
                 Clear and transparent guidelines for academic publishers, scientific creators, and laboratory affiliates.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-[22px] border border-white/10 bg-white shadow-2xs">
+            <div className="overflow-x-auto rounded-2xl border border-white/15 bg-[#181C24] shadow-[0_18px_45px_rgba(0,0,0,0.3)]">
               <table className="w-full text-left text-sm">
                 <tbody>
                   {[
@@ -395,14 +401,14 @@ export default async function AffiliatesPage() {
                     ["Approved channels", "Research blogs, newsletters, academic portals, podcasts, laboratory communities"],
                     ["Prohibited promotion", "Human consumption claims, medical/diagnostic advice, branded PPC bidding"],
                   ].map(([term, detail], i) => (
-                    <tr key={term} className={i % 2 === 1 ? "bg-[#0A1120]/70" : undefined}>
+                    <tr key={term} className={i % 2 === 1 ? "bg-[#0A1120]/50" : undefined}>
                       <th
                         scope="row"
-                        className="px-6 py-3.5 font-bold text-white align-top whitespace-nowrap border-b border-[#F1F5F9] text-xs sm:text-sm"
+                        className="px-6 py-4 font-bold text-white align-top whitespace-nowrap border-b border-white/10 text-xs sm:text-sm"
                       >
                         {term}
                       </th>
-                      <td className="px-6 py-3.5 text-slate-300 align-top border-b border-[#F1F5F9] text-xs sm:text-sm">
+                      <td className="px-6 py-4 text-slate-300 align-top border-b border-white/10 text-xs sm:text-sm">
                         {detail}
                       </td>
                     </tr>
@@ -414,99 +420,80 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 4. WHO THIS PROGRAM IS BUILT FOR (Architectural Navy Box) */}
+        {/* 5. PARTNER SHOWCASE WITH GENERATED COLD-CHAIN LAB IMAGE   */}
         {/* ========================================================= */}
-        <section className="relative bg-gradient-to-br from-[#05183E] via-[#0B162C] to-[#0B162C] text-white py-20 sm:py-24 overflow-hidden">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Audience Alignment</span>
+        <section className="bg-[#0A1120] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-white/10">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-[#93C5FD] text-[11px] font-bold uppercase tracking-[0.14em]">
+                Built for Scientific Authority
               </div>
-              <h2 className="about-fade font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal tracking-tight mb-5 leading-tight">
-                Engineered for Scientific Publishers &amp; Research Creators
+              <h2 className="font-butler text-3xl sm:text-4xl font-normal text-white leading-tight">
+                Institutional Cold-Chain Standards Your Audience Can Verify
               </h2>
-              <p className="about-fade font-inter text-white/70 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">
-                This program is built specifically for creators and institutions who communicate with audiences
-                engaged in in-vitro biochemistry, solid-phase synthesis, and cellular receptor models.
-              </p>
-              <p className="about-fade font-inter text-white/70 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
-                We provide a comprehensive framework ensuring all promotional content adheres to Research Use Only
-                (RUO) boundaries: documented compliance rules, approved COA documentation, and reliable attribution.
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Every Axiom One Research compound ships lyophilized under vacuum with batch-matched RP-HPLC and LC-MS Certificates of Analysis—giving scientific educators verifiable data rather than marketing hype.
               </p>
 
-              <div className="about-fade">
-                <Link
-                  href="#apply"
-                  className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white text-[#0B162C] text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-md"
-                >
-                  <span>Submit Partner Inquiry</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {purposeFeatures.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl bg-[#181C24] border border-white/15 p-5 space-y-2"
+                    >
+                      <div className="w-9 h-9 rounded-lg bg-[#060B18] border border-blue-400/25 flex items-center justify-center text-[#60A5FA]">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                      <p className="text-xs text-slate-300 leading-relaxed">{item.description}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Feature Cards */}
-            <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 gap-4 order-1 lg:order-2">
-              {purposeFeatures.map((feature) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className="about-stagger-item border border-white/10 bg-white/[0.05] backdrop-blur-xs rounded-[20px] p-6 hover:bg-white/[0.08] transition-all"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-white text-[#0B162C] flex items-center justify-center mb-4 shadow-sm">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-serif font-normal text-lg text-white mb-1.5">{feature.title}</h3>
-                    <p className="font-inter text-white/70 text-xs leading-relaxed">{feature.description}</p>
-                  </div>
-                );
-              })}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#060B18] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <img
+                  src="/assets/axiom-affiliate-partner.jpg"
+                  alt="Chilled stainless-steel analytical workstation with peptide vial racks"
+                  className="w-full h-[320px] sm:h-[420px] object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060B18]/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs">
+                  <span className="text-white font-semibold">Cold-Chain Lyophilized Fulfillment</span>
+                  <span className="text-[#60A5FA] font-bold uppercase tracking-wider">US Direct</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* 5. BENEFITS SECTION (Redesigned with Amino Theme)         */}
+        {/* 6. 4-STEP PROCESS                                         */}
         {/* ========================================================= */}
-        <AffiliateBenefitsSection
-          cookieDurationDays={settings.defaultCookieDurationDays}
-          minimumPayoutThreshold={settings.defaultMinimumPayoutThreshold}
-        />
-
-        {/* ========================================================= */}
-        {/* 6. HOW IT WORKS (Four Sequential Laboratory Steps)        */}
-        {/* ========================================================= */}
-        <section className="py-20 sm:py-24 bg-white">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#060B18]">
+          <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
-                Simple Onboarding
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
-                How to Join in Four Steps
-              </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
-                No complex integration required. Every application is reviewed against our laboratory content
-                standards to protect partner compliance.
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#60A5FA] mb-2">
+                Onboarding Workflow
               </p>
+              <h2 className="font-butler text-3xl sm:text-4xl font-normal text-white">
+                How the Partnership Works
+              </h2>
             </div>
 
-            <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="about-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {processSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="about-stagger-item bg-white border border-white/10 rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#0B162C]/30 hover:-translate-y-1 transition-all duration-300"
+                  className="about-stagger-item bg-[#181C24] border border-white/15 hover:border-[#2563EB]/60 rounded-2xl p-6 transition-colors flex flex-col gap-3"
                 >
-                  <span className="text-3xl font-serif font-light text-white/30 block mb-3">
-                    {step.number}
-                  </span>
-                  <h3 className="font-bold text-white text-base mb-2">{step.title}</h3>
-                  <p className="font-inter text-slate-300 text-xs sm:text-sm leading-relaxed">
-                    {step.description}
-                  </p>
+                  <span className="font-butler text-3xl text-[#60A5FA]">{step.number}</span>
+                  <h3 className="text-base font-bold text-white">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
@@ -514,268 +501,123 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 7. COMMISSION SIMULATION & STRUCTURE CARD                 */}
+        {/* 7. COMMISSION PROJECTION PREVIEW                          */}
         {/* ========================================================= */}
-        <section className="bg-[#0A1120]/60 py-20 sm:py-24 border-y border-white/10">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="about-fade bg-gradient-to-br from-[#05183E] via-[#0B162C] to-[#0B162C] rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_rgba(3,27,78,0.25)] relative overflow-hidden border border-white/10">
-              <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
-
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-                <div>
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-8 h-px bg-cyan-400" />
-                    <span className="font-inter text-xs uppercase tracking-[0.2em] text-cyan-300 font-bold">
-                      Earning Potential
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-5 leading-tight">
-                    Transparent Earning Structure
-                  </h2>
-                  <p className="font-inter text-white/70 text-sm sm:text-base mb-8 leading-relaxed max-w-lg">
-                    Partners earn {commissionLabel} commission on qualifying order values with zero caps and no
-                    arbitrary tiers. Below is an arithmetic illustration to help model your projections.
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
-                      <span className="font-serif block text-2xl sm:text-3xl font-light text-white mb-1">
-                        {settings.defaultCookieDurationDays}-Day
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1 block">
-                        Cookie Window
-                      </span>
-                      <p className="text-[11px] text-white/60 leading-relaxed">
-                        Purchases made within 30 days of the referral click credit to your account.
-                      </p>
-                    </div>
-
-                    <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
-                      <span className="font-serif block text-2xl sm:text-3xl font-light text-white mb-1">
-                        Dual
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1 block">
-                        Attribution
-                      </span>
-                      <p className="text-[11px] text-white/60 leading-relaxed">
-                        Referral link + custom discount code operate independently for 100% capture.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Calculator Card */}
-                <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between">
-                  <div className="flex justify-between items-center mb-6">
-                    <span className="text-xs font-bold uppercase tracking-widest text-white/60">
-                      Sample Calculation
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                      Live Rate
-                    </span>
-                  </div>
-
-                  <div className="space-y-4 pb-6 border-b border-white/10">
-                    <div className="flex justify-between items-baseline">
-                      <span className="text-xs uppercase tracking-wider text-white/60">Order Value</span>
-                      <span className="font-mono text-xl sm:text-2xl text-white font-bold">
-                        ${exampleOrder.toFixed(2)}
-                      </span>
-                    </div>
-
-                    <div className="flex justify-between items-baseline">
-                      <span className="text-xs uppercase tracking-wider text-cyan-300 font-bold">
-                        Your Commission ({commissionLabel})
-                      </span>
-                      <span className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-cyan-300">
-                        ${exampleCommission.toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="pt-6">
-                    <span className="text-xs font-bold uppercase tracking-wider text-white/60 block mb-3">
-                      Estimated Monthly Volume (@ ${avgOrder} average order)
-                    </span>
-                    <div className="space-y-2.5">
-                      {[10, 25, 50].map((referrals) => (
-                        <div
-                          key={referrals}
-                          className="flex justify-between items-center px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10"
-                        >
-                          <span className="text-xs font-semibold text-white/80">{referrals} referrals / mo</span>
-                          <span className="font-mono text-sm sm:text-base font-bold text-cyan-300">
-                            ${(perReferralCommission * referrals).toFixed(2)}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="text-[10px] text-white/40 mt-3 leading-relaxed">
-                      Projections are illustrative and do not guarantee specific income. Actual returns depend on your
-                      audience size, engagement, and order volumes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================= */}
-        {/* 8. CONTENT STANDARDS & COMPLIANCE (Dual Panels)           */}
-        {/* ========================================================= */}
-        <section className="py-20 sm:py-24 bg-white">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="max-w-2xl mb-12">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
-                Compliance Protocol
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
-                Content Standards &amp; RUO Governance
+        <section className="bg-[#0A1120] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-white/10">
+          <div className="max-w-5xl mx-auto rounded-2xl bg-[#181C24] border border-white/15 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#60A5FA]">
+                Transparent Payout Math
+              </p>
+              <h2 className="font-butler text-2xl sm:text-3xl font-normal text-white">
+                Estimated Monthly Earnings
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
-                All compounds synthesized by Amino Based are sold exclusively for laboratory in-vitro and biochemical
-                investigation. Affiliate content must strictly adhere to these compliance parameters.
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                At {commissionLabel} per qualifying order (illustrative ${avgOrder} average laboratory order = ${perReferralCommission.toFixed(2)} earned per referral):
               </p>
             </div>
-
-            <div className="about-stagger grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Prohibited Panel */}
-              <div className="about-stagger-item bg-rose-50/60 rounded-[24px] p-7 sm:p-9 border border-rose-200">
-                <div className="flex items-center gap-3.5 mb-6">
-                  <div className="w-11 h-11 rounded-2xl bg-rose-100 flex items-center justify-center shrink-0 border border-rose-200">
-                    <AlertTriangle className="w-5 h-5 text-rose-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-xl font-normal text-rose-950">Prohibited Practices</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">Strictly Enforced</span>
-                  </div>
-                </div>
-                <ul className="space-y-3.5">
-                  {prohibitedPractices.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-rose-900/90 leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Required Standards Panel */}
-              <div className="about-stagger-item bg-emerald-50/50 rounded-[24px] p-7 sm:p-9 border border-emerald-200">
-                <div className="flex items-center gap-3.5 mb-6">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0 border border-emerald-200">
-                    <ShieldCheck className="w-5 h-5 text-emerald-700" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-xl font-normal text-emerald-950">Content Standards</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Required Practices</span>
-                  </div>
-                </div>
-                <ul className="space-y-3.5">
-                  {contentStandards.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-emerald-900/90 leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================= */}
-        {/* 9. AFFILIATE TOOLKIT (4 Laboratory Resource Cards)        */}
-        {/* ========================================================= */}
-        <section className="bg-[#0A1120]/70 py-20 sm:py-24 border-t border-white/10">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
-                Partner Assets
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
-                Your Complete Partner Toolkit
-              </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
-                Everything required to present verified peptide synthesis with complete analytical authority.
-              </p>
-            </div>
-
-            <div className="about-stagger grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="lg:col-span-6 space-y-2.5">
               {[
-                {
-                  icon: BarChart3,
-                  title: "Live Analytical Reporting",
-                  desc: "Monitor visitor sessions, verified conversions, and monthly statements as they register.",
-                },
-                {
-                  icon: Link2,
-                  title: "Deep Link Generator",
-                  desc: "Construct custom tracking URLs directly to specific peptide vials, lots, and category indices.",
-                },
-                {
-                  icon: BadgePercent,
-                  title: "Personalized Discount Code",
-                  desc: "Issue direct checkout savings to your readers that credit commissions even without click tracking.",
-                },
-                {
-                  icon: FileText,
-                  title: "Verified Documentation & Creatives",
-                  desc: "Access approved lot photographs, high-resolution vial assets, and verified HPLC/MS diagrams.",
-                },
-              ].map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div
-                    key={card.title}
-                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-white/10 shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#0B162C]/30 hover:-translate-y-0.5 transition-all"
-                  >
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-5 text-white">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="font-serif text-lg font-normal text-white mb-1.5">{card.title}</h3>
-                    <p className="font-inter text-slate-300 text-xs sm:text-sm leading-relaxed">{card.desc}</p>
-                  </div>
-                );
-              })}
+                { referrals: "10 monthly orders", total: (perReferralCommission * 10).toFixed(0) },
+                { referrals: "25 monthly orders", total: (perReferralCommission * 25).toFixed(0) },
+                { referrals: "50 monthly orders", total: (perReferralCommission * 50).toFixed(0) },
+              ].map((tier) => (
+                <div
+                  key={tier.referrals}
+                  className="flex justify-between items-center px-4 py-3 rounded-xl bg-[#060B18] border border-white/10 text-xs sm:text-sm"
+                >
+                  <span className="text-slate-300">{tier.referrals}</span>
+                  <span className="font-bold text-[#60A5FA]">${tier.total} / mo</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* 10. APPLICATION SECTION (#apply)                          */}
+        {/* 8. COMPLIANCE STANDARDS & PROHIBITED PRACTICES            */}
         {/* ========================================================= */}
-        <section id="apply" className="bg-white py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 scroll-mt-28 border-t border-white/10">
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#060B18]">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="about-stagger-item bg-[#181C24] rounded-2xl p-7 sm:p-8 border border-white/15 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-[#60A5FA]">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#60A5FA]">
+                    Approved Standards
+                  </p>
+                  <h3 className="font-butler text-2xl text-white">Required Partner Guidelines</h3>
+                </div>
+              </div>
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {contentStandards.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="about-stagger-item bg-[#181C24] rounded-2xl p-7 sm:p-8 border border-white/15 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-400/30 flex items-center justify-center text-red-400">
+                  <XCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-400">
+                    Strict Compliance
+                  </p>
+                  <h3 className="font-butler text-2xl text-white">Prohibited Practices</h3>
+                </div>
+              </div>
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {prohibitedPractices.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================= */}
+        {/* 9. PARTNER APPLICATION SECTION                            */}
+        {/* ========================================================= */}
+        <section id="apply" className="bg-[#0A1120] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/10 scroll-mt-24">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#60A5FA] mb-2">
                 Join the Network
               </div>
-              <h2 className="about-fade font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight mb-4">
+              <h2 className="about-fade font-butler text-3xl sm:text-4xl text-white font-normal tracking-tight mb-4">
                 Apply to the Partner Program
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+              <p className="about-fade text-slate-300 text-sm md:text-base leading-relaxed mb-8">
                 Applications take approximately 2–3 minutes. If your readership values analytical purity (≥99% HPLC)
-                and you can represent compounds within rigorous RUO standards, we invite you to apply.
+                and you represent compounds within rigorous RUO standards, we invite you to apply.
               </p>
 
               <div className="about-stagger grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
-                  <BadgePercent className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">{commissionLabel}</div>
+                <div className="about-stagger-item bg-[#181C24] border border-white/15 rounded-2xl p-4 text-center">
+                  <BadgePercent className="w-5 h-5 text-[#60A5FA] mx-auto mb-1.5" />
+                  <div className="font-butler text-2xl font-normal text-white">{commissionLabel}</div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Commission</p>
                 </div>
-                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
-                  <Clock className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">
+                <div className="about-stagger-item bg-[#181C24] border border-white/15 rounded-2xl p-4 text-center">
+                  <Clock className="w-5 h-5 text-[#60A5FA] mx-auto mb-1.5" />
+                  <div className="font-butler text-2xl font-normal text-white">
                     {settings.defaultCookieDurationDays}d
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Cookie</p>
                 </div>
-                <div className="about-stagger-item bg-[#0A1120] border border-white/10 rounded-2xl p-4 text-center">
-                  <DollarSign className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">
+                <div className="about-stagger-item bg-[#181C24] border border-white/15 rounded-2xl p-4 text-center">
+                  <DollarSign className="w-5 h-5 text-[#60A5FA] mx-auto mb-1.5" />
+                  <div className="font-butler text-2xl font-normal text-white">
                     ${settings.defaultMinimumPayoutThreshold}
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Min Payout</p>
@@ -783,30 +625,29 @@ export default async function AffiliatesPage() {
               </div>
             </div>
 
-            {/* Application Shell */}
-            <div className="about-fade bg-white border border-white/10 rounded-[24px] p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(3,27,78,0.08)]">
+            <div className="about-fade bg-[#181C24] border border-white/15 rounded-2xl p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
               {!user && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/10 flex items-center justify-center text-white mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mx-auto mb-4">
                     <LogIn className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-white font-normal mb-2">
+                  <h3 className="font-butler text-2xl text-white font-normal mb-2">
                     Create Account to Apply
                   </h3>
-                  <p className="font-inter text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+                  <p className="text-slate-300 text-sm mb-6 max-w-sm mx-auto leading-relaxed">
                     To link your application to an authenticated partner dashboard, please sign in or register a free
                     research account.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link
                       href="/register?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#0B162C] hover:bg-[#0B162C] transition-all shadow-xs"
+                      className="px-6 py-3 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-all shadow-[0_8px_20px_rgba(37,99,235,0.3)]"
                     >
                       Create Partner Account
                     </Link>
                     <Link
                       href="/login?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#0B162C] bg-[#0A1120] hover:bg-slate-100 border border-white/10 transition-colors"
+                      className="px-6 py-3 rounded-[4px] text-xs font-semibold uppercase tracking-wider text-slate-200 bg-[#060B18] hover:border-[#2563EB] border border-white/15 transition-colors"
                     >
                       Sign In
                     </Link>
@@ -816,13 +657,13 @@ export default async function AffiliatesPage() {
 
               {user && affiliate && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0B162C]/5 border border-[#0B162C]/10 flex items-center justify-center text-white mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-[#60A5FA] mx-auto mb-4">
                     <LineChart className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-white font-normal mb-2">
+                  <h3 className="font-butler text-2xl text-white font-normal mb-2">
                     {affiliate.status === "approved" ? "Active Partner Account" : "Application Under Review"}
                   </h3>
-                  <p className="font-inter text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+                  <p className="text-slate-300 text-sm mb-6 max-w-sm mx-auto">
                     {affiliate.status === "approved" &&
                       "Access your live partner dashboard to generate tracking links and inspect analytical conversions."}
                     {affiliate.status === "pending" &&
@@ -835,7 +676,7 @@ export default async function AffiliatesPage() {
                   {affiliate.status === "approved" && (
                     <Link
                       href="/affiliates/dashboard"
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#0B162C] hover:bg-[#0B162C] transition-all shadow-xs"
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-all shadow-[0_8px_20px_rgba(37,99,235,0.3)]"
                     >
                       <span>Open Partner Dashboard</span>
                       <ArrowRight className="w-4 h-4" />
@@ -846,11 +687,11 @@ export default async function AffiliatesPage() {
 
               {user && !affiliate && (
                 <>
-                  <div className="mb-6 pb-4 border-b border-[#F1F5F9]">
-                    <h3 className="font-serif text-2xl text-white font-normal">
+                  <div className="mb-6 pb-4 border-b border-white/10">
+                    <h3 className="font-butler text-2xl text-white font-normal">
                       Partner Application
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-slate-300 mt-1">
                       Applying as <strong className="text-white">{user.email}</strong>
                     </p>
                   </div>
@@ -862,13 +703,13 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 11. FAQ SECTION                                           */}
+        {/* 10. FAQ SECTION                                           */}
         {/* ========================================================= */}
         <FAQSection
           badgeText="Affiliate Program FAQ"
           title={
             <>
-              Frequently Asked <span className="text-white italic font-normal">Questions</span>
+              Frequently Asked <span className="text-[#60A5FA] italic font-normal">Questions</span>
             </>
           }
           subtitle="Key details regarding commission attribution, monthly disbursements, and content compliance."
@@ -876,16 +717,14 @@ export default async function AffiliatesPage() {
         />
 
         {/* ========================================================= */}
-        {/* 12. COMPLIANCE & LEGAL NOTICE                             */}
+        {/* 11. COMPLIANCE & LEGAL NOTICE                             */}
         {/* ========================================================= */}
-        <section className="bg-slate-50 text-slate-400 py-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="about-fade font-inter text-xs leading-relaxed">
-              <strong className="text-white font-bold">Research Use Only (RUO):</strong> All peptide formulations
-              synthesized and distributed by Amino Based are intended solely for in-vitro laboratory research, cellular
-              assays, and analytical calibration. They are not pharmaceuticals, medical treatments, dietary supplements,
-              or food additives, and are not intended for human or animal administration under any circumstances.
-              Partners must fully abide by FTC disclosure guidelines and maintain accurate scientific attribution.
+        <section className="bg-[#060B18] text-slate-300 py-10 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+          <div className="max-w-5xl mx-auto rounded-xl bg-[#181C24] border border-white/15 p-5 sm:p-6 flex items-start gap-3 text-xs leading-relaxed">
+            <AlertTriangle className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+            <p>
+              <strong className="text-white uppercase mr-1.5">Research Use Only (RUO) Compliance:</strong>
+              All compounds synthesized and distributed by Axiom One Research are intended solely for in-vitro laboratory research and analytical applications. Partners must refrain from making therapeutic, medical, diagnostic, or human consumption claims.
             </p>
           </div>
         </section>
