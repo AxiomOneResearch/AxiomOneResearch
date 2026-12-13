@@ -42,7 +42,7 @@ function buildProductJsonLd(product: ShopProduct, imageUrl: string, canonicalSlu
     description: product.description || product.seoDescription || undefined,
     image: imageUrl,
     sku: product.sku || undefined,
-    brand: { "@type": "Brand", name: "Amino Based" },
+    brand: { "@type": "Brand", name: "Axiom One Research" },
     offers: {
       "@type": "Offer",
       url: `${siteUrl}/product/${canonicalSlug}`,
@@ -200,13 +200,13 @@ export async function generateMetadata({
   const canonicalSlug = resolveCanonicalProductSlug(slug);
 
   if (!canonicalSlug) {
-    return { title: "Product Not Found | Amino Based" };
+    return { title: "Product Not Found | Axiom One Research" };
   }
 
   const product = await getProductBySlug(canonicalSlug);
 
   if (!product) {
-    return { title: "Product Not Found | Amino Based" };
+    return { title: "Product Not Found | Axiom One Research" };
   }
 
   const cardProduct = toShopCardProduct(product);
@@ -215,7 +215,7 @@ export async function generateMetadata({
   // certificate in the meta description, for any product lacking SEO copy — testing claims
   // published to search engines for products with no certificate on file.
   // Research-use-only is a stated sales policy, not a laboratory result, so it is safe to keep.
-  const title = product.seoTitle || `${cardProduct.name} | Amino Based`;
+  const title = product.seoTitle || `${cardProduct.name} | Axiom One Research`;
   const description =
     product.seoDescription ||
     product.description ||
@@ -231,7 +231,7 @@ export async function generateMetadata({
       title,
       description,
       url,
-      siteName: "Amino Based",
+      siteName: "Axiom One Research",
       type: "website",
       images: [{ url: imageUrl }],
     },

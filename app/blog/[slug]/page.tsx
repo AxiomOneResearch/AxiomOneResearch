@@ -151,13 +151,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ?? post.publishedAt ?? undefined,
         author: {
           "@type": "Organization",
-          name: "Axiom One Research Research Team",
+          name: "Axiom One Research Team",
         },
         publisher: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
           name: "Axiom One Research",
-          logo: { "@type": "ImageObject", url: `${SITE_URL}/heramino-logo.png` },
+          logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/axiom-logo.jpeg` },
         },
         articleSection: post.category ?? undefined,
         wordCount: wordCount > 0 ? wordCount : undefined,

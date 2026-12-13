@@ -19,11 +19,11 @@ import { SITE_INDEXING_ENABLED } from "@/lib/indexability";
 
 const FALLBACK_BLOG_IMAGE = "/blog-1.jpg";
 
-const TITLE = "Research Peptides | ≥99% Purity, COA Verified | Amino Based";
+const TITLE = "Research Peptides | ≥99% Purity, COA Verified | Axiom One Research";
 const DESCRIPTION =
-  "Buy research peptides tested by HPLC and mass spectrometry to ≥99% purity. Every lot ships with a matching Certificate of Analysis. US-made. RUO only.";
+  "Source US-synthesized research peptides verified by HPLC and mass spectrometry to ≥99% purity. Lot-matched Certificates of Analysis. RUO only.";
 const OG_DESCRIPTION =
-  "Every lot is HPLC and MS tested to ≥99% purity and ships with a Certificate of Analysis you can match to the vial label. For laboratory research use only.";
+  "Every lot is HPLC and MS verified to ≥99% purity with a batch-matched Certificate of Analysis. Strictly for in-vitro laboratory research use only.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: OG_DESCRIPTION,
     url: siteUrl,
-    siteName: "Amino Based",
+    siteName: "Axiom One Research",
     type: "website",
     // Was /placeholder-wide.svg — a grey "IMAGE PLACEHOLDER" graphic, and SVG, which
     // Facebook, X and LinkedIn do not render in link previews. The homepage is the most
@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     // lay the card out on first fetch instead of after downloading the file.
     images: [
       {
-        url: `${siteUrl}/og/home.jpg`,
+        url: `${siteUrl}/assets/axiom-about-lab.jpg`,
         width: 1200,
         height: 630,
-        alt: "Amino Based GLOW and KLOW research vials and a TB-500 nasal spray in a wire basket",
+        alt: "Axiom One Research lyophilized peptide vials in laboratory storage",
       },
     ],
   },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: OG_DESCRIPTION,
-    images: [`${siteUrl}/og/home.jpg`],
+    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
   },
 };
 
@@ -77,15 +77,15 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
   const organization = {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "Amino Based",
-    alternateName: "AminoBased",
+    name: "Axiom One Research",
+    alternateName: "Axiom One",
     url: siteUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${siteUrl}/placeholder-product.svg`,
+      url: `${siteUrl}/assets/axiom-logo.jpeg`,
     },
     description:
-      "Amino Based is a United States supplier of research-grade peptides. Every lot is analysed by reverse-phase HPLC for purity and by mass spectrometry for molecular identity, and ships with a lot-specific Certificate of Analysis. Products are sold for laboratory research use only and are not drugs, supplements or cosmetics.",
+      "Axiom One Research is a United States supplier of laboratory-grade peptides. Each lot undergoes reverse-phase HPLC purity screening and mass spectrometry identity confirmation with a batch Certificate of Analysis. Strictly for in-vitro research use only.",
     email: "orders@axiomoneresearch.com",
     contactPoint: {
       "@type": "ContactPoint",
@@ -100,7 +100,7 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
-    name: "Amino Based",
+    name: "Axiom One Research",
     publisher: { "@id": `${siteUrl}/#organization` },
     inLanguage: "en-US",
     potentialAction: {
@@ -139,7 +139,7 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
         image: p.image.startsWith("http") ? p.image : `${siteUrl}${p.image}`,
         sku: p.id,
         description: p.description,
-        brand: { "@type": "Brand", name: "Amino Based" },
+        brand: { "@type": "Brand", name: "Axiom One Research" },
         offers: {
           "@type": "Offer",
           url: `${siteUrl}/product/${p.slug}`,
