@@ -64,7 +64,7 @@ export default function MarqueeBand() {
   return (
     <section
       ref={scope}
-      aria-label="What Amino Based supplies"
+      aria-label="What Axiom One Research supplies"
       className="relative bg-white overflow-hidden py-24 md:py-32"
     >
       {/* Marquee track — decorative, so it is hidden from assistive tech and the

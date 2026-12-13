@@ -101,7 +101,7 @@ export default function QualitySection() {
       <div className="relative z-10 w-full mx-auto">
         <div className="text-center mb-12 max-w-7xl mx-auto px-4">
           <h2 className="text-3xl md:text-5xl font-inter uppercase font-bold tracking-wider mb-4 text-gray-900">
-            Why Researchers Order From Amino Based
+            Why Researchers Order From Axiom One Research
           </h2>
           <p className="font-inter text-gray-600 text-sm md:text-base">
             Four commitments define how we operate. Each one is verifiable. Each one appears on the paperwork that ships with your order rather than on a banner.

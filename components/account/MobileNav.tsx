@@ -27,7 +27,7 @@ export function MobileNav({ userName }: MobileNavProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/icon.png"
-              alt="Amino Based"
+              alt="Axiom One Research"
               className="w-full h-full object-contain"
             />
           </div>

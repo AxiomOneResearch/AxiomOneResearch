@@ -325,7 +325,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
 
             <Image
               src="/assets/heramino-military-flag.jpg"
-              alt="Military & Veteran Research Discount at Amino Based"
+              alt="Military & Veteran Research Discount at Axiom One Research"
               fill
               priority
               className="object-cover transition-transform duration-1000 group-hover:scale-105"

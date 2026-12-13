@@ -31,7 +31,7 @@ const DEFAULT_CONTACT_FAQS: ContactFaqItem[] = [
       "Every shipment is keyed to a unique batch number printed on the vial label. You can enter your batch number on our online Lot Verification portal (/certificates) to instantly inspect the matching reverse-phase HPLC chromatogram and mass spectrometry report, or request a digital copy from our team.",
   },
   {
-    question: "Why does Amino Based provide written support rather than telephone support?",
+    question: "Why does Axiom One Research provide written support rather than phone support?",
     answer:
       "Managing inquiries in writing ensures absolute precision when referencing chemical formulations, batch lot codes, molecular sequences, and laboratory shipping addresses. Written records protect both researchers and our facility against transcription errors.",
   },
