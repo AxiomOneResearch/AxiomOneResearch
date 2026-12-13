@@ -339,7 +339,7 @@ export default function PeptideCalculatorClient() {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${
                   active
                     ? "bg-[#0B162C] border-[#0B162C] text-white shadow-sm"
-                    : "bg-white border-white/10 text-slate-300 hover:border-[#0B162C] hover:text-[#0B162C]"
+                    : "bg-white border-white/10 text-slate-800 hover:border-[#2563EB] hover:text-black"
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-[#60A5FA]" : "text-[#2563EB]"}`} />
@@ -391,7 +391,7 @@ export default function PeptideCalculatorClient() {
                         <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                           {card.step}
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">{card.body}</p>
+                        <p className="text-xs text-black leading-relaxed">{card.body}</p>
                       </div>
                     ))}
                   </div>
@@ -451,8 +451,8 @@ export default function PeptideCalculatorClient() {
                             }}
                             className={`cursor-pointer transition-colors ${
                               isSelected
-                                ? "bg-[#2563EB]/20 font-bold text-white"
-                                : "hover:bg-[#0A1120] text-slate-200"
+                                ? "bg-[#2563EB]/15 font-bold text-black"
+                                : "hover:bg-slate-100 text-black"
                             }`}
                           >
                             <td className="py-2.5 px-4">{row.mass} mg</td>
@@ -483,28 +483,28 @@ export default function PeptideCalculatorClient() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
                     <ThermometerSnowflake className="w-5 h-5 text-[#2563EB]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-white">
+                    <div className="text-xs font-bold uppercase tracking-wider text-black">
                       Dry Lyophilized (-20°C)
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-800 leading-relaxed">
                       Sealed dry vials remain stable for 24–36 months at -20°C (or -80°C archival).
                     </p>
                   </div>
                   <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
                     <Sun className="w-5 h-5 text-[#2563EB]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-white">
+                    <div className="text-xs font-bold uppercase tracking-wider text-black">
                       Reconstituted (2–8°C)
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-800 leading-relaxed">
                       Keep aqueous solutions refrigerated away from UV light and use within 21–28 days.
                     </p>
                   </div>
                   <div className="p-5 rounded-lg bg-white border border-white/10 space-y-2">
                     <Wind className="w-5 h-5 text-[#2563EB]" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-white">
+                    <div className="text-xs font-bold uppercase tracking-wider text-black">
                       Minimize Agitation
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-800 leading-relaxed">
                       Avoid air exposure, repeated thermal cycling, and mechanical shaking.
                     </p>
                   </div>
@@ -545,10 +545,10 @@ export default function PeptideCalculatorClient() {
                       key={item.term}
                       className="p-4 rounded-lg bg-white border border-white/10"
                     >
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-1">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-black mb-1">
                         {item.term}
                       </h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">{item.def}</p>
+                      <p className="text-xs text-slate-800 leading-relaxed">{item.def}</p>
                     </div>
                   ))}
                 </div>

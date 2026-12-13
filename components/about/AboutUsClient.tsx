@@ -229,8 +229,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`px-4 py-2 rounded-[4px] text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${
                       isActive
-                        ? "bg-[#0B162C] text-white"
-                        : "bg-[#0A1120] text-[#0B162C] border border-white/10 hover:bg-white"
+                        ? "bg-[#2563EB] text-white border border-[#2563EB]"
+                        : "bg-[#181C24] text-slate-200 border border-white/15 hover:text-white hover:border-[#2563EB]"
                     }`}
                   >
                     {tab.label}
@@ -279,15 +279,15 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.author}
-                className="rounded-xl bg-white border border-white/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
+                className="rounded-xl bg-[#181C24] border border-white/15 hover:border-blue-400/50 transition-colors p-7 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
               >
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <div className="flex items-center justify-between gap-4 pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
                   <div>
                     <div className="text-sm font-bold text-white">{t.author}</div>
-                    <div className="text-[11px] text-slate-400">{t.role}</div>
+                    <div className="text-[11px] text-[#93C5FD]">{t.role}</div>
                   </div>
                   <div className="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((star) => (
