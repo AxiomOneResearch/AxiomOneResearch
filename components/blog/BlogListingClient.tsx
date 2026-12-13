@@ -91,13 +91,9 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           </div>
 
           {/* Headline */}
-          <h1 className="font-butler text-3xl sm:text-5xl lg:text-[56px] font-normal text-white tracking-tight leading-[1.08] mb-4 max-w-4xl">
+          <h1 className="font-butler text-3xl sm:text-5xl lg:text-[56px] font-normal text-white tracking-tight leading-[1.08] mb-8 sm:mb-10 max-w-4xl">
             Peptide Science &amp; <span className="italic text-[#2563EB]">Research Protocols</span>
           </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed mb-8 sm:mb-10 font-normal">
-            Technical monographs on solid-phase peptide synthesis, class-B GPCR receptor kinetics, analytical HPLC standards, and laboratory stability protocols written by in-house research chemists.
-          </p>
 
           {/* Wide Rounded Lab Photo */}
           <div className="relative w-full aspect-[16/10] sm:aspect-[24/8] lg:aspect-[32/9] rounded-xl overflow-hidden border border-white/10 shadow-sm bg-[#0B162C] group">
@@ -379,46 +375,50 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           NEWSLETTER CTA
           ========================================================================= */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0A1120] border-t border-white/10">
-        <div className="max-w-4xl mx-auto rounded-xl bg-[#0B1222] border border-white/10 text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.35)]">
-          
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#60A5FA] text-xs uppercase tracking-wider font-bold mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+        <div className="max-w-4xl mx-auto rounded-xl bg-gradient-to-br from-[#1B2028] via-[#252C37] to-[#14181F] border border-white/20 text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[420px] h-[200px] rounded-full bg-white/10 blur-3xl"
+          />
+
+          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/20 text-slate-200 text-xs uppercase tracking-wider font-bold mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-200" />
             <span>Axiom One Research Dispatch</span>
           </div>
 
-          <h2 className="font-butler text-3xl sm:text-4xl font-normal text-white tracking-tight mb-3">
+          <h2 className="relative z-10 font-butler text-3xl sm:text-4xl font-normal text-white tracking-tight mb-3">
             Receive Peer-Reviewed Peptide Monographs
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed font-normal">
+          <p className="relative z-10 text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed font-normal">
             Subscribe to our scientific bulletin for in-depth syntheses analyses, HPLC purity benchmarks, and analytical protocols delivered directly to your inbox.
           </p>
 
-          <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex items-center relative">
+          <form onSubmit={handleNewsletterSubmit} className="relative z-10 max-w-md mx-auto flex items-center">
             <input
               type="email"
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="researcher@institution.edu"
               required
-              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-[#060B18] border border-white/15 focus:border-[#2563EB] text-xs sm:text-sm text-white placeholder-slate-400 outline-none shadow-xs transition-all"
+              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-[#0B0E14]/90 border border-white/20 focus:border-white/50 text-xs sm:text-sm text-white placeholder-slate-400 outline-none shadow-xs transition-all"
             />
             <button
               type="submit"
-              className="absolute right-1.5 px-5 py-2 rounded-[4px] bg-[#2563EB] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="absolute right-1.5 px-5 py-2 rounded-[4px] bg-white hover:bg-slate-200 text-[#0B0E14] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Subscribe
             </button>
           </form>
 
           {newsletterSubscribed && (
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-emerald-400 font-semibold">
+            <div className="relative z-10 mt-3 flex items-center justify-center gap-1.5 text-xs text-emerald-300 font-semibold">
               <Check className="w-4 h-4" />
               <span>Thank you. You have been added to the research dispatch.</span>
             </div>
           )}
 
-          <p className="text-[11px] text-slate-400 mt-4">
+          <p className="relative z-10 text-[11px] text-slate-400 mt-4">
             Strictly Research Use Only &bull; No marketing spam &bull; Unsubscribe anytime
           </p>
         </div>
