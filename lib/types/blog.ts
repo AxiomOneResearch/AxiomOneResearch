@@ -157,7 +157,7 @@ export function getAuthorDisplayName(
     if (name) return name;
     if (author.email) return author.email;
   }
-  return fallback || "Amino Based Research Team";
+  return fallback || "Axiom One Research Team";
 }
 
 export function formatBlogDate(dateStr?: string | null): string {

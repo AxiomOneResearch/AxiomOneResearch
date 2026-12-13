@@ -1,62 +1,62 @@
 export const DEFAULT_FAQS = [
   {
-    question: "What is the purity of your research peptides?",
+    question: "How is purity verified for Axiom One Research peptides?",
     answer:
-      "An independent laboratory tests every Amino Based peptide to a minimum of 99% purity by high-performance liquid chromatography. Mass spectrometry then confirms identity. Both results appear on the Certificate of Analysis that ships with the batch, alongside the chromatogram and the batch number. Batches below that threshold never reach inventory.",
+      "Each lot is screened by an accredited third-party laboratory using reverse-phase HPLC (≥99% threshold) and mass spectrometry for sequence identity. Both datasets are published on the lot's Certificate of Analysis alongside the chromatogram and batch identifier. Any lot below specification is rejected prior to release.",
   },
   {
-    question: "Are these products intended for human consumption?",
+    question: "Are Axiom One Research compounds cleared for human or clinical use?",
     answer:
-      "No. Amino Based supplies every product strictly for laboratory and in-vitro research by qualified professionals. These compounds are not drugs, dietary supplements or cosmetics. They are not intended for human or animal consumption, and they are not for diagnostic or therapeutic use of any kind.",
+      "No. Axiom One Research distributes reagents exclusively for controlled in-vitro laboratory experimentation by qualified researchers. Our materials are not pharmaceuticals, supplements, cosmetics, or diagnostic agents, and must never be administered to humans or animals.",
   },
   {
-    question: "What is a Certificate of Analysis, and do you provide one?",
+    question: "What information is included on a Certificate of Analysis?",
     answer:
-      "A Certificate of Analysis is a batch-specific document recording a compound's measured purity, confirmed identity and physical characteristics. Ours lists the HPLC purity percentage and chromatogram, the mass spectrometry result, the batch number, the testing laboratory and the analysis date. Every order includes the COA for its batch.",
+      "Every Certificate of Analysis documents the measured RP-HPLC purity, mass spectrometry confirmation, assigned lot number, testing facility, and date of analysis. Lot-matched documentation is available for every order shipped from our catalog.",
   },
   {
-    question: "How do I verify the COA for my batch?",
+    question: "How can I retrieve the COA for my laboratory vial?",
     answer:
-      "Find the batch number printed on your vial label and on the packing documentation. Enter it on our Certificates of Analysis page to retrieve the original document. Because we archive every COA we issue, the record remains available after purchase for method reporting and audit purposes.",
+      "Locate the lot code printed on your vial label or packing slip and enter it on our Certificates of Analysis page to pull the matching PDF. All historical lot records remain archived on our portal for institutional compliance and audit review.",
   },
   {
-    question: "Where are your peptides synthesised?",
+    question: "Where are your peptide reagents synthesized?",
     answer:
-      "We synthesise our research peptides in United States laboratories using solid-phase peptide synthesis. Manufacturing, purification and release testing all run under US-based process controls. Consequently, batch records and analyst traceability stay within a single regulatory jurisdiction.",
+      "Our peptide catalog is manufactured in United States facilities using automated solid-phase peptide synthesis (SPPS). Synthesis, preparative purification, and analytical release testing are completed domestically under unified quality controls.",
   },
   {
-    question: "How are research peptides shipped and stored?",
+    question: "How are orders packed, shipped, and stored upon receipt?",
     answer:
-      "Peptides ship as lyophilised powder in sealed vials, packed in insulated containers with coolant and moved on expedited services. On arrival, store unopened vials at −20°C for long-term stability. Lyophilised material tolerates short periods at ambient temperature during transit without loss of integrity.",
+      "Vials are dispatched in lyophilized form inside insulated mailers with thermal gel packs via tracked express carriers. Transfer unopened vials to -20°C freezer storage immediately on arrival; solid-state lyophilized material remains stable through standard transit.",
   },
   {
-    question: "How long do lyophilised peptides remain stable?",
+    question: "What is the expected shelf life of lyophilized peptides?",
     answer:
-      "Sealed at −20°C, away from light and moisture, lyophilised research peptides generally remain stable for 24 months or longer. Once reconstituted, stability drops considerably and depends on the specific sequence, the solvent used and the storage temperature. Always confirm against your own stability data.",
+      "Stored sealed at -20°C and shielded from light and humidity, lyophilized peptides typically retain integrity for 24 months or more. Stability after reconstitution varies by amino acid sequence, solvent, and temperature, and should be validated within your assay protocol.",
   },
   {
-    question: "Do you offer custom peptide synthesis?",
+    question: "Can laboratories request custom peptide synthesis?",
     answer:
-      "Yes. We accept custom synthesis requests for specialised research work. Send your target sequence, required purity threshold and quantity, plus any modifications such as amidation, acetylation or conjugation. Our team will then return a quotation with a projected timeline.",
+      "Yes. We accommodate custom synthesis requests for specialized research programs. Share your target sequence, scale, purity requirement, and any terminal or side-chain modifications, and our team will issue a feasibility quote and lead time.",
   },
   {
-    question: "Do you sell to institutions and provide documentation for procurement?",
+    question: "Do you support university and institutional procurement?",
     answer:
-      "Yes. We supply university laboratories, contract research organisations and private research groups. Our contact team supplies purchase orders, W-9 forms, batch documentation and COA archives on request. That covers most institutional procurement requirements.",
+      "Yes. We work with academic departments, biotech teams, and contract research organizations. Our support desk provides W-9 documentation, formal quotes, purchase order support, and archived COAs to satisfy institutional onboarding.",
   },
   {
-    question: "What is the difference between research-grade and pharmaceutical-grade peptides?",
+    question: "How do research-grade reagents differ from pharmaceutical-grade?",
     answer:
-      "Manufacturers produce and test research-grade peptides for laboratory use, then document purity and identity on a Certificate of Analysis. Pharmaceutical-grade material follows GMP for clinical use and carries regulatory approval. The two are never interchangeable, and research-grade compounds must never be used in humans.",
+      "Research-grade peptides are produced and analytically verified for non-clinical laboratory assays, with purity and mass recorded on a COA. Pharmaceutical-grade materials are manufactured under clinical GMP for human use. The two categories are never interchangeable.",
   },
   {
-    question: "Do you offer bulk or wholesale pricing?",
+    question: "Are volume or institutional pricing tiers available?",
     answer:
-      "Yes. Volume pricing is available for repeat research accounts and larger orders. Contact our team with the compounds, quantities and cadence you expect, and we will return a schedule. Peptide bundles are also listed in the catalogue for comparator and dose-range study designs.",
+      "Yes. Volume pricing is available for recurring laboratory accounts and multi-vial procurement. Reach out with your compound list, quantities, and delivery schedule for a tailored quote, or browse multi-vial catalog bundles.",
   },
   {
-    question: "What is your return policy on research compounds?",
+    question: "What is your return and replacement policy for reagents?",
     answer:
-      "Because these are temperature-sensitive research reagents, we handle returns case by case under our published refund policy. Contact us within the stated window if a batch arrives damaged, or if the material does not match its Certificate of Analysis. We will then replace or refund it.",
+      "Because our reagents require strict seal and temperature custody, opened vials cannot be returned. If a parcel arrives damaged or fails to match its lot manifest, notify our team within the stated policy window for a prompt replacement or refund.",
   },
 ];
