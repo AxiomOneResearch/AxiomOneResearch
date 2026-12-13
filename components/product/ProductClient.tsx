@@ -208,7 +208,9 @@ export default function ProductClient({
   };
 
   const dosageChoices =
-    mvConfig && mvConfig.dosageOptions.length > 0
+    cardProduct.hasVariants && cardProduct.dosageOptions && cardProduct.dosageOptions.length > 0
+      ? cardProduct.dosageOptions
+      : mvConfig && mvConfig.dosageOptions.length > 0
       ? mvConfig.dosageOptions
       : cardProduct.dosageOptions && cardProduct.dosageOptions.length > 0
       ? cardProduct.dosageOptions
@@ -219,7 +221,7 @@ export default function ProductClient({
 
   return (
     <main className="min-h-screen bg-[#060B18] text-white font-caviar">
-      <div className="pt-8 sm:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-10 max-w-[1160px] mx-auto">
+      <div className="pt-8 sm:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-[1480px] mx-auto">
         {/* ===================================================================== */}
         {/* 1. CENTERED PAGE TITLE & BREADCRUMB (REFERENCE STYLE)                 */}
         {/* ===================================================================== */}
@@ -323,7 +325,7 @@ export default function ProductClient({
 
             {/* Price */}
             <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-2xl sm:text-[26px] font-normal text-white">
+              <span className="font-sans tabular-nums text-2xl sm:text-[28px] font-bold tracking-tight text-white">
                 ${activePrice.toFixed(2)}
               </span>
               {coaBatchNumber && (
@@ -334,7 +336,7 @@ export default function ProductClient({
             </div>
 
             {/* Short Description + Hairline Divider */}
-            <p className="mt-4 pb-6 border-b border-white/10 text-xs sm:text-[13px] text-slate-400 leading-[1.8]">
+            <p className="mt-4 pb-6 border-b border-white/10 text-[15px] sm:text-[17px] text-slate-300 leading-[1.75]">
               {cardProduct.description ||
                 product.description ||
                 `${cardProduct.name} synthesized via solid-phase peptide synthesis and lyophilized for high-precision in-vitro laboratory research.`}
@@ -401,21 +403,25 @@ export default function ProductClient({
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className={`h-11 px-8 text-white transition-colors text-[11px] font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2.5 cursor-pointer ${
+                className={`h-11 px-8 font-sans text-white transition-colors text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2.5 cursor-pointer ${
                   addedMessage
                     ? "bg-[#0B162C] hover:bg-[#1E3A8A]"
-                    : "bg-[#2563EB] hover:bg-[#0B162C]"
+                    : "bg-[#2563EB] hover:bg-[#1D4ED8]"
                 }`}
               >
                 {addedMessage ? (
                   <>
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-4 h-4" />
                     <span>Added to Cart</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Buy Now · ${(activePrice * quantity).toFixed(2)}</span>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Buy Now</span>
+                    <span className="text-white/60" aria-hidden="true">·</span>
+                    <span className="tabular-nums text-[14px] font-extrabold tracking-normal">
+                      ${(activePrice * quantity).toFixed(2)}
+                    </span>
                   </>
                 )}
               </button>
@@ -481,7 +487,7 @@ export default function ProductClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 sm:px-6 py-3 text-[11px] uppercase tracking-[0.14em] border-r border-white/15 transition-colors cursor-pointer ${
+                  className={`px-5 sm:px-6 py-3 text-[11px] sm:text-xs uppercase tracking-[0.14em] border-r border-white/15 transition-colors cursor-pointer ${
                     isActive
                       ? "bg-[#2563EB] text-white font-bold"
                       : "bg-[#11151C] text-slate-300 hover:text-white font-medium"
@@ -493,7 +499,7 @@ export default function ProductClient({
             })}
           </div>
 
-          <div className="border border-white/15 bg-[#181C24] p-6 sm:p-8 text-xs sm:text-[13px] text-slate-200 leading-[1.8] min-h-[160px]">
+          <div className="border border-white/15 bg-[#181C24] p-6 sm:p-8 text-[15px] sm:text-[17px] text-slate-200 leading-[1.8] min-h-[160px]">
             {activeTab === "overview" && (
               <div className="space-y-4">
                 <DossierProse text={dossierDetails.detailsContent} />
