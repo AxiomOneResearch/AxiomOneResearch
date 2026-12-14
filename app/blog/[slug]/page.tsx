@@ -100,7 +100,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const url = `${SITE_URL}/blog/${cleanSlug}`;
-  const imageUrl = resolveBlogMediaUrl(post.featuredImage) ?? `${SITE_URL}/blog-1.jpg`;
+  const imageUrl = resolveBlogMediaUrl(post.featuredImage) ?? `${SITE_URL}/assets/axiom-blog-banner.png`;
 
   return {
     title,
@@ -133,7 +133,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const cleanSlug = slug.replace(/^\/+/, "");
   const pageUrl = `${SITE_URL}/blog/${cleanSlug}`;
-  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || `${SITE_URL}/blog-1.jpg`;
+  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || `${SITE_URL}/assets/axiom-blog-banner.png`;
   const absoluteImageUrl = imageUrl.startsWith("http") ? imageUrl : `${SITE_URL}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
 
   const wordCount = estimateWordCount(post);
