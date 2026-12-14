@@ -15,13 +15,13 @@ export const metadata = {
     url: `${siteUrl}/terms-and-conditions`,
     siteName: "Axiom One Research",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
+    images: [{ url: `${siteUrl}/assets/axiom-og-sunlit-desk.png` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
+    images: [`${siteUrl}/assets/axiom-og-sunlit-desk.png`],
   },
 };
 
