@@ -2,7 +2,6 @@
 
 import { getPayload } from "payload";
 import config from "@payload-config";
-import Stripe from "stripe";
 import { FREE_SHIPPING_THRESHOLD, DEFAULT_COUNTRY } from "@/lib/shipping/constants";
 import { getNextOrderNumber } from "@/lib/orders/counter";
 import { findProductByAnyId } from "@/lib/orders/findProduct";
@@ -527,82 +526,11 @@ async function createPayloadOrderImpl(
 
 // ---------------------------------------------------------------------------
 // Stripe
+//
+// The embedded card-checkout flow (PaymentIntent + Elements) was removed: the team
+// decided on manual invoicing instead. Payment is now always confirmed by a human —
+// see the "zelle" / "venmo" / "cashapp" / "amex" / "circoflows" / "stripe_link" manual
+// payment methods above, and the admin's paymentStatus field. The Stripe webhook route
+// (app/api/webhooks/stripe/route.ts) and the "stripe_link" option both stay, for staff
+// who manually send a Stripe Payment Link and want dispute/refund alerts on it.
 // ---------------------------------------------------------------------------
-
-function getStripeClient(): Stripe {
-  return new Stripe(process.env.STRIPE_SECRET_KEY || "");
-}
-
-export async function createPaymentIntent(
-  _amountCents: number,
-  orderId: string
-): Promise<{ clientSecret: string | null }> {
-  // The amount is never taken from the caller — it's a client-computed value and would let
-  // someone charge themselves 50 cents for any order by editing it before this call. Always
-  // charge the order's own server-computed `total` from the database instead.
-  const payload = await getPayload({ config });
-  const order = await payload
-    .findByID({
-      collection: "orders",
-      id: isNaN(Number(orderId)) ? orderId : Number(orderId),
-      overrideAccess: true,
-    })
-    .catch(() => null);
-  if (!order) {
-    throw new Error(`Order ${orderId} not found.`);
-  }
-  const amountCents = Math.round(Number(order.total) * 100);
-
-  const stripe = getStripeClient();
-
-  const paymentIntent = await stripe.paymentIntents.create({
-    amount: Math.max(50, amountCents),
-    currency: "usd",
-    automatic_payment_methods: { enabled: true },
-    metadata: { orderId },
-  });
-
-  return { clientSecret: paymentIntent.client_secret };
-}
-
-export async function syncPaymentStatus(
-  paymentIntentId: string,
-  orderId: string
-): Promise<{ success: boolean; status?: string }> {
-  const stripe = getStripeClient();
-
-  const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
-  if (paymentIntent.status !== "succeeded") {
-    return { success: false, status: paymentIntent.status };
-  }
-
-  // This is a public server action, so never trust the caller's pairing of intent and order:
-  // the payment must have been created for this exact order and must cover its full total.
-  // (Otherwise someone could pay for a cheap order and mark an expensive one as paid.)
-  if (String(paymentIntent.metadata?.orderId ?? "") !== String(orderId)) {
-    console.error(`syncPaymentStatus: intent ${paymentIntentId} does not belong to order ${orderId}`);
-    return { success: false, status: "order_mismatch" };
-  }
-
-  const payload = await getPayload({ config });
-  const id = (isNaN(Number(orderId)) ? orderId : Number(orderId)) as any;
-  const order: any = await payload.findByID({ collection: "orders", id, overrideAccess: true }).catch(() => null);
-  if (!order) return { success: false, status: "order_not_found" };
-
-  const expectedCents = Math.max(50, Math.round(Number(order.total) * 100));
-  if ((paymentIntent.amount_received ?? 0) < expectedCents) {
-    console.error(`syncPaymentStatus: intent ${paymentIntentId} received less than order ${orderId} total`);
-    return { success: false, status: "amount_mismatch" };
-  }
-
-  if (order.paymentStatus !== "captured") {
-    // Order lifecycle hooks (Orders afterChange) finalize the order once it is marked captured.
-    await payload.update({
-      collection: "orders",
-      id,
-      data: { paymentStatus: "captured", status: "paid" } as any,
-      overrideAccess: true,
-    });
-  }
-  return { success: true, status: paymentIntent.status };
-}

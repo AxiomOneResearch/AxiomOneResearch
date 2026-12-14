@@ -198,20 +198,10 @@ const read = async (p: string) => {
   return fs.readFileSync(path.join(import.meta.dirname, "..", "..", p), "utf8");
 };
 
-test("neither checkout path puts a token in the URL any more", async () => {
-  for (const f of [
-    "components/checkout/CheckoutClient.tsx",
-    "components/checkout/StripeCheckoutForm.tsx",
-  ]) {
-    const src = await read(f);
-    assert.ok(!src.includes("?t=${"), `${f} must not build a token URL`);
-    assert.ok(!src.includes("accessToken"), `${f} must not handle the token at all`);
-  }
-});
-
-test("the Stripe return_url is clean, preserving the 3DS flow without a token", async () => {
-  const src = await read("components/checkout/StripeCheckoutForm.tsx");
-  assert.match(src, /return_url: `\$\{window\.location\.origin\}\/order-confirmation\/\$\{orderId\}`/);
+test("the checkout path puts no token in the URL any more", async () => {
+  const src = await read("components/checkout/CheckoutClient.tsx");
+  assert.ok(!src.includes("?t=${"), "must not build a token URL");
+  assert.ok(!src.includes("accessToken"), "must not handle the token at all");
 });
 
 test("the checkout action sets the cookie and no longer returns the token", async () => {

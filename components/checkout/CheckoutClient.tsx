@@ -8,9 +8,7 @@ import { useSession } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { loadStripe } from "@stripe/stripe-js";
-import { Elements } from "@stripe/react-stripe-js";
-import { ArrowLeft, Loader2, Lock, Tag, Truck, X, ShieldCheck, Check } from "lucide-react";
+import { Loader2, Lock, Tag, Truck, X, ShieldCheck, Check } from "lucide-react";
 
 import { useCartStore, useCartSubtotal } from "@/lib/cart/store";
 import { DEFAULT_COUNTRY } from "@/lib/shipping/constants";
@@ -25,12 +23,7 @@ import {
   type ShippingMethodOption,
 } from "@/app/checkout/actions";
 import { safeProductImageUrl } from "@/lib/products/productImage";
-import StripeCheckoutForm from "@/components/checkout/StripeCheckoutForm";
 import Footer from "@/components/Footer";
-
-const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-  : null;
 
 const addressSchema = z.object({
   line1: z.string().min(1, "Address is required"),
@@ -86,8 +79,7 @@ type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
 const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
   { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
-  { value: "venmo", label: "Venmo", description: "Quick mobile transfer to laboratory dispatch" },
-  { value: "cashapp", label: "Cash App", description: "Secure $Cashtag transfer" },
+  { value: "stripe_link", label: "Stripe", description: "We'll email or text a secure Stripe payment link" },
 ];
 
 export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () => void }) {
@@ -96,7 +88,6 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const items = useCartStore((s) => s.items);
   const subtotal = useCartSubtotal();
 
-  const [step, setStep] = useState<"details" | "payment">("details");
   const [shippingMethods, setShippingMethods] = useState<ShippingMethodOption[]>([]);
   const [selectedMethodName, setSelectedMethodName] = useState<string | null>(null);
   const [isLoadingShipping, setIsLoadingShipping] = useState(true);
@@ -276,40 +267,26 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
     };
   }
 
-  async function handlePlaceManualOrder(formData: CheckoutFormValues) {
-    setIsSubmitting(true);
-    setSubmitError(null);
-    try {
-      const orderInput = buildOrderInput(formData);
-      const result = await createPayloadOrder({ ...orderInput, paymentMethod });
-      if (!result.ok) {
-        setSubmitError(result.message);
-        setIsSubmitting(false);
-        return;
-      }
-      onOrderPlaced?.();
-      useCartStore.getState().clear();
-      router.push(`/order-confirmation/${result.orderId}`);
-    } catch (err) {
-      console.error("Failed to place order:", err);
-      setSubmitError("Something went wrong while placing your order. Please try again.");
-      setIsSubmitting(false);
-    }
-  }
-
-  const [pendingOrderInput, setPendingOrderInput] = useState<Omit<CreateOrderInput, "paymentMethod"> | null>(
-    null
-  );
-
   const onContinueToPayment = handleSubmit(
     async (formData) => {
       setSubmitError(null);
-      if (paymentMethod !== "stripe") {
-        await handlePlaceManualOrder(formData);
-        return;
+      setIsSubmitting(true);
+      try {
+        const orderInput = buildOrderInput(formData);
+        const result = await createPayloadOrder({ ...orderInput, paymentMethod });
+        if (!result.ok) {
+          setSubmitError(result.message);
+          setIsSubmitting(false);
+          return;
+        }
+        onOrderPlaced?.();
+        useCartStore.getState().clear();
+        router.push(`/order-confirmation/${result.orderId}`);
+      } catch (err) {
+        console.error("Failed to place order:", err);
+        setSubmitError("Something went wrong while placing your order. Please try again.");
+        setIsSubmitting(false);
       }
-      setPendingOrderInput(buildOrderInput(formData));
-      setStep("payment");
     },
     (formErrors) => {
       console.warn("Checkout validation errors:", formErrors);
@@ -328,62 +305,6 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       }
     }
   );
-
-  // Stripe Payment Step
-  if (step === "payment" && paymentMethod === "stripe" && pendingOrderInput) {
-    if (!stripePromise) {
-      return (
-        <div className="min-h-screen bg-[#060B18] text-white flex flex-col items-center justify-center px-4 pt-24">
-          <div className="bg-[#0B1222] border border-white/10 rounded-xl p-8 max-w-md text-center shadow-xs mb-12">
-            <p className="text-sm text-slate-300">
-              Stripe is not configured. Please set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY.
-            </p>
-          </div>
-          <Footer />
-        </div>
-      );
-    }
-
-    return (
-      <div className="min-h-screen bg-[#060B18] text-white font-caviar">
-        <div className="px-4 sm:px-8 md:px-12 lg:px-16 pt-10 pb-16 max-w-4xl mx-auto">
-          <button
-            onClick={() => setStep("details")}
-            className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back to Checkout Details
-          </button>
-
-          <h1 className="font-butler text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white mb-8">
-            Payment
-          </h1>
-
-          <div className="bg-[#0A1120] border border-white/10 rounded-xl p-6 sm:p-10 shadow-xs">
-            <Elements
-              stripe={stripePromise}
-              options={{
-                mode: "payment",
-                amount: Math.max(50, Math.round(total * 100)),
-                currency: "usd",
-                appearance: {
-                  theme: "night",
-                  variables: {
-                    colorPrimary: "#2563EB",
-                    colorBackground: "#060B18",
-                    colorText: "#ffffff",
-                  },
-                },
-              }}
-            >
-              <StripeCheckoutForm amount={total} orderInput={pendingOrderInput} onOrderPlaced={onOrderPlaced} />
-            </Elements>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
 
   const itemCount = items.reduce((s, i) => s + i.quantity, 0);
 
@@ -797,11 +718,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 disabled={isSubmitting}
                 className="w-full py-4.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] active:scale-98 cursor-pointer"
               >
-                {isSubmitting
-                  ? "PROCESSING ORDER…"
-                  : paymentMethod === "stripe"
-                  ? "CONTINUE TO PAYMENT"
-                  : "PAY AND PLACE ORDER"}
+                {isSubmitting ? "PROCESSING ORDER…" : "PAY AND PLACE ORDER"}
               </button>
             </section>
           </div>
