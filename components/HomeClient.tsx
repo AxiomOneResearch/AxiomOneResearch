@@ -64,7 +64,7 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     category: "Metabolic",
     dosage: "10 mg",
     image: "/assets/axiom-retatrutide-vial.png",
-    slug: "retatrutide",
+    slug: "glp-3rta",
   },
   {
     id: "bpc-157",
@@ -73,7 +73,7 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 39.98,
     category: "Recovery",
     dosage: "5 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
+    image: "/assets/axiom-about-lab.jpg",
     slug: "bpc-157",
   },
   {
@@ -83,8 +83,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 55.98,
     category: "Recovery",
     dosage: "5 mg / 5 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
-    slug: "bpc-157-tb-500",
+    image: "/assets/axiom-about-lab.jpg",
+    slug: "bpc-157-tb-500-blend",
   },
   {
     id: "tirzepatide",
@@ -93,8 +93,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 46.98,
     category: "Metabolic",
     dosage: "10 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
-    slug: "tirzepatide",
+    image: "/assets/axiom-about-lab.jpg",
+    slug: "glp-1trz",
   },
   {
     id: "semaglutide",
@@ -103,7 +103,7 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 49.98,
     category: "Metabolic",
     dosage: "10 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
+    image: "/assets/axiom-semaglutide-vial.png",
     slug: "semaglutide",
   },
   {
@@ -113,7 +113,7 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 55.98,
     category: "Recovery",
     dosage: "10 mg / 10 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
+    image: "/assets/axiom-about-lab.jpg",
     slug: "cjc-1295-ipamorelin",
   },
   {
@@ -123,8 +123,8 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 41.98,
     category: "Longevity",
     dosage: "10 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
-    slug: "epithalon",
+    image: "/assets/axiom-about-lab.jpg",
+    slug: "epitalon",
   },
   {
     id: "ghk-cu",
@@ -133,7 +133,7 @@ const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
     price: 37.98,
     category: "Longevity",
     dosage: "50 mg",
-    image: "/assets/axiom-retatrutide-vial.png",
+    image: "/assets/axiom-hero-ghk-cu-array.png",
     slug: "ghk-cu",
   },
 ];
@@ -592,7 +592,7 @@ const HERO_SLIDES = [
       price: p.price || 59,
       category: inferCat(p.name, p.category),
       dosage: p.dosageOptions?.[0] || "10 mg",
-      image: "/assets/axiom-retatrutide-vial.png",
+      image: p.image || "/assets/axiom-retatrutide-vial.png",
       slug: p.slug,
     }));
 
