@@ -221,7 +221,7 @@ export default function ProductClient({
 
   return (
     <main className="min-h-screen bg-[#060B18] text-white font-caviar">
-      <div className="pt-8 sm:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-[1480px] mx-auto">
+      <div className="pt-8 sm:pt-12 pb-16 sm:pb-20 px-6 sm:px-10 lg:px-14 max-w-[1240px] mx-auto">
         {/* ===================================================================== */}
         {/* 1. CENTERED PAGE TITLE & BREADCRUMB (REFERENCE STYLE)                 */}
         {/* ===================================================================== */}
@@ -324,8 +324,8 @@ export default function ProductClient({
             </div>
 
             {/* Price */}
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="font-sans tabular-nums text-2xl sm:text-[28px] font-bold tracking-tight text-white">
+            <div className="mt-3.5 flex items-baseline gap-3">
+              <span className="font-sans tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-white">
                 ${activePrice.toFixed(2)}
               </span>
               {coaBatchNumber && (
@@ -336,7 +336,7 @@ export default function ProductClient({
             </div>
 
             {/* Short Description + Hairline Divider */}
-            <p className="mt-4 pb-6 border-b border-white/10 text-[15px] sm:text-[17px] text-slate-300 leading-[1.75]">
+            <p className="mt-4 pb-6 border-b border-white/10 font-sans text-sm sm:text-[15px] text-slate-300 leading-[1.7]">
               {cardProduct.description ||
                 product.description ||
                 `${cardProduct.name} synthesized via solid-phase peptide synthesis and lyophilized for high-precision in-vitro laboratory research.`}
@@ -487,7 +487,7 @@ export default function ProductClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 sm:px-6 py-3 text-[11px] sm:text-xs uppercase tracking-[0.14em] border-r border-white/15 transition-colors cursor-pointer ${
+                  className={`px-5 sm:px-6 py-3 text-[11px] uppercase tracking-[0.14em] border-r border-white/15 transition-colors cursor-pointer ${
                     isActive
                       ? "bg-[#2563EB] text-white font-bold"
                       : "bg-[#11151C] text-slate-300 hover:text-white font-medium"
@@ -499,9 +499,9 @@ export default function ProductClient({
             })}
           </div>
 
-          <div className="border border-white/15 bg-[#181C24] p-6 sm:p-8 text-[15px] sm:text-[17px] text-slate-200 leading-[1.8] min-h-[160px]">
+          <div className="border border-white/15 bg-[#181C24] p-6 sm:p-8 font-sans text-sm sm:text-[15px] text-slate-200 leading-[1.75] min-h-[160px]">
             {activeTab === "overview" && (
-              <div className="space-y-4">
+              <div className="space-y-5 max-w-4xl">
                 <DossierProse text={dossierDetails.detailsContent} />
                 <DossierProse text={dossierDetails.researchContent} />
               </div>
