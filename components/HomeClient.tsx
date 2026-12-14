@@ -1094,6 +1094,16 @@ const HERO_SLIDES = [
                 );
               })}
             </div>
+
+            <div className="mt-10 sm:mt-12 flex justify-center">
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.16em] px-8 py-3.5 rounded-[4px] transition-colors shadow-[0_10px_28px_rgba(37,99,235,0.3)]"
+              >
+                <span>Shop All</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -1165,12 +1175,12 @@ const HERO_SLIDES = [
           </div>
         </section>
 
-        {/* 7. Research Categories (Scroll-Driven Horizontal Showcase) */}
+        {/* 7. Research Categories (Scroll-Driven Horizontal Showcase on Mobile & Desktop) */}
         <section
           ref={categorySectionRef}
-          className="relative bg-[#060B18] text-white lg:h-[400vh]"
+          className="relative bg-[#060B18] text-white h-[280vh] lg:h-[400vh]"
         >
-          <div className="relative lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] min-h-[620px] overflow-hidden flex items-center">
+          <div className="sticky top-[88px] sm:top-[96px] lg:top-[72px] h-[calc(100vh-88px)] sm:h-[calc(100vh-96px)] lg:h-[calc(100vh-72px)] min-h-[560px] overflow-hidden flex items-center">
             {/* Smooth Crossfading Dynamic Background Image (no blur, no extra darkening) */}
             <AnimatePresence initial={false} mode="sync">
               <motion.div
@@ -1203,7 +1213,7 @@ const HERO_SLIDES = [
             />
 
             {/* Main Content Container */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
               {/* Left Column: Vertical Progress Rail + Active Category Info */}
               <div className="lg:col-span-5 flex items-start gap-5 sm:gap-7">
                 {/* Vertical Progress Rail */}
@@ -1289,7 +1299,7 @@ const HERO_SLIDES = [
               </div>
 
               {/* Right Column: Continuous GPU-Accelerated Horizontal Card Track */}
-              <div className="lg:col-span-7 overflow-hidden py-4">
+              <div className="lg:col-span-7 overflow-hidden py-2 lg:py-4">
                 <motion.div
                   style={{ x: categoryTrackX }}
                   className="flex items-end gap-6 will-change-transform"
@@ -1300,7 +1310,7 @@ const HERO_SLIDES = [
                       <div
                         key={cat.slug}
                         onClick={() => scrollToCategory(idx)}
-                        className={`w-[250px] shrink-0 origin-bottom transition-all duration-300 ease-out cursor-pointer ${
+                        className={`w-[220px] sm:w-[250px] shrink-0 origin-bottom transition-all duration-300 ease-out cursor-pointer ${
                           isActive
                             ? "opacity-100 scale-100"
                             : "opacity-60 hover:opacity-90 scale-[0.88]"
