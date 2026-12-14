@@ -100,9 +100,14 @@ export const Orders: CollectionConfig = {
         await handleOrderLifecycle({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
           console.error('Order lifecycle hook failed:', err)
         )
-        await handleOrderChangeEmails({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
-          console.error('Order email hook failed:', err)
-        )
+        // req.context.skipEmails: set only by internal test/seed scripts creating a real order
+        // (e.g. to test ShipStation end-to-end) so no customer/admin email goes out for it.
+        // Never set by any customer-facing path (checkout, mark-paid, webhooks).
+        if (!req.context?.skipEmails) {
+          await handleOrderChangeEmails({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
+            console.error('Order email hook failed:', err)
+          )
+        }
         return doc
       },
     ],
@@ -270,11 +275,70 @@ export const Orders: CollectionConfig = {
       admin: { initCollapsed: false },
       fields: [
         { name: 'shippingMethod', type: 'text' },
-        { name: 'trackingLink', type: 'text', admin: { description: 'URL to track the package.' } },
+        {
+          name: 'trackingLink',
+          type: 'text',
+          admin: { description: 'URL to track the package. Filled automatically once ShipStation reports a tracking number.' },
+        },
         {
           name: 'sendTrackingEmail',
           type: 'checkbox',
-          admin: { description: 'Tick and save to email the tracking link to the customer (sent once).' },
+          admin: { description: 'Tick and save to email the tracking link to the customer (sent once). Not needed if ShipStation ships it — that sends automatically.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'ShipStation',
+      admin: {
+        initCollapsed: true,
+        description: 'Written automatically once the order is paid. "Retry sync" forces another attempt on the next cron run.',
+      },
+      fields: [
+        { name: 'carrier', type: 'text', admin: { readOnly: true } },
+        { name: 'trackingNumber', type: 'text', admin: { readOnly: true } },
+        { name: 'shippedAt', type: 'date', admin: { readOnly: true } },
+        {
+          name: 'shipstationOrderId',
+          type: 'text',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'ShipStation\'s own order id, for this order only (orderKey prefix "axr-").' },
+        },
+        {
+          name: 'shipstationSyncStatus',
+          type: 'select',
+          access: { update: () => false },
+          defaultValue: 'not_synced',
+          options: ['not_synced', 'pending', 'synced', 'failed', 'skipped'].map((v) => ({
+            label: v[0].toUpperCase() + v.slice(1).replace('_', ' '),
+            value: v,
+          })),
+          admin: { readOnly: true },
+        },
+        {
+          name: 'shipstationSyncError',
+          type: 'text',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'Why the last sync attempt failed or was skipped (e.g. non-US address).' },
+        },
+        {
+          name: 'shipstationSyncAttempts',
+          type: 'number',
+          access: { update: () => false },
+          defaultValue: 0,
+          admin: { readOnly: true },
+        },
+        {
+          name: 'shipstationSyncedAt',
+          type: 'date',
+          access: { update: () => false },
+          admin: { readOnly: true },
+        },
+        {
+          name: 'shipstationRetry',
+          type: 'checkbox',
+          access: { update: ({ req }) => req.user?.role === 'admin' },
+          admin: { description: 'Tick and save to force the sync cron to retry this order on its next run.' },
         },
       ],
     },

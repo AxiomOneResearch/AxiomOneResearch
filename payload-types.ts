@@ -276,13 +276,31 @@ export interface Order {
   };
   shippingMethod?: string | null;
   /**
-   * URL to track the package.
+   * URL to track the package. Filled automatically once ShipStation reports a tracking number.
    */
   trackingLink?: string | null;
   /**
-   * Tick and save to email the tracking link to the customer (sent once).
+   * Tick and save to email the tracking link to the customer (sent once). Not needed if ShipStation ships it — that sends automatically.
    */
   sendTrackingEmail?: boolean | null;
+  carrier?: string | null;
+  trackingNumber?: string | null;
+  shippedAt?: string | null;
+  /**
+   * ShipStation's own order id, for this order only (orderKey prefix "axr-").
+   */
+  shipstationOrderId?: string | null;
+  shipstationSyncStatus?: ('not_synced' | 'pending' | 'synced' | 'failed' | 'skipped') | null;
+  /**
+   * Why the last sync attempt failed or was skipped (e.g. non-US address).
+   */
+  shipstationSyncError?: string | null;
+  shipstationSyncAttempts?: number | null;
+  shipstationSyncedAt?: string | null;
+  /**
+   * Tick and save to force the sync cron to retry this order on its next run.
+   */
+  shipstationRetry?: boolean | null;
   /**
    * Processing fees charged on this order (snapshot at checkout).
    */
@@ -1609,6 +1627,15 @@ export interface OrdersSelect<T extends boolean = true> {
   shippingMethod?: T;
   trackingLink?: T;
   sendTrackingEmail?: T;
+  carrier?: T;
+  trackingNumber?: T;
+  shippedAt?: T;
+  shipstationOrderId?: T;
+  shipstationSyncStatus?: T;
+  shipstationSyncError?: T;
+  shipstationSyncAttempts?: T;
+  shipstationSyncedAt?: T;
+  shipstationRetry?: T;
   appliedFees?:
     | T
     | {
