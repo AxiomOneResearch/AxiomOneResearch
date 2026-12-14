@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Mail, Clock } from "lucide-react";
 import Footer from "@/components/Footer";
+import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+
+const initialState: ContactFormState = { success: false };
 
 export default function ContactUsClient() {
   const [form, setForm] = useState({
@@ -14,14 +17,26 @@ export default function ContactUsClient() {
     company: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [state, formAction, isPending] = useActionState(submitContactMessage, initialState);
+  const [dismissed, setDismissed] = useState(false);
+  const submitted = state.success && !dismissed;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    setSubmitted(true);
-    setForm({ name: "", email: "", phone: "", company: "", message: "" });
-  };
+  useEffect(() => {
+    if (state.success) {
+      setForm({ name: "", email: "", phone: "", company: "", message: "" });
+      setDismissed(false);
+    }
+  }, [state]);
+
+  // The server action only has name/email/subject/message fields, so phone and
+  // institution are folded into the message body rather than dropped.
+  const combinedMessage = [
+    form.company ? `Institution/Lab: ${form.company}` : "",
+    form.phone ? `Phone: ${form.phone}` : "",
+    form.message,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return (
     <div className="min-h-screen bg-[#0A1120] text-white font-caviar">
@@ -48,14 +63,14 @@ export default function ContactUsClient() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setDismissed(true)}
                   className="mt-2 inline-flex items-center justify-center rounded-full bg-[#0B162C] text-white text-xs font-bold uppercase tracking-[0.12em] px-7 py-3.5"
                 >
                   Send Another Message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form action={formAction} className="space-y-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
                     <label
@@ -66,6 +81,7 @@ export default function ContactUsClient() {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       value={form.name}
@@ -84,6 +100,7 @@ export default function ContactUsClient() {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       value={form.email}
@@ -146,11 +163,23 @@ export default function ContactUsClient() {
                   />
                 </div>
 
+                <input type="hidden" name="message" value={combinedMessage} />
+
+                {!state.success && state.error && (
+                  <div
+                    role="alert"
+                    className="rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs px-4 py-3"
+                  >
+                    {state.error}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+                  disabled={isPending}
+                  className="w-full rounded-full bg-[#0B162C] hover:bg-[#1E3A8A] text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-60"
                 >
-                  <span>SEND MESSAGE</span>
+                  <span>{isPending ? "SENDING..." : "SEND MESSAGE"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>

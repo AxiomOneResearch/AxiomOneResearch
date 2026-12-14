@@ -20,6 +20,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   const [visibleCount, setVisibleCount] = useState<number>(6);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [newsletterPending, setNewsletterPending] = useState(false);
+  const [newsletterError, setNewsletterError] = useState("");
 
   // Extract distinct categories
   const categories = useMemo(() => {
@@ -52,12 +54,27 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   const visiblePosts = filteredGridPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredGridPosts.length;
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
+    const email = newsletterEmail.trim();
+    if (!email || newsletterPending) return;
+
+    setNewsletterPending(true);
+    setNewsletterError("");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error("subscribe failed");
       setNewsletterSubscribed(true);
       setNewsletterEmail("");
       setTimeout(() => setNewsletterSubscribed(false), 5000);
+    } catch {
+      setNewsletterError("Something went wrong. Please try again.");
+    } finally {
+      setNewsletterPending(false);
     }
   };
 
@@ -405,9 +422,10 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             />
             <button
               type="submit"
-              className="absolute right-1.5 px-5 py-2 rounded-[4px] bg-white hover:bg-slate-200 text-[#0B0E14] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              disabled={newsletterPending}
+              className="absolute right-1.5 px-5 py-2 rounded-[4px] bg-white hover:bg-slate-200 text-[#0B0E14] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
             >
-              Subscribe
+              {newsletterPending ? "Submitting..." : "Subscribe"}
             </button>
           </form>
 
@@ -415,6 +433,12 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             <div className="relative z-10 mt-3 flex items-center justify-center gap-1.5 text-xs text-emerald-300 font-semibold">
               <Check className="w-4 h-4" />
               <span>Thank you. You have been added to the research dispatch.</span>
+            </div>
+          )}
+
+          {newsletterError && (
+            <div className="relative z-10 mt-3 text-xs text-red-300 font-semibold">
+              {newsletterError}
             </div>
           )}
 

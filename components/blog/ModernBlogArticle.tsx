@@ -29,6 +29,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
   const [copiedLink, setCopiedLink] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [newsletterPending, setNewsletterPending] = useState(false);
+  const [newsletterError, setNewsletterError] = useState("");
 
   const tocItems = React.useMemo(() => {
     const list: { id: string; label: string }[] = [];
@@ -116,12 +118,27 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
     }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
+    const email = newsletterEmail.trim();
+    if (!email || newsletterPending) return;
+
+    setNewsletterPending(true);
+    setNewsletterError("");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error("subscribe failed");
       setNewsletterSubscribed(true);
       setNewsletterEmail("");
       setTimeout(() => setNewsletterSubscribed(false), 5000);
+    } catch {
+      setNewsletterError("Something went wrong. Please try again.");
+    } finally {
+      setNewsletterPending(false);
     }
   };
 
@@ -572,9 +589,10 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors shrink-0 cursor-pointer"
+                  disabled={newsletterPending}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors shrink-0 cursor-pointer disabled:opacity-60"
                 >
-                  <span>Count me in</span>
+                  <span>{newsletterPending ? "Submitting..." : "Count me in"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -583,6 +601,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                   <Check className="w-3.5 h-3.5" />
                   <span>Thank you. You are subscribed to The Research Dispatch.</span>
                 </p>
+              ) : newsletterError ? (
+                <p className="text-xs text-red-400 font-semibold">{newsletterError}</p>
               ) : (
                 <p className="text-[11px] text-slate-400">
                   Strictly research-grade technical updates. Unsubscribe anytime.

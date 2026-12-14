@@ -15,7 +15,7 @@ export interface MilitaryDiscountFormState {
 // Server Action bodies are capped at 4mb (next.config.mjs) and Vercel rejects request bodies over
 // ~4.5 MB, so anything bigger can't arrive anyway. The form shrinks photos before upload.
 const MAX_PHOTO_BYTES = 3.5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic"];
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"];
 
 export async function submitMilitaryDiscountRequest(
   _prevState: MilitaryDiscountFormState,
@@ -38,7 +38,7 @@ export async function submitMilitaryDiscountRequest(
     return { success: false, error: "Your ID photo is too large (max 3.5MB)." };
   }
   if (idPhoto.type && !ALLOWED_TYPES.includes(idPhoto.type)) {
-    return { success: false, error: "ID photo must be a JPEG, PNG, WEBP, or HEIC image." };
+    return { success: false, error: "ID photo must be a JPEG, PNG, WEBP, HEIC image, or PDF." };
   }
 
   try {
