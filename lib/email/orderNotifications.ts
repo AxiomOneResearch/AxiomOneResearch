@@ -70,6 +70,12 @@ export async function handleOrderChangeEmails(args: {
       .catch((err) => console.error("Failed to reset sendTrackingEmail flag:", err));
   }
 
+  // ShipStation reported a shipment (its SHIP_NOTIFY webhook sets shippedAt) — email automatically,
+  // the same way the manual "Dispatched" checkbox above does.
+  if (doc.shippedAt && !previousDoc.shippedAt) {
+    await sendOrderNotice(doc, payload, { kind: "shipped", trackingLink: doc.trackingLink });
+  }
+
   // Any newly-added "message to customer" order note that hasn't been emailed yet.
   const notes: any[] = Array.isArray(doc.notes) ? doc.notes : [];
   const pendingNoteIndexes = notes

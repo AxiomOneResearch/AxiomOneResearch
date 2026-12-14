@@ -3,6 +3,7 @@ import { sql } from "@payloadcms/db-postgres/drizzle";
 import { releaseStock, stockLinesFromOrder } from "./inventory";
 import { releaseCouponUsage } from "./coupons";
 import { trackAffiliateConversion } from "@/lib/affiliate/trackConversion";
+import { pushOrderToShipStation, cancelShipStationOrder } from "@/lib/shipstation/sync";
 
 const dbOf = (payload: Payload) => (payload.db as any).drizzle;
 
@@ -96,11 +97,19 @@ export async function handleOrderLifecycle(args: {
   if (operation !== "update" || !previousDoc) return;
 
   if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
-    await finalizeOrder(payload, doc);
+    // Independent of each other: a DB hiccup in one (e.g. the finalize claim UPDATE timing out)
+    // must not block the other from running.
+    await finalizeOrder(payload, doc).catch((err) => console.error(`Order finalize failed for order ${doc.id}:`, err));
+    await pushOrderToShipStation(payload, doc).catch((err) =>
+      console.error(`ShipStation push failed for order ${doc.id}:`, err)
+    );
   }
 
   const wasReversed = previousDoc.status === "cancelled" || previousDoc.status === "refunded";
   if (!wasReversed && (doc.status === "cancelled" || doc.status === "refunded")) {
     await reverseOrder(payload, doc, doc.status === "refunded" ? "order_refunded" : "order_cancelled");
+    await cancelShipStationOrder(payload, doc).catch((err) =>
+      console.error(`ShipStation cancel failed for order ${doc.id}:`, err)
+    );
   }
 }
