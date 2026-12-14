@@ -259,7 +259,7 @@ export default async function Home() {
           isBestSeller: { equals: true },
           status: { equals: "active" },
         },
-        limit: 4,
+        limit: 8,
         depth: 2,
         overrideAccess: true,
       }),
@@ -278,7 +278,28 @@ export default async function Home() {
       }),
     ]);
 
-    products = toShopCardProducts(productsResult.docs as unknown as ShopProduct[]);
+    let bestSellerDocs = productsResult.docs as unknown as ShopProduct[];
+    if (bestSellerDocs.length < 8) {
+      const activeFallbackResult = await payload.find({
+        collection: "products",
+        where: {
+          status: { equals: "active" },
+        },
+        limit: 16,
+        depth: 2,
+        overrideAccess: true,
+      });
+      const seenIds = new Set(bestSellerDocs.map((d) => String(d.id)));
+      for (const doc of activeFallbackResult.docs as unknown as ShopProduct[]) {
+        if (bestSellerDocs.length >= 8) break;
+        if (!seenIds.has(String(doc.id))) {
+          seenIds.add(String(doc.id));
+          bestSellerDocs.push(doc);
+        }
+      }
+    }
+
+    products = toShopCardProducts(bestSellerDocs);
     categories = (categoriesResult.docs as CategoryDoc[]).map(mapCategory);
     posts = (postsResult.docs as BlogPostDoc[]).map(mapBlogPost);
     } catch (error) {
