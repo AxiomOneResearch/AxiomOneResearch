@@ -16,7 +16,14 @@ export const metadata: Metadata = {
     url: `${siteUrl}/contact-us`,
     siteName: "Axiom One Research",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
+    images: [{ url: `${siteUrl}/assets/axiom-og-sunlit-desk.png` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Axiom One Research",
+    description:
+      "Get in touch with Axiom One Research for batch Certificates of Analysis, institutional quotes, or laboratory order support.",
+    images: [`${siteUrl}/assets/axiom-og-sunlit-desk.png`],
   },
 };
 

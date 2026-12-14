@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${siteUrl}/assets/axiom-about-lab.jpg`,
+        url: `${siteUrl}/assets/axiom-og-sunlit-desk.png`,
         width: 1200,
         height: 630,
         alt: "Frequently Asked Questions | Axiom One Research",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Frequently Asked Questions | Axiom One Research",
     description:
       "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from Axiom One Research.",
-    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
+    images: [`${siteUrl}/assets/axiom-og-sunlit-desk.png`],
   },
 };
 
