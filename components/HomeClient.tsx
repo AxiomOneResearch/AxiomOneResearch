@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useActionState, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -37,6 +37,14 @@ import SearchOverlay from "@/components/nav/SearchOverlay";
 import AxiomLogo from "@/components/icons/AxiomLogo";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import { useCartItemCount, useCartStore } from "@/lib/cart/store";
+import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import {
+  submitMilitaryDiscountRequest,
+  type MilitaryDiscountFormState,
+} from "@/app/military-discount/actions";
+
+const contactInitialState: ContactFormState = { success: false };
+const militaryInitialState: MilitaryDiscountFormState = { success: false };
 
 interface HomeClientProps {
   products: ShopMockProduct[];
@@ -516,11 +524,34 @@ const HERO_SLIDES = [
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
+    email: "",
     phone: "",
     location: "",
     topic: "",
   });
-  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactState, contactFormAction, contactPending] = useActionState(
+    submitContactMessage,
+    contactInitialState
+  );
+  const [contactDismissed, setContactDismissed] = useState(false);
+  const contactSubmitted = contactState.success && !contactDismissed;
+
+  useEffect(() => {
+    if (contactState.success) {
+      setContactForm({ name: "", email: "", phone: "", location: "", topic: "" });
+      setContactDismissed(false);
+    }
+  }, [contactState]);
+
+  // The server action only has name/email/subject/message fields, so phone and
+  // location are folded into the message body rather than dropped.
+  const contactCombinedMessage = [
+    contactForm.phone ? `Phone: ${contactForm.phone}` : "",
+    contactForm.location ? `Location: ${contactForm.location}` : "",
+    "Please contact me regarding the above inquiry.",
+  ]
+    .filter(Boolean)
+    .join("\n");
   const [militaryForm, setMilitaryForm] = useState({
     fullName: "",
     email: "",
@@ -528,16 +559,19 @@ const HERO_SLIDES = [
     affiliation: "",
     fileName: "",
   });
-  const [militarySubmitted, setMilitarySubmitted] = useState(false);
+  const [militaryState, militaryFormAction, militaryPending] = useActionState(
+    submitMilitaryDiscountRequest,
+    militaryInitialState
+  );
+  const [militaryDismissed, setMilitaryDismissed] = useState(false);
+  const militarySubmitted = militaryState.success && !militaryDismissed;
 
-  const handleMilitarySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!militaryForm.fullName.trim() || !militaryForm.email.trim() || !militaryForm.affiliation) {
-      return;
+  useEffect(() => {
+    if (militaryState.success) {
+      setMilitaryForm({ fullName: "", email: "", phone: "", affiliation: "", fileName: "" });
+      setMilitaryDismissed(false);
     }
-    setMilitarySubmitted(true);
-    setMilitaryForm({ fullName: "", email: "", phone: "", affiliation: "", fileName: "" });
-  };
+  }, [militaryState]);
 
   const blogArticles = React.useMemo(() => {
     const newBanners = [
@@ -553,15 +587,6 @@ const HERO_SLIDES = [
     }
     return FALLBACK_ARTICLES;
   }, [posts]);
-
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contactForm.name.trim() || !contactForm.phone.trim()) {
-      return;
-    }
-    setContactSubmitted(true);
-    setContactForm({ name: "", phone: "", location: "", topic: "" });
-  };
 
   const openCart = useCartStore((state) => state.openCart);
   const addItem = useCartStore((state) => state.addItem);
@@ -656,7 +681,7 @@ const HERO_SLIDES = [
   };
 
   return (
-    <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/15 selection:text-white">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/45 selection:text-white">
       {/* 1. Top Royal Cobalt Announcement Bar */}
       <div className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1D4ED8] text-white py-2 px-4 text-center border-b border-blue-400/20">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em]">
@@ -1931,14 +1956,14 @@ const HERO_SLIDES = [
                   </p>
                   <button
                     type="button"
-                    onClick={() => setMilitarySubmitted(false)}
+                    onClick={() => setMilitaryDismissed(true)}
                     className="mt-2 inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.1em] px-5 py-2.5 rounded-[4px] cursor-pointer"
                   >
                     Submit Another
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleMilitarySubmit} className="space-y-2.5 sm:space-y-3">
+                <form action={militaryFormAction} className="space-y-2.5 sm:space-y-3">
                   {/* ID Photo Upload */}
                   <div className="rounded-xl bg-[#0A1120]/90 backdrop-blur-md border border-white/15 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
@@ -1957,6 +1982,8 @@ const HERO_SLIDES = [
                       <span>UPLOAD</span>
                       <input
                         type="file"
+                        name="idPhoto"
+                        required
                         accept="image/*,.pdf"
                         className="sr-only"
                         onChange={(e) => {
@@ -1982,6 +2009,7 @@ const HERO_SLIDES = [
                       </label>
                       <input
                         id="mil-full-name"
+                        name="fullName"
                         type="text"
                         required
                         value={militaryForm.fullName}
@@ -2007,6 +2035,7 @@ const HERO_SLIDES = [
                       </label>
                       <input
                         id="mil-email"
+                        name="email"
                         type="email"
                         required
                         value={militaryForm.email}
@@ -2055,6 +2084,7 @@ const HERO_SLIDES = [
                       </label>
                       <select
                         id="mil-affiliation"
+                        name="branch"
                         required
                         value={militaryForm.affiliation}
                         onChange={(e) =>
@@ -2072,11 +2102,21 @@ const HERO_SLIDES = [
                     </div>
                   </div>
 
+                  {!militaryState.success && militaryState.error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs px-4 py-3"
+                    >
+                      {militaryState.error}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition-colors cursor-pointer"
+                    disabled={militaryPending}
+                    className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 rounded-xl shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition-colors cursor-pointer disabled:opacity-60"
                   >
-                    Submit Verification
+                    {militaryPending ? "Submitting..." : "Submit Verification"}
                   </button>
                 </form>
               )}
@@ -2360,17 +2400,18 @@ const HERO_SLIDES = [
                     </p>
                     <button
                       type="button"
-                      onClick={() => setContactSubmitted(false)}
+                      onClick={() => setContactDismissed(true)}
                       className="mt-2 inline-flex items-center justify-center bg-[#0B162C] text-white text-xs font-bold uppercase tracking-[0.1em] px-6 py-3"
                     >
                       Send Another Request
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleContactSubmit} className="space-y-2.5 sm:space-y-3">
+                  <form action={contactFormAction} className="space-y-2.5 sm:space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
                     <input
                       id="home-contact-name"
+                      name="name"
                       type="text"
                       required
                       value={contactForm.name}
@@ -2381,6 +2422,21 @@ const HERO_SLIDES = [
                       aria-label="Name"
                       className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
                     />
+
+                    <input
+                      id="home-contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={contactForm.email}
+                      onChange={(e) =>
+                        setContactForm((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      placeholder="Email address"
+                      aria-label="Email address"
+                      className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
+                    />
+                    </div>
 
                     <input
                       id="home-contact-phone"
@@ -2394,7 +2450,6 @@ const HERO_SLIDES = [
                       aria-label="Phone number"
                       className="w-full border border-white/10 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm text-[#0B162C] placeholder:text-[#0B162C] focus:outline-none focus:border-[#0B162C]"
                     />
-                    </div>
 
                     <input
                       id="home-contact-location"
@@ -2410,6 +2465,7 @@ const HERO_SLIDES = [
 
                     <select
                       id="home-contact-topic"
+                      name="subject"
                       value={contactForm.topic}
                       onChange={(e) =>
                         setContactForm((prev) => ({ ...prev, topic: e.target.value }))
@@ -2424,11 +2480,23 @@ const HERO_SLIDES = [
                       <option value="General Research Inquiry">General Research Inquiry</option>
                     </select>
 
+                    <input type="hidden" name="message" value={contactCombinedMessage} />
+
+                    {!contactState.success && contactState.error && (
+                      <div
+                        role="alert"
+                        className="rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3"
+                      >
+                        {contactState.error}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold tracking-[0.08em] py-4 rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] transition-colors cursor-pointer"
+                      disabled={contactPending}
+                      className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold tracking-[0.08em] py-4 rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] transition-colors cursor-pointer disabled:opacity-60"
                     >
-                      Submit a request
+                      {contactPending ? "Submitting..." : "Submit a request"}
                     </button>
 
                     <p className="text-[11px] text-slate-400 pt-0.5">

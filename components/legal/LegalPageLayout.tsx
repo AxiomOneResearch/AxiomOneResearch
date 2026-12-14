@@ -30,7 +30,7 @@ export default function LegalPageLayout({
   const pathname = usePathname();
 
   return (
-    <main className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/15 selection:text-white">
+    <main className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/45 selection:text-white">
       {/* ========================================================= */}
       {/* 1. DARK NAVY EDITORIAL HEADER BAND                        */}
       {/* ========================================================= */}

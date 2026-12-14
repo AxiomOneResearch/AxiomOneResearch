@@ -63,7 +63,7 @@ export default function PeptideCalculatorClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/15 selection:text-white">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/45 selection:text-white">
       {/* ===================================================================== */}
       {/* 1. SLIM INTRO STRIP — breadcrumb, badge, headline. No boxed photo.    */}
       {/* ===================================================================== */}

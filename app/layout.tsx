@@ -95,7 +95,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${futuristicFont.variable} ${michromaFont.variable} ${openSansFont.variable} ${cormorantFont.variable} ${butlerFont.variable} ${caviarFont.variable} font-caviar antialiased bg-[#060B18] text-[#0B162C] selection:bg-[#2563EB]/15 selection:text-[#0B162C]`}
+        className={`${futuristicFont.variable} ${michromaFont.variable} ${openSansFont.variable} ${cormorantFont.variable} ${butlerFont.variable} ${caviarFont.variable} font-caviar antialiased bg-[#060B18] text-white selection:bg-[#2563EB]/45 selection:text-white`}
       >
         <SitePreloader />
         <Analytics />
