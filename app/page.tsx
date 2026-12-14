@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     // lay the card out on first fetch instead of after downloading the file.
     images: [
       {
-        url: `${siteUrl}/assets/axiom-about-lab.jpg`,
+        url: `${siteUrl}/assets/axiom-og-sunlit-desk.png`,
         width: 1200,
         height: 630,
-        alt: "Axiom One Research lyophilized peptide vials in laboratory storage",
+        alt: "Axiom One Research Retatrutide 10 MG research peptide vial on sunlit laboratory desk",
       },
     ],
   },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: OG_DESCRIPTION,
-    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
+    images: [`${siteUrl}/assets/axiom-og-sunlit-desk.png`],
   },
 };
 
