@@ -412,6 +412,28 @@ async function seed() {
     console.log("Shipping zone already exists: United States");
   }
 
+  // Processing fee
+  const existingProcessingFee = await payload.find({
+    collection: "processing-fees",
+    where: { name: { equals: "Processing Fee" } },
+    limit: 1,
+  });
+  if (existingProcessingFee.docs.length === 0) {
+    await payload.create({
+      collection: "processing-fees",
+      data: {
+        name: "Processing Fee",
+        amount: 5,
+        type: "percentage",
+        isActive: true,
+        isOptional: false,
+      } as any,
+    });
+    console.log("Created processing fee: Processing Fee (5% of subtotal, mandatory)");
+  } else {
+    console.log("Processing fee already exists: Processing Fee");
+  }
+
   // Blog posts
   for (const post of blogPosts) {
     const existing = await payload.find({

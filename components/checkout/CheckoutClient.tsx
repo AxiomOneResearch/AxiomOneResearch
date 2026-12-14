@@ -822,12 +822,27 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 </div>
               )}
 
-              {feeTotal > 0 && (
-                <div className="flex justify-between">
-                  <span>Processing / Fees</span>
-                  <span className="text-white font-medium">${feeTotal.toFixed(2)}</span>
+              {mandatoryFees.map((fee) => (
+                <div key={fee.id} className="flex justify-between">
+                  <span>
+                    {fee.name}
+                    {fee.type === "percentage" ? ` (${fee.amount}%)` : ""}
+                  </span>
+                  <span className="text-white font-medium">${feeAmount(fee).toFixed(2)}</span>
                 </div>
-              )}
+              ))}
+
+              {optionalFees
+                .filter((fee) => selectedFeeIds.includes(fee.id))
+                .map((fee) => (
+                  <div key={fee.id} className="flex justify-between">
+                    <span>
+                      {fee.name}
+                      {fee.type === "percentage" ? ` (${fee.amount}%)` : ""}
+                    </span>
+                    <span className="text-white font-medium">${feeAmount(fee).toFixed(2)}</span>
+                  </div>
+                ))}
             </div>
 
             {/* Total Row */}
