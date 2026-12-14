@@ -1,9 +1,9 @@
-# Amino Based
+# Axiom One Research
 
-> Amino Based is a domestic United States chemical synthesis supplier providing research peptides, analytical reference standards, and laboratory reagents strictly for in-vitro scientific research and laboratory development.
+> Axiom One Research is a domestic United States chemical synthesis supplier providing research peptides, analytical reference standards, and laboratory reagents strictly for in-vitro scientific research and laboratory development.
 
 ## Research Use Only (RUO) Notice
-All compounds, lyophilized peptides, and reference materials supplied by Amino Based are manufactured and distributed exclusively for in-vitro laboratory research, chemical characterization, cellular assays, and analytical calibration.
+All compounds, lyophilized peptides, and reference materials supplied by Axiom One Research are manufactured and distributed exclusively for in-vitro laboratory research, chemical characterization, cellular assays, and analytical calibration.
 - Not for human use, clinical trials, medical administration, food, cosmetics, or veterinary applications.
 - Products carry no therapeutic claims and have not been evaluated or approved by the FDA.
 - Handling is restricted to qualified researchers and trained laboratory personnel adhering to standard chemical hygiene protocols.
@@ -14,37 +14,36 @@ All compounds, lyophilized peptides, and reference materials supplied by Amino B
 - Format & Storage: Peptides are supplied as vacuum-sealed lyophilized powder in borosilicate glass vials labeled with batch lot numbers. Recommended storage is -20°C protected from light for lyophilized vials, and 2–8°C following reconstitution.
 
 ## Core Navigation
-- [Home](https://aminobased.com/): Official Amino Based research portal and compound directory.
-- [Shop Catalog](https://aminobased.com/shop): Complete catalog of research peptides, metabolic compounds, and laboratory supplies.
-- [Peptide Calculator](https://aminobased.com/peptide-calculator): Reconstitution and volumetric concentration calculator for laboratory preparation.
-- [Certificates of Analysis](https://aminobased.com/certificates): Batch-specific analytical COA verification and report repository.
-- [Research Archive](https://aminobased.com/blog): Technical research articles and laboratory-focused educational content.
-- [About Us](https://aminobased.com/about-us): Overview of Amino Based synthesis facilities and quality methodology.
-- [Contact Us](https://aminobased.com/contact-us): Inquiries for technical specifications and laboratory order support.
-- [Frequently Asked Questions](https://aminobased.com/faq): Technical handling, reconstitution, and laboratory storage FAQ.
+- [Home](https://axiomoneresearch.com/): Official Axiom One Research portal and compound directory.
+- [Shop Catalog](https://axiomoneresearch.com/shop): Complete catalog of research peptides, metabolic compounds, and laboratory supplies.
+- [Peptide Calculator](https://axiomoneresearch.com/peptide-calculator): Reconstitution and volumetric concentration calculator for laboratory preparation.
+- [Certificates of Analysis](https://axiomoneresearch.com/certificates): Batch-specific analytical COA verification and report repository.
+- [Research Archive](https://axiomoneresearch.com/blog): Technical research articles and laboratory-focused educational content.
+- [About Us](https://axiomoneresearch.com/about-us): Overview of Axiom One Research synthesis facilities and quality methodology.
+- [Contact Us](https://axiomoneresearch.com/contact-us): Inquiries for technical specifications and laboratory order support.
+- [Frequently Asked Questions](https://axiomoneresearch.com/faq): Technical handling, reconstitution, and laboratory storage FAQ.
 
 ## Selected Research Compounds
-- [Semaglutide](https://aminobased.com/product/semaglutide): Long-acting GLP-1 receptor agonist research peptide.
-- [Tirzepatide (GLP-1TRZ)](https://aminobased.com/product/glp-1trz): Dual GIP and GLP-1 receptor co-agonist research peptide.
-- [Retatrutide (GLP-3RTA)](https://aminobased.com/product/glp-3rta): Triple GIP, GLP-1, and glucagon receptor agonist research compound.
-- [BPC-157](https://aminobased.com/product/bpc-157): Synthetic pentadecapeptide fragment for cellular cytoprotection research.
-- [TB-500](https://aminobased.com/product/tb-500): Synthetic fragment of Thymosin Beta-4 studied for cell migration pathways.
-- [Tesamorelin](https://aminobased.com/product/tesamorelin): Synthetic analog of growth hormone-releasing hormone (GHRH) for in-vitro research.
-- [MOTS-c](https://aminobased.com/product/mots-c): Mitochondrial-derived peptide studied for AMPK pathway activation.
-- [NAD+](https://aminobased.com/product/nad): Nicotinamide Adenine Dinucleotide coenzyme standard for cellular metabolic assays.
-- [GHK-Cu](https://aminobased.com/product/ghk-cu): Copper-binding tripeptide for dermal fibroblast and tissue-remodeling research.
-- [KPV](https://aminobased.com/product/kpv): C-terminal tripeptide of alpha-MSH studied for anti-inflammatory signaling pathways.
-- [Epitalon](https://aminobased.com/product/epitalon): Synthetic tetrapeptide studied for telomerase activity in cellular models.
+- [Semaglutide](https://axiomoneresearch.com/product/semaglutide): Long-acting GLP-1 receptor agonist research peptide.
+- [Tirzepatide (GLP-1TRZ)](https://axiomoneresearch.com/product/glp-1trz): Dual GIP and GLP-1 receptor co-agonist research peptide.
+- [Retatrutide (GLP-3RTA)](https://axiomoneresearch.com/product/glp-3rta): Triple GIP, GLP-1, and glucagon receptor agonist research compound.
+- [BPC-157](https://axiomoneresearch.com/product/bpc-157): Synthetic pentadecapeptide fragment for cellular cytoprotection research.
+- [TB-500](https://axiomoneresearch.com/product/tb-500): Synthetic fragment of Thymosin Beta-4 studied for cell migration pathways.
+- [Tesamorelin](https://axiomoneresearch.com/product/tesamorelin): Synthetic analog of growth hormone-releasing hormone (GHRH) for in-vitro research.
+- [MOTS-c](https://axiomoneresearch.com/product/mots-c): Mitochondrial-derived peptide studied for AMPK pathway activation.
+- [NAD+](https://axiomoneresearch.com/product/nad): Nicotinamide Adenine Dinucleotide coenzyme standard for cellular metabolic assays.
+- [GHK-Cu](https://axiomoneresearch.com/product/ghk-cu): Copper-binding tripeptide for dermal fibroblast and tissue-remodeling research.
+- [KPV](https://axiomoneresearch.com/product/kpv): C-terminal tripeptide of alpha-MSH studied for anti-inflammatory signaling pathways.
+- [Epitalon](https://axiomoneresearch.com/product/epitalon): Synthetic tetrapeptide studied for telomerase activity in cellular models.
 
-## Scientific Research Monographs
-- [Mechanisms of GLP-1 & GIP Dual Receptor Agonism](https://aminobased.com/blog/glp1-gip-dual-agonist-metabolic-mechanisms): Structural biology, second-messenger signal cascades, and class-B GPCR kinetics.
-- [Solid-Phase Peptide Synthesis & Analytical Purity Assurance](https://aminobased.com/blog/spps-peptide-synthesis-quality-assurance): Stepwise assembly, cleavage chemistry, HPLC quantification, and mass spectrometry validation.
-- [Comparative Cellular Pathways of BPC-157 & TB-500](https://aminobased.com/blog/bpc157-tb500-cellular-repair-pathways): In-vitro analysis of angiogenesis, cell motility, and tissue regeneration mechanisms.
-- [Triple Receptor Incretin Mimetic Kinetics in Cellular Bioenergetics](https://aminobased.com/blog/retatrutide-triple-agonist-cellular-bioenergetics): GIP, GLP-1, and glucagon receptor dynamics in metabolic research models.
+## Research Archive
+- [Solid-Phase Peptide Synthesis (SPPS): Fmoc Chemistry & Resin Cleavage](https://axiomoneresearch.com/blog/fmoc-solid-phase-peptide-synthesis-optimization): Stepwise assembly, cleavage chemistry, and analytical purity assurance.
+- [Endotoxin Screening (LAL Assay) & Bioburden Controls in Research Peptides](https://axiomoneresearch.com/blog/endotoxin-lal-assay-bioburden-controls): Quality-control methodology for endotoxin and bioburden testing.
+- [Copper-Binding Peptides (GHK-Cu) & Extracellular Matrix Signaling](https://axiomoneresearch.com/blog/ghk-cu-copper-peptide-ecm-signaling): In-vitro analysis of copper-peptide complexes and ECM signaling pathways.
 
 ## Legal & Compliance Policies
-- [Medical Disclaimer](https://aminobased.com/medical-disclaimer): Mandatory Research Use Only (RUO) statement and compliance notice.
-- [Terms & Conditions](https://aminobased.com/terms-and-conditions): Laboratory supply terms, buyer qualification, and use restrictions.
-- [Privacy Policy](https://aminobased.com/privacy-policy): Data governance, analytics sanitization, and researcher privacy standards.
-- [Shipping Policy](https://aminobased.com/shipping-policy): Domestic dispatch, temperature-controlled packaging, and handling protocols.
-- [Refund Policy](https://aminobased.com/refund-policy): Product delivery verification, claims, and replacement policies.
+- [Medical Disclaimer](https://axiomoneresearch.com/medical-disclaimer): Mandatory Research Use Only (RUO) statement and compliance notice.
+- [Terms & Conditions](https://axiomoneresearch.com/terms-and-conditions): Laboratory supply terms, buyer qualification, and use restrictions.
+- [Privacy Policy](https://axiomoneresearch.com/privacy-policy): Data governance, analytics sanitization, and researcher privacy standards.
+- [Shipping Policy](https://axiomoneresearch.com/shipping-policy): Domestic dispatch, temperature-controlled packaging, and handling protocols.
+- [Refund Policy](https://axiomoneresearch.com/refund-policy): Product delivery verification, claims, and replacement policies.
