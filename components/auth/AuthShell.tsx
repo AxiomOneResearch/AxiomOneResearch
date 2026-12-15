@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 
 interface AuthShellProps {
   mode?: "signin" | "signup" | "recovery";
@@ -26,34 +27,34 @@ export default function AuthShell({
   footerText,
   footerLinkText,
   footerLinkHref,
-  showcaseImage = "/assets/auth_tree_branch_semaglutide_widescreen.webp",
+  showcaseImage = "/assets/axiom-auth-bg.jpg",
   children,
 }: AuthShellProps) {
   const isTabbed = mode === "signin" || mode === "signup";
   const isSignIn = mode === "signin";
 
   return (
-    <main className="relative min-h-screen w-full flex items-center justify-center md:justify-end p-4 sm:p-6 md:p-10 lg:p-14 xl:pr-24 2xl:pr-32 overflow-hidden select-none bg-[#0B162C] font-caviar">
+    <main className="relative min-h-screen w-full flex items-center justify-center md:justify-start p-4 sm:p-6 md:pl-8 lg:pl-14 xl:pl-20 overflow-hidden select-none bg-[#0B162C] font-caviar">
       {/* FULLSCREEN BACKGROUND */}
       <div className="absolute inset-0 z-0">
         <Image
           src={showcaseImage}
-          alt="Axiom One Research Precision Peptides"
+          alt="Axiom One Research Retatrutide 10 MG on coastal rocks"
           fill
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-center pointer-events-none blur-[1.5px] scale-[1.015] opacity-50"
+          className="object-cover object-center md:object-right pointer-events-none opacity-85"
         />
-        <div className="absolute inset-0 bg-[#0B162C]/55 pointer-events-none" />
-        <div className="hidden md:block absolute inset-y-0 right-0 w-[45%] bg-gradient-to-l from-[#0B162C]/80 via-[#0B162C]/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[#060B18]/35 pointer-events-none" />
+        <div className="hidden md:block absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-[#060B18]/75 via-[#060B18]/35 to-transparent pointer-events-none" />
       </div>
 
       {/* Back to Home Button */}
-      <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20">
+      <div className="absolute top-4 sm:top-6 right-4 sm:right-6 z-20">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#0A1120] hover:bg-white border border-white/10 text-xs font-bold uppercase tracking-wider text-[#0B162C] transition-all shadow-md group"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#060B18]/80 backdrop-blur-md hover:bg-[#2563EB] border border-white/20 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-md group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           <span>Back to site</span>
@@ -61,21 +62,16 @@ export default function AuthShell({
       </div>
 
       {/* FLOATING FROSTED CARD */}
-      <div className="relative z-20 w-full max-w-[420px] rounded-xl bg-[#0B162C]/90 backdrop-blur-xl border border-white/15 shadow-[0_30px_80px_rgba(7,20,43,0.7)] p-6 sm:p-9 text-white">
+      <div className="relative z-20 w-full max-w-[420px] rounded-2xl bg-[#14171D]/78 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.55)] p-6 sm:p-9 text-white">
         
         {/* Top Center: Axiom One Logo */}
         <div className="flex justify-center mb-6">
           <Link
             href="/"
             aria-label="Axiom One Research — Home"
-            className="w-12 h-12 rounded-lg bg-black border border-white/20 flex items-center justify-center shadow-md transition-transform hover:scale-105 active:scale-95 group overflow-hidden"
+            className="transition-transform hover:scale-105 active:scale-95"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/axiom-logo.jpeg"
-              alt="Axiom One Research"
-              className="w-full h-full object-contain"
-            />
+            <AxiomLogo showText={false} variant="light" />
           </Link>
         </div>
 
@@ -92,7 +88,7 @@ export default function AuthShell({
             >
               <span>Sign In</span>
               {isSignIn && (
-                <span className="absolute bottom-0 inset-x-3 h-[2px] bg-white rounded-full" />
+                <span className="absolute bottom-0 inset-x-3 h-[2px] bg-[#2563EB] rounded-full" />
               )}
             </Link>
             <Link
@@ -105,7 +101,7 @@ export default function AuthShell({
             >
               <span>Sign Up</span>
               {!isSignIn && (
-                <span className="absolute bottom-0 inset-x-3 h-[2px] bg-white rounded-full" />
+                <span className="absolute bottom-0 inset-x-3 h-[2px] bg-[#2563EB] rounded-full" />
               )}
             </Link>
           </div>

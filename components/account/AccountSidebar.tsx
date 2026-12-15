@@ -92,7 +92,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-[4px] text-xs font-bold tracking-wide transition-all ${
                   active
-                    ? "bg-white text-[#0B162C] shadow-sm"
+                    ? "bg-[#2563EB] text-white shadow-sm"
                     : "text-slate-300 hover:text-white hover:bg-white/[0.08]"
                 }`}
               >

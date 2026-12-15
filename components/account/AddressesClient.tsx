@@ -26,9 +26,9 @@ export interface AddressItem {
 }
 
 const inputClass =
-  "w-full px-4 py-3 bg-neutral-50/80 border border-neutral-200 rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors";
+  "w-full px-4 py-3 bg-[#11192C] border border-white/15 rounded-xl font-sans text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-colors";
 const labelClass =
-  "block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5";
+  "block font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5";
 
 export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
   const [formOpen, setFormOpen] = useState(false);
@@ -85,16 +85,16 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
     <div className="flex flex-col gap-6 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 font-sans">
+          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-white font-butler">
             Addresses
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-slate-400 mt-1.5 max-w-lg leading-relaxed">
             Manage your verified shipping and billing destinations for laboratory deliveries.
           </p>
         </div>
         <button
           onClick={openForNew}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer w-fit"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans text-xs font-semibold tracking-wide transition-all shadow-sm active:scale-95 cursor-pointer w-fit"
         >
           <Plus className="w-4 h-4" />
           <span>Add Destination</span>
@@ -105,8 +105,8 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
         <div
           className={`px-4 py-3 rounded-xl text-xs font-medium border flex items-center gap-2 ${
             message.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-emerald-500/15 border-emerald-400/25 text-emerald-300"
+              : "bg-rose-500/15 border-rose-400/25 text-rose-300"
           }`}
         >
           <CheckCircle className="w-4 h-4 shrink-0" />
@@ -126,16 +126,16 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
             <form
               action={handleSubmit}
               key={editingId || "new"}
-              className="bg-white border border-neutral-200/80 rounded-2xl p-6 md:p-8 flex flex-col gap-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)]"
+              className="bg-[#0B1221] border border-white/10 rounded-2xl p-6 md:p-8 flex flex-col gap-6 shadow-[0_6px_24px_rgba(0,0,0,0.28)]"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-                <h2 className="text-base font-bold text-neutral-950">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <h2 className="font-sans text-base font-bold text-white">
                   {editingId ? "Edit Address Details" : "New Address Details"}
                 </h2>
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-600 transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#11192C] hover:bg-white/10 flex items-center justify-center text-slate-300 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -183,15 +183,15 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                   <input name="phone" type="tel" required defaultValue={editingAddress?.phone} className={inputClass} />
                 </div>
                 <input type="hidden" name="label" defaultValue={editingAddress?.label} />
-                <div className="sm:col-span-2 flex items-center gap-2.5 pt-2 border-t border-neutral-100">
+                <div className="sm:col-span-2 flex items-center gap-2.5 pt-2 border-t border-white/10">
                   <input
                     type="checkbox"
                     id="isDefault"
                     name="isDefault"
                     defaultChecked={editingAddress?.isDefault}
-                    className="w-4 h-4 rounded border-neutral-300 accent-neutral-950"
+                    className="w-4 h-4 rounded border-white/20 accent-[#2563EB]"
                   />
-                  <label htmlFor="isDefault" className="text-xs font-medium text-neutral-700 cursor-pointer">
+                  <label htmlFor="isDefault" className="font-sans text-xs font-medium text-slate-300 cursor-pointer">
                     Set as default laboratory destination
                   </label>
                 </div>
@@ -201,14 +201,14 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-sans text-xs font-semibold tracking-wide transition-colors cursor-pointer"
                 >
                   {isPending ? "Saving..." : "Save Address"}
                 </button>
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="px-5 py-2.5 rounded-full text-xs font-medium text-neutral-500 hover:text-black transition-colors"
+                  className="px-5 py-2.5 rounded-full font-sans text-xs font-medium text-slate-400 hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
@@ -223,39 +223,39 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
           {addresses.map((address) => (
             <div
               key={address.id}
-              className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-4"
+              className="bg-[#0B1221] border border-white/10 rounded-2xl p-5 shadow-[0_6px_24px_rgba(0,0,0,0.28)] flex flex-col justify-between gap-4"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200/60 flex items-center justify-center text-neutral-700 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#11192C] border border-white/10 flex items-center justify-center text-[#60A5FA] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <div className="flex flex-col text-xs sm:text-sm text-neutral-600 leading-relaxed min-w-0 flex-1">
+                <div className="flex flex-col font-sans text-xs sm:text-sm text-slate-300 leading-relaxed min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-neutral-950 font-bold truncate">
+                    <span className="text-white font-bold truncate">
                       {address.firstName} {address.lastName}
                     </span>
                     {address.isDefault && (
-                      <span className="text-[9px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-900 border border-neutral-200 px-2 py-0.5 rounded-full">
+                      <span className="text-[9px] font-bold uppercase tracking-wider bg-[#2563EB]/20 text-[#93C5FD] border border-[#2563EB]/30 px-2 py-0.5 rounded-full">
                         Default
                       </span>
                     )}
                   </div>
-                  {address.company && <span className="text-neutral-700 font-medium">{address.company}</span>}
+                  {address.company && <span className="text-slate-200 font-medium">{address.company}</span>}
                   <span>{address.line1}</span>
                   {address.line2 && <span>{address.line2}</span>}
                   <span>
                     {address.city}, {address.state} {address.postalCode}
                   </span>
                   <span>{address.country}</span>
-                  <span className="text-neutral-400 mt-1">{address.phone}</span>
+                  <span className="text-slate-400 mt-1">{address.phone}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-neutral-100">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
                 <button
                   disabled={isPending}
                   onClick={() => openForEdit(address.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[11px] font-semibold text-neutral-700 hover:text-black transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#11192C] hover:bg-white/10 font-sans text-[11px] font-semibold text-slate-200 hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Edit2 className="w-3 h-3" />
                   <span>Edit</span>
@@ -263,7 +263,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                 <button
                   disabled={isPending}
                   onClick={() => handleDelete(address.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[11px] font-semibold text-rose-700 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 font-sans text-[11px] font-semibold text-rose-300 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Trash2 className="w-3 h-3" />
                   <span>Delete</span>
@@ -273,17 +273,17 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center text-center py-20 bg-white border border-neutral-200/80 rounded-2xl p-8 shadow-xs">
-          <MapPin className="w-10 h-10 text-neutral-300 mb-3" strokeWidth={1.5} />
-          <h2 className="text-base font-bold text-neutral-900">
+        <div className="flex flex-col items-center justify-center text-center py-20 bg-[#0B1221] border border-white/10 rounded-2xl p-8 shadow-sm">
+          <MapPin className="w-10 h-10 text-slate-500 mb-3" strokeWidth={1.5} />
+          <h2 className="font-sans text-base font-bold text-white">
             No shipping addresses registered
           </h2>
-          <p className="text-xs text-neutral-400 max-w-sm mt-1">
+          <p className="font-sans text-xs text-slate-400 max-w-sm mt-1">
             Add a laboratory delivery destination to accelerate checkout verification.
           </p>
           <button
             onClick={openForNew}
-            className="mt-5 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
+            className="mt-5 px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans text-xs font-semibold transition-colors cursor-pointer"
           >
             Add First Address
           </button>

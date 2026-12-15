@@ -205,7 +205,7 @@ export default function RegisterPage() {
             type="checkbox"
             checked={acceptsMarketing}
             onChange={(e) => setAcceptsMarketing(e.target.checked)}
-            className="mt-0.5 w-3.5 h-3.5 rounded border-white/20 bg-white/10 text-cyan-400 focus:ring-0 focus:ring-offset-0 accent-cyan-400 cursor-pointer"
+            className="mt-0.5 w-3.5 h-3.5 rounded border-white/25 bg-white/10 text-[#2563EB] focus:ring-0 focus:ring-offset-0 accent-[#2563EB] cursor-pointer"
           />
           <span className="leading-tight">
             Keep me updated on research peptides and batch testing releases.
@@ -216,11 +216,11 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 px-6 rounded-full bg-[#E5E2DC] hover:bg-white active:scale-[0.99] disabled:opacity-60 text-[#121214] font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
+          className="w-full py-3.5 px-6 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.99] disabled:opacity-60 text-white font-semibold text-sm transition-all shadow-[0_8px_24px_rgba(37,99,235,0.35)] flex items-center justify-center gap-2 cursor-pointer mt-4"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-black" />
+              <Loader2 className="w-4 h-4 animate-spin text-white" />
               <span>Creating account...</span>
             </>
           ) : (
@@ -231,8 +231,8 @@ export default function RegisterPage() {
 
       {/* "or continue with" Divider */}
       <div className="relative flex items-center justify-center my-5">
-        <div className="w-full border-t border-white/10" />
-        <span className="absolute bg-[#181c1e] px-3.5 py-0.5 rounded-full text-[11px] font-medium text-white/45 tracking-wider border border-white/5">
+        <div className="w-full border-t border-white/15" />
+        <span className="absolute bg-[#181C24] px-3.5 py-0.5 rounded-full text-[11px] font-medium text-slate-300 tracking-wider border border-white/10">
           or continue with
         </span>
       </div>

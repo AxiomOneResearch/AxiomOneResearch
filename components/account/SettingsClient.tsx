@@ -15,9 +15,9 @@ interface SettingsUser {
 }
 
 const inputClass =
-  "w-full px-4 py-3 bg-neutral-50/80 border border-neutral-200 rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors";
+  "w-full px-4 py-3 bg-[#11192C] border border-white/15 rounded-xl font-sans text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-colors";
 const labelClass =
-  "block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5";
+  "block font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5";
 
 function Toggle({
   checked,
@@ -27,12 +27,12 @@ function Toggle({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex bg-neutral-100 border border-neutral-200/80 rounded-full p-1 shrink-0">
+    <div className="flex bg-[#11192C] border border-white/10 rounded-full p-1 shrink-0">
       <button
         type="button"
         onClick={() => onChange(true)}
-        className={`px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
-          checked ? "bg-white text-neutral-950 shadow-xs" : "text-neutral-400 hover:text-neutral-600"
+        className={`px-3.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
+          checked ? "bg-[#2563EB] text-white shadow-sm" : "text-slate-400 hover:text-white"
         }`}
       >
         On
@@ -40,8 +40,8 @@ function Toggle({
       <button
         type="button"
         onClick={() => onChange(false)}
-        className={`px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
-          !checked ? "bg-white text-neutral-950 shadow-xs" : "text-neutral-400 hover:text-neutral-600"
+        className={`px-3.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
+          !checked ? "bg-white/15 text-white shadow-sm" : "text-slate-400 hover:text-white"
         }`}
       >
         Off
@@ -103,17 +103,17 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
   return (
     <div className="flex flex-col gap-6 max-w-3xl pb-12">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 font-sans">
+        <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-white font-butler">
           Settings
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
+        <p className="font-sans text-xs sm:text-sm text-slate-400 mt-1.5 max-w-lg leading-relaxed">
           Update your researcher profile, notification preferences, and account security credentials.
         </p>
       </div>
 
       {/* Personal Information */}
-      <section className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col gap-6">
-        <h2 className="text-sm font-bold text-neutral-950 pb-3 border-b border-neutral-100 font-sans">
+      <section className="bg-[#0B1221] border border-white/10 rounded-2xl p-6 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.28)] flex flex-col gap-6">
+        <h2 className="text-sm font-bold text-white pb-3 border-b border-white/10 font-sans">
           Personal Information
         </h2>
 
@@ -137,18 +137,18 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 pt-4 border-t border-neutral-100">
+          <div className="flex flex-col gap-4 pt-4 border-t border-white/10">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Research &amp; Product Updates</p>
-                <p className="text-[11px] text-neutral-400">Receive verified lot releases and scientific publication highlights.</p>
+                <p className="font-sans text-xs sm:text-sm font-semibold text-white">Research &amp; Product Updates</p>
+                <p className="font-sans text-[11px] text-slate-400">Receive verified lot releases and scientific publication highlights.</p>
               </div>
               <Toggle checked={acceptsMarketing} onChange={setAcceptsMarketing} />
             </div>
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Delivery SMS Alerts</p>
-                <p className="text-[11px] text-neutral-400">Receive cold-chain dispatch and shipment tracking text alerts.</p>
+                <p className="font-sans text-xs sm:text-sm font-semibold text-white">Delivery SMS Alerts</p>
+                <p className="font-sans text-[11px] text-slate-400">Receive cold-chain dispatch and shipment tracking text alerts.</p>
               </div>
               <Toggle checked={orderSmsUpdates} onChange={setOrderSmsUpdates} />
             </div>
@@ -156,10 +156,10 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
 
           {profileMessage && (
             <div
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-medium border ${
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl font-sans text-xs font-medium border ${
                 profileMessage.type === "success"
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-rose-50 border-rose-200 text-rose-800"
+                  ? "bg-emerald-500/15 border-emerald-400/25 text-emerald-300"
+                  : "bg-rose-500/15 border-rose-400/25 text-rose-300"
               }`}
             >
               {profileMessage.type === "success" ? (
@@ -174,7 +174,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
           <button
             type="submit"
             disabled={isPending}
-            className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer"
+            className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-sans text-xs font-semibold tracking-wide transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>{isPending ? "Saving..." : "Save Preferences"}</span>
@@ -184,8 +184,8 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
 
       {/* Security */}
       {user.authProvider !== "google" && (
-        <section className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col gap-6">
-          <h2 className="text-sm font-bold text-neutral-950 pb-3 border-b border-neutral-100 font-sans">
+        <section className="bg-[#0B1221] border border-white/10 rounded-2xl p-6 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.28)] flex flex-col gap-6">
+          <h2 className="text-sm font-bold text-white pb-3 border-b border-white/10 font-sans">
             Password &amp; Security
           </h2>
 
@@ -225,10 +225,10 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
 
             {passwordMessage && (
               <div
-                className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-medium border ${
+                className={`flex items-center gap-2 px-4 py-3 rounded-xl font-sans text-xs font-medium border ${
                   passwordMessage.type === "success"
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-rose-50 border-rose-200 text-rose-800"
+                    ? "bg-emerald-500/15 border-emerald-400/25 text-emerald-300"
+                    : "bg-rose-500/15 border-rose-400/25 text-rose-300"
                 }`}
               >
                 {passwordMessage.type === "success" ? (
@@ -243,7 +243,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
             <button
               type="submit"
               disabled={passwordPending}
-              className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer mt-1"
+              className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-sans text-xs font-semibold tracking-wide transition-all shadow-sm active:scale-95 cursor-pointer mt-1"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>{passwordPending ? "Updating..." : "Update Password"}</span>

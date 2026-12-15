@@ -57,5 +57,31 @@ export default function AdminOverflowFix() {
     };
   }, [isAdminRoute]);
 
+  // Same shared-<html> problem as the font-size fix above, this time hitting <table>: this
+  // project's own Tailwind preflight resets border-width to 0 and zeroes out default table/cell
+  // spacing globally (app/globals.css). Payload's row styling mostly relies on alternating
+  // row background (.table tbody tr:nth-child(odd)) rather than literal borders, and whichever
+  // stylesheet happens to land later in Next's nested-layout cascade can still blank out cell
+  // padding, leaving the list rows looking line-less and cramped. A scoped <style> tag, only
+  // present while on an admin route, restores visible row separation and cell padding for
+  // Payload's own table markup without editing globals.css (which would affect the real site).
+  useEffect(() => {
+    if (!isAdminRoute) return;
+    const style = document.createElement("style");
+    style.setAttribute("data-admin-table-fix", "true");
+    style.textContent = `
+      .table th, .table td {
+        padding: 0.75rem 1rem !important;
+        border-bottom: 1px solid var(--theme-elevation-150, rgba(255,255,255,0.12)) !important;
+      }
+      .table thead th { border-bottom-width: 2px !important; }
+      .table tbody tr:last-child td { border-bottom: none !important; }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      style.remove();
+    };
+  }, [isAdminRoute]);
+
   return null;
 }

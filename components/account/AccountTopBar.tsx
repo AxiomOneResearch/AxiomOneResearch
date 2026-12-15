@@ -41,15 +41,15 @@ export function AccountTopBar({ userName, points }: AccountTopBarProps) {
         {/* Back to store pill */}
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200/80 text-xs font-medium text-neutral-700 hover:text-black shadow-xs transition-colors shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B1221] hover:bg-[#11192C] border border-white/10 font-sans text-xs font-medium text-slate-200 hover:text-white shadow-sm transition-colors shrink-0"
         >
           <ArrowLeft size={13} />
           <span>Return to Catalog</span>
         </Link>
 
       {/* User Status Capsule matching the dark floating pill theme */}
-      <div className="inline-flex items-center gap-2.5 sm:gap-3 bg-[#141416] text-white border border-white/10 rounded-full pl-2 pr-4 sm:pr-5 py-1.5 shadow-sm max-w-full">
-        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 text-black font-bold text-xs sm:text-sm">
+      <div className="inline-flex items-center gap-2.5 sm:gap-3 bg-[#0B1221] text-white border border-white/10 rounded-full pl-2 pr-4 sm:pr-5 py-1.5 shadow-sm max-w-full">
+        <div className="w-8 h-8 rounded-full bg-[#2563EB] flex items-center justify-center shrink-0 text-white font-bold text-xs sm:text-sm font-sans">
           {initial}
         </div>
         <div className="hidden sm:flex flex-col min-w-0">

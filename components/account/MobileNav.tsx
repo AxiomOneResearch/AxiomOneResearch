@@ -20,7 +20,7 @@ export function MobileNav({ userName }: MobileNavProps) {
       ?.label ?? "Portal";
 
   return (
-    <div className="lg:hidden sticky top-0 z-40 bg-[#141416]/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div className="lg:hidden sticky top-0 z-40 bg-[#0B1221]/95 backdrop-blur-md border-b border-white/10 text-white">
       <div className="flex items-center justify-between px-5 py-3.5">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden p-1">
@@ -62,8 +62,8 @@ export function MobileNav({ userName }: MobileNavProps) {
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-xs font-medium transition-all ${
                   active
-                    ? "bg-white text-black font-semibold shadow-xs"
-                    : "text-white/70 hover:text-white hover:bg-white/10"
+                    ? "bg-[#2563EB] text-white font-semibold shadow-sm"
+                    : "text-slate-300 hover:text-white hover:bg-white/10"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
