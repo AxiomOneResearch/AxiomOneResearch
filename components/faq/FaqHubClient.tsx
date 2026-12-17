@@ -16,11 +16,7 @@ import {
 } from "lucide-react";
 import { FAQ_CATEGORIES } from "@/lib/faqHubData";
 
-function renderParagraph(text: string, pIdx: number) {
-  if (text.startsWith("<!--") && text.endsWith("-->")) {
-    return <span key={pIdx} dangerouslySetInnerHTML={{ __html: text }} />;
-  }
-
+function renderInlineLinks(text: string, keyPrefix: string | number): React.ReactNode[] {
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -36,11 +32,11 @@ function renderParagraph(text: string, pIdx: number) {
     if (linkUrl.startsWith("http")) {
       parts.push(
         <a
-          key={`${pIdx}-${match.index}`}
+          key={`${keyPrefix}-${match.index}`}
           href={linkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#2563EB] hover:text-white underline underline-offset-4 decoration-[#2563EB]/40 font-semibold inline-flex items-center gap-0.5"
+          className="text-[#60A5FA] hover:text-white underline underline-offset-4 decoration-[#60A5FA]/40 font-semibold inline-flex items-center gap-0.5"
         >
           {linkText}
           <ExternalLink className="w-3 h-3 inline-block ml-0.5 opacity-70" />
@@ -49,9 +45,9 @@ function renderParagraph(text: string, pIdx: number) {
     } else {
       parts.push(
         <Link
-          key={`${pIdx}-${match.index}`}
+          key={`${keyPrefix}-${match.index}`}
           href={linkUrl}
-          className="text-[#2563EB] hover:text-white underline underline-offset-4 decoration-[#2563EB]/40 font-semibold"
+          className="text-[#60A5FA] hover:text-white underline underline-offset-4 decoration-[#60A5FA]/40 font-semibold"
         >
           {linkText}
         </Link>
@@ -64,9 +60,17 @@ function renderParagraph(text: string, pIdx: number) {
     parts.push(text.substring(lastIndex));
   }
 
+  return parts;
+}
+
+function renderParagraph(text: string, pIdx: number) {
+  if (text.startsWith("<!--") && text.endsWith("-->")) {
+    return <span key={pIdx} dangerouslySetInnerHTML={{ __html: text }} />;
+  }
+
   return (
     <p key={pIdx} className="text-xs sm:text-sm text-slate-300 leading-[1.75]">
-      {parts}
+      {renderInlineLinks(text, pIdx)}
     </p>
   );
 }
@@ -268,10 +272,10 @@ export default function FaqHubClient() {
                       {category.title}
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {category.intro}{" "}
+                      {renderInlineLinks(category.intro, category.id)}{" "}
                       <Link
                         href="/contact-us"
-                        className="text-[#2563EB] underline underline-offset-4 hover:text-white font-semibold"
+                        className="text-[#60A5FA] underline underline-offset-4 hover:text-white font-semibold"
                       >
                         Chat to our team.
                       </Link>
