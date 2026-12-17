@@ -111,7 +111,7 @@ export function emailLayout(opts: {
 
             <!-- Top RUO Announcement Strip -->
             <tr>
-              <td style="background-color:#040812;padding:9px 20px;text-align:center;border-bottom:1px solid rgba(37,99,235,0.35);">
+              <td bgcolor="#040812" style="background-color:#040812;background-image:linear-gradient(#040812,#040812);padding:9px 20px;text-align:center;border-bottom:1px solid rgba(37,99,235,0.35);">
                 <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${SKY_LIGHT};">
                   For Research Use Only &nbsp;&bull;&nbsp; Not for Human Consumption
                 </p>
@@ -120,7 +120,7 @@ export function emailLayout(opts: {
 
             <!-- Header -->
             <tr>
-              <td style="background-color:${NAVY};padding:28px 32px 26px 32px;text-align:center;border-bottom:3px solid ${ACCENT};">
+              <td bgcolor="${NAVY}" style="background-color:${NAVY};background-image:linear-gradient(${NAVY},${NAVY});padding:28px 32px 26px 32px;text-align:center;border-bottom:3px solid ${ACCENT};">
                 <a href="${SITE_URL}" target="_blank" style="text-decoration:none;display:inline-block;">
                   <img src="${LOGO_URL}" alt="${escapeHtml(BRAND_NAME)}" width="54" height="54" style="width:54px;height:54px;object-fit:contain;border-radius:10px;display:block;margin:0 auto 12px auto;border:1px solid rgba(96,165,250,0.32);" />
                   <span style="display:block;font-size:19px;font-weight:800;letter-spacing:0.2em;color:#ffffff;text-transform:uppercase;line-height:1.1;">AXIOM ONE</span>
@@ -153,7 +153,7 @@ export function emailLayout(opts: {
 
             <!-- Signature & Midnight Obsidian-Navy Footer -->
             <tr>
-              <td style="background-color:${NAVY};padding:32px 32px;text-align:center;border-top:2px solid ${ACCENT};">
+              <td bgcolor="${NAVY}" style="background-color:${NAVY};background-image:linear-gradient(${NAVY},${NAVY});padding:32px 32px;text-align:center;border-top:2px solid ${ACCENT};">
                 <p style="margin:0 0 6px 0;font-weight:800;font-size:14px;letter-spacing:0.18em;text-transform:uppercase;">
                   <a href="${SITE_URL}" target="_blank" style="color:#ffffff;text-decoration:none;">${escapeHtml(BRAND_NAME)}</a>
                 </p>

@@ -16,7 +16,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
   const subject = "Welcome to Axiom One Research!";
   const html = emailLayout({
     title: subject,
-    heroImage: `${SITE_URL}/email/welcome-hero-amino.jpg`,
+    heroImage: `${SITE_URL}/email/welcome-hero-axiom.png`,
     bodyHtml: `
       ${emailHeading(`Welcome to Axiom One Research${firstName ? `, ${escapeHtml(firstName)}` : ""}!`)}
       ${emailParagraph(

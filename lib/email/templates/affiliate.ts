@@ -19,7 +19,7 @@ export function generateAffiliateWelcomeEmail(args: {
   const referralLink = `${SITE_URL}/?ref=${encodeURIComponent(args.referralSlug)}`;
   const html = emailLayout({
     title: subject,
-    heroImage: `${SITE_URL}/email/welcome-hero-amino.jpg`,
+    heroImage: `${SITE_URL}/assets/axiom-affiliate-hero.jpg`,
     bodyHtml: `
       ${emailHeading(`Hi ${escapeHtml(args.displayName)},`)}
       ${emailParagraph("Your application has been approved! We're thrilled to have you join Axiom One Research as an official partner. You now have a personal referral link and coupon code your audience can use for a discount, while you earn commission on every sale.", { mb: 24 })}
