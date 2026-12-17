@@ -703,7 +703,7 @@ const HERO_SLIDES = [
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[12.5px] font-semibold tracking-[0.08em] text-slate-200 hover:text-[#60A5FA] transition-colors"
+                className="text-[14.5px] font-semibold tracking-[0.08em] text-slate-200 hover:text-[#60A5FA] transition-colors"
               >
                 {item.label}
               </Link>
@@ -2401,17 +2401,17 @@ const HERO_SLIDES = [
               {/* Right Stacked Form Column */}
               <div className="lg:col-span-6">
                 {contactSubmitted ? (
-                  <div className="bg-white border border-white/10 p-8 text-center space-y-3">
-                    <CheckCircle2 className="w-9 h-9 text-[#2563EB] mx-auto" />
+                  <div className="bg-[#0B1221] border border-white/15 rounded-xl p-8 text-center space-y-3 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+                    <CheckCircle2 className="w-9 h-9 text-[#60A5FA] mx-auto" />
                     <h3 className="font-butler text-2xl text-white">Request Submitted</h3>
-                    <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                    <p className="font-sans text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
                       Thank you for reaching out to Axiom One Research. Our team will respond to
                       your inquiry shortly.
                     </p>
                     <button
                       type="button"
                       onClick={() => setContactDismissed(true)}
-                      className="mt-2 inline-flex items-center justify-center bg-[#0B162C] text-white text-xs font-bold uppercase tracking-[0.1em] px-6 py-3"
+                      className="mt-2 inline-flex items-center justify-center rounded-[4px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-sans text-xs font-bold uppercase tracking-[0.1em] px-6 py-3 transition-colors cursor-pointer"
                     >
                       Send Another Request
                     </button>

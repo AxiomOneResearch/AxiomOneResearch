@@ -154,7 +154,7 @@ export default function SiteNav({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[12.5px] font-semibold tracking-[0.08em] transition-colors ${
+                  className={`text-[14.5px] font-semibold tracking-[0.08em] transition-colors ${
                     active
                       ? "text-[#60A5FA] border-b-2 border-[#3B82F6] pb-0.5"
                       : "text-slate-200 hover:text-[#60A5FA]"
