@@ -122,7 +122,7 @@ export default function MedicalDisclaimerPage() {
         <p>
           If your institutional biosafety or compliance office requires Safety Data Sheets (SDS) or lot-specific HPLC/MS
           records, reach out via our <a href="/contact-us">Contact page</a> or email{" "}
-          <strong>compliance@axiomone.com</strong>.
+          <strong>orders@axiomoneresearch.com</strong>.
         </p>
       </div>
     </LegalPageLayout>

@@ -159,7 +159,7 @@ export default function PrivacyPolicyPage() {
         </ul>
         <p>
           To submit a privacy request, visit our <a href="/contact-us">Contact page</a> or email{" "}
-          <strong>support@axiomone.com</strong>.
+          <strong>orders@axiomoneresearch.com</strong>.
         </p>
       </div>
     </LegalPageLayout>
