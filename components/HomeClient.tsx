@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
-import type { BlogPostCardData } from "@/components/BlogSection";
+import type { BlogPostCardData } from "@/lib/types/blog";
 import SearchOverlay from "@/components/nav/SearchOverlay";
 import AxiomLogo from "@/components/icons/AxiomLogo";
 import ScrollRevealText from "@/components/ScrollRevealText";

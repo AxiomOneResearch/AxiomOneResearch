@@ -9,7 +9,7 @@ import { IS_DESIGN_PREVIEW, noteDesignPreview } from "@/lib/preview/designPrevie
 import HomeClient from "@/components/HomeClient";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import { getCategoryImage } from "@/lib/categoryImages";
-import type { BlogPostCardData } from "@/components/BlogSection";
+import type { BlogPostCardData } from "@/lib/types/blog";
 import { toShopCardProducts, type ShopMockProduct } from "@/lib/shopCardProduct";
 import type { ShopProduct } from "@/lib/types/shop";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";

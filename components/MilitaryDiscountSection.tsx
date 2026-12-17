@@ -31,7 +31,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
       >
         {/* Full-Bleed Military Helmet, US Flag, Sunrise & Olive-Gold Corner Backdrop */}
         <Image
-          src="/assets/heramino-military-backdrop.jpg"
+          src="/assets/military-backdrop.jpg"
           alt="Honoring Military, Veterans, and First Responders"
           fill
           sizes="100vw"
@@ -324,7 +324,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             <Image
-              src="/assets/heramino-military-flag.jpg"
+              src="/assets/military-flag.jpg"
               alt="Military & Veteran Research Discount at Axiom One Research"
               fill
               priority

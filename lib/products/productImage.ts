@@ -11,15 +11,17 @@
  * resolves in this order:
  *
  *   1. A stored image from Payload/Media, IF it is not a known PTBL asset.  <-- future uploads
- *   2. An Amino Based asset whose label has been visually verified to match
- *      this exact product identity AND dosage.
- *   3. The neutral placeholder.
+ *   2. The neutral placeholder.
  *
- * Step 1 first is what makes future uploads propagate automatically: associate a new image with a
- * product in the CMS and it immediately outranks the local fallback everywhere, with no code change.
+ * There used to be a step 2 here that fell back to five photographs carried over from this
+ * project's own earlier "Amino Based" branding (the vial label in each one literally read
+ * "Amino Based"). That fallback has been removed entirely, and the backing image files deleted —
+ * a customer must never be shown that brand name under any circumstance, including a product that
+ * temporarily has no uploaded photo of its own. A product without its own image now always shows
+ * the placeholder instead.
  *
- * NOTHING here invents an image. A product without a verified match shows the placeholder, by
- * design — an image of the wrong vial is worse than no image.
+ * NOTHING here invents an image. A product without its own uploaded photo shows the placeholder,
+ * by design — an image of the wrong vial, or an old brand's vial, is worse than no image.
  */
 
 /** Neutral, unbranded fallback. Hand-authored SVG, no claims, no brand marks. */
@@ -117,77 +119,8 @@ export function isBlockedProductImage(url: string | null | undefined): boolean {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Verified Amino Based assets
-// ---------------------------------------------------------------------------------------------
-
-/**
- * Each entry was confirmed by reading the label in the image file itself — product name AND
- * dosage. Do not add an entry without doing the same.
- *
- * Deliberately NOT mapped:
- *   - `shelf_vial_glp2tz.png`  — label reads "GLP-2TZ" with no dosage. The closest catalogue
- *     product is "GLP-1TRZ". Those are different strings and the equivalence is unconfirmed.
- *   - `shelf_vial_glp3rt.png`  — label reads "GLP-3RT" with no dosage. The closest catalogue
- *     product is "GLP-3RTA". Same problem.
- *   Both show the placeholder until someone confirms the identity. See VERIFICATION_PENDING.
- *
- * Spray and blend products are excluded automatically: identity matching is exact, so
- * "BPC-157 Spray" and "BPC-157 / TB-500 Blend" do not match the plain "BPC-157" vial photo.
- */
-type VerifiedProductImage = {
-  /** Normalised product identity (lowercase, alphanumeric only). */
-  readonly identity: string;
-  /** Normalised dosage printed on the vial label in the photograph. */
-  readonly dosage: string;
-  readonly asset: string;
-  /** The label text, recorded so the mapping can be re-checked without reopening the file. */
-  readonly labelText: string;
-};
-
-const VERIFIED_PRODUCT_IMAGES: readonly VerifiedProductImage[] = [
-  {
-    identity: "bpc157",
-    dosage: "10mg",
-    asset: "/assets/shelf_vial_bpc157.png",
-    labelText: "Amino Based — BPC-157 10 mg",
-  },
-  {
-    identity: "tb500",
-    dosage: "10mg",
-    asset: "/assets/shelf_vial_tb500.png",
-    labelText: "Amino Based — TB-500 10 mg",
-  },
-  {
-    identity: "glp1trz",
-    dosage: "10mg",
-    asset: "/assets/shelf_vial_glp1trz.png",
-    labelText: "Amino Based — GLP-1TRZ 10 mg",
-  },
-  {
-    identity: "glp3rta",
-    dosage: "10mg",
-    asset: "/assets/shelf_vial_glp3rta.png",
-    labelText: "Amino Based — GLP-3RTA 10 mg",
-  },
-  {
-    identity: "semaglutide",
-    dosage: "10mg",
-    asset: "/assets/shelf_vial_semaglutide.webp",
-    labelText: "Amino Based — SEMAGLUTIDE 10 mg",
-  },
-];
-
-/** Assets held back pending a product-identity decision. Referenced by the audit, not by rendering. */
-export const VERIFICATION_PENDING = [] as const;
-
-// ---------------------------------------------------------------------------------------------
 // Resolution
 // ---------------------------------------------------------------------------------------------
-
-/** Lowercase, alphanumeric-only. "BPC-157 Spray" -> "bpc157spray". */
-function normaliseIdentity(value: string | null | undefined): string {
-  return (value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
-}
 
 /** "10 mg" / "10MG" / "10mg" -> "10mg". Returns "" when no dosage is present. */
 export function normaliseDosage(value: string | null | undefined): string {
@@ -272,36 +205,20 @@ export type ResolveProductImageArgs = {
 /**
  * The only function that should decide which image represents a product.
  *
- * Returns a stored CMS image when one exists and is not inherited PTBL imagery; otherwise a
- * verified Amino Based asset when identity and dosage both match; otherwise the placeholder.
- * Never returns a PTBL asset.
+ * Returns a stored CMS image when one exists and is not inherited PTBL imagery; otherwise the
+ * placeholder. Never returns a PTBL asset, and never returns anything carrying this project's
+ * own former "Amino Based" branding — there is no local fallback asset of any kind anymore.
  */
 export function resolveProductImageUrl(args: ResolveProductImageArgs): string {
-  const { name, slug, dosage, dbImageUrl } = args;
+  const { dbImageUrl } = args;
 
-  // 1. A stored image wins, so newly uploaded Amino Based photography propagates everywhere
-  //    the moment it is associated with the product — no code change required.
+  // 1. A stored image wins, so a newly uploaded photo propagates everywhere the moment it is
+  //    associated with the product — no code change required.
   if (dbImageUrl && !isBlockedProductImage(dbImageUrl)) {
     return dbImageUrl;
   }
 
-  // 2. Fall back to a locally held asset, but only when the product identity matches exactly.
-  //
-  //    Dosage rule: the vial photographs have a dosage printed on the label, so when the caller
-  //    knows which variant is on screen and it is NOT the photographed dosage, fall through to the
-  //    placeholder rather than show a 10 mg vial for a 5 mg variant. When no dosage is in context
-  //    (a marketing tile, a nav thumbnail), the identity match alone is enough — the photograph is
-  //    genuinely this product, and hiding the brand's own correct image would be worse.
-  const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
-  if (candidates.length > 0) {
-    const match = VERIFIED_PRODUCT_IMAGES.find((entry) => candidates.includes(entry.identity));
-    if (match) {
-      const wanted = normaliseDosage(dosage) || normaliseDosage(name);
-      if (!wanted || wanted === match.dosage) return match.asset;
-    }
-  }
-
-  // 3. No verified image for this product (or this dosage). Show nothing rather than something wrong.
+  // 2. No usable stored image. Show the placeholder rather than something wrong.
   return PRODUCT_IMAGE_PLACEHOLDER;
 }
 

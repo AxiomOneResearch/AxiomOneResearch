@@ -38,7 +38,7 @@ export function CalculatorHero() {
           className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] rounded-[24px] md:rounded-[32px] overflow-hidden mb-4 sm:mb-6 shadow-[0_24px_60px_rgba(28,20,16,0.16)] border border-[#0B162C]/10 group cursor-pointer bg-[#1C1410]"
         >
           <Image
-            src="/assets/calculator/heramino-warm-calculator-hero.png"
+            src="/assets/calculator/warm-calculator-hero.png"
             alt="Axiom One Research Warm Laboratory Calculator & Reconstitution Desk"
             fill
             priority

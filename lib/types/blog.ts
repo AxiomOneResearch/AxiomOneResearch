@@ -172,3 +172,16 @@ export function formatBlogDate(dateStr?: string | null): string {
     return "";
   }
 }
+
+/** Card shape used by the homepage's research-blog teaser grid. */
+export interface BlogPostCardData {
+  id: string | number;
+  tag: string;
+  date?: string;
+  readTime?: string;
+  title: string;
+  excerpt?: string;
+  image: string;
+  slug: string;
+  author?: string;
+}
