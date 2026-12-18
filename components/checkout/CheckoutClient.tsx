@@ -22,6 +22,8 @@ import {
   type ProcessingFeeOption,
   type ShippingMethodOption,
 } from "@/app/checkout/actions";
+import { createAxiomonepayPayment } from "@/app/checkout/axiomonepayActions";
+import { setPendingRedirectOrder } from "@/lib/checkout/pendingRedirectOrder";
 import { safeProductImageUrl } from "@/lib/products/productImage";
 import Footer from "@/components/Footer";
 
@@ -78,6 +80,7 @@ const checkoutSchema = z
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
 const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
+  { value: "axiomonepay", label: "Card", description: "Pay by card now — secure checkout, no account needed" },
   { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
   { value: "stripe_link", label: "Stripe", description: "We'll email or text a secure Stripe payment link" },
 ];
@@ -104,7 +107,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isVerifyingCoupon, setIsVerifyingCoupon] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption>("zelle");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption>("axiomonepay");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -273,6 +276,21 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       setIsSubmitting(true);
       try {
         const orderInput = buildOrderInput(formData);
+
+        if (paymentMethod === "axiomonepay") {
+          const result = await createAxiomonepayPayment(orderInput);
+          if (!result.redirectUrl) {
+            setSubmitError(result.error || "Something went wrong while placing your order. Please try again.");
+            setIsSubmitting(false);
+            return;
+          }
+          onOrderPlaced?.();
+          if (result.orderId) setPendingRedirectOrder(result.orderId);
+          useCartStore.getState().clear();
+          window.location.href = result.redirectUrl;
+          return;
+        }
+
         const result = await createPayloadOrder({ ...orderInput, paymentMethod });
         if (!result.ok) {
           setSubmitError(result.message);

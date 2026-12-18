@@ -1,4 +1,4 @@
-import type { Payload } from "payload";
+import type { Payload, PayloadRequest } from "payload";
 import { shipstationRequest, isShipStationConfigured } from "./client";
 import { sendTrackedEmail } from "@/lib/email/sendTrackedEmail";
 import { ADMIN_EMAIL } from "@/lib/email/layout";
@@ -16,9 +16,22 @@ function orderKeyFor(order: any, suffix = ""): string {
   return `${ORDER_KEY_PREFIX}${order.id}${suffix}`;
 }
 
-async function setSyncState(payload: Payload, orderId: number | string, data: Record<string, unknown>) {
+/**
+ * Must pass `req` through to `payload.update()`. This runs from inside the Orders `afterChange`
+ * hook, i.e. inside the very request whose own write to this same order row is still open and
+ * uncommitted. Without `req`, this update starts its own separate transaction on a separate
+ * connection and tries to lock that same row — which blocks forever, because the open outer
+ * transaction won't commit (and release that lock) until this hook (which is what's running this
+ * update) returns. Passing `req` makes this join the outer transaction instead.
+ */
+async function setSyncState(
+  payload: Payload,
+  orderId: number | string,
+  data: Record<string, unknown>,
+  req?: PayloadRequest
+) {
   await payload
-    .update({ collection: "orders", id: orderId, data: data as any, overrideAccess: true })
+    .update({ collection: "orders", id: orderId, data: data as any, overrideAccess: true, req })
     .catch((err) => console.error(`Failed to record ShipStation sync state for order ${orderId}:`, err));
 }
 
@@ -75,12 +88,12 @@ function buildShipStationPayload(order: any, orderKey: string) {
  * called for orders that are genuinely paid (see lib/orders/lifecycle.ts) — never for
  * pending/unpaid orders.
  */
-export async function pushOrderToShipStation(payload: Payload, order: any): Promise<void> {
+export async function pushOrderToShipStation(payload: Payload, order: any, req?: PayloadRequest): Promise<void> {
   if (!isShipStationConfigured()) {
     await setSyncState(payload, order.id, {
       shipstationSyncStatus: "failed",
       shipstationSyncError: "ShipStation is not configured yet.",
-    });
+    }, req);
     return;
   }
 
@@ -89,7 +102,7 @@ export async function pushOrderToShipStation(payload: Payload, order: any): Prom
     await setSyncState(payload, order.id, {
       shipstationSyncStatus: "skipped",
       shipstationSyncError: addressCheck.reason,
-    });
+    }, req);
     if (ADMIN_EMAIL) {
       await sendTrackedEmail({
         to: ADMIN_EMAIL,
@@ -104,7 +117,7 @@ export async function pushOrderToShipStation(payload: Payload, order: any): Prom
   await setSyncState(payload, order.id, {
     shipstationSyncStatus: "pending",
     shipstationSyncAttempts: (Number(order.shipstationSyncAttempts) || 0) + 1,
-  });
+  }, req);
 
   try {
     const result = await shipstationRequest<{ orderId: number }>("/orders/createorder", {
@@ -116,10 +129,10 @@ export async function pushOrderToShipStation(payload: Payload, order: any): Prom
       shipstationOrderId: String(result.orderId),
       shipstationSyncError: null,
       shipstationSyncedAt: new Date().toISOString(),
-    });
+    }, req);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown ShipStation error.";
-    await setSyncState(payload, order.id, { shipstationSyncStatus: "failed", shipstationSyncError: message });
+    await setSyncState(payload, order.id, { shipstationSyncStatus: "failed", shipstationSyncError: message }, req);
     console.error(`ShipStation sync failed for order ${order.id}:`, message);
   }
 }

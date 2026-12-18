@@ -65,7 +65,8 @@ export type PaymentMethodOption =
   | "cashapp"
   | "amex"
   | "circoflows"
-  | "stripe_link";
+  | "stripe_link"
+  | "axiomonepay";
 
 export type CreateOrderInput = {
   items: CheckoutItemInput[];
@@ -533,4 +534,11 @@ async function createPayloadOrderImpl(
 // payment methods above, and the admin's paymentStatus field. The Stripe webhook route
 // (app/api/webhooks/stripe/route.ts) and the "stripe_link" option both stay, for staff
 // who manually send a Stripe Payment Link and want dispute/refund alerts on it.
+//
+// "axiomonepay" is a separate case: it never touches Stripe Elements on this site. It
+// redirects to a standalone hosted-checkout site (Axiomone Payments), which does its
+// own server-to-server PaymentIntent create, and pings back via
+// app/api/webhooks/axiomonepay/route.ts once Stripe confirms the charge — see
+// lib/payments/axiomonepayGateway.ts and app/checkout/axiomonepayActions.ts. This
+// restores an automated card option alongside the manual methods, not in place of them.
 // ---------------------------------------------------------------------------

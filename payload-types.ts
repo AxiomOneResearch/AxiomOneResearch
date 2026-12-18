@@ -196,9 +196,10 @@ export interface Order {
    */
   fulfillmentStatus: 'unfulfilled' | 'partial' | 'fulfilled';
   /**
-   * Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived.
+   * Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived. Axiomone Payments orders confirm themselves automatically.
    */
-  paymentMethod?: ('stripe' | 'zelle' | 'venmo' | 'cashapp' | 'amex' | 'circoflows' | 'stripe_link') | null;
+  paymentMethod?:
+    ('stripe' | 'zelle' | 'venmo' | 'cashapp' | 'amex' | 'circoflows' | 'stripe_link' | 'axiomonepay') | null;
   subtotal?: number | null;
   discountTotal?: number | null;
   /**
@@ -221,6 +222,10 @@ export interface Order {
    */
   isFinalized?: boolean | null;
   circoflowsTransactionId?: string | null;
+  /**
+   * Stripe PaymentIntent id from the Axiomone Payments gateway.
+   */
+  axiomonepayPaymentIntentId?: string | null;
   /**
    * Auto-generated order identifier (e.g., 7000).
    */
@@ -1587,6 +1592,7 @@ export interface OrdersSelect<T extends boolean = true> {
   orderSource?: T;
   isFinalized?: T;
   circoflowsTransactionId?: T;
+  axiomonepayPaymentIntentId?: T;
   orderNumber?: T;
   owner?: T;
   guestEmail?: T;

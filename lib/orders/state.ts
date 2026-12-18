@@ -44,8 +44,16 @@ export function assertValidTransition(
 /**
  * Keeps `status` and `paymentStatus` consistent after an admin (or webhook) changes one of them.
  * Only the field that did NOT change is adjusted. Returns the adjusted data.
+ *
+ * Also stamps `isFinalized` the moment `paymentStatus` first becomes `captured`, in this same
+ * object — i.e. as part of the one row write Payload is already doing for this update, not a
+ * second query. A second query here (even one scoped to this same order row, even one that
+ * correctly resolves the request's transaction by its session id) has been observed to land on a
+ * different physical Postgres connection than the one doing this write, and then deadlock against
+ * it forever: that connection is idle waiting for this very hook to return before it will commit.
+ * `isFinalized` must never be written by a follow-up query for that reason — only ever inline here.
  */
-export function syncStatusFields<T extends { status?: string; paymentStatus?: string }>(
+export function syncStatusFields<T extends { status?: string; paymentStatus?: string; isFinalized?: boolean }>(
   data: T,
   previous: { status?: string; paymentStatus?: string } | undefined
 ): T {
@@ -63,5 +71,10 @@ export function syncStatusFields<T extends { status?: string; paymentStatus?: st
     if (payment === "captured" && status === "pending") out.status = "paid";
     if (payment === "refunded" && status !== "refunded" && status !== "cancelled") out.status = "refunded";
   }
+
+  if (previous?.paymentStatus !== "captured" && out.paymentStatus === "captured") {
+    out.isFinalized = true;
+  }
+
   return out;
 }

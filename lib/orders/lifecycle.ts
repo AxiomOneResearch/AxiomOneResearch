@@ -1,27 +1,35 @@
-import type { Payload } from "payload";
+import type { Payload, PayloadRequest } from "payload";
 import { sql } from "@payloadcms/db-postgres/drizzle";
 import { releaseStock, stockLinesFromOrder } from "./inventory";
 import { releaseCouponUsage } from "./coupons";
 import { trackAffiliateConversion } from "@/lib/affiliate/trackConversion";
 import { pushOrderToShipStation, cancelShipStationOrder } from "@/lib/shipstation/sync";
 
-const dbOf = (payload: Payload) => (payload.db as any).drizzle;
+/**
+ * The raw drizzle client to run a hand-written query on, for `reverseOrder` below. Never the
+ * adapter's bare default (payload.db.drizzle): see the note on `isFinalized` in lib/orders/state.ts
+ * for why a second query against the *order's own row* inside this hook can deadlock forever.
+ * `reverseOrder`'s queries touch affiliate_conversions/affiliates rows instead, which nothing else
+ * in this request holds a lock on, so they don't hit that failure mode — this helper still routes
+ * them onto the request's own transaction so they commit/roll back atomically with it when possible.
+ */
+async function txDb(payload: Payload, req?: PayloadRequest) {
+  const adapter: any = payload.db;
+  const transactionID = req?.transactionID ? await req.transactionID : undefined;
+  return (transactionID !== undefined && adapter.sessions?.[transactionID]?.db) || adapter.drizzle;
+}
 
 const idOf = (v: any) => (v && typeof v === "object" ? v.id : v);
 
 /**
  * Runs once when an order's payment is confirmed, whichever path confirmed it (Stripe webhook,
- * client-side sync, or an admin marking it paid). The claim is a single atomic UPDATE, so two
- * paths racing — or an admin re-saving the order — can never run the side effects twice.
- * Side effects: affiliate attribution (conversions only count once an order is actually paid).
+ * client-side sync, or an admin marking it paid). No DB write happens here — `isFinalized` is
+ * stamped atomically by the Orders `beforeChange` hook as part of the same row write that flips
+ * `paymentStatus` to `captured` (see lib/orders/state.ts), so this function can't double-run off
+ * of that. `trackAffiliateConversion` additionally guards itself against creating a duplicate
+ * conversion for the same order, so this is safe even if two requests raced to confirm payment.
  */
 export async function finalizeOrder(payload: Payload, order: any): Promise<boolean> {
-  const claim = await dbOf(payload).execute(sql`
-    UPDATE orders SET is_finalized = true
-    WHERE id = ${order.id} AND (is_finalized IS NOT TRUE)
-    RETURNING id`);
-  if ((claim.rows?.length ?? 0) === 0) return false;
-
   await trackAffiliateConversion({
     payload,
     orderId: order.id,
@@ -36,8 +44,8 @@ export async function finalizeOrder(payload: Payload, order: any): Promise<boole
 }
 
 /** Undoes what an order consumed when it is cancelled or refunded: stock, coupon use, commissions. */
-export async function reverseOrder(payload: Payload, order: any, reason: "order_cancelled" | "order_refunded"): Promise<void> {
-  const db = dbOf(payload);
+export async function reverseOrder(payload: Payload, order: any, reason: "order_cancelled" | "order_refunded", req?: PayloadRequest): Promise<void> {
+  const db = await txDb(payload, req);
 
   await releaseStock(payload, stockLinesFromOrder(order)).catch((err) =>
     console.error(`Failed to release stock for order ${order.id}:`, err)
@@ -92,22 +100,22 @@ export async function handleOrderLifecycle(args: {
   previousDoc?: any;
   operation: "create" | "update";
   payload: Payload;
+  req?: PayloadRequest;
 }): Promise<void> {
-  const { doc, previousDoc, operation, payload } = args;
+  const { doc, previousDoc, operation, payload, req } = args;
   if (operation !== "update" || !previousDoc) return;
 
   if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
-    // Independent of each other: a DB hiccup in one (e.g. the finalize claim UPDATE timing out)
-    // must not block the other from running.
+    // Independent of each other: a failure in one must not block the other from running.
     await finalizeOrder(payload, doc).catch((err) => console.error(`Order finalize failed for order ${doc.id}:`, err));
-    await pushOrderToShipStation(payload, doc).catch((err) =>
+    await pushOrderToShipStation(payload, doc, req).catch((err) =>
       console.error(`ShipStation push failed for order ${doc.id}:`, err)
     );
   }
 
   const wasReversed = previousDoc.status === "cancelled" || previousDoc.status === "refunded";
   if (!wasReversed && (doc.status === "cancelled" || doc.status === "refunded")) {
-    await reverseOrder(payload, doc, doc.status === "refunded" ? "order_refunded" : "order_cancelled");
+    await reverseOrder(payload, doc, doc.status === "refunded" ? "order_refunded" : "order_cancelled", req);
     await cancelShipStationOrder(payload, doc).catch((err) =>
       console.error(`ShipStation cancel failed for order ${doc.id}:`, err)
     );

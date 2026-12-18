@@ -9,6 +9,8 @@ import { CheckCircle2, Clock, Package } from "lucide-react";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { getManualPaymentInfo } from "@/lib/payments/manualPayments";
+import { syncAxiomonepayPaymentStatus } from "@/lib/payments/axiomonepayGateway";
+import ResumePaymentButton from "@/components/checkout/ResumePaymentButton";
 import { getPayloadUser } from "@/lib/auth/getPayloadUser";
 import { cookies } from "next/headers";
 
@@ -115,6 +117,26 @@ export default async function OrderConfirmationPage({
     if (!isOwner && !isAdmin) return notFound();
   }
 
+  // The customer can land here before Axiomone Payments' webhook ping arrives (Stripe redirects
+  // back immediately after confirming the PaymentIntent, but the ping is a separate async call).
+  // This re-verifies with the gateway and, on success, marks the order paid itself — never
+  // trusting anything about payment state beyond "this is an axiomonepay order" from the database.
+  let axiomonepaySyncStatus: string | undefined;
+  if (order.paymentMethod === "axiomonepay" && order.paymentStatus !== "captured" && order.status !== "cancelled" && order.status !== "refunded") {
+    const syncResult = await syncAxiomonepayPaymentStatus(order.id).catch(
+      (err): Awaited<ReturnType<typeof syncAxiomonepayPaymentStatus>> => {
+        console.error("Axiomone Payments confirmation-page sync failed:", err);
+        return { error: "sync failed" };
+      }
+    );
+    if (syncResult.success) {
+      order.paymentStatus = "captured";
+      order.status = "paid";
+    } else {
+      axiomonepaySyncStatus = syncResult.status;
+    }
+  }
+
   const items: any[] = Array.isArray(order.items) ? order.items : [];
   const shippingAddress = order.shippingAddress;
   const isPendingManualPayment =
@@ -212,6 +234,40 @@ export default async function OrderConfirmationPage({
                     <strong className="text-white">#{order.orderNumber || order.id}</strong> in the payment note.
                   </p>
                 </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {order.paymentMethod === "axiomonepay" && order.paymentStatus !== "captured" && (
+          <div className="bg-[#181C24] border border-amber-400/35 rounded-2xl p-6 flex items-start gap-4">
+            <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <div>
+              <h2 className="text-sm font-bold text-amber-300 uppercase tracking-widest">
+                {order.status === "cancelled" ? "Payment Not Completed" : "Confirming Payment"}
+              </h2>
+              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                {order.status === "cancelled"
+                  ? "Your card payment wasn't completed, so this order was not placed. No charge was made."
+                  : axiomonepaySyncStatus === "requires_payment_method" ||
+                      axiomonepaySyncStatus === "requires_action" ||
+                      axiomonepaySyncStatus === "requires_confirmation"
+                    ? "Your payment is still awaiting confirmation. If you closed the payment page before finishing, please try again."
+                    : "We're confirming your card payment with our payment processor. This page will update automatically once it's done — refresh in a moment if it doesn't."}
+              </p>
+              {order.status === "cancelled" ? (
+                <Link
+                  href="/checkout"
+                  className="inline-block mt-4 px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-colors"
+                >
+                  Try Again
+                </Link>
+              ) : (
+                (axiomonepaySyncStatus === "requires_payment_method" ||
+                  axiomonepaySyncStatus === "requires_action" ||
+                  axiomonepaySyncStatus === "requires_confirmation") && (
+                  <ResumePaymentButton orderId={String(order.id)} />
+                )
               )}
             </div>
           </div>

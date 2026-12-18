@@ -97,7 +97,7 @@ export const Orders: CollectionConfig = {
     afterChange: [
       async ({ doc, previousDoc, operation, req }) => {
         // Awaited so the serverless function isn't frozen before side effects / emails finish.
-        await handleOrderLifecycle({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
+        await handleOrderLifecycle({ doc, previousDoc, operation, payload: req.payload, req }).catch((err) =>
           console.error('Order lifecycle hook failed:', err)
         )
         // req.context.skipEmails: set only by internal test/seed scripts creating a real order
@@ -169,11 +169,12 @@ export const Orders: CollectionConfig = {
         { label: 'American Express', value: 'amex' },
         { label: 'Card (CircoFlows)', value: 'circoflows' },
         { label: 'Stripe (Payment Link)', value: 'stripe_link' },
+        { label: 'Card (Axiomone Payments)', value: 'axiomonepay' },
       ],
       admin: {
         position: 'sidebar',
         description:
-          'Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived.',
+          'Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived. Axiomone Payments orders confirm themselves automatically.',
       },
     },
     {
@@ -212,6 +213,15 @@ export const Orders: CollectionConfig = {
           name: 'circoflowsTransactionId',
           type: 'text',
           admin: { readOnly: true, condition: (data) => data?.paymentMethod === 'circoflows' },
+        },
+        {
+          name: 'axiomonepayPaymentIntentId',
+          type: 'text',
+          admin: {
+            readOnly: true,
+            condition: (data) => data?.paymentMethod === 'axiomonepay',
+            description: 'Stripe PaymentIntent id from the Axiomone Payments gateway.',
+          },
         },
       ],
     },

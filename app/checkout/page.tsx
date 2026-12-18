@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/cart/store";
 import CheckoutClient from "@/components/checkout/CheckoutClient";
+import { takePendingRedirectOrder } from "@/lib/checkout/pendingRedirectOrder";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -25,9 +26,14 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
-    if (hasHydrated && items.length === 0 && !orderPlaced) {
-      router.replace("/shop");
-    }
+    if (!hasHydrated || items.length !== 0 || orderPlaced) return;
+    // Came back here (typically the browser's back button, not the gateway's own "cancel and
+    // return" link) after the axiomonepay redirect already cleared the cart for an order that
+    // isn't necessarily paid. Send them to that order's own confirmation page — it already knows
+    // how to show a still-pending order and offer a way to retry — instead of silently bouncing
+    // to /shop as if the order never happened.
+    const pendingOrderId = takePendingRedirectOrder();
+    router.replace(pendingOrderId ? `/order-confirmation/${pendingOrderId}` : "/shop");
   }, [hasHydrated, items.length, orderPlaced, router]);
 
   if (!hasHydrated) {

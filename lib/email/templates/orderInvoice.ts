@@ -71,6 +71,7 @@ const PAYMENT_METHOD_LABELS: Record<string, string> = {
   amex: "American Express",
   circoflows: "CircoFlows",
   stripe_link: "Stripe (Custom Link)",
+  axiomonepay: "Card",
 };
 
 // Tint per manual payment method, mirroring a distinct card per method.
