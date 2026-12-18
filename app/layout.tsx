@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Syncopate, Michroma, Open_Sans, Cormorant_Garamond, Lora, EB_Garamond } from "next/font/google";
+import { Syncopate, Michroma, Open_Sans, Cormorant_Garamond, Lora } from "next/font/google";
 import "./globals.css";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SessionProvider from "@/components/providers/SessionProvider";
@@ -44,7 +44,7 @@ const butlerFont = Lora({
   variable: "--font-butler",
 });
 
-const caviarFont = EB_Garamond({
+const caviarFont = Open_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],

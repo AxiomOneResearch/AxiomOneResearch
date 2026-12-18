@@ -1067,13 +1067,13 @@ const HERO_SLIDES = [
 
                     <div className="mt-3 sm:mt-4 flex flex-col items-center">
                       <Link href={`/product/${item.slug}`} className="block">
-                        <h3 className="font-butler text-[15px] sm:text-[19px] font-normal text-white group-hover:text-[#2563EB] transition-colors line-clamp-1">
+                        <h3 className="font-butler text-[16px] sm:text-[20px] font-normal text-white group-hover:text-[#60A5FA] transition-colors line-clamp-1">
                           {item.name}
                         </h3>
-                        <p className="mt-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-slate-400">
+                        <p className="mt-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-slate-400">
                           {item.category} · {item.dosage}
                         </p>
-                        <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm font-bold text-[#2563EB]">
+                        <p className="mt-1 sm:mt-1.5 text-sm sm:text-[15px] font-bold text-[#60A5FA]">
                           {item.priceLabel}
                         </p>
                       </Link>
@@ -1081,10 +1081,10 @@ const HERO_SLIDES = [
                         type="button"
                         onClick={(e) => handleQuickAddCompound(e, item)}
                         aria-label={`Quick add ${item.name} to cart`}
-                        className={`mt-2.5 sm:mt-3 px-3 sm:px-4 py-1.5 rounded-[4px] text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-all cursor-pointer ${
+                        className={`mt-3 px-4 sm:px-5 py-2 rounded-md text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                           isAdded
-                            ? "bg-emerald-700 text-white"
-                            : "bg-[#0B162C] hover:bg-[#1E3A8A] text-white"
+                            ? "bg-emerald-600 border border-emerald-400/40 text-white shadow-[0_6px_18px_rgba(16,185,129,0.25)]"
+                            : "bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#2563EB] text-white border border-[#60A5FA]/40 shadow-[0_6px_18px_rgba(37,99,235,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.45)]"
                         }`}
                       >
                         {isAdded ? "Added ✓" : "+ Add to Cart"}

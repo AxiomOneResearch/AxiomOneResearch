@@ -26,7 +26,7 @@ export interface AddressItem {
 }
 
 const inputClass =
-  "w-full px-4 py-3 bg-[#11192C] border border-white/15 rounded-xl font-sans text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-colors";
+  "w-full px-4 py-3 bg-[#11192C] border border-white/15 rounded-xl font-sans text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-colors dark-glass-input";
 const labelClass =
   "block font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5";
 

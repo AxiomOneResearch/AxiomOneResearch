@@ -87,7 +87,7 @@ export default function ContactUsClient() {
                       value={form.name}
                       onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                       placeholder="Input your name"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors dark-glass-input"
                     />
                   </div>
 
@@ -106,7 +106,7 @@ export default function ContactUsClient() {
                       value={form.email}
                       onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                       placeholder="Input your email"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors dark-glass-input"
                     />
                   </div>
 
@@ -123,7 +123,7 @@ export default function ContactUsClient() {
                       value={form.phone}
                       onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                       placeholder="Input phone number"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors dark-glass-input"
                     />
                   </div>
 
@@ -140,7 +140,7 @@ export default function ContactUsClient() {
                       value={form.company}
                       onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
                       placeholder="Research facility or company"
-                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors"
+                      className="mt-2 w-full bg-transparent border-b border-stone-400/75 pb-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B162C] transition-colors dark-glass-input"
                     />
                   </div>
                 </div>

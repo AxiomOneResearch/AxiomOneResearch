@@ -35,7 +35,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           step="0.01"
           min={minimumThreshold}
           required
-          className="w-full px-4 py-2.5 bg-[#0A1120] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-all"
+          className="w-full px-4 py-2.5 bg-[#0A1120] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-all dark-glass-input"
           placeholder="0.00"
         />
       </div>
@@ -66,7 +66,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           name="payoutDetails"
           type="text"
           required
-          className="w-full px-4 py-2.5 bg-[#0A1120] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-all"
+          className="w-full px-4 py-2.5 bg-[#0A1120] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B162C] focus:ring-1 focus:ring-[#0B162C] transition-all dark-glass-input"
           placeholder="PayPal email, bank account / routing, or wallet address"
         />
       </div>

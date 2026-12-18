@@ -68,8 +68,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </span>
 
             <h2
-              style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
-              className="mt-3 text-[36px] sm:text-5xl lg:text-[54px] font-medium tracking-[0.02em] leading-[1.02] text-[#1C2920]"
+              className="mt-3 font-butler text-[36px] sm:text-5xl lg:text-[54px] font-medium tracking-[0.02em] leading-[1.02] text-[#1C2920]"
             >
               <span className="block">HONORING</span>
               <span className="block italic font-normal mt-0.5">YOUR SERVICE</span>
@@ -83,7 +82,6 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             <p
-              style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               className="text-base sm:text-[20px] italic text-[#232F26] leading-snug max-w-[30ch]"
             >
               A sincere thank-you to our military members, veterans, and first responders for their dedication and sacrifice — enjoy 30% off every order.
@@ -111,7 +109,6 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               </div>
 
               <p
-                style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 className="mt-2.5 text-[16px] sm:text-[17px] text-[#4C473E] leading-snug max-w-md mx-auto"
               >
                 Share a few details about your service. We&apos;re proud to recognize and honor the commitment of our military, veterans, and first responders.

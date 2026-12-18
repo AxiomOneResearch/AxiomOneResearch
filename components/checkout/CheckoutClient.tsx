@@ -340,8 +340,13 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const itemCount = items.reduce((s, i) => s + i.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#060B18] text-white font-caviar antialiased">
-      <div className="px-4 sm:px-8 md:px-12 lg:px-16 pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#060B18] text-white font-caviar antialiased relative overflow-x-clip">
+      {/* Ambient Royal Blue Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_75%_60%_at_50%_-10%,rgba(37,99,235,0.24),rgba(30,64,175,0.08)_55%,transparent_100%)]"
+      />
+      <div className="relative px-4 sm:px-8 md:px-12 lg:px-16 pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto">
         {/* EDITORIAL HEADER */}
         <div className="mb-8 sm:mb-12">
           <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#60A5FA] mb-2">
@@ -362,14 +367,17 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           <div className="flex flex-col gap-10 sm:gap-12">
             {/* 1. INFORMATION SECTION */}
             <section>
-              <div className="flex items-baseline justify-between border-b border-white/15 pb-3 mb-6">
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <div className="flex items-baseline justify-between border-b border-[#3B82F6]/30 pb-3 mb-6">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-3">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#2563EB]/25 border border-[#60A5FA]/40 text-xs font-bold text-[#93C5FD]">
+                    01
+                  </span>
                   Information
                 </h2>
                 {!session && (
                   <Link
                     href="/login?callbackUrl=/checkout"
-                    className="text-xs text-slate-400 hover:text-white transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     Already have an account? <span className="underline font-medium text-[#60A5FA]">Log in</span>
                   </Link>
@@ -378,7 +386,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {/* Personal Information */}
               <div className="mb-8">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                   Personal Information
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -386,7 +394,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="First name"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("firstName")}
                     />
                     {errors.firstName && (
@@ -398,7 +406,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Last name"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("lastName")}
                     />
                     {errors.lastName && (
@@ -410,7 +418,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="tel"
                       placeholder="Phone number"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("phone")}
                     />
                     {errors.phone && (
@@ -422,7 +430,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="email"
                       placeholder="Email"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("guestEmail")}
                     />
                     {errors.guestEmail && (
@@ -434,7 +442,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {/* Shipping Information */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                   Shipping Information
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -442,7 +450,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Country / Region"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.country")}
                     />
                     {errors.shippingAddress?.country && (
@@ -454,7 +462,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="City"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.city")}
                     />
                     {errors.shippingAddress?.city && (
@@ -466,7 +474,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Address line 1"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.line1")}
                     />
                     {errors.shippingAddress?.line1 && (
@@ -478,7 +486,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Apartment, suite, unit (optional)"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.line2")}
                     />
                   </div>
@@ -487,7 +495,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="State / Province"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.state")}
                     />
                     {errors.shippingAddress?.state && (
@@ -499,7 +507,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     <input
                       type="text"
                       placeholder="Zip / Postal code"
-                      className="w-full bg-transparent border-b border-white/20 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] transition-colors"
+                      className="w-full bg-[#0D182E]/80 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:bg-[#101E3A] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                       {...register("shippingAddress.postalCode")}
                     />
                     {errors.shippingAddress?.postalCode && (
@@ -510,7 +518,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
                 {/* Billing address checkbox */}
                 <div className="mt-5 pt-3">
-                  <label className="inline-flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2.5 text-sm text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       className="w-4 h-4 rounded border-white/30 bg-transparent text-[#2563EB] accent-[#2563EB]"
@@ -522,8 +530,8 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
                 {/* Billing Address Details if unchecked */}
                 {!billingSameAsShipping && (
-                  <div className="mt-6 p-5 border border-white/15 bg-[#0B1222] rounded-lg">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
+                  <div className="mt-6 p-5 border border-[#3B82F6]/30 bg-gradient-to-b from-[#0E1930] to-[#0A1224] rounded-xl">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#93C5FD] mb-4">
                       Billing Address
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
@@ -531,7 +539,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="Billing address"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.line1")}
                         />
                         {errors.billingAddress?.line1 && (
@@ -542,7 +550,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="Apartment, suite (optional)"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.line2")}
                         />
                       </div>
@@ -550,7 +558,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="City"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.city")}
                         />
                         {errors.billingAddress?.city && (
@@ -561,7 +569,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="State"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.state")}
                         />
                         {errors.billingAddress?.state && (
@@ -572,7 +580,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="ZIP / Postal code"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.postalCode")}
                         />
                         {errors.billingAddress?.postalCode && (
@@ -583,7 +591,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         <input
                           type="text"
                           placeholder="Country"
-                          className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                          className="w-full bg-[#081022]/90 border border-[#3B82F6]/25 rounded-md px-3.5 py-3 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-[#60A5FA] focus:ring-1 focus:ring-[#60A5FA]/40 transition-colors dark-glass-input"
                           {...register("billingAddress.country")}
                         />
                         {errors.billingAddress?.country && (
@@ -596,19 +604,22 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               </div>
             </section>
 
-            {/* 2. DELIVERY SECTION — Clean Linoge Minimalist Radio Rows */}
+            {/* 2. DELIVERY SECTION */}
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4 pb-2 border-b border-white/15">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-5 pb-3 border-b border-[#3B82F6]/30 flex items-center gap-3">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#2563EB]/25 border border-[#60A5FA]/40 text-xs font-bold text-[#93C5FD]">
+                  02
+                </span>
                 Delivery
               </h2>
 
               {isLoadingShipping ? (
-                <div className="flex items-center gap-2 py-4 text-xs text-slate-400">
+                <div className="flex items-center gap-2 py-4 text-sm text-slate-400">
                   <Loader2 className="w-4 h-4 animate-spin text-[#60A5FA]" />
                   Calculating courier options…
                 </div>
               ) : (
-                <div className="divide-y divide-white/10 border-b border-white/10">
+                <div className="space-y-3">
                   {shippingMethods.map((method) => {
                     const isFree = appliedCoupon?.freeShipping && !method.isInternational;
                     const displayPrice = isFree ? 0 : method.price;
@@ -616,28 +627,32 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     return (
                       <label
                         key={method.method}
-                        className="flex items-center justify-between py-3.5 cursor-pointer group select-none"
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-lg border transition-all cursor-pointer group select-none ${
+                          isSelected
+                            ? "bg-[#102042] border-[#3B82F6] shadow-[0_0_20px_rgba(37,99,235,0.2)]"
+                            : "bg-[#0B1426]/75 border-white/10 hover:border-[#3B82F6]/40"
+                        }`}
                       >
                         <div className="flex items-center gap-3">
                           <input
                             type="radio"
                             name="shippingMethodOption"
-                            className="w-4 h-4 accent-[#2563EB] cursor-pointer"
+                            className="w-4 h-4 accent-[#3B82F6] cursor-pointer"
                             checked={isSelected}
                             onChange={() => setSelectedMethodName(method.method)}
                           />
                           <div>
-                            <span className={`text-sm tracking-tight ${isSelected ? "font-bold text-white" : "font-normal text-slate-300"}`}>
+                            <span className={`text-base tracking-tight ${isSelected ? "font-bold text-white" : "font-normal text-slate-200"}`}>
                               {method.method}
                             </span>
                             {method.estimatedDays && (
-                              <p className="text-[11px] text-slate-400">
+                              <p className="text-xs text-slate-400">
                                 Delivery within {method.estimatedDays} business day{method.estimatedDays === 1 ? "" : "s"}
                               </p>
                             )}
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-white">
+                        <span className={`text-sm font-semibold ${displayPrice === 0 ? "text-emerald-400" : "text-[#93C5FD]"}`}>
                           {displayPrice === 0 ? "Free" : `$${displayPrice.toFixed(2)}`}
                         </span>
                       </label>
@@ -656,7 +671,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 <div className="divide-y divide-white/10 border-b border-white/10">
                   {optionalFees.map((fee) => (
                     <label key={fee.id} className="flex items-center justify-between py-3 cursor-pointer group select-none">
-                      <span className="flex items-center gap-3 text-sm text-slate-200">
+                      <span className="flex items-center gap-3 text-base text-slate-200">
                         <input
                           type="checkbox"
                           className="w-4 h-4 rounded accent-[#2563EB] cursor-pointer"
@@ -665,7 +680,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                         />
                         {fee.name}
                       </span>
-                      <span className="text-xs font-semibold text-white">
+                      <span className="text-sm font-semibold text-white">
                         {fee.type === "percentage" ? `${fee.amount}%` : `$${fee.amount.toFixed(2)}`}
                       </span>
                     </label>
@@ -674,9 +689,12 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               </section>
             )}
 
-            {/* 4. PAYMENT SECTION — Minimalist Radio Rows with Badges */}
+            {/* 4. PAYMENT SECTION */}
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-4 pb-2 border-b border-white/15">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-5 pb-3 border-b border-[#3B82F6]/30 flex items-center gap-3">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#2563EB]/25 border border-[#60A5FA]/40 text-xs font-bold text-[#93C5FD]">
+                  03
+                </span>
                 Payment
               </h2>
 
@@ -686,32 +704,42 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 </div>
               )}
 
-              <div className="divide-y divide-white/10 border-b border-white/10 mb-6">
+              <div className="space-y-3 mb-6">
                 {paymentMethods.map((pm) => {
                   const isSelected = paymentMethod === pm.value;
                   return (
                     <label
                       key={pm.value}
-                      className="flex items-center justify-between py-4 cursor-pointer group select-none"
+                      className={`flex items-center justify-between px-4 py-4 rounded-lg border transition-all cursor-pointer group select-none ${
+                        isSelected
+                          ? "bg-[#102042] border-[#3B82F6] shadow-[0_0_20px_rgba(37,99,235,0.2)]"
+                          : "bg-[#0B1426]/75 border-white/10 hover:border-[#3B82F6]/40"
+                      }`}
                     >
                       <div className="flex items-center gap-3">
                         <input
                           type="radio"
                           name="paymentMethodSelection"
-                          className="w-4 h-4 accent-[#2563EB] cursor-pointer"
+                          className="w-4 h-4 accent-[#3B82F6] cursor-pointer"
                           checked={isSelected}
                           onChange={() => setPaymentMethod(pm.value)}
                         />
                         <div>
-                          <p className={`text-sm ${isSelected ? "font-bold text-white" : "font-normal text-slate-300"}`}>
+                          <p className={`text-base ${isSelected ? "font-bold text-white" : "font-normal text-slate-200"}`}>
                             {pm.label}
                           </p>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-xs text-slate-400">
                             {pm.description}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs uppercase tracking-wider font-bold text-[#93C5FD]">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs uppercase tracking-wider font-bold border ${
+                          isSelected
+                            ? "bg-[#2563EB]/30 border-[#60A5FA]/60 text-white"
+                            : "bg-[#2563EB]/10 border-[#3B82F6]/25 text-[#93C5FD]"
+                        }`}
+                      >
                         {pm.label}
                       </span>
                     </label>
@@ -721,7 +749,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {/* Research agreement checkbox */}
               <div className="mb-6">
-                <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                <label className="flex items-start gap-2.5 text-sm text-slate-300 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     {...register("researchAgreement")}
@@ -753,9 +781,27 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               <button
                 type="submit"
                 disabled={isSubmitting || !paymentMethod}
-                className="w-full py-4.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] active:scale-98 cursor-pointer"
+                className="group relative w-full py-4 px-6 bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#1E40AF] hover:from-[#3B82F6] hover:via-[#2563EB] hover:to-[#1D4ED8] disabled:opacity-50 disabled:cursor-not-allowed text-white border border-[#60A5FA]/40 hover:border-[#93C5FD]/60 rounded-md shadow-[0_10px_28px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_14px_34px_rgba(37,99,235,0.5),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-200 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-3"
               >
-                {isSubmitting ? "PROCESSING ORDER…" : "PAY AND PLACE ORDER"}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-blue-100" />
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
+                      Processing Order…
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4 text-blue-200 group-hover:text-white transition-colors" />
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
+                      Pay and Place Order
+                    </span>
+                    <span className="h-3.5 w-px bg-white/30" aria-hidden="true" />
+                    <span className="text-xs sm:text-sm font-semibold tracking-wider text-blue-100">
+                      ${total.toFixed(2)}
+                    </span>
+                  </>
+                )}
               </button>
             </section>
           </div>
@@ -763,9 +809,12 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           {/* ========================================================================= */}
           {/* RIGHT COLUMN: SHOPPING BAG & ORDER SUMMARY                                */}
           {/* ========================================================================= */}
-          <div className="lg:sticky lg:top-28 bg-[#0B1222] border border-white/10 rounded-xl p-6 sm:p-7 shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white pb-3 border-b border-white/15 mb-4">
-              Shopping Bag ({itemCount})
+          <div className="lg:sticky lg:top-28 bg-gradient-to-b from-[#0F1B36] to-[#0A1224] border border-[#3B82F6]/30 rounded-xl p-6 sm:p-7 shadow-[0_20px_50px_rgba(15,40,95,0.4)]">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white pb-3 border-b border-[#3B82F6]/25 mb-4 flex items-center justify-between">
+              <span>Shopping Bag</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#2563EB]/25 border border-[#60A5FA]/40 text-xs font-bold text-[#93C5FD]">
+                {itemCount} {itemCount === 1 ? "item" : "items"}
+              </span>
             </h2>
 
             {/* Item List with Dividers & Portrait Thumbnails */}
@@ -787,10 +836,10 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold uppercase text-white truncate">
+                      <p className="text-sm sm:text-base font-semibold uppercase text-white truncate">
                         {line.product.name}
                       </p>
-                      <div className="text-[11px] text-slate-400 space-y-0.5 mt-0.5">
+                      <div className="text-xs text-slate-400 space-y-0.5 mt-0.5">
                         {line.variantTitle && <p>Size: {line.variantTitle}</p>}
                         <p>Quantity: {line.quantity}</p>
                       </div>
@@ -798,7 +847,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-xs sm:text-sm font-bold text-white">
+                    <span className="text-sm sm:text-base font-bold text-white">
                       ${(line.priceSnapshot * line.quantity).toFixed(2)}
                     </span>
                   </div>
@@ -809,7 +858,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             {/* Promocode Input Row */}
             <div className="py-4 border-b border-white/10">
               {appliedCoupon ? (
-                <div className="flex items-center justify-between bg-[#060B18] border border-white/15 rounded px-3 py-2 text-xs">
+                <div className="flex items-center justify-between bg-[#060B18] border border-white/15 rounded px-3 py-2 text-sm">
                   <span className="text-slate-200 font-medium">
                     Code <strong className="font-bold text-[#60A5FA]">{appliedCoupon.code}</strong> applied (-${appliedCoupon.discount.toFixed(2)})
                   </span>
@@ -828,13 +877,13 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     placeholder="Promocode"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    className="flex-1 bg-[#060B18] border border-white/20 rounded-[4px] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
+                    className="flex-1 bg-[#060B18] border border-white/20 rounded-[4px] px-3 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isVerifyingCoupon}
-                    className="px-5 py-2 bg-white hover:bg-blue-50 disabled:opacity-50 text-[#060B18] rounded-[4px] text-xs font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+                    className="px-5 py-2.5 bg-white hover:bg-blue-50 disabled:opacity-50 text-[#060B18] rounded-[4px] text-sm font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
                   >
                     {isVerifyingCoupon ? "…" : "APPLY"}
                   </button>
@@ -844,7 +893,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             </div>
 
             {/* Cost Breakdown */}
-            <div className="py-4 space-y-2.5 text-xs text-slate-300 border-b border-white/10">
+            <div className="py-4 space-y-2.5 text-sm text-slate-300 border-b border-white/10">
               <div className="flex justify-between">
                 <span>Shipping</span>
                 <span className="text-white font-medium">
@@ -883,15 +932,15 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             </div>
 
             {/* Total Row */}
-            <div className="pt-4 flex items-baseline justify-between text-white">
-              <span className="text-sm font-semibold uppercase tracking-wider">Total:</span>
-              <span className="text-2xl sm:text-3xl font-light tracking-tight text-white">
+            <div className="mt-4 px-4 py-3.5 rounded-lg bg-[#2563EB]/15 border border-[#3B82F6]/30 flex items-baseline justify-between text-white">
+              <span className="text-sm font-semibold uppercase tracking-wider text-[#93C5FD]">Total</span>
+              <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 ${total.toFixed(2)}
               </span>
             </div>
 
             {/* Trust Assurance Bar */}
-            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
               <span className="flex items-center gap-1">
                 <Lock className="w-3 h-3 text-[#60A5FA]" /> Encrypted Checkout
               </span>
