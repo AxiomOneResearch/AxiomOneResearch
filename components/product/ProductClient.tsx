@@ -150,11 +150,7 @@ export default function ProductClient({
   const galleryImages =
     displayDetails.galleryImages && displayDetails.galleryImages.length > 0
       ? displayDetails.galleryImages
-      : [
-          activeImage,
-          "/assets/vial_glp3rt.png",
-          "/assets/vial_glp2tz.png",
-        ];
+      : [activeImage];
 
   const currentMainImage = galleryImages[selectedImageIndex] || activeImage;
 
