@@ -142,10 +142,12 @@ export interface Config {
   globals: {
     'affiliate-settings': AffiliateSetting;
     'blog-author-profile': BlogAuthorProfile;
+    'payment-methods-settings': PaymentMethodsSetting;
   };
   globalsSelect: {
     'affiliate-settings': AffiliateSettingsSelect<false> | AffiliateSettingsSelect<true>;
     'blog-author-profile': BlogAuthorProfileSelect<false> | BlogAuthorProfileSelect<true>;
+    'payment-methods-settings': PaymentMethodsSettingsSelect<false> | PaymentMethodsSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -2471,6 +2473,39 @@ export interface BlogAuthorProfile {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-methods-settings".
+ */
+export interface PaymentMethodsSetting {
+  id: number;
+  /**
+   * One row per supported payment method. Drag to reorder — this is the order customers see them in at checkout. Removing a row here has no effect; a method is only hidden by unchecking "Enabled". The method identifier itself (used in code) cannot be changed from here.
+   */
+  methods?:
+    | {
+        /**
+         * Internal identifier. Must match a PaymentMethodOption value in the checkout code.
+         */
+        method: 'axiomonepay' | 'zelle' | 'venmo' | 'cashapp' | 'amex' | 'circoflows' | 'stripe_link' | 'stripe';
+        /**
+         * Show this payment method at checkout.
+         */
+        enabled?: boolean | null;
+        /**
+         * Short name shown at checkout, e.g. "Card".
+         */
+        label: string;
+        /**
+         * One-line helper text shown under the label, e.g. "Pay by card now".
+         */
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "affiliate-settings_select".
  */
 export interface AffiliateSettingsSelect<T extends boolean = true> {
@@ -2493,6 +2528,24 @@ export interface BlogAuthorProfileSelect<T extends boolean = true> {
   bio?: T;
   avatar?: T;
   title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-methods-settings_select".
+ */
+export interface PaymentMethodsSettingsSelect<T extends boolean = true> {
+  methods?:
+    | T
+    | {
+        method?: T;
+        enabled?: T;
+        label?: T;
+        description?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

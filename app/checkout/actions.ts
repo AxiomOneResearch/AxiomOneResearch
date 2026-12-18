@@ -174,6 +174,32 @@ export async function getShippingMethods(
 // Processing fees
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Payment methods
+// ---------------------------------------------------------------------------
+
+export type PaymentMethodSetting = {
+  value: PaymentMethodOption;
+  label: string;
+  description: string;
+};
+
+// Reads fresh on every call (no caching) — a save in /pb-console takes effect on the very next
+// checkout page load and the very next order submission, with nothing to redeploy or invalidate.
+export async function getPaymentMethodSettings(): Promise<PaymentMethodSetting[]> {
+  const payload = await getPayload({ config });
+  const settings = await payload.findGlobal({ slug: "payment-methods-settings", overrideAccess: true });
+  const rows: any[] = Array.isArray((settings as any)?.methods) ? (settings as any).methods : [];
+
+  return rows
+    .filter((row) => row?.enabled && row?.method)
+    .map((row) => ({
+      value: row.method as PaymentMethodOption,
+      label: String(row.label ?? row.method),
+      description: String(row.description ?? ""),
+    }));
+}
+
 export async function getActiveProcessingFees(): Promise<ProcessingFeeOption[]> {
   const payload = await getPayload({ config });
 
@@ -271,7 +297,7 @@ export type CreateOrderResult =
   | { ok: true; orderId: string; orderNumber: string; total: number }
   | {
       ok: false;
-      reason: "shipping_options_changed" | "out_of_stock" | "server_error";
+      reason: "shipping_options_changed" | "out_of_stock" | "payment_method_disabled" | "server_error";
       message: string;
       availableMethods?: ShippingMethodOption[];
     };
@@ -304,6 +330,18 @@ async function createPayloadOrderImpl(
   input: CreateOrderInput
 ): Promise<CreateOrderResult> {
   const payload = await getPayload({ config });
+
+  // Never trust the client's choice of payment method either — it's just a radio button value in
+  // the same editable form submission. Re-check it against the admin-configured enabled list, so
+  // disabling a method in /pb-console actually blocks orders placed with it, not just hides it.
+  const enabledPaymentMethods = await getPaymentMethodSettings();
+  if (!enabledPaymentMethods.some((m) => m.value === input.paymentMethod)) {
+    return {
+      ok: false,
+      reason: "payment_method_disabled",
+      message: "That payment method is no longer available. Please choose another.",
+    };
+  }
 
   // Never trust item prices from the client — the cart is plain localStorage state and
   // trivially editable. Re-fetch each product (and matching variant, if any) from the

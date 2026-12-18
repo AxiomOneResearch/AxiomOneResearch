@@ -39,6 +39,7 @@ import { Trash } from './collections/Trash'
 
 import { AffiliateSettings } from './globals/AffiliateSettings'
 import { BlogAuthorProfile } from './globals/BlogAuthorProfile'
+import { PaymentMethodsSettings } from './globals/PaymentMethodsSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -243,7 +244,7 @@ export default buildConfig({
     Trash,
     OrderCounters,
   ].map(withTrash),
-  globals: [AffiliateSettings, BlogAuthorProfile],
+  globals: [AffiliateSettings, BlogAuthorProfile, PaymentMethodsSettings],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()],
   }),

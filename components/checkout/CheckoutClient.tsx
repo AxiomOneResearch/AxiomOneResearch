@@ -15,10 +15,12 @@ import { DEFAULT_COUNTRY } from "@/lib/shipping/constants";
 import {
   createPayloadOrder,
   getActiveProcessingFees,
+  getPaymentMethodSettings,
   getShippingMethods,
   verifyCoupon,
   type CreateOrderInput,
   type PaymentMethodOption,
+  type PaymentMethodSetting,
   type ProcessingFeeOption,
   type ShippingMethodOption,
 } from "@/app/checkout/actions";
@@ -79,12 +81,6 @@ const checkoutSchema = z
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
-const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
-  { value: "axiomonepay", label: "Card", description: "Pay by card now — secure checkout, no account needed" },
-  { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
-  { value: "stripe_link", label: "Stripe", description: "We'll email or text a secure Stripe payment link" },
-];
-
 export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () => void }) {
   const router = useRouter();
   const { data: session } = useSession();
@@ -107,7 +103,8 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isVerifyingCoupon, setIsVerifyingCoupon] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption>("axiomonepay");
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodSetting[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -174,6 +171,18 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
     getActiveProcessingFees()
       .then(setFees)
       .catch(() => setFees([]));
+  }, []);
+
+  useEffect(() => {
+    getPaymentMethodSettings()
+      .then((methods) => {
+        setPaymentMethods(methods);
+        setPaymentMethod((current) => {
+          if (current && methods.some((m) => m.value === current)) return current;
+          return methods[0]?.value ?? null;
+        });
+      })
+      .catch(() => setPaymentMethods([]));
   }, []);
 
   const selectedShippingMethod = useMemo(
@@ -273,6 +282,10 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const onContinueToPayment = handleSubmit(
     async (formData) => {
       setSubmitError(null);
+      if (!paymentMethod) {
+        setSubmitError("Please select a payment method.");
+        return;
+      }
       setIsSubmitting(true);
       try {
         const orderInput = buildOrderInput(formData);
@@ -667,8 +680,14 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 Payment
               </h2>
 
+              {paymentMethods.length === 0 && (
+                <div className="text-xs text-red-300 bg-red-950/50 border border-red-500/30 p-3 mb-6 rounded-md">
+                  No payment methods are currently available. Please check back shortly.
+                </div>
+              )}
+
               <div className="divide-y divide-white/10 border-b border-white/10 mb-6">
-                {PAYMENT_METHODS.map((pm) => {
+                {paymentMethods.map((pm) => {
                   const isSelected = paymentMethod === pm.value;
                   return (
                     <label
@@ -733,7 +752,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {/* PAY AND PLACE ORDER BUTTON */}
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !paymentMethod}
                 className="w-full py-4.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all rounded-[4px] shadow-[0_8px_24px_rgba(37,99,235,0.3)] active:scale-98 cursor-pointer"
               >
                 {isSubmitting ? "PROCESSING ORDER…" : "PAY AND PLACE ORDER"}
