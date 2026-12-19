@@ -31,7 +31,6 @@ import {
   X,
 } from "lucide-react";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
-import { getProductDisplayDetails } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/lib/types/blog";
 import SearchOverlay from "@/components/nav/SearchOverlay";
@@ -62,13 +61,6 @@ interface CompoundCardItem {
   dosage: string;
   image: string;
   slug: string;
-  /**
-   * The live product this card was built from, when there is one. Quick-add resolves the
-   * cart's variantSku from here — `${slug}-${dosage}` is never a real SKU, and the checkout
-   * re-verification step throws when it can't find one on the product in the database.
-   * Undefined for the static FALLBACK_COMPOUNDS, which have no live product to resolve against.
-   */
-  product?: ShopMockProduct;
 }
 
 const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
@@ -485,7 +477,6 @@ const HERO_SLIDES = [
   const [activeCommitmentIndex, setActiveCommitmentIndex] = useState<number>(2);
   const [activeShowcaseIndex, setActiveShowcaseIndex] = useState<number>(0);
   const [activeSpecIndex, setActiveSpecIndex] = useState<number>(0);
-  const [addedCompoundId, setAddedCompoundId] = useState<string | null>(null);
   const [selectedFeatureDosage, setSelectedFeatureDosage] = useState<"5 mg" | "10 mg" | "30 mg">("10 mg");
   const [featureAdded, setFeatureAdded] = useState(false);
   const [activeWhyStep, setActiveWhyStep] = useState<number>(0);
@@ -627,11 +618,13 @@ const HERO_SLIDES = [
       dosage: p.dosageOptions?.[0] || "10 mg",
       image: p.image || "/assets/axiom-retatrutide-vial.png",
       slug: p.slug,
-      product: p,
     }));
 
-    // Ensure Retatrutide is first if not already in the returned slice
-    const hasRetatrutide = mapped.some((item) => item.slug.toLowerCase().includes("retatrutide"));
+    // Ensure Retatrutide is first if not already in the returned slice. The live product is
+    // named "GLP-3RTA" (its slug never contains the word "retatrutide"), so the check below
+    // matches the real slug directly instead of the research-code-name mismatch that used to
+    // make this always miss and permanently override the live card with the frozen fallback.
+    const hasRetatrutide = mapped.some((item) => item.slug.toLowerCase() === "glp-3rta");
     if (!hasRetatrutide) {
       mapped.unshift(FALLBACK_COMPOUNDS[0]);
     }
@@ -645,32 +638,6 @@ const HERO_SLIDES = [
 
     return mapped.slice(0, 8);
   }, [products]);
-
-  const handleQuickAddCompound = (e: React.MouseEvent, item: CompoundCardItem) => {
-    e.preventDefault();
-    e.stopPropagation();
-    // The cart merges lines by productId + variantSku, and checkout's re-verification step
-    // looks the SKU up on the product in the database — so it must be the real variant SKU
-    // (e.g. "BAC-WATER-3ML"), never a guessed `${slug}-${dosage}` string. When this card came
-    // from a live product, resolve the real SKU the same way the shop page does.
-    const displayDetails = item.product ? getProductDisplayDetails(item.product, item.dosage) : null;
-    const variantSku =
-      displayDetails?.variantSku ?? `${item.slug}-${item.dosage.replace(/\s+/g, "").toLowerCase()}`;
-    addItem(
-      {
-        id: item.id,
-        name: item.name,
-        imageUrl: item.image,
-        slug: item.slug,
-      },
-      variantSku,
-      1,
-      item.price,
-      item.dosage
-    );
-    setAddedCompoundId(item.id);
-    setTimeout(() => setAddedCompoundId(null), 1500);
-  };
 
   const FEATURE_DOSAGE_PRICES: Record<"5 mg" | "10 mg" | "30 mg", number> = {
     "5 mg": 59,
@@ -1058,7 +1025,6 @@ const HERO_SLIDES = [
 
             <div className="mt-8 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
               {compoundCards.map((item) => {
-                const isAdded = addedCompoundId === item.id;
                 return (
                   <div key={item.id} className="group flex flex-col items-center text-center">
                     <Link href={`/product/${item.slug}`} className="w-full block">
@@ -1093,18 +1059,13 @@ const HERO_SLIDES = [
                           {item.priceLabel}
                         </p>
                       </Link>
-                      <button
-                        type="button"
-                        onClick={(e) => handleQuickAddCompound(e, item)}
-                        aria-label={`Quick add ${item.name} to cart`}
-                        className={`mt-3 px-4 sm:px-5 py-2 rounded-md text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] cursor-pointer ${
-                          isAdded
-                            ? "bg-emerald-600 border border-emerald-400/40 text-white shadow-[0_6px_18px_rgba(16,185,129,0.25)]"
-                            : "bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#2563EB] text-white border border-[#60A5FA]/40 shadow-[0_6px_18px_rgba(37,99,235,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.45)]"
-                        }`}
+                      <Link
+                        href={`/product/${item.slug}`}
+                        aria-label={`View ${item.name}`}
+                        className="mt-3 px-4 sm:px-5 py-2 rounded-md text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] cursor-pointer bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#3B82F6] hover:to-[#2563EB] text-white border border-[#60A5FA]/40 shadow-[0_6px_18px_rgba(37,99,235,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.45)]"
                       >
-                        {isAdded ? "Added ✓" : "+ Add to Cart"}
-                      </button>
+                        View Product
+                      </Link>
                     </div>
                   </div>
                 );

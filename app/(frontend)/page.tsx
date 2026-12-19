@@ -25,6 +25,11 @@ const DESCRIPTION =
 const OG_DESCRIPTION =
   "Every lot is HPLC and MS verified to ≥99% purity with a batch-matched Certificate of Analysis. Strictly for in-vitro laboratory research use only.";
 
+// Matches /shop and /product/[slug]: without this, Next statically renders the homepage once at
+// build time and freezes whatever Payload returned at that moment, so an admin price edit never
+// shows here until the next deploy even though it shows immediately on those other pages.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -252,7 +257,7 @@ export default async function Home() {
     const { default: config } = await import("@payload-config");
     const payload = await getPayload({ config });
 
-    const [productsResult, categoriesResult, postsResult] = await Promise.all([
+    const [productsResult, categoriesResult, postsResult, retatrutideResult] = await Promise.all([
       payload.find({
         collection: "products",
         where: {
@@ -276,6 +281,19 @@ export default async function Home() {
         limit: 4,
         overrideAccess: true,
       }),
+      // GLP-3RTA ("Retatrutide") is always featured first on the homepage grid — see the
+      // slug check in HomeClient's compoundCards memo. Fetch it explicitly so that card shows
+      // live Payload data (price included) instead of the hardcoded fallback text, without
+      // changing which other 7 products appear or their order below.
+      payload.find({
+        collection: "products",
+        where: {
+          slug: { equals: "glp-3rta" },
+          status: { equals: "active" },
+        },
+        depth: 2,
+        overrideAccess: true,
+      }),
     ]);
 
     let bestSellerDocs = productsResult.docs as unknown as ShopProduct[];
@@ -297,6 +315,14 @@ export default async function Home() {
           bestSellerDocs.push(doc);
         }
       }
+    }
+
+    const retatrutideDoc = (retatrutideResult.docs as unknown as ShopProduct[])[0];
+    if (retatrutideDoc) {
+      bestSellerDocs = [
+        retatrutideDoc,
+        ...bestSellerDocs.filter((d) => String(d.id) !== String(retatrutideDoc.id)),
+      ].slice(0, 8);
     }
 
     products = toShopCardProducts(bestSellerDocs);
