@@ -2,12 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import AxiomLogo from "@/components/icons/AxiomLogo";
 
-const BRAND_LETTERS = "Axiom One Research".split("");
-// Letters stagger-reveal within the ~1.15s window before the curtain exits (below).
-// Spread the reveal across the whole word regardless of its length, instead of a
-// fixed per-letter delay that only fit the old 8-letter wordmark.
-const LETTER_DELAY = BRAND_LETTERS.length > 1 ? 0.6 / (BRAND_LETTERS.length - 1) : 0;
+const PRELOADER_SESSION_KEY = "axiom_preloader_seen";
+export const PRELOADER_DONE_EVENT = "axiom:preloader-done";
+
+function notifyPreloaderDone() {
+  if (typeof window === "undefined") return;
+  document.documentElement.dataset.preloader = "done";
+  window.dispatchEvent(new Event(PRELOADER_DONE_EVENT));
+}
 
 export default function SitePreloader() {
   const [phase, setPhase] = useState<"fill" | "exit" | "done">("fill");
@@ -19,32 +23,39 @@ export default function SitePreloader() {
     try {
       const forcePlay =
         typeof window !== "undefined" && window.location.search.includes("preloader");
+      const alreadySeen =
+        typeof window !== "undefined" &&
+        window.sessionStorage?.getItem(PRELOADER_SESSION_KEY) === "true";
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-      // Instant hero load on refresh (matches reference: no blocking curtain unless ?preloader is requested)
-      if (!forcePlay) {
+      if ((!forcePlay && alreadySeen) || prefersReducedMotion) {
         setPhase("done");
+        notifyPreloaderDone();
         return;
       }
     } catch {
       setPhase("done");
+      notifyPreloaderDone();
       return;
     }
 
+    document.documentElement.dataset.preloader = "active";
     document.body.style.overflow = "hidden";
 
-    // Phase 1: Left-to-right letter ink fill (~1.1s), then slide curtain upward
     const tExit = setTimeout(() => {
       setPhase("exit");
-    }, 1150);
+    }, 1050);
 
-    // Phase 2: Unmount once upward curtain slide completes
     const tDone = setTimeout(() => {
       setPhase("done");
       document.body.style.overflow = "";
       try {
-        window.sessionStorage?.setItem("amino_preloader_seen", "true");
+        window.sessionStorage?.setItem(PRELOADER_SESSION_KEY, "true");
       } catch {}
-    }, 2050);
+      notifyPreloaderDone();
+    }, 1750);
 
     return () => {
       clearTimeout(tExit);
@@ -57,8 +68,9 @@ export default function SitePreloader() {
     setPhase("done");
     document.body.style.overflow = "";
     try {
-      window.sessionStorage?.setItem("amino_preloader_seen", "true");
+      window.sessionStorage?.setItem(PRELOADER_SESSION_KEY, "true");
     } catch {}
+    notifyPreloaderDone();
   };
 
   if (!mounted || phase === "done") return null;
@@ -70,42 +82,49 @@ export default function SitePreloader() {
       initial={{ y: "0%" }}
       animate={{ y: phase === "exit" ? "-100%" : "0%" }}
       transition={{
-        duration: 0.85,
+        duration: 0.7,
         ease: [0.76, 0, 0.24, 1],
       }}
-      style={{ backgroundColor: "#F5F3EE" }}
-      className={`fixed inset-0 h-[100dvh] w-screen z-[99999] flex items-center justify-center select-none touch-none ${
+      className={`fixed inset-0 h-[100dvh] w-screen z-[9999999] bg-[#060B18] flex items-center justify-center select-none touch-none ${
         phase === "exit" ? "pointer-events-none" : "pointer-events-auto cursor-pointer"
       }`}
       aria-label="Axiom One Research Loading"
     >
-      {/* Centered Minimal Wordmark with Left-to-Right Ink Reveal */}
       <motion.div
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{
           opacity: phase === "exit" ? 0 : 1,
-          y: phase === "exit" ? -12 : 0,
+          y: phase === "exit" ? -14 : 0,
         }}
         transition={{
-          duration: phase === "exit" ? 0.35 : 0.35,
+          duration: 0.35,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="flex items-center font-sans text-2xl sm:text-3xl md:text-[34px] font-medium tracking-[-0.02em]"
+        className="flex flex-col items-center px-6"
       >
-        {BRAND_LETTERS.map((char, idx) => (
-          <motion.span
-            key={idx}
-            initial={{ color: "#C2BDB4" }}
-            animate={{ color: "#0B162C" }}
-            transition={{
-              duration: 0.28,
-              delay: 0.12 + idx * LETTER_DELAY,
-              ease: "easeOut",
-            }}
-          >
-            {char}
-          </motion.span>
-        ))}
+        {/* Architectural Emblem + Wordmark */}
+        <div className="flex items-center gap-3.5">
+          <AxiomLogo variant="light" showText={false} />
+          <div className="flex flex-col">
+            <span className="font-butler text-2xl sm:text-[28px] font-normal tracking-[0.04em] text-white leading-none">
+              Axiom One
+            </span>
+            <span className="font-caviar text-[10px] font-semibold uppercase tracking-[0.34em] text-slate-400 mt-1.5 leading-none">
+              Research
+            </span>
+          </div>
+        </div>
+
+        {/* Crisp 1px Hairline Progress Rule */}
+        <div className="mt-6 w-44 sm:w-52 h-[1px] bg-white/10 overflow-hidden">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "left center" }}
+            className="h-full w-full bg-[#2563EB]"
+          />
+        </div>
       </motion.div>
     </motion.div>
   );

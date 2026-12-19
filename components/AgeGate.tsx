@@ -14,9 +14,36 @@ export default function AgeGate() {
   useEffect(() => {
     setHasHydrated(true);
     const isVerified = document.cookie.includes("age_verified=true");
-    if (!isVerified) {
-      setIsVisible(true);
+    if (isVerified) return;
+
+    const showGate = () => setIsVisible(true);
+
+    const preloaderState = document.documentElement.dataset.preloader;
+    const forcePreloader = window.location.search.includes("preloader");
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage?.getItem("axiom_preloader_seen") === "true";
+    } catch {}
+    const prefersReducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+    if (
+      preloaderState === "done" ||
+      (!forcePreloader && alreadySeen) ||
+      prefersReducedMotion
+    ) {
+      showGate();
+      return;
     }
+
+    window.addEventListener("axiom:preloader-done", showGate, { once: true });
+    // Safety fallback in case preloader never signals
+    const fallbackTimer = setTimeout(showGate, 2200);
+
+    return () => {
+      window.removeEventListener("axiom:preloader-done", showGate);
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   // Lock scroll and pause videos globally while the gate is visible.
