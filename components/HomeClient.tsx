@@ -31,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
+import { getProductDisplayDetails } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/lib/types/blog";
 import SearchOverlay from "@/components/nav/SearchOverlay";
@@ -61,6 +62,13 @@ interface CompoundCardItem {
   dosage: string;
   image: string;
   slug: string;
+  /**
+   * The live product this card was built from, when there is one. Quick-add resolves the
+   * cart's variantSku from here — `${slug}-${dosage}` is never a real SKU, and the checkout
+   * re-verification step throws when it can't find one on the product in the database.
+   * Undefined for the static FALLBACK_COMPOUNDS, which have no live product to resolve against.
+   */
+  product?: ShopMockProduct;
 }
 
 const FALLBACK_COMPOUNDS: CompoundCardItem[] = [
@@ -619,6 +627,7 @@ const HERO_SLIDES = [
       dosage: p.dosageOptions?.[0] || "10 mg",
       image: p.image || "/assets/axiom-retatrutide-vial.png",
       slug: p.slug,
+      product: p,
     }));
 
     // Ensure Retatrutide is first if not already in the returned slice
@@ -640,6 +649,13 @@ const HERO_SLIDES = [
   const handleQuickAddCompound = (e: React.MouseEvent, item: CompoundCardItem) => {
     e.preventDefault();
     e.stopPropagation();
+    // The cart merges lines by productId + variantSku, and checkout's re-verification step
+    // looks the SKU up on the product in the database — so it must be the real variant SKU
+    // (e.g. "BAC-WATER-3ML"), never a guessed `${slug}-${dosage}` string. When this card came
+    // from a live product, resolve the real SKU the same way the shop page does.
+    const displayDetails = item.product ? getProductDisplayDetails(item.product, item.dosage) : null;
+    const variantSku =
+      displayDetails?.variantSku ?? `${item.slug}-${item.dosage.replace(/\s+/g, "").toLowerCase()}`;
     addItem(
       {
         id: item.id,
@@ -647,7 +663,7 @@ const HERO_SLIDES = [
         imageUrl: item.image,
         slug: item.slug,
       },
-      `${item.slug}-${item.dosage.replace(/\s+/g, "").toLowerCase()}`,
+      variantSku,
       1,
       item.price,
       item.dosage
