@@ -38,11 +38,11 @@ import SearchOverlay from "@/components/nav/SearchOverlay";
 import AxiomLogo from "@/components/icons/AxiomLogo";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import { useCartItemCount, useCartStore } from "@/lib/cart/store";
-import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
 import {
   submitMilitaryDiscountRequest,
   type MilitaryDiscountFormState,
-} from "@/app/military-discount/actions";
+} from "@/app/(frontend)/military-discount/actions";
 
 const contactInitialState: ContactFormState = { success: false };
 const militaryInitialState: MilitaryDiscountFormState = { success: false };

@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Payload's admin UI (/pb-console) shares this project's one real <html> (see
+   AdminOverflowFix.tsx) and ships its own stylesheet wrapped in `@layer payload-default`. Per the
+   CSS cascade-layers spec, an unlayered rule always beats a layered one regardless of specificity
+   or source order — so as plain `@tailwind` output, every rule below unconditionally overrode
+   Payload's own styles on every property they both touched (font-size, table borders, a hidden
+   toggle button's text color, input backgrounds, react-select padding — a different one each time
+   it was hit). Putting this output in named layers, declared here before Payload's stylesheet
+   ever declares `payload-default` later in admin-route documents, flips that: payload-default
+   becomes the later-declared (so higher-priority) layer and wins from now on, for every property,
+   without another one-off admin-only override ever being needed. The relative order of these
+   three layers is identical to plain `@tailwind` output, so nothing changes on the site itself. */
+@layer tailwind-base, tailwind-components, tailwind-utilities;
+@layer tailwind-base {
+  @tailwind base;
+}
+@layer tailwind-components {
+  @tailwind components;
+}
+@layer tailwind-utilities {
+  @tailwind utilities;
+}
 
 :root {
   --background: #060B18;

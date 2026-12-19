@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { resumeAxiomonepayPayment } from "@/app/checkout/axiomonepayActions";
+import { resumeAxiomonepayPayment } from "@/app/(frontend)/checkout/axiomonepayActions";
 
 /**
  * Sends the customer straight back to a payable link for THIS order — reusing its reservation

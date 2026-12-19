@@ -219,7 +219,7 @@ test("the checkout action sets the cookie and no longer returns the token", asyn
 // ---------------------------------------------------------------------------
 
 const { NextRequest } = await import("next/server");
-const { GET } = await import("../../app/order-confirmation/[id]/access/route");
+const { GET } = await import("../../app/(frontend)/order-confirmation/[id]/access/route");
 
 const callExchange = async (url: string, id: string) =>
   GET(new NextRequest(new URL(url)) as never, { params: Promise.resolve({ id }) });

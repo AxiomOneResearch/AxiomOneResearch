@@ -83,5 +83,43 @@ export default function AdminOverflowFix() {
     };
   }, [isAdminRoute]);
 
+  // Same root cause as the fixes above, two more symptoms of it: Payload's own stylesheet wraps
+  // everything in `@layer payload-default`, and by the CSS cascade-layers spec any *unlayered*
+  // rule always beats *any* layered one regardless of specificity or source order — so this
+  // project's plain `@tailwind base/components/utilities` output in globals.css (which is not in
+  // a layer) unconditionally wins over Payload's layered styles on every shared property, not just
+  // the font-size/table-border ones already patched above.
+  // 1) Payload's collapsible row header renders a full-width, full-height button over the whole
+  //    header as an invisible click target, with its own accessibility-only label ("Toggle block")
+  //    kept invisible via `.collapsible__toggle{color:transparent}` rather than being clipped out of
+  //    layout. Something in Tailwind's unlayered output sets `color` on that element too (even if
+  //    only via inheritance reaching it before Payload's own rule would, layers make an unlayered
+  //    color win regardless), so the label renders in visible text, overlapping the row's real title.
+  // 2) Payload's text/textarea inputs are themed via `var(--theme-input-bg)`/`var(--theme-text)`;
+  //    Tailwind's preflight resets `background-color`/`color` on form elements, which (being
+  //    unlayered) wins over Payload's themed values and leaves some inputs with the browser's
+  //    plain white/black defaults instead of the dark theme.
+  useEffect(() => {
+    if (!isAdminRoute) return;
+    const style = document.createElement("style");
+    style.setAttribute("data-admin-input-fix", "true");
+    style.textContent = `
+      .collapsible__toggle, .collapsible__toggle span {
+        color: transparent !important;
+      }
+      .field-type input[type="text"],
+      .field-type input[type="number"],
+      .field-type textarea,
+      .field-type select {
+        background: var(--theme-input-bg) !important;
+        color: var(--theme-text) !important;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      style.remove();
+    };
+  }, [isAdminRoute]);
+
   return null;
 }

@@ -23,8 +23,8 @@ import {
   type PaymentMethodSetting,
   type ProcessingFeeOption,
   type ShippingMethodOption,
-} from "@/app/checkout/actions";
-import { createAxiomonepayPayment } from "@/app/checkout/axiomonepayActions";
+} from "@/app/(frontend)/checkout/actions";
+import { createAxiomonepayPayment } from "@/app/(frontend)/checkout/axiomonepayActions";
 import { setPendingRedirectOrder } from "@/lib/checkout/pendingRedirectOrder";
 import { safeProductImageUrl } from "@/lib/products/productImage";
 import Footer from "@/components/Footer";

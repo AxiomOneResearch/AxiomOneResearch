@@ -29,6 +29,9 @@ export const PaymentMethodsSettings: GlobalConfig = {
       admin: {
         description:
           'One row per supported payment method. Drag to reorder — this is the order customers see them in at checkout. Removing a row here has no effect; a method is only hidden by unchecking "Enabled". The method identifier itself (used in code) cannot be changed from here.',
+        components: {
+          RowLabel: '/components/admin/PaymentMethodRowLabel#default',
+        },
       },
       defaultValue: METHOD_DEFAULTS,
       fields: [

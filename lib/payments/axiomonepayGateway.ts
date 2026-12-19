@@ -239,8 +239,8 @@ export async function openOrReuseAxiomonepayPaymentIntent(order: {
         currency: "usd",
         returnUrl: `${origin}/order-confirmation/${order.id}`,
         customerEmail: order.guestEmail || undefined,
-        // Shown as the transaction description in the Stripe dashboard, e.g. "AOR Order #1042".
-        description: `AOR Order #${order.orderNumber || order.id}`,
+        // Shown as the transaction description in the Stripe dashboard, e.g. "Order #1042".
+        description: `Order #${order.orderNumber || order.id}`,
       }),
     });
 
