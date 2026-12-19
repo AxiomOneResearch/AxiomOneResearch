@@ -427,7 +427,10 @@ async function createPayloadOrderImpl(
   for (const fee of activeFees) {
     const shouldApply = !fee.isOptional || (input.selectedFeeIds ?? []).includes(fee.id);
     if (!shouldApply) continue;
-    const amount = fee.type === "percentage" ? subtotalAfterDiscount * (fee.amount / 100) : fee.amount;
+    const rawAmount = fee.type === "percentage" ? subtotalAfterDiscount * (fee.amount / 100) : fee.amount;
+    // Percentage fees land on fractions of a cent (e.g. 54.98 * 0.05 = 2.7490000000000006);
+    // round to cents so the stored/displayed total is always a clean dollar amount.
+    const amount = Math.round(rawAmount * 100) / 100;
     feeTotal += amount;
     appliedFees.push({
       feeId: Number(fee.id),
@@ -439,7 +442,7 @@ async function createPayloadOrderImpl(
   }
 
   const taxTotal = 0;
-  const total = Math.max(0, subtotalAfterDiscount + shippingTotal + feeTotal + taxTotal);
+  const total = Math.round(Math.max(0, subtotalAfterDiscount + shippingTotal + feeTotal + taxTotal) * 100) / 100;
 
   // Hold the stock and the coupon use *before* creating the order. Both are atomic, so concurrent
   // checkouts can't oversell or exceed a coupon's usage limit; they're rolled back if anything
