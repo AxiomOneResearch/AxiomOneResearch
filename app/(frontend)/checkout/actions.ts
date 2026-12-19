@@ -416,7 +416,7 @@ async function createPayloadOrderImpl(
 
   const activeFees = await getActiveProcessingFees();
   const appliedFees: Array<{
-    feeId: string;
+    feeId: number;
     feeName: string;
     amount: number;
     feeType: "fixed_amount" | "percentage";
@@ -430,7 +430,7 @@ async function createPayloadOrderImpl(
     const amount = fee.type === "percentage" ? subtotalAfterDiscount * (fee.amount / 100) : fee.amount;
     feeTotal += amount;
     appliedFees.push({
-      feeId: fee.id,
+      feeId: Number(fee.id),
       feeName: fee.name,
       amount,
       feeType: fee.type,
