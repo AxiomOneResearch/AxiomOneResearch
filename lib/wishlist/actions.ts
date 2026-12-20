@@ -55,17 +55,18 @@ export async function toggleWishlistItem(
     added = true;
   } else {
     const items = existingDoc.items ?? [];
-    // A product counts as wishlisted regardless of dosage, so the heart is a simple on/off.
-    const isWishlisted = items.some((item) => {
+    // Wishlisting is tracked per variant/dosage, the same way the cart treats line items: two
+    // different dosages of the same product are independent entries, so saving one never removes
+    // the other. Previously this matched on product alone, which meant toggling a second dosage
+    // of an already-wishlisted product silently deleted the first one instead of adding the second.
+    const matchesThisVariant = (item: (typeof items)[number]) => {
       const itemProductId = typeof item.product === "object" ? item.product?.id : item.product;
-      return String(itemProductId) === String(productIdNum);
-    });
+      return String(itemProductId) === String(productIdNum) && item.variantSku === variantSku;
+    };
+    const isWishlisted = items.some(matchesThisVariant);
 
     const newItems = isWishlisted
-      ? items.filter((item) => {
-          const itemProductId = typeof item.product === "object" ? item.product?.id : item.product;
-          return String(itemProductId) !== String(productIdNum);
-        })
+      ? items.filter((item) => !matchesThisVariant(item))
       : [...items, newItem];
     added = !isWishlisted;
 

@@ -72,8 +72,8 @@ export default function SiteNav({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Auth pages and the Axiom One homepage render their own header
-  if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/register")) {
+  // The login/register screens are full-bleed, header-less auth flows by design
+  if (pathname.startsWith("/login") || pathname.startsWith("/register")) {
     return null;
   }
 

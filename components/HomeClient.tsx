@@ -17,26 +17,21 @@ import {
   FlaskConical,
   Lock,
   Mail,
-  Menu,
   Microscope,
   PackageCheck,
   Phone,
-  Search,
   ShieldCheck,
-  ShoppingBag,
   ShoppingCart,
   Store,
   Upload,
   User,
-  X,
 } from "lucide-react";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/lib/types/blog";
-import SearchOverlay from "@/components/nav/SearchOverlay";
 import AxiomLogo from "@/components/icons/AxiomLogo";
 import ScrollRevealText from "@/components/ScrollRevealText";
-import { useCartItemCount, useCartStore } from "@/lib/cart/store";
+import { useCartStore } from "@/lib/cart/store";
 import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
 import {
   submitMilitaryDiscountRequest,
@@ -314,16 +309,6 @@ const HOME_FAQS = [
   },
 ];
 
-const NAV_LINKS = [
-  { label: "HOME", href: "/" },
-  { label: "SHOP", href: "/shop" },
-  { label: "CALCULATOR", href: "/peptide-calculator" },
-  { label: "COA", href: "/certificates" },
-  { label: "BLOG", href: "/blog" },
-  { label: "ABOUT US", href: "/about-us" },
-  { label: "CONTACT US", href: "/contact-us" },
-];
-
 const DECORATIVE_SHOWCASE_SLIDES = [
   {
     image: "/assets/axiom-showcase-helix.jpg",
@@ -519,8 +504,6 @@ const HERO_SLIDES = [
     });
   };
 
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -587,9 +570,7 @@ const HERO_SLIDES = [
     return FALLBACK_ARTICLES;
   }, [posts]);
 
-  const openCart = useCartStore((state) => state.openCart);
   const addItem = useCartStore((state) => state.addItem);
-  const cartCount = useCartItemCount();
 
   // Merge live/DB products with fallback compounds so the 4x2 grid always shows 8 crisp items,
   // with our Axiom One Retatrutide 10 MG vial prominently featured.
@@ -665,91 +646,6 @@ const HERO_SLIDES = [
 
   return (
     <div className="min-h-screen bg-[#060B18] text-white font-caviar selection:bg-[#2563EB]/45 selection:text-white">
-      {/* 1. Top Royal Cobalt Announcement Bar */}
-      <div className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1D4ED8] text-white py-2 px-4 text-center border-b border-blue-400/20">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em]">
-          <span>Research Use Only &middot; Every Batch Lab Tested &middot; COA Portal &rsaquo;</span>
-        </div>
-      </div>
-
-      {/* 2. Sticky Midnight Obsidian-Navy Header */}
-      <header className="sticky top-0 z-50 w-full bg-[#060B18]/95 backdrop-blur-md border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-        <div className="max-w-7xl mx-auto h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="shrink-0" aria-label="Axiom One Research — Home">
-            <AxiomLogo variant="light" />
-          </Link>
-
-          {/* Desktop Center Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-[14.5px] font-semibold tracking-[0.08em] text-slate-200 hover:text-[#60A5FA] transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Right Utility Icons */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <Link
-              href="/account"
-              aria-label="Account"
-              className="p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
-            >
-              <User className="w-5 h-5" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen(true)}
-              aria-label="Search compounds"
-              className="p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={openCart}
-              aria-label="Open shopping cart"
-              className="relative p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#2563EB] text-white text-[10px] font-bold flex items-center justify-center leading-none">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
-              className="lg:hidden p-1.5 text-slate-200 hover:text-[#60A5FA] transition-colors"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Nav Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-white/10 bg-[#0A1120] px-4 py-4 space-y-2">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 px-2 text-xs font-semibold tracking-[0.1em] text-slate-200 hover:text-[#60A5FA] hover:bg-white/5 rounded"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </header>
-
       <main>
         {/* 3. Hero Section (Scroll-Driven Midnight Obsidian-Navy) */}
         <section
@@ -2693,8 +2589,6 @@ const HERO_SLIDES = [
           </div>
         </div>
       </footer>
-
-      <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 }
