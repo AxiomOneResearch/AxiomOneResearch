@@ -69,7 +69,9 @@ export default async function OrderDetailPage({
     typeof order.owner === "object" && order.owner !== null
       ? order.owner.id
       : order.owner;
-  if (String(ownerId) !== String(user.id) && order.guestEmail !== user.email) {
+  const orderGuestEmail = String(order.guestEmail || "").trim().toLowerCase();
+  const userEmail = String(user.email || "").trim().toLowerCase();
+  if (String(ownerId) !== String(user.id) && (!orderGuestEmail || orderGuestEmail !== userEmail)) {
     return notFound();
   }
 

@@ -490,13 +490,14 @@ async function createPayloadOrderImpl(
   }));
 
   const isGuest = !input.userId;
+  const normalizedGuestEmail = input.guestEmail?.trim().toLowerCase() || undefined;
 
   const order: any = await payload.create({
     collection: "orders",
     data: {
       orderNumber,
       owner: isGuest ? undefined : input.userId,
-      guestEmail: isGuest ? input.guestEmail || undefined : undefined,
+      guestEmail: isGuest ? normalizedGuestEmail : undefined,
       customerFirstName: input.customerFirstName,
       customerLastName: input.customerLastName,
       customerPhone: input.customerPhone,

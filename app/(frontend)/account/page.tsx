@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getPayload } from "payload";
+import { getPayload, type Where } from "payload";
 import config from "@payload-config";
 import { getPayloadUser } from "@/lib/auth/getPayloadUser";
 import {
@@ -133,11 +133,19 @@ export default async function AccountOverviewPage() {
 
   const currentYear = new Date().getFullYear();
   const yearStart = new Date(currentYear, 0, 1).toISOString();
+  const normalizedEmail = user.email.trim().toLowerCase();
+  const orderOwnershipWhere: Where = {
+    or: [
+      { owner: { equals: user.id } },
+      { guestEmail: { equals: normalizedEmail } },
+      ...(user.email !== normalizedEmail ? [{ guestEmail: { equals: user.email } }] : []),
+    ],
+  };
 
   const [ordersResult, wishlistsResult, addressesResult, yearOrdersResult] = await Promise.all([
     payload.find({
       collection: "orders",
-      where: { owner: { equals: user.id } },
+      where: orderOwnershipWhere,
       sort: "-createdAt",
       limit: 4,
       depth: 1,
@@ -157,7 +165,12 @@ export default async function AccountOverviewPage() {
     }),
     payload.find({
       collection: "orders",
-      where: { owner: { equals: user.id }, createdAt: { greater_than_equal: yearStart } },
+      where: {
+        and: [
+          orderOwnershipWhere,
+          { createdAt: { greater_than_equal: yearStart } },
+        ],
+      },
       depth: 0,
       limit: 0,
       overrideAccess: true,

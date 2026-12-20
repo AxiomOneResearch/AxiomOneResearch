@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { handlePayoutRequestChange } from '../lib/affiliate/handlePayouts'
 
 export const PayoutRequests: CollectionConfig = {
   slug: 'payout-requests',
@@ -58,6 +59,21 @@ export const PayoutRequests: CollectionConfig = {
     { name: 'adminNotes', type: 'textarea' },
     { name: 'rejectionReason', type: 'textarea' },
   ],
-  // TODO: port afterChange hook (afterPayoutRequestChange) that creates an AffiliatePayouts
-  // record and updates Affiliates.totalCommissionRequested when status changes.
+  hooks: {
+    beforeChange: [
+      ({ data, originalDoc, req }) => {
+        if (data?.status === 'paid' && originalDoc?.status !== 'paid') {
+          if (!data.processedAt) data.processedAt = new Date().toISOString()
+          if (!data.processedBy && req.user?.id) data.processedBy = req.user.id
+        }
+        return data
+      },
+    ],
+    afterChange: [
+      async ({ doc, previousDoc, operation, req }) => {
+        await handlePayoutRequestChange({ doc, previousDoc, operation, payload: req.payload, req })
+        return doc
+      },
+    ],
+  },
 }

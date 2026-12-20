@@ -10,6 +10,7 @@ import { generateWelcomeEmail } from "@/lib/email/templates/welcome";
 import { generateAdminNewUserEmail } from "@/lib/email/templates/adminNewUser";
 import { generateGoogleLinkedEmail } from "@/lib/email/templates/passwordSecurity";
 import { ADMIN_EMAIL } from "@/lib/email/layout";
+import { linkGuestOrdersToUser } from "@/lib/orders/linkGuestOrders";
 
 // Fail fast rather than letting NextAuth fall back to an insecure default session secret.
 if (!process.env.NEXTAUTH_SECRET) {
@@ -39,6 +40,7 @@ export const authOptions: NextAuthOptions = {
           });
           if (!result.user) return null;
           const user = result.user as User;
+          await linkGuestOrdersToUser(payload, user.id, user.email);
           return { id: String(user.id), email: user.email, role: user.role ?? "customer" };
         } catch {
           return null;
@@ -72,6 +74,7 @@ export const authOptions: NextAuthOptions = {
       if (byGoogleId.docs.length > 0) {
         user.id = String(byGoogleId.docs[0].id);
         (user as any).role = byGoogleId.docs[0].role ?? "customer";
+        await linkGuestOrdersToUser(payload, byGoogleId.docs[0].id, byGoogleId.docs[0].email || email);
         return true;
       }
 
@@ -91,6 +94,7 @@ export const authOptions: NextAuthOptions = {
         });
         user.id = String(linked.id);
         (user as any).role = linked.role ?? "customer";
+        await linkGuestOrdersToUser(payload, linked.id, linked.email || email);
 
         const linkedNotice = generateGoogleLinkedEmail();
         void sendTrackedEmail({ to: email, subject: linkedNotice.subject, html: linkedNotice.html });

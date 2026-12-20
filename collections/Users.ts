@@ -1,6 +1,6 @@
 import type { CollectionConfig, Where } from 'payload'
-import { sql } from '@payloadcms/db-postgres/drizzle'
 import { generateForgotPasswordEmail } from '../lib/email/templates/forgotPassword'
+import { linkGuestOrdersToUser } from '../lib/orders/linkGuestOrders'
 
 const staffOnly = ({ req: { user } }: any) => !!user && ['admin', 'staff'].includes(user.role)
 
@@ -235,13 +235,7 @@ export const Users: CollectionConfig = {
         // Link earlier guest orders (placed with this email before the account existed) to the new
         // account, so they show up in the customer's order history. Single UPDATE, no nested hooks.
         if (operation !== 'create' || !doc?.email) return doc
-        try {
-          await (req.payload.db as any).drizzle.execute(
-            sql`UPDATE orders SET owner_id = ${doc.id} WHERE owner_id IS NULL AND lower(guest_email) = ${String(doc.email).toLowerCase()}`
-          )
-        } catch (err) {
-          console.error('Failed to link guest orders to new user:', err)
-        }
+        await linkGuestOrdersToUser(req.payload, doc.id, doc.email)
         return doc
       },
     ],

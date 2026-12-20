@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { handleAffiliatePayoutChange } from '../lib/affiliate/handlePayouts'
 
 export const AffiliatePayouts: CollectionConfig = {
   slug: 'affiliate-payouts',
@@ -31,6 +32,21 @@ export const AffiliatePayouts: CollectionConfig = {
     { name: 'failedAt', type: 'date' },
     { name: 'failureReason', type: 'text' },
   ],
-  // TODO: port afterChange hook (afterAffiliatePayoutChange) that marks linked conversions paid
-  // and updates Affiliates.totalCommissionPaid.
+  hooks: {
+    beforeChange: [
+      ({ data, originalDoc, req }) => {
+        if (data?.status === 'paid' && originalDoc?.status !== 'paid') {
+          if (!data.paidAt) data.paidAt = new Date().toISOString()
+          if (!data.processedBy && req.user?.id) data.processedBy = req.user.id
+        }
+        return data
+      },
+    ],
+    afterChange: [
+      async ({ doc, previousDoc, operation, req }) => {
+        await handleAffiliatePayoutChange({ doc, previousDoc, operation, payload: req.payload, req })
+        return doc
+      },
+    ],
+  },
 }
