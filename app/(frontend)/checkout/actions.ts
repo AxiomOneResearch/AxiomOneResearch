@@ -496,7 +496,9 @@ async function createPayloadOrderImpl(
     collection: "orders",
     data: {
       orderNumber,
-      owner: isGuest ? undefined : input.userId,
+      // Payload's relationship validator requires a real `number` for a numeric-ID collection like
+      // `users` — a numeric-looking string (what the session always carries) is rejected outright.
+      owner: isGuest ? undefined : Number(input.userId),
       guestEmail: isGuest ? normalizedGuestEmail : undefined,
       customerFirstName: input.customerFirstName,
       customerLastName: input.customerLastName,
