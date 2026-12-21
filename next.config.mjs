@@ -29,6 +29,20 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Canonicalize the host: www and the apex serve identical content with
+        // no redirect between them today, which splits analytics (Clarity/GA4
+        // only fire on the apex) and localStorage-based cart/session state
+        // (origin-scoped, so a cart added on one host is invisible on the
+        // other). Redirecting here, not in middleware, so the destination is
+        // always the literal apex origin below — never built from the
+        // incoming request's own URL, which is what leaked the container's
+        // internal port in similar fixes elsewhere.
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.axiomoneresearch.com' }],
+        destination: 'https://axiomoneresearch.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/calculator',
         destination: '/peptide-calculator',
         permanent: false,
